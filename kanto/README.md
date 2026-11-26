@@ -26,3 +26,15 @@ npm run build   # version de production (dossier dist/)
 - `src/audio/` : micro, métronome, analyse dans un fil séparé
 - `src/components/` : partition, lecteur, tableau sol-fa
 - `tests/` : tests, dont une voix de synthèse (vibrato, faux, voix d'homme)
+
+## Mise en ligne
+
+Site public : https://kanto-partition.vercel.app (projet Vercel « kanto »).
+
+L'intégration GitHub de Vercel n'étant pas installée, la mise en ligne se fait ainsi :
+1. `npx vite build -c vite.cdn.config.ts` (build léger dans `dist-cdn/` ; React et abcjs viennent d'esm.sh).
+2. Copier `dist-cdn/` dans `kanto/dist-cdn/` du dépôt public **Enomah**, commiter et pousser.
+3. Déployer sur Vercel un `index.html` qui charge les fichiers depuis
+   `https://cdn.jsdelivr.net/gh/Enomah-code/Enomah@<commit>/kanto/dist-cdn/…`.
+
+Une fois l'intégration GitHub de Vercel installée, il suffira de relier le projet au dépôt pour un déploiement automatique à chaque envoi.
