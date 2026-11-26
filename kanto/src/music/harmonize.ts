@@ -8,7 +8,7 @@ import type { ChordSlot, Key, MeterId, Note } from './types';
 
 export type HarmonicRhythm = 'temps' | 'demi' | 'mesure';
 
-interface ChordDef {
+export interface ChordDef {
   /** Racine relative à la tonique (demi-tons). */
   root: number;
   quality: ChordQuality;
@@ -67,7 +67,7 @@ function transitionCost(a: ChordDef, b: ChordDef): number {
   return 0;
 }
 
-interface Slot {
+export interface Slot {
   start: number;
   dur: number;
   /** Notes de la mélodie dans la case : [hauteur, durée dans la case]. */
@@ -78,7 +78,7 @@ interface Slot {
   held: boolean;
 }
 
-function buildSlots(soprano: Note[], meter: MeterId, rhythm: HarmonicRhythm): Slot[] {
+export function buildSlots(soprano: Note[], meter: MeterId, rhythm: HarmonicRhythm): Slot[] {
   const mi = meterInfo(meter);
   const size =
     rhythm === 'mesure'
@@ -116,7 +116,7 @@ function buildSlots(soprano: Note[], meter: MeterId, rhythm: HarmonicRhythm): Sl
   return slots;
 }
 
-function chordPcs(c: ChordDef, key: Key): number[] {
+export function chordPcs(c: ChordDef, key: Key): number[] {
   return CHORD_INTERVALS[c.quality].map((i) => mod(key.tonic + c.root + i, 12));
 }
 
@@ -131,8 +131,8 @@ function melodyCost(slot: Slot, pcs: number[]): number {
   return cost;
 }
 
-function chooseChords(slots: Slot[], key: Key): (ChordDef | null)[] {
-  const vocab = key.mode === 'major' ? MAJOR_CHORDS : MINOR_CHORDS;
+export function chooseChords(slots: Slot[], key: Key, exclude: string[] = []): (ChordDef | null)[] {
+  const vocab = (key.mode === 'major' ? MAJOR_CHORDS : MINOR_CHORDS).filter((c) => !exclude.includes(c.label));
   const pcs = vocab.map((c) => chordPcs(c, key));
   const sung = slots.map((s, i) => (s.main != null ? i : -1)).filter((i) => i >= 0);
   if (sung.length === 0) return slots.map(() => null);
@@ -178,7 +178,7 @@ function chooseChords(slots: Slot[], key: Key): (ChordDef | null)[] {
 
 // ---------------- Positions des voix ----------------
 
-const RANGE = {
+export const RANGE = {
   A: [55, 74], // sol3 – ré5
   T: [48, 67], // do3 – sol4
   B: [40, 62], // mi2 – ré4

@@ -59,7 +59,7 @@ export function EditorBar({ score, selection, canUndo, canRedo, onAction }: Prop
   );
 
   return (
-    <div className="editor" role="toolbar" aria-label="Édition de la partition">
+    <div className={'editor' + (note ? ' active' : '')} role="toolbar" aria-label="Édition de la partition">
       <p className="editor-info" aria-live="polite">
         {info}
       </p>

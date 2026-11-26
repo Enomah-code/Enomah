@@ -2,13 +2,17 @@
 // L'utilisateur peut forcer le découpage avec des tirets : « A-lle-lu-ia ».
 // « _ » prolonge la syllabe précédente sur la note suivante (mélisme).
 
-const VOWELS = 'aeiouyàâäéèêëîïôöùûüœæÿ';
-const isVowel = (c: string) => VOWELS.includes(c.toLowerCase());
+// Voyelles du français et des langues du Bénin (fon, yoruba, baatonu, goun…).
+const VOWELS = 'aeiouyàâäéèêëîïôöùûüœæÿɛɔəɩʋáíóúǎěǐǒǔ';
+// Les accents de ton (combinants) restent collés à leur voyelle.
+const isVowel = (c: string) => VOWELS.includes(c.toLowerCase()) || /[\u0300-\u036f]/.test(c);
 
 // Groupes de consonnes qui restent ensemble au début d'une syllabe.
 const ONSETS = new Set([
   'bl', 'br', 'cl', 'cr', 'dr', 'fl', 'fr', 'gl', 'gr', 'pl', 'pr', 'tr', 'vr',
   'ch', 'ph', 'gn', 'th', 'qu', 'gu',
+  // Consonnes doubles des langues du Bénin : gb, kp, xw, hw, ny.
+  'gb', 'kp', 'xw', 'hw', 'ny',
 ]);
 
 /** Découpe un mot en syllabes chantées (heuristique simple). */

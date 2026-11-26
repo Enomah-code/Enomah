@@ -121,3 +121,11 @@ describe('carte des caractères', () => {
     expect(n.startChar <= bass.start && n.endChar >= bass.end).toBe(true);
   });
 });
+
+describe('paroles en langues du Bénin', () => {
+  it('reconnaît ɛ ɔ et les consonnes gb, kp, xw', () => {
+    expect(syllabify('sɔgbɛ')).toEqual(['sɔ', 'gbɛ']);
+    expect(syllabify('Akpɔ')).toEqual(['A', 'kpɔ']);
+    expect(syllabify('xwélé')).toEqual(['xwé', 'lé']);
+  });
+});

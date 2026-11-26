@@ -22,7 +22,8 @@ import {
   transposeScore,
   type Selection,
 } from './music/edit';
-import { harmonize, type HarmonicRhythm } from './music/harmonize';
+import { arrange, STYLES, type StyleId } from './music/arrange';
+import { type HarmonicRhythm } from './music/harmonize';
 import { ALL_METER_IDS, meterInfo, METER_IDS } from './music/meter';
 import { readMusicXmlFile, scoreToMusicXml } from './music/musicxml';
 import { buildScore, DEFAULT_SETTINGS, type Settings } from './music/pipeline';
@@ -68,6 +69,7 @@ export default function App() {
   const [future, setFuture] = useState<Score[]>([]);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [rhythm, setRhythm] = useState<HarmonicRhythm>('temps');
+  const [style, setStyle] = useState<StyleId>('benin');
   /** Durée de saisie (comme le mode de saisie de MuseScore) : utilisée quand on écrit sur un silence. */
   const [inputDur, setInputDur] = useState(4);
 
@@ -168,8 +170,8 @@ export default function App() {
 
   // ---------------- Harmonisation ----------------
 
-  const harmonizeDoc = (d: Score, r: HarmonicRhythm): Score => {
-    const h = harmonize(d.voices.S, d.key, d.meter, r);
+  const harmonizeDoc = (d: Score, r: HarmonicRhythm, st: StyleId = style): Score => {
+    const h = arrange(d.voices.S, d.key, d.meter, r, st);
     const measures = Math.ceil(d.voices.S.reduce((m, n) => Math.max(m, n.start + n.dur), 0) / meterInfo(d.meter).measureTicks);
     return {
       ...d,
@@ -779,32 +781,52 @@ export default function App() {
                 Les syllabes sont coupées automatiquement. Pour choisir vous-même, mettez des tirets (« A-lle-lu-ia »). Un « _ » tient la syllabe sur la note suivante.
               </p>
 
-              <div className="harmo">
-                <button type="button" className={'big' + (harmonized ? ' on' : '')} onClick={toggleHarmony} aria-pressed={harmonized}>
-                  {harmonized ? '✓ 4 voix (SATB) — retirer' : 'Harmoniser à 4 voix (SATB)'}
-                </button>
-                {harmonized && (
-                  <>
-                    <label className="field inline">
-                      <span>Changement d'accord</span>
-                      <select
-                        value={rhythm}
-                        onChange={(e) => {
-                          const r = e.target.value as HarmonicRhythm;
-                          setRhythm(r);
-                          commit(harmonizeDoc(doc, r), null);
-                        }}
-                      >
-                        <option value="temps">À chaque temps</option>
-                        <option value="demi">Toutes les demi-mesures</option>
-                        <option value="mesure">À chaque mesure</option>
-                      </select>
-                    </label>
+              <div className="harmo-box">
+                <div className="harmo">
+                  <label className="field inline">
+                    <span>Style</span>
+                    <select
+                      value={style}
+                      onChange={(e) => {
+                        const st = e.target.value as StyleId;
+                        setStyle(st);
+                        if (harmonized) commit(harmonizeDoc(doc, rhythm, st), null);
+                      }}
+                    >
+                      {STYLES.map((st) => (
+                        <option key={st.id} value={st.id}>
+                          {st.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="field inline">
+                    <span>Changement d'accord</span>
+                    <select
+                      value={rhythm}
+                      onChange={(e) => {
+                        const r = e.target.value as HarmonicRhythm;
+                        setRhythm(r);
+                        if (harmonized) commit(harmonizeDoc(doc, r), null);
+                      }}
+                    >
+                      <option value="temps">À chaque temps</option>
+                      <option value="demi">Toutes les demi-mesures</option>
+                      <option value="mesure">À chaque mesure</option>
+                    </select>
+                  </label>
+                </div>
+                <p className="hint">{STYLES.find((x) => x.id === style)?.description}</p>
+                <div className="harmo">
+                  <button type="button" className={'big' + (harmonized ? ' on' : '')} onClick={toggleHarmony} aria-pressed={harmonized}>
+                    {harmonized ? '✓ 4 voix (SATB) — retirer' : 'Harmoniser à 4 voix (SATB)'}
+                  </button>
+                  {harmonized && (
                     <button type="button" className="ghost" onClick={() => commit(harmonizeDoc(doc, rhythm), null)}>
                       Refaire l'harmonie
                     </button>
-                  </>
-                )}
+                  )}
+                </div>
               </div>
             </section>
 
