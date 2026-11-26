@@ -204,3 +204,5 @@ audio { width: 100%; }
 .harmo-box .harmo + .hint { margin: 6px 0 10px; }
 
 .editor.active { position: sticky; top: 0; z-index: 5; }
+.ghost.ai { border-color: #c9962b; }
+.spinner.dark { border-color: rgba(29,27,47,.25); border-top-color: var(--ink); }

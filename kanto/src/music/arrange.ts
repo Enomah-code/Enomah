@@ -10,19 +10,96 @@
 //  - vocabulaire simple : I, IV, V(7), ii, vi, et la dominante de la dominante ;
 //  - Hanyé : le soliste chante, le chœur répond par des ostinatos rythmiques (percussions vocales)
 //    et la basse tient la tonique grave comme un tambour.
-import { buildSlots, chooseChords, chordPcs, harmonize, RANGE, type ChordDef, type HarmonicRhythm, type Harmonization } from './harmonize';
+import { buildSlots, chooseChords, chordPcs, harmonize, RANGE, type ChordColour, type ChordDef, type HarmonicRhythm, type Harmonization, type Slot } from './harmonize';
 import { meterInfo } from './meter';
-import { chordName, keySignature, mod } from './theory';
+import { chordName, CHORD_INTERVALS, keySignature, mod, parseChordName } from './theory';
 import type { ChordSlot, Key, MeterId, Note } from './types';
 
-export type StyleId = 'benin' | 'cantique' | 'hanye' | 'choral';
+export type Texture = 'homophonic' | 'ostinato' | 'held';
 
-export const STYLES: { id: StyleId; label: string; description: string }[] = [
-  { id: 'benin', label: 'Chorale béninoise', description: 'Les 4 voix chantent les paroles ensemble, alto en tierces, basse sur les fondamentales.' },
-  { id: 'cantique', label: 'Cantique / psaume', description: 'Écriture liturgique classique, plus d’accords de passage, cadences soignées.' },
-  { id: 'hanye', label: 'Hanyé (percussions vocales)', description: 'Le soliste chante, le chœur répond par des rythmes et la basse tient la tonique.' },
-  { id: 'choral', label: 'Accords tenus', description: 'Un accord par temps, voix tenues (style choral sobre).' },
+/** Accompagnement rythmique joué à l'écoute (percussion + basse + accords). */
+export interface Groove {
+  /** Motif de percussion : une case par pas (null = silence), réparti sur `bars` mesures. */
+  drum?: { steps: (number | null)[]; accents?: number[]; bars?: number };
+  /** Motif d'accompagnement abcjs : f = basse, c = accord, b = les deux, z = rien (réparti sur la mesure). */
+  gchord?: string;
+  /** Instrument des accords (General MIDI) et de la basse. */
+  chordProgram?: number;
+  bassProgram?: number;
+}
+
+export interface StyleDef {
+  id: StyleId;
+  label: string;
+  description: string;
+  texture: Texture;
+  colour: ChordColour;
+  /** Accords exclus du vocabulaire. */
+  exclude: string[];
+  /** Accompagnement pour les mesures simples (2, 3, 4 temps) et composées (6/8, 12/8). */
+  groove?: { simple?: Groove; compound?: Groove };
+  /** Mesure conseillée. */
+  meterHint?: string;
+}
+
+export type StyleId =
+  | 'benin' | 'cantique' | 'hanye' | 'agbadja' | 'highlife' | 'slow3' | 'slow4'
+  | 'zouk' | 'gospel' | 'reggae' | 'funk' | 'jazz' | 'bossa' | 'salsa' | 'choral';
+
+// Sons de percussion General MIDI.
+const AGOGO = 67, COWBELL = 56, RIM = 37, SNARE = 38, CLAP = 39, HAT = 42, RIDE = 51, CLAVES = 75, SHAKER = 70, KICK = 36;
+const _ = null;
+const SIMPLE_TRIADS = ['iii', 'bVII', 'V/vi', 'v', 'VII'];
+
+// Cloche « gankogui » (motif standard des rythmes en 12/8 d'Afrique de l'Ouest) : x.x.xx.x.x.x
+const BELL_12 = [AGOGO, _, AGOGO, _, AGOGO, AGOGO, _, AGOGO, _, AGOGO, _, AGOGO];
+
+export const STYLE_DEFS: StyleDef[] = [
+  { id: 'benin', label: 'Chorale béninoise (liturgique)', description: 'Les 4 voix chantent les paroles ensemble, alto en tierces, basse sur les fondamentales.', texture: 'homophonic', colour: 'triads', exclude: SIMPLE_TRIADS },
+  { id: 'cantique', label: 'Cantique / psaume', description: 'Écriture liturgique classique, plus d’accords de passage, cadences soignées.', texture: 'homophonic', colour: 'triads', exclude: ['bVII', 'v'],
+    groove: { simple: { gchord: 'fccc', chordProgram: 19, bassProgram: 19 }, compound: { gchord: 'fzcfzc', chordProgram: 19, bassProgram: 19 } } },
+  { id: 'agbadja', label: 'Agbadja (6/8)', description: 'Rythme traditionnel en 6/8 : cloche gankogui, basse sur les temps, chœur homorythmique.', texture: 'homophonic', colour: 'triads', exclude: SIMPLE_TRIADS, meterHint: '6/8',
+    groove: { compound: { drum: { steps: BELL_12, bars: 2 }, gchord: 'fzcfzc', chordProgram: 24, bassProgram: 33 }, simple: { drum: { steps: [AGOGO, _, AGOGO, AGOGO, _, AGOGO, _, AGOGO] }, gchord: 'fzcz', chordProgram: 24, bassProgram: 33 } } },
+  { id: 'hanye', label: 'Hanyé (percussions vocales)', description: 'Le soliste chante, le chœur répond par des rythmes et la basse tient la tonique.', texture: 'ostinato', colour: 'triads', exclude: [...SIMPLE_TRIADS, 'ii°', 'V/V'],
+    groove: { compound: { drum: { steps: BELL_12, bars: 2 } }, simple: { drum: { steps: [AGOGO, _, AGOGO, AGOGO, _, AGOGO, _, AGOGO] } } } },
+  { id: 'highlife', label: 'Highlife (façon africaine)', description: 'Guitares légères, basse dansante, accords simples et lumineux.', texture: 'homophonic', colour: 'triads', exclude: SIMPLE_TRIADS, meterHint: '6/8',
+    groove: { compound: { drum: { steps: [COWBELL, _, COWBELL, COWBELL, _, COWBELL] }, gchord: 'fccfcc', chordProgram: 27, bassProgram: 33 }, simple: { drum: { steps: [COWBELL, _, COWBELL, _, COWBELL, COWBELL, _, COWBELL] }, gchord: 'fzcczcfc', chordProgram: 27, bassProgram: 33 } } },
+  { id: 'slow3', label: 'Slow à 3 temps', description: 'Balancement lent à trois temps, basse sur le 1er temps, accords sur 2 et 3.', texture: 'homophonic', colour: 'triads', exclude: ['bVII', 'v'], meterHint: '3/4',
+    groove: { simple: { drum: { steps: [_, RIM, RIM] }, gchord: 'fcc', chordProgram: 0, bassProgram: 32 } } },
+  { id: 'slow4', label: 'Slow à 4 temps (ballade)', description: 'Ballade douce, accords tenus, caisse claire légère sur 2 et 4.', texture: 'homophonic', colour: 'sevenths', exclude: ['V7/ii'], meterHint: '4/4',
+    groove: { simple: { drum: { steps: [_, SNARE, _, SNARE], accents: [0, 60, 0, 60] }, gchord: 'fzcz', chordProgram: 4, bassProgram: 32 } } },
+  { id: 'zouk', label: 'Zouk', description: 'Kadans 3-3-2, accords enrichis (septièmes), harmonie douce et chaloupée.', texture: 'homophonic', colour: 'sevenths', exclude: [], meterHint: '4/4',
+    groove: { simple: { drum: { steps: [RIM, _, _, RIM, _, _, RIM, _] }, gchord: 'fzzcfzcz', chordProgram: 4, bassProgram: 33 } } },
+  { id: 'gospel', label: 'Gospel', description: 'Accords riches (septièmes, dominantes secondaires), claquements sur 2 et 4.', texture: 'homophonic', colour: 'sevenths', exclude: [], meterHint: '4/4',
+    groove: { simple: { drum: { steps: [_, CLAP, _, CLAP] }, gchord: 'fcfc', chordProgram: 16, bassProgram: 33 }, compound: { drum: { steps: [_, _, _, CLAP, _, _] }, gchord: 'fccfcc', chordProgram: 16, bassProgram: 33 } } },
+  { id: 'reggae', label: 'Reggae', description: 'Accords sur les contretemps (skank), « one drop » sur le 3e temps.', texture: 'homophonic', colour: 'triads', exclude: ['V/vi', 'v'], meterHint: '4/4',
+    groove: { simple: { drum: { steps: [_, _, _, _, RIM, _, _, _] }, gchord: 'fczczczc', chordProgram: 27, bassProgram: 33 } } },
+  { id: 'funk', label: 'Funk', description: 'Charleston en doubles croches, basse syncopée, accords de septième.', texture: 'homophonic', colour: 'sevenths', exclude: [], meterHint: '4/4',
+    groove: { simple: { drum: { steps: Array(16).fill(HAT), accents: [100, 50, 70, 50, 100, 50, 70, 50, 100, 50, 70, 50, 100, 50, 70, 50] }, gchord: 'fzcfzzczfzcfzczz', chordProgram: 27, bassProgram: 36 } } },
+  { id: 'jazz', label: 'Jazz', description: 'Accords de septième, enchaînements ii-V-I, cymbale « ding-dinga ».', texture: 'homophonic', colour: 'sevenths', exclude: [], meterHint: '4/4',
+    groove: { simple: { drum: { steps: [RIDE, _, _, RIDE, _, RIDE, RIDE, _, _, RIDE, _, RIDE] }, gchord: 'fbfb', chordProgram: 0, bassProgram: 32 } } },
+  { id: 'bossa', label: 'Bossa nova', description: 'Clave bossa, accords de septième majeure, guitare douce.', texture: 'homophonic', colour: 'sevenths', exclude: [], meterHint: '4/4',
+    groove: { simple: { drum: { steps: [RIM, _, _, RIM, _, _, RIM, _, _, _, RIM, _, _, RIM, _, _], bars: 2 }, gchord: 'fzcfzczc', chordProgram: 24, bassProgram: 32 } } },
+  { id: 'salsa', label: 'Salsa', description: 'Clave 3-2, montuno au piano, harmonie I-IV-V vive.', texture: 'homophonic', colour: 'triads', exclude: ['iii', 'bVII'], meterHint: '4/4',
+    groove: { simple: { drum: { steps: [CLAVES, _, _, CLAVES, _, _, CLAVES, _, _, _, CLAVES, _, CLAVES, _, _, _], bars: 2 }, gchord: 'fzczczcz', chordProgram: 0, bassProgram: 33 } } },
+  { id: 'choral', label: 'Accords tenus (choral)', description: 'Un accord par temps, voix tenues, style choral sobre.', texture: 'held', colour: 'triads', exclude: [] },
 ];
+
+void SHAKER;
+void KICK;
+
+/** Pour compatibilité : liste simple des styles (identifiant, nom, description). */
+export const STYLES = STYLE_DEFS.map(({ id, label, description }) => ({ id, label, description }));
+
+export function styleDef(id: StyleId): StyleDef {
+  return STYLE_DEFS.find((s) => s.id === id) ?? STYLE_DEFS[0];
+}
+
+/** Accompagnement à utiliser pour une mesure donnée (simple ou composée). */
+export function grooveFor(id: StyleId, compound: boolean): Groove | undefined {
+  const g = styleDef(id).groove;
+  return compound ? (g?.compound ?? g?.simple) : (g?.simple ?? g?.compound);
+}
 
 /** Note de la gamme située n degrés sous (n < 0) ou au-dessus de la hauteur donnée. */
 function diatonic(pitch: number, steps: number, key: Key): number {
@@ -46,7 +123,9 @@ interface V3 {
   cost: number;
 }
 
-function candidates(s: number, chord: ChordDef, key: Key, style: StyleId, isFinal: boolean, isCadence = false): V3[] {
+function candidates(s: number, chord: ChordDef, key: Key, styleId: StyleId, isFinal: boolean, isCadence = false): V3[] {
+  // Les styles africains et populaires suivent l'écriture « chorale béninoise » (tierces parallèles).
+  const style: StyleId = styleId === 'cantique' ? 'cantique' : 'benin';
   const pcs = chordPcs(chord, key);
   const [root, third, fifth, seventh] = pcs;
   const inChord = (m: number) => pcs.includes(mod(m, 12));
@@ -75,7 +154,9 @@ function candidates(s: number, chord: ChordDef, key: Key, style: StyleId, isFina
         if (!has(root)) continue;
         if (!has(third) && !(isFinal && style !== 'cantique')) continue; // la quinte à vide est permise à la fin
         let cost = bc;
-        if (seventh !== undefined && !has(seventh)) cost += 0.6;
+        if (seventh !== undefined && !has(seventh)) cost += mod(s, 12) === root && chord.quality === 'maj7' ? 0 : 0.6;
+        // Septième majeure collée sous une mélodie sur la fondamentale : frottement à éviter.
+        if (chord.quality === 'maj7' && mod(s, 12) === root && has(seventh!)) cost += 2.5;
         if (!has(fifth)) cost += 0.3;
         if (all.filter((x) => x === leading).length > 1) cost += 4;
         if (aIsThird) cost -= style === 'benin' ? 1.4 : 0.6;
@@ -93,7 +174,8 @@ function candidates(s: number, chord: ChordDef, key: Key, style: StyleId, isFina
   return out.slice(0, 140);
 }
 
-function transition(p: V3, n: V3, ps: number, ns: number, sameChord: boolean, style: StyleId): number {
+function transition(p: V3, n: V3, ps: number, ns: number, sameChord: boolean, styleId: StyleId): number {
+  const style: StyleId = styleId === 'cantique' ? 'cantique' : 'benin';
   let c = 0;
   const da = n.a - p.a;
   const dt = n.t - p.t;
@@ -126,10 +208,10 @@ function transition(p: V3, n: V3, ps: number, ns: number, sameChord: boolean, st
 }
 
 /** Harmonisation homorythmique : une position des voix par note de la mélodie. */
-function homophonic(soprano: Note[], key: Key, meter: MeterId, rhythm: HarmonicRhythm, style: StyleId): Harmonization {
+function homophonic(soprano: Note[], key: Key, meter: MeterId, rhythm: HarmonicRhythm, style: StyleId, forced?: (string | null)[]): Harmonization {
   const slots = buildSlots(soprano, meter, rhythm);
-  const exclude = style === 'benin' ? ['iii', 'bVII', 'V/vi', 'v', 'VII'] : ['bVII', 'v'];
-  const chords = chooseChords(slots, key, exclude);
+  const def = styleDef(style);
+  const chords = applyForced(slots, chooseChords(slots, key, def.exclude, def.colour), forced, key);
   const slotOf = (t: number) => {
     let i = slots.findIndex((s) => t >= s.start && t < s.start + s.dur);
     if (i < 0) i = slots.length - 1;
@@ -212,10 +294,10 @@ function homophonic(soprano: Note[], key: Key, meter: MeterId, rhythm: HarmonicR
 }
 
 /** Hanyé : ostinatos rythmiques du chœur sous la mélodie du soliste. */
-function hanye(soprano: Note[], key: Key, meter: MeterId, rhythm: HarmonicRhythm): Harmonization {
+function hanye(soprano: Note[], key: Key, meter: MeterId, rhythm: HarmonicRhythm, forced?: (string | null)[]): Harmonization {
   const mi = meterInfo(meter);
   const slots = buildSlots(soprano, meter, rhythm === 'temps' ? 'demi' : rhythm);
-  const chords = chooseChords(slots, key, ['iii', 'bVII', 'V/vi', 'v', 'VII', 'ii°', 'V/V']);
+  const chords = applyForced(slots, chooseChords(slots, key, ['iii', 'bVII', 'V/vi', 'v', 'VII', 'ii°', 'V/V']), forced, key);
   const total = soprano.reduce((m, n) => Math.max(m, n.start + n.dur), 0);
   const A: Note[] = [];
   const T: Note[] = [];
@@ -271,8 +353,47 @@ function hanye(soprano: Note[], key: Key, meter: MeterId, rhythm: HarmonicRhythm
   return { A, T, B: merged, chords: chordSlots };
 }
 
-export function arrange(soprano: Note[], key: Key, meter: MeterId, rhythm: HarmonicRhythm, style: StyleId): Harmonization {
-  if (style === 'choral') return harmonize(soprano, key, meter, rhythm);
-  if (style === 'hanye') return hanye(soprano, key, meter, rhythm);
-  return homophonic(soprano, key, meter, rhythm, style);
+/**
+ * Accords imposés (proposés par l'IA) : chacun est vérifié contre la mélodie.
+ * Un accord qui ne contient pas la note principale de la mélodie est remplacé par celui du moteur.
+ */
+function applyForced(slots: Slot[], engine: (ChordDef | null)[], forced: (string | null)[] | undefined, key: Key): (ChordDef | null)[] {
+  if (!forced) return engine;
+  lastCorrections = 0;
+  return engine.map((e, i) => {
+    const name = forced[i];
+    const parsed = name ? parseChordName(name) : null;
+    if (!parsed || !e) return e;
+    const [root, quality] = parsed;
+    const pcs = CHORD_INTERVALS[quality].map((x) => mod(root + x, 12));
+    const main = slots[i].main;
+    if (main != null && !pcs.includes(mod(main, 12))) {
+      lastCorrections++;
+      return e;
+    }
+    return { root: mod(root - key.tonic, 12), quality, fn: e.fn, cost: 0, label: name! };
+  });
+}
+
+/** Nombre d'accords de l'IA corrigés lors du dernier arrangement. */
+export let lastCorrections = 0;
+
+export function arrange(soprano: Note[], key: Key, meter: MeterId, rhythm: HarmonicRhythm, style: StyleId, forced?: (string | null)[]): Harmonization {
+  const def = styleDef(style);
+  if (def.texture === 'held' && !forced) return harmonize(soprano, key, meter, rhythm);
+  if (def.texture === 'ostinato') return hanye(soprano, key, meter, rhythm, forced);
+  return homophonic(soprano, key, meter, rhythm, style, forced);
+}
+
+/** Données envoyées à l'IA : une case par accord (notes de la mélodie, syllabe). */
+export function slotsForAI(soprano: Note[], meter: MeterId, rhythm: HarmonicRhythm): { start: number; notes: number[]; main: number | null }[] {
+  return buildSlots(soprano, meter, rhythm).map((s) => ({ start: s.start, notes: s.mel.map((m) => m[0]), main: s.main }));
+}
+
+/** Accords seuls (grille d'accompagnement) pour une mélodie non harmonisée. */
+export function leadSheetChords(soprano: Note[], key: Key, meter: MeterId, rhythm: HarmonicRhythm, style: StyleId): ChordSlot[] {
+  const def = styleDef(style);
+  const slots = buildSlots(soprano, meter, rhythm);
+  const chords = chooseChords(slots, key, def.exclude, def.colour);
+  return slots.map((s, i) => ({ start: s.start, dur: s.dur, name: chords[i] ? chordName(key.tonic + chords[i]!.root, chords[i]!.quality, key) : null }));
 }

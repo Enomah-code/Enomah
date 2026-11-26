@@ -4,7 +4,7 @@
 // - taper une lettre sur un silence y place une note.
 import { meterInfo } from './meter';
 import { layoutMeasures } from './quantize';
-import { chordName, keySignature, mod, type ChordQuality } from './theory';
+import { chordName, keySignature, mod, parseChordName } from './theory';
 import type { Key, MeterId, Note, Score, VoiceId } from './types';
 
 export interface Selection {
@@ -204,10 +204,9 @@ export function transposeScore(score: Score, semitones: number): Score {
   const key: Key = { ...score.key, tonic: mod(score.key.tonic + semitones, 12) };
   const chords = score.chords?.map((c) => {
     if (!c.name) return c;
-    const m = /^([A-G])([#b]?)(m|dim|7)?$/.exec(c.name);
-    if (!m) return { ...c, name: null };
-    const root = [0, 2, 4, 5, 7, 9, 11]['CDEFGAB'.indexOf(m[1])] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
-    const quality: ChordQuality = m[3] === 'm' ? 'min' : m[3] === 'dim' ? 'dim' : m[3] === '7' ? 'dom7' : 'maj';
+    const parsed = parseChordName(c.name);
+    if (!parsed) return { ...c, name: null };
+    const [root, quality] = parsed;
     return { ...c, name: chordName(mod(root + semitones, 12), quality, key) };
   });
   return { ...score, voices, key, chords };

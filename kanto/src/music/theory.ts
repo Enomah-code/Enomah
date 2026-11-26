@@ -184,14 +184,25 @@ export function solfa(midi: number, key: Key, doh: number): string {
 
 // ---------------- Accords ----------------
 
-export type ChordQuality = 'maj' | 'min' | 'dim' | 'dom7';
+export type ChordQuality = 'maj' | 'min' | 'dim' | 'dom7' | 'maj7' | 'm7';
 
 export const CHORD_INTERVALS: Record<ChordQuality, number[]> = {
   maj: [0, 4, 7],
   min: [0, 3, 7],
   dim: [0, 3, 6],
   dom7: [0, 4, 7, 10],
+  maj7: [0, 4, 7, 11],
+  m7: [0, 3, 7, 10],
 };
+
+/** Analyse un nom d'accord (« F#m7 », « Bbmaj7 »…) : [racine (classe de hauteur), qualité]. */
+export function parseChordName(name: string): [number, ChordQuality] | null {
+  const m = /^([A-G])([#b]?)(maj7|m7|m|dim|7)?$/.exec(name);
+  if (!m) return null;
+  const root = mod([0, 2, 4, 5, 7, 9, 11]['CDEFGAB'.indexOf(m[1])] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0), 12);
+  const q: ChordQuality = m[3] === 'maj7' ? 'maj7' : m[3] === 'm7' ? 'm7' : m[3] === 'm' ? 'min' : m[3] === 'dim' ? 'dim' : m[3] === '7' ? 'dom7' : 'maj';
+  return [root, q];
+}
 
 export function chordName(rootPc: number, quality: ChordQuality, key: Key): string {
   const s = spell(60 + mod(rootPc - 60, 12), key);
@@ -208,6 +219,8 @@ export function chordName(rootPc: number, quality: ChordQuality, key: Key): stri
     case 'min': return base + 'm';
     case 'dim': return base + 'dim';
     case 'dom7': return base + '7';
+    case 'maj7': return base + 'maj7';
+    case 'm7': return base + 'm7';
   }
 }
 

@@ -1,5 +1,6 @@
 import abcjs from 'abcjs';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { askAiChords } from './ai';
 import { analyzeInWorker } from './audio/analyze';
 import { decodeAudioFile, Recorder } from './audio/recorder';
 import { EditorBar, type EditAction } from './components/EditorBar';
@@ -22,7 +23,7 @@ import {
   transposeScore,
   type Selection,
 } from './music/edit';
-import { arrange, STYLES, type StyleId } from './music/arrange';
+import { arrange, grooveFor, lastCorrections, leadSheetChords, STYLES, styleDef, type StyleId } from './music/arrange';
 import { type HarmonicRhythm } from './music/harmonize';
 import { ALL_METER_IDS, meterInfo, METER_IDS } from './music/meter';
 import { readMusicXmlFile, scoreToMusicXml } from './music/musicxml';
@@ -70,6 +71,8 @@ export default function App() {
   const [selection, setSelection] = useState<Selection | null>(null);
   const [rhythm, setRhythm] = useState<HarmonicRhythm>('temps');
   const [style, setStyle] = useState<StyleId>('benin');
+  const [accomp, setAccomp] = useState(true);
+  const [aiBusy, setAiBusy] = useState(false);
   /** Durée de saisie (comme le mode de saisie de MuseScore) : utilisée quand on écrit sur un silence. */
   const [inputDur, setInputDur] = useState(4);
 
@@ -151,9 +154,24 @@ export default function App() {
   const voices = doc ? ALL_VOICES.filter((v) => doc.voices[v]) : [];
   const harmonized = !!doc?.voices.A;
 
+  // Accompagnement rythmique du style (percussion, basse, accords).
+  const groove = doc ? grooveFor(style, meterInfo(doc.meter).beatTicks === 6) : undefined;
+  const accompOn = accomp && !!groove;
+  // Sans harmonisation, l'accompagnement a besoin d'une grille d'accords : on la calcule.
+  const shown = useMemo(() => {
+    if (!doc) return null;
+    if (accompOn && groove?.gchord && !doc.chords?.some((c) => c.name)) {
+      return { ...doc, chords: leadSheetChords(doc.voices.S, doc.key, doc.meter, rhythm === 'temps' ? 'demi' : rhythm, style) };
+    }
+    return doc;
+  }, [doc, accompOn, groove, rhythm, style]);
+
   const { abc, map } = useMemo(
-    () => (doc ? scoreToAbcWithMap(doc, { showSolfa, showChords, showLyrics }) : { abc: '', map: [] }),
-    [doc, showSolfa, showChords, showLyrics],
+    () =>
+      shown
+        ? scoreToAbcWithMap(shown, { showSolfa, showChords: showChords || (accompOn && !!groove?.gchord), showLyrics, drum: accompOn ? groove?.drum : undefined })
+        : { abc: '', map: [] },
+    [shown, showSolfa, showChords, showLyrics, accompOn, groove],
   );
 
   const highlight = useMemo((): [number, number] | null => {
@@ -170,8 +188,8 @@ export default function App() {
 
   // ---------------- Harmonisation ----------------
 
-  const harmonizeDoc = (d: Score, r: HarmonicRhythm, st: StyleId = style): Score => {
-    const h = arrange(d.voices.S, d.key, d.meter, r, st);
+  const harmonizeDoc = (d: Score, r: HarmonicRhythm, st: StyleId = style, forced?: (string | null)[]): Score => {
+    const h = arrange(d.voices.S, d.key, d.meter, r, st, forced);
     const measures = Math.ceil(d.voices.S.reduce((m, n) => Math.max(m, n.start + n.dur), 0) / meterInfo(d.meter).measureTicks);
     return {
       ...d,
@@ -183,6 +201,27 @@ export default function App() {
       },
       chords: h.chords,
     };
+  };
+
+  const harmonizeWithAi = async () => {
+    if (!doc) return;
+    if (!doc.voices.S.some((n) => n.pitch != null)) {
+      setNotice('Écrivez ou chantez d’abord une mélodie : il n’y a rien à harmoniser.');
+      return;
+    }
+    setAiBusy(true);
+    setNotice(null);
+    try {
+      const res = await askAiChords(doc, style, rhythm);
+      const next = harmonizeDoc(doc, rhythm, style, res.chords);
+      commit(next, null);
+      const fixed = lastCorrections ? ` ${lastCorrections} accord(s) proposé(s) ne collaient pas à la mélodie : je les ai corrigés.` : '';
+      setNotice(`Harmonie proposée par l’IA${res.model ? ` (${res.model})` : ''}. ${res.explication}${fixed}`);
+    } catch (e) {
+      setNotice('L’IA n’est pas disponible : ' + String((e as Error)?.message ?? e) + ' Vous pouvez utiliser « Harmoniser à 4 voix » sans IA.');
+    } finally {
+      setAiBusy(false);
+    }
   };
 
   const toggleHarmony = () => {
@@ -784,7 +823,7 @@ export default function App() {
               <div className="harmo-box">
                 <div className="harmo">
                   <label className="field inline">
-                    <span>Style</span>
+                    <span>Style du chant</span>
                     <select
                       value={style}
                       onChange={(e) => {
@@ -821,12 +860,25 @@ export default function App() {
                   <button type="button" className={'big' + (harmonized ? ' on' : '')} onClick={toggleHarmony} aria-pressed={harmonized}>
                     {harmonized ? '✓ 4 voix (SATB) — retirer' : 'Harmoniser à 4 voix (SATB)'}
                   </button>
+                  <button type="button" className="ghost ai" onClick={harmonizeWithAi} disabled={aiBusy}>
+                    {aiBusy ? (
+                      <>
+                        <span className="spinner dark" aria-hidden /> L’IA réfléchit…
+                      </>
+                    ) : (
+                      '✨ Proposer avec l’IA (gratuit)'
+                    )}
+                  </button>
                   {harmonized && (
                     <button type="button" className="ghost" onClick={() => commit(harmonizeDoc(doc, rhythm), null)}>
                       Refaire l'harmonie
                     </button>
                   )}
                 </div>
+                <p className="hint">
+                  L’IA propose les accords (à chaque essai, une idée différente) ; Kanto vérifie qu’ils collent à la mélodie puis écrit les 4 voix. La mélodie, le titre
+                  et les paroles sont alors envoyés à Google Gemini (offre gratuite).
+                </p>
               </div>
             </section>
 
@@ -847,6 +899,14 @@ export default function App() {
                   </select>
                 </label>
               </div>
+              {styleDef(style).groove ? (
+                <Toggle label={`Accompagnement rythmique (${styleDef(style).label})`} on={accomp} set={setAccomp} />
+              ) : (
+                <p className="hint">Ce style se chante a cappella : pas d’accompagnement rythmique.</p>
+              )}
+              {styleDef(style).meterHint && doc.meter !== styleDef(style).meterHint && (
+                <p className="hint">Ce style se joue d’habitude en {styleDef(style).meterHint} ; votre chant est en {doc.meter}.</p>
+              )}
               {voices.length > 1 && (
                 <div className="field">
                   <span>Voix entendues (appui long ou double-clic : la voix seule)</span>
@@ -873,7 +933,7 @@ export default function App() {
                   </div>
                 </div>
               )}
-              <Player tune={tune} voicesOff={voicesOff} program={instrument} qpm={qpm} />
+              <Player tune={tune} voicesOff={voicesOff} program={instrument} qpm={qpm} groove={accompOn ? groove : undefined} />
               {audioUrl && (
                 <div className="field">
                   <span>Mon enregistrement</span>

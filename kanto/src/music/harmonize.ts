@@ -47,6 +47,31 @@ const MINOR_CHORDS: ChordDef[] = [
   { root: 5, quality: 'maj', fn: 'S', cost: 1.2, label: 'IV' },
 ];
 
+/** Couleur « septièmes » : gospel, jazz, bossa, zouk, funk. */
+const MAJOR_SEVENTHS: ChordDef[] = [
+  { root: 0, quality: 'maj7', fn: 'T', cost: 0.1, label: 'Imaj7' },
+  { root: 0, quality: 'maj', fn: 'T', cost: 0.4, label: 'I' },
+  { root: 5, quality: 'maj7', fn: 'S', cost: 0.2, label: 'IVmaj7' },
+  { root: 2, quality: 'm7', fn: 'S', cost: 0.2, label: 'ii7' },
+  { root: 7, quality: 'dom7', fn: 'D', cost: 0.1, label: 'V7' },
+  { root: 9, quality: 'm7', fn: 'T', cost: 0.3, label: 'vi7' },
+  { root: 4, quality: 'm7', fn: 'T', cost: 0.6, label: 'iii7' },
+  { root: 2, quality: 'dom7', fn: 'X', cost: 0.9, target: 7, label: 'V7/V' },
+  { root: 4, quality: 'dom7', fn: 'X', cost: 1.0, target: 9, label: 'V7/vi' },
+  { root: 9, quality: 'dom7', fn: 'X', cost: 1.1, target: 2, label: 'V7/ii' },
+];
+const MINOR_SEVENTHS: ChordDef[] = [
+  { root: 0, quality: 'm7', fn: 'T', cost: 0.1, label: 'i7' },
+  { root: 0, quality: 'min', fn: 'T', cost: 0.4, label: 'i' },
+  { root: 5, quality: 'm7', fn: 'S', cost: 0.2, label: 'iv7' },
+  { root: 7, quality: 'dom7', fn: 'D', cost: 0.1, label: 'V7' },
+  { root: 8, quality: 'maj7', fn: 'T', cost: 0.3, label: 'VImaj7' },
+  { root: 3, quality: 'maj7', fn: 'T', cost: 0.4, label: 'IIImaj7' },
+  { root: 10, quality: 'dom7', fn: 'D', cost: 0.6, label: 'VII7' },
+];
+
+export type ChordColour = 'triads' | 'sevenths';
+
 function transitionCost(a: ChordDef, b: ChordDef): number {
   if (a === b) return 0.15;
   if (a.root === b.root) return 0.15; // V -> V7 par exemple
@@ -131,8 +156,9 @@ function melodyCost(slot: Slot, pcs: number[]): number {
   return cost;
 }
 
-export function chooseChords(slots: Slot[], key: Key, exclude: string[] = []): (ChordDef | null)[] {
-  const vocab = (key.mode === 'major' ? MAJOR_CHORDS : MINOR_CHORDS).filter((c) => !exclude.includes(c.label));
+export function chooseChords(slots: Slot[], key: Key, exclude: string[] = [], colour: ChordColour = 'triads'): (ChordDef | null)[] {
+  const base = colour === 'sevenths' ? (key.mode === 'major' ? MAJOR_SEVENTHS : MINOR_SEVENTHS) : key.mode === 'major' ? MAJOR_CHORDS : MINOR_CHORDS;
+  const vocab = base.filter((c) => !exclude.includes(c.label));
   const pcs = vocab.map((c) => chordPcs(c, key));
   const sung = slots.map((s, i) => (s.main != null ? i : -1)).filter((i) => i >= 0);
   if (sung.length === 0) return slots.map(() => null);

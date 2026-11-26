@@ -65,9 +65,9 @@ export function scoreToMusicXml(score: Score): string {
         if (v === voices[0] && score.chords) {
           for (const c of score.chords) {
             if (c.name && c.start >= n.start && c.start < n.start + n.dur && (c.start === n.start || c.start % mi.beatTicks === 0)) {
-              const hm = /^([A-G])([#b]?)(m|dim|7)?$/.exec(c.name);
+              const hm = /^([A-G])([#b]?)(maj7|m7|m|dim|7)?$/.exec(c.name);
               if (hm) {
-                const kind = hm[3] === 'm' ? 'minor' : hm[3] === 'dim' ? 'diminished' : hm[3] === '7' ? 'dominant' : 'major';
+                const kind = ({ m: 'minor', dim: 'diminished', '7': 'dominant', maj7: 'major-seventh', m7: 'minor-seventh' } as Record<string, string>)[hm[3] ?? ''] ?? 'major';
                 const alter = hm[2] === '#' ? '<root-alter>1</root-alter>' : hm[2] === 'b' ? '<root-alter>-1</root-alter>' : '';
                 const offset = c.start - n.start ? `<offset>${c.start - n.start}</offset>` : '';
                 xml += `      <harmony><root><root-step>${hm[1]}</root-step>${alter}</root><kind>${kind}</kind>${offset}</harmony>\n`;

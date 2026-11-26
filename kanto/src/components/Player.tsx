@@ -1,5 +1,6 @@
 import abcjs from 'abcjs';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Groove } from '../music/arrange';
 
 interface Props {
   tune: abcjs.TuneObject | null;
@@ -9,6 +10,8 @@ interface Props {
   program: number;
   /** Noires par minute de la partition (pour le curseur). */
   qpm: number;
+  /** Accompagnement (accords et basse) ; la percussion est dans la partition. */
+  groove?: Groove;
 }
 
 type Status = 'idle' | 'loading' | 'playing';
@@ -19,7 +22,7 @@ const SPEEDS = [0.5, 0.75, 1, 1.25];
  * Lecteur : à chaque lecture, il prend la partition affichée à cet instant,
  * charge tous les sons nécessaires PUIS démarre toutes les voix ensemble.
  */
-export function Player({ tune, voicesOff, program, qpm }: Props) {
+export function Player({ tune, voicesOff, program, qpm, groove }: Props) {
   const [status, setStatus] = useState<Status>('idle');
   const [progress, setProgress] = useState(0);
   const [speed, setSpeed] = useState(1);
@@ -47,7 +50,7 @@ export function Player({ tune, voicesOff, program, qpm }: Props) {
   }, []);
 
   // Toute modification (partition, voix, instrument, vitesse) arrête la lecture en cours.
-  useEffect(() => stop, [tune, voicesOff, program, speed, stop]);
+  useEffect(() => stop, [tune, voicesOff, program, speed, groove, stop]);
 
   const play = async () => {
     if (!tune) return;
@@ -73,7 +76,12 @@ export function Player({ tune, voicesOff, program, qpm }: Props) {
         millisecondsPerMeasure: tune.millisecondsPerMeasure() / speed,
         options: {
           program,
-          chordsOff: true,
+          chordsOff: !groove?.gchord,
+          gchord: groove?.gchord,
+          chordprog: groove?.chordProgram,
+          bassprog: groove?.bassProgram,
+          chordvol: 50,
+          bassvol: 70,
           voicesOff: voicesOff.length ? voicesOff : undefined,
           onEnded: () => {
             if (run.current === id) stop();

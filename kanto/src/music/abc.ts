@@ -10,6 +10,8 @@ export interface AbcOptions {
   showChords: boolean;
   /** Programme General MIDI par voix (52 = chœur « Aah »). */
   programs?: Partial<Record<VoiceId, number>>;
+  /** Percussion de l'accompagnement (une case par pas, null = silence). */
+  drum?: { steps: (number | null)[]; accents?: number[]; bars?: number };
 }
 
 const VOICE_INFO: Record<VoiceId, { name: string; clef: string }> = {
@@ -201,6 +203,14 @@ export function scoreToAbcWithMap(score: Score, opts: AbcOptions): { abc: string
     lines.push(`V:${v}`);
     const prog = opts.programs?.[v];
     if (prog !== undefined) lines.push(`%%MIDI program ${prog}`);
+    if (opts.drum && v === voices[0] && opts.drum.steps.some((x) => x != null)) {
+      const d = opts.drum;
+      const pattern = d.steps.map((x) => (x == null ? 'z' : 'd')).join('');
+      const hits = d.steps.map((x, i) => [x, d.accents?.[i] ?? 90] as const).filter(([x]) => x != null);
+      lines.push(`%%MIDI drum ${pattern} ${hits.map(([x]) => x).join(' ')} ${hits.map(([, a]) => a).join(' ')}`);
+      lines.push(`%%MIDI drumbars ${d.bars ?? 1}`);
+      lines.push('%%MIDI drumon');
+    }
     const offset = lines.reduce((sum, l) => sum + l.length + 1, 0);
     for (const [a, b, index] of w.ranges) map.push({ start: offset + a, end: offset + b, voice: v, index });
     lines.push(w.music);
