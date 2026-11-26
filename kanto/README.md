@@ -38,3 +38,9 @@ L'intégration GitHub de Vercel n'étant pas installée, la mise en ligne se fai
    `https://cdn.jsdelivr.net/gh/Enomah-code/Enomah@<commit>/kanto/dist-cdn/…`.
 
 Une fois l'intégration GitHub de Vercel installée, il suffira de relier le projet au dépôt pour un déploiement automatique à chaque envoi.
+
+### Fonction IA (harmonie proposée par Gemini, offre gratuite)
+
+- Code : `api/harmonie.js` (fonction serveur Vercel). Le déploiement contient aussi un `package.json` avec `"type": "module"`.
+- Clé : variable d'environnement `GEMINI_API_KEY` dans le projet Vercel « kanto » (jamais dans le code). `GEMINI_MODEL` permet de forcer un modèle.
+- Sans clé, la fonction répond 503 avec un message clair et l'application propose l'harmonisation sans IA.
