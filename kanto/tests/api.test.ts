@@ -46,4 +46,23 @@ describe('fonction IA', () => {
     expect(res.headers['Access-Control-Allow-Origin']).toBe('https://kanto-partition.vercel.app');
     vi.unstubAllGlobals();
   });
+  it('si les modèles connus n’existent plus, découvre ceux disponibles', async () => {
+    process.env.GEMINI_API_KEY = 'test';
+    const calls: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      calls.push(url);
+      if (url.includes('/models?')) return { ok: true, status: 200, json: async () => ({ models: [
+        { name: 'models/gemini-9.1-flash-lite', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/gemini-9.1-flash', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/gemini-9.1-flash-image', supportedGenerationMethods: ['generateContent'] },
+      ] }) };
+      if (url.includes('gemini-9.1-flash:')) return { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: [{ text: '{"chords":["G","D7"],"explication":"ok"}' }] } }] }) };
+      return { ok: false, status: 404, json: async () => ({ error: { message: 'not found' } }) };
+    }));
+    const res = mockRes();
+    await handler({ method: 'POST', headers: {}, body }, res);
+    expect(res.code).toBe(200);
+    expect(res.payload.model).toBe('gemini-9.1-flash');
+    vi.unstubAllGlobals();
+  });
 });

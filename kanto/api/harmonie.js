@@ -2,7 +2,21 @@
 // pour une mélodie, dans un style donné. La clé reste sur le serveur (variable GEMINI_API_KEY).
 // L'application vérifie ensuite chaque accord et écrit elle-même les 4 voix.
 
-const MODELS = [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(Boolean);
+const PREFERRED = [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-2.5-flash'].filter(Boolean);
+const API = 'https://generativelanguage.googleapis.com/v1beta';
+
+/** Demande à Google la liste des modèles « flash » disponibles pour cette clé (du plus récent au plus ancien). */
+export async function discoverModels(key) {
+  const r = await fetch(`${API}/models?pageSize=200`, { headers: { 'x-goog-api-key': key } });
+  if (!r.ok) return [];
+  const data = await r.json();
+  const version = (n) => parseFloat((/gemini-(\d+(?:\.\d+)?)/.exec(n) || [])[1] || '0');
+  return (data.models || [])
+    .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+    .map((m) => String(m.name || '').replace(/^models\//, ''))
+    .filter((n) => /flash/.test(n) && !/(image|tts|audio|live|embed|vision|exp|preview)/.test(n))
+    .sort((a, b) => version(b) - version(a) || (/lite/.test(a) ? 1 : 0) - (/lite/.test(b) ? 1 : 0));
+}
 const ALLOWED_ORIGINS = [/^https:\/\/kanto[-a-z0-9]*\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/];
 
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').slice(0, max);
@@ -78,32 +92,48 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Requête invalide : ' + e.message });
   }
   const prompt = buildPrompt(b);
-  let lastError = '';
-  for (const model of MODELS) {
-    try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.9 },
-        }),
-      });
-      if (r.status === 404) {
-        lastError = `modèle ${model} indisponible`;
-        continue;
-      }
-      if (r.status === 429) return res.status(429).json({ error: 'Quota gratuit de l’IA atteint pour le moment. Réessayez plus tard.' });
-      if (!r.ok) {
-        lastError = `erreur ${r.status}`;
-        continue;
-      }
-      const data = await r.json();
-      const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') ?? '';
-      return res.status(200).json({ ...parseAnswer(text, b), model });
-    } catch (e) {
-      lastError = e.message;
+  const errors = [];
+  const tried = new Set();
+  const call = (model, fast) =>
+    fetch(`${API}/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        // Réponse rapide : on limite la « réflexion » du modèle (ignoré si non pris en charge).
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.9, ...(fast ? { thinkingConfig: { thinkingBudget: 0 } } : {}) },
+      }),
+    });
+  const tryModel = async (model) => {
+    tried.add(model);
+    let r = await call(model, true);
+    if (r.status === 400) r = await call(model, false);
+    if (r.status === 429) return { quota: true };
+    if (!r.ok) {
+      const detail = await r.json().catch(() => ({}));
+      errors.push(`${model} : ${r.status}${detail?.error?.message ? ' ' + String(detail.error.message).slice(0, 120) : ''}`);
+      return null;
     }
+    const data = await r.json();
+    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') ?? '';
+    return { ...parseAnswer(text, b), model };
+  };
+  try {
+    let quota = false;
+    for (const model of PREFERRED) {
+      const out = await tryModel(model);
+      if (out?.quota) { quota = true; continue; }
+      if (out) return res.status(200).json(out);
+    }
+    // Aucun nom connu ne marche : on demande à Google les modèles disponibles.
+    for (const model of (await discoverModels(key)).filter((m) => !tried.has(m)).slice(0, 4)) {
+      const out = await tryModel(model);
+      if (out?.quota) { quota = true; continue; }
+      if (out) return res.status(200).json(out);
+    }
+    if (quota) return res.status(429).json({ error: 'Quota gratuit de l’IA atteint pour le moment. Réessayez plus tard.' });
+  } catch (e) {
+    errors.push(e.message);
   }
-  return res.status(502).json({ error: 'L’IA n’a pas répondu (' + lastError + ').' });
+  return res.status(502).json({ error: 'L’IA n’a pas répondu (' + errors.slice(-3).join(' ; ') + ').' });
 }

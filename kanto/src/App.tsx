@@ -212,8 +212,11 @@ export default function App() {
     setAiBusy(true);
     setNotice(null);
     try {
-      const res = await askAiChords(doc, style, rhythm);
-      const next = harmonizeDoc(doc, rhythm, style, res.chords);
+      // Un accord par demi-mesure au plus : réponse plus rapide et harmonie qui respire.
+      const r: HarmonicRhythm = rhythm === 'temps' && meterInfo(doc.meter).beatsPerMeasure > 2 ? 'demi' : rhythm;
+      if (r !== rhythm) setRhythm(r);
+      const res = await askAiChords(doc, style, r);
+      const next = harmonizeDoc(doc, r, style, res.chords);
       commit(next, null);
       const fixed = lastCorrections ? ` ${lastCorrections} accord(s) proposé(s) ne collaient pas à la mélodie : je les ai corrigés.` : '';
       setNotice(`Harmonie proposée par l’IA${res.model ? ` (${res.model})` : ''}. ${res.explication}${fixed}`);
@@ -863,7 +866,7 @@ export default function App() {
                   <button type="button" className="ghost ai" onClick={harmonizeWithAi} disabled={aiBusy}>
                     {aiBusy ? (
                       <>
-                        <span className="spinner dark" aria-hidden /> L’IA réfléchit…
+                        <span className="spinner dark" aria-hidden /> L’IA réfléchit… (jusqu’à une minute)
                       </>
                     ) : (
                       '✨ Proposer avec l’IA (gratuit)'
