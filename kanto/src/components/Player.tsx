@@ -1,66 +1,162 @@
 import abcjs from 'abcjs';
-import 'abcjs/abcjs-audio.css';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface Props {
   tune: abcjs.TuneObject | null;
   /** Indices des voix à couper (0 = soprano, 1 = alto…). */
   voicesOff: number[];
+  /** Instrument General MIDI (52 = chœur « Aah »). */
+  program: number;
+  /** Noires par minute de la partition (pour le curseur). */
+  qpm: number;
 }
 
-/** Lecteur : joue la partition avec les sons d'instruments et surligne les notes jouées. */
-export function Player({ tune, voicesOff }: Props) {
-  const ctrl = useRef<abcjs.SynthObjectController | null>(null);
+type Status = 'idle' | 'loading' | 'playing';
+
+const SPEEDS = [0.5, 0.75, 1, 1.25];
+
+/**
+ * Lecteur : à chaque lecture, il prend la partition affichée à cet instant,
+ * charge tous les sons nécessaires PUIS démarre toutes les voix ensemble.
+ */
+export function Player({ tune, voicesOff, program, qpm }: Props) {
+  const [status, setStatus] = useState<Status>('idle');
+  const [progress, setProgress] = useState(0);
+  const [speed, setSpeed] = useState(1);
   const [error, setError] = useState<string | null>(null);
-  const supported = abcjs.synth.supportsAudio();
+  const synth = useRef<abcjs.MidiBuffer | null>(null);
+  const timing = useRef<abcjs.TimingCallbacks | null>(null);
+  const audioCtx = useRef<AudioContext | null>(null);
+  const run = useRef(0); // invalide une lecture en cours de chargement
+  const lit = useRef<Element[]>([]);
 
-  useEffect(() => {
-    if (!supported) return;
-    const c = new abcjs.synth.SynthController();
-    let last: Element[] = [];
-    const cursor: abcjs.CursorControl = {
-      onEvent(ev) {
-        last.forEach((el) => el.classList.remove('playing'));
-        last = [];
-        ev.elements?.forEach((set) =>
-          set.forEach((el) => {
-            el.classList.add('playing');
-            last.push(el);
-          }),
-        );
-      },
-      onFinished() {
-        last.forEach((el) => el.classList.remove('playing'));
-        last = [];
-      },
-    };
-    c.load('#kanto-player', cursor, {
-      displayLoop: true,
-      displayRestart: true,
-      displayPlay: true,
-      displayProgress: true,
-      displayWarp: true,
-    });
-    ctrl.current = c;
-    return () => {
-      c.pause();
-      ctrl.current = null;
-    };
-  }, [supported]);
+  const clearHighlight = () => {
+    lit.current.forEach((el) => el.classList.remove('playing'));
+    lit.current = [];
+  };
 
-  useEffect(() => {
-    if (!tune || !ctrl.current) return;
+  const stop = useCallback(() => {
+    run.current++;
+    synth.current?.stop();
+    timing.current?.stop();
+    synth.current = null;
+    timing.current = null;
+    clearHighlight();
+    setProgress(0);
+    setStatus('idle');
+  }, []);
+
+  // Toute modification (partition, voix, instrument, vitesse) arrête la lecture en cours.
+  useEffect(() => stop, [tune, voicesOff, program, speed, stop]);
+
+  const play = async () => {
+    if (!tune) return;
+    if (status !== 'idle') {
+      stop();
+      return;
+    }
+    const id = ++run.current;
     setError(null);
-    ctrl.current
-      .setTune(tune, false, { chordsOff: true, voicesOff: voicesOff.length ? voicesOff : undefined })
-      .catch((e: unknown) => setError(String((e as Error)?.message ?? e)));
-  }, [tune, voicesOff]);
+    setStatus('loading');
+    try {
+      // Contexte audio créé pendant le clic (obligatoire sur iPhone).
+      if (!audioCtx.current) {
+        audioCtx.current = new AudioContext();
+        abcjs.synth.registerAudioContext(audioCtx.current);
+      }
+      await audioCtx.current.resume();
 
-  if (!supported) return <p className="hint">Votre navigateur ne permet pas la lecture audio.</p>;
+      const s = new abcjs.synth.CreateSynth();
+      await s.init({
+        visualObj: tune,
+        audioContext: audioCtx.current,
+        millisecondsPerMeasure: tune.millisecondsPerMeasure() / speed,
+        options: {
+          program,
+          chordsOff: true,
+          voicesOff: voicesOff.length ? voicesOff : undefined,
+          onEnded: () => {
+            if (run.current === id) stop();
+          },
+        },
+      });
+      await s.prime(); // tous les sons sont prêts avant de démarrer
+      if (run.current !== id) return;
+
+      const t = new abcjs.TimingCallbacks(tune, {
+        qpm: qpm * speed,
+        beatCallback: (beat, total) => setProgress(total ? beat / total : 0),
+        eventCallback: (ev) => {
+          clearHighlight();
+          if (!ev) return undefined;
+          ev.elements?.forEach((set) =>
+            set.forEach((el) => {
+              el.classList.add('playing');
+              lit.current.push(el);
+            }),
+          );
+          return undefined;
+        },
+      });
+      synth.current = s;
+      (window as unknown as { __kantoLastSynth: unknown }).__kantoLastSynth = s; // pour les tests
+      timing.current = t;
+      s.start();
+      t.start();
+      setStatus('playing');
+    } catch (e) {
+      if (run.current === id) {
+        setStatus('idle');
+        setError(
+          'Impossible de charger les sons. Vérifiez votre connexion internet puis réessayez. (' +
+            String((e as Error)?.message ?? e) +
+            ')',
+        );
+      }
+    }
+  };
+
+  if (!abcjs.synth.supportsAudio()) return <p className="hint">Votre navigateur ne permet pas la lecture audio.</p>;
+
   return (
-    <div>
-      <div id="kanto-player" className="player" />
-      {error && <p className="error">Lecture impossible : {error}</p>}
+    <div className="player">
+      <div className="player-row">
+        <button
+          type="button"
+          className={'play ' + status}
+          onClick={play}
+          disabled={!tune}
+          aria-label={status === 'idle' ? 'Lire' : 'Arrêter'}
+        >
+          {status === 'loading' ? (
+            <>
+              <span className="spinner" aria-hidden /> Chargement des sons…
+            </>
+          ) : status === 'playing' ? (
+            <>
+              <span className="sq" aria-hidden /> Arrêter
+            </>
+          ) : (
+            <>
+              <span className="tri" aria-hidden /> Écouter
+            </>
+          )}
+        </button>
+        <label className="speed">
+          Vitesse
+          <select value={speed} onChange={(e) => setSpeed(+e.target.value)}>
+            {SPEEDS.map((s) => (
+              <option key={s} value={s}>
+                {Math.round(s * 100)} %
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="progress" aria-hidden>
+        <div style={{ width: `${Math.round(progress * 100)}%` }} />
+      </div>
+      {error && <p className="error">{error}</p>}
     </div>
   );
 }

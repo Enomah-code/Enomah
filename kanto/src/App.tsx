@@ -84,10 +84,8 @@ export default function App() {
 
   const abc = useMemo(() => {
     if (!score) return '';
-    const programs: Partial<Record<VoiceId, number>> = {};
-    for (const v of ALL_VOICES) programs[v] = instrument;
-    return scoreToAbc(score, { showSolfa, showChords, showLyrics, programs });
-  }, [score, showSolfa, showChords, showLyrics, instrument]);
+    return scoreToAbc(score, { showSolfa, showChords, showLyrics });
+  }, [score, showSolfa, showChords, showLyrics]);
 
   const voicesOff = useMemo(
     () => voices.map((v, i) => (muted.includes(v) ? i : -1)).filter((i) => i >= 0),
@@ -231,7 +229,7 @@ export default function App() {
   const fileBase = (settings.title || 'partition').replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'partition';
 
   const exportMidi = () => {
-    const midi = abcjs.synth.getMidiFile(abc, { midiOutputType: 'binary', chordsOff: true }) as unknown as Uint8Array[];
+    const midi = abcjs.synth.getMidiFile(abc, { midiOutputType: 'binary', chordsOff: true, program: instrument }) as unknown as Uint8Array[];
     if (midi[0]) download(new Blob([midi[0] as BlobPart], { type: 'audio/midi' }), fileBase + '.mid');
   };
 
@@ -361,7 +359,15 @@ export default function App() {
               </>
             ) : (
               <button type="button" className="rec" onClick={startRecording} disabled={phase !== 'idle'}>
-                <span className="circle" aria-hidden /> {phase === 'analyzing' ? 'Analyse en cours…' : 'Enregistrer'}
+                {phase === 'analyzing' ? (
+                  <>
+                    <span className="spinner" aria-hidden /> Analyse du chant…
+                  </>
+                ) : (
+                  <>
+                    <span className="circle" aria-hidden /> Enregistrer
+                  </>
+                )}
               </button>
             )}
           </div>
@@ -619,7 +625,12 @@ export default function App() {
                   </div>
                 </div>
               )}
-              <Player tune={tune} voicesOff={voicesOff} />
+              <Player
+                tune={tune}
+                voicesOff={voicesOff}
+                program={instrument}
+                qpm={settings.meter === '6/8' ? settings.tempo * 1.5 : settings.tempo}
+              />
               {audioUrl && (
                 <div className="field">
                   <span>Mon enregistrement</span>
