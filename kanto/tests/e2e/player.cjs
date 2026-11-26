@@ -1,5 +1,4 @@
 // Test du lecteur dans Chromium (Playwright). Lancer : URL=http://localhost:4173 node tests/e2e/player.cjs
-// Nécessite tests/e2e/voice.wav (voix de synthèse) pour le scénario d'enregistrement.
 const { chromium } = require('playwright');
 const URL = process.env.URL || 'http://localhost:4173';
 (async () => {
@@ -20,7 +19,7 @@ const URL = process.env.URL || 'http://localhost:4173';
     await p.waitForSelector('button.play.idle');
   };
   await p.goto(URL);
-  await p.click('text=Essayer avec un exemple');
+  await p.click('text=Exemple');
   await playCheck('1. mélodie seule');
   await p.click('text=Harmoniser à 4 voix (SATB)'); await p.waitForTimeout(400);
   await playCheck('2. 4 voix ensemble');
@@ -36,7 +35,7 @@ const URL = process.env.URL || 'http://localhost:4173';
   console.log('5. changement pendant lecture -> état:', await p.getAttribute('button.play', 'class'));
   // Nouvel enregistrement
   await p.click('button.rec'); await p.waitForTimeout(15500); await p.click('button:has-text("Arrêter")');
-  await p.waitForSelector('.chips', { timeout: 20000 }); await p.waitForTimeout(500);
+  await p.waitForFunction(() => document.querySelector('input[type=text]')?.value === '', null, { timeout: 20000 });
   console.log('6. après enregistrement, titre:', await p.inputValue('input[type=text]'), '| harmonisé:', await p.locator('button.big.on').count());
   await playCheck('6. lecture du nouvel enregistrement');
   await b.close();
