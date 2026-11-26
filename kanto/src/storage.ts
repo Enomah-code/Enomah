@@ -1,14 +1,17 @@
 // Sauvegarde locale des partitions (sur l'appareil, sans compte).
 import type { Settings } from './music/pipeline';
-import type { RawNote } from './music/types';
+import type { RawNote, Score } from './music/types';
 
 export interface Project {
   id: string;
   title: string;
   createdAt: number;
   updatedAt: number;
-  raw: RawNote[];
-  settings: Settings;
+  /** Partition telle qu'éditée (absente dans les anciennes sauvegardes). */
+  doc?: Score;
+  /** Notes de l'enregistrement d'origine, pour pouvoir refaire la transcription. */
+  raw?: RawNote[];
+  settings?: Settings;
 }
 
 const KEY = 'kanto.projects.v1';

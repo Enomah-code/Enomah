@@ -43,13 +43,17 @@ function rowFor(notes: Note[], score: Score): string[] {
       const ticks = Array.from({ length: mi.beatTicks }, (_, i) => s + i);
       const onsets = ticks.filter((t) => onset.has(t)).map((t) => t - s);
       let text: string;
-      if (mi.beatTicks === 6) {
+      const bt = mi.beatTicks;
+      if (bt === 6) {
         // Mesure composée : trois croches par temps.
         if (onsets.every((o) => o === 0)) text = cell(s);
         else text = [0, 2, 4].map((o) => cell(s + o)).join('.');
       } else if (onsets.every((o) => o === 0)) text = cell(s);
-      else if (onsets.every((o) => o % 2 === 0)) text = cell(s) + '.' + cell(s + 2);
-      else text = cell(s) + ',' + cell(s + 1) + '.' + cell(s + 2) + ',' + cell(s + 3);
+      else if (onsets.every((o) => o % (bt / 2) === 0)) text = cell(s) + '.' + cell(s + bt / 2);
+      else {
+        const q = bt / 4;
+        text = cell(s) + ',' + cell(s + q) + '.' + cell(s + 2 * q) + ',' + cell(s + 3 * q);
+      }
       beats.push(text.trim() === '' ? '' : text);
     }
     measures.push(beats.join(' : '));

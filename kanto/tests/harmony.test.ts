@@ -105,3 +105,19 @@ describe('outils', () => {
     expect(lyricTokens('Gloi-re _ à Dieu').map((t) => t.text)).toEqual(['Gloi', 're', '_', 'à', 'Dieu']);
   });
 });
+
+describe('carte des caractères', () => {
+  it('relie chaque note écrite à sa position dans le texte ABC', async () => {
+    const { scoreToAbcWithMap } = await import('../src/music/abc');
+    const score: Score = { title: 't', tempo: 90, meter: '4/4', key: G, voices: { S: CLAIR, B: CLAIR.map((n) => ({ ...n, pitch: n.pitch! - 24 })) }, lyrics: '' };
+    const { abc, map } = scoreToAbcWithMap(score, { showChords: false, showLyrics: false, showSolfa: false });
+    const first = map.find((m) => m.voice === 'S' && m.index === 0)!;
+    expect(abc.slice(first.start, first.end)).toBe('G4');
+    const bass = map.find((m) => m.voice === 'B' && m.index === 4)!;
+    expect(abc.slice(bass.start, bass.end)).toBe('B,,8');
+    const tune = abcjs.parseOnly(abc)[0] as any;
+    const n = tune.lines[0].staff[1].voices[0].filter((e: any) => e.el_type === 'note')[4];
+    // abcjs peut inclure l'espace qui suit la barre : on compare par recouvrement.
+    expect(n.startChar <= bass.start && n.endChar >= bass.end).toBe(true);
+  });
+});

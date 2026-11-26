@@ -25,7 +25,7 @@ export interface RawNote {
   exact?: number;
 }
 
-export type MeterId = '2/4' | '3/4' | '4/4' | '6/8';
+export type MeterId = '2/4' | '3/4' | '4/4' | '6/8' | '2/2' | '3/8' | '9/8' | '12/8';
 
 /** Note ou silence de la partition. */
 export interface Note {

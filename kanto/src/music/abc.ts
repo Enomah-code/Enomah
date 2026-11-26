@@ -69,6 +69,8 @@ function pitchToAbc(midi: number, key: Key, accState: Map<string, number>, sig: 
 
 interface Written {
   music: string;
+  /** Position (caractères dans `music`) des morceaux écrits de chaque note : [début, fin, indice de note]. */
+  ranges: [number, number, number][];
   /** Une entrée par note écrite (silences exclus), dans l'ordre. */
   noteSlots: { pitch: number; continuation: boolean }[];
 }
@@ -94,9 +96,10 @@ function writeVoice(
   let accState = new Map<string, number>();
   let measure = 0;
   const noteSlots: Written['noteSlots'] = [];
+  const ranges: Written['ranges'] = [];
   let prevTied = false;
 
-  for (const n of notes) {
+  notes.forEach((n, noteIndex) => {
     const m = Math.floor(n.start / mi.measureTicks);
     if (m !== measure) {
       music += ' | ';
@@ -108,6 +111,7 @@ function writeVoice(
     pieces.forEach((d, i) => {
       const chord = chordAt.get(s);
       if (chord) music += `"${chord}"`;
+      const from = music.length;
       if (n.pitch == null) {
         music += 'z' + (d === 1 ? '' : d);
       } else {
@@ -116,14 +120,15 @@ function writeVoice(
         if (!last || n.tieNext) music += '-';
         noteSlots.push({ pitch: n.pitch, continuation: i > 0 || prevTied });
       }
+      ranges.push([from, music.length, noteIndex]);
       s += d;
       // Espace aux frontières de temps : coupe les ligatures.
       if (s % mi.beatTicks === 0) music += ' ';
     });
     prevTied = n.pitch != null && !!n.tieNext;
-  }
+  });
   music += ' |]';
-  return { music, noteSlots };
+  return { music, noteSlots, ranges };
 }
 
 function lyricLine(slots: Written['noteSlots'], text: string): string {
@@ -156,6 +161,24 @@ function solfaLine(slots: Written['noteSlots'], key: Key, doh: number): string {
 }
 
 export function scoreToAbc(score: Score, opts: AbcOptions): string {
+  return scoreToAbcWithMap(score, opts).abc;
+}
+
+/** Lien entre un caractère du texte ABC et une note de la partition (pour la sélection au clic). */
+export interface CharMapEntry {
+  start: number;
+  end: number;
+  voice: VoiceId;
+  index: number;
+}
+
+/** Trouve la note correspondant à un élément cliqué (positions abcjs : startChar / endChar). */
+export function findInMap(map: CharMapEntry[], startChar: number, endChar: number): CharMapEntry | undefined {
+  return map.find((m) => m.start < endChar && m.end > startChar);
+}
+
+export function scoreToAbcWithMap(score: Score, opts: AbcOptions): { abc: string; map: CharMapEntry[] } {
+  const map: CharMapEntry[] = [];
   const mi = meterInfo(score.meter);
   const voices = (['S', 'A', 'T', 'B'] as VoiceId[]).filter((v) => score.voices[v]);
   const lines: string[] = [
@@ -178,6 +201,8 @@ export function scoreToAbc(score: Score, opts: AbcOptions): string {
     lines.push(`V:${v}`);
     const prog = opts.programs?.[v];
     if (prog !== undefined) lines.push(`%%MIDI program ${prog}`);
+    const offset = lines.reduce((sum, l) => sum + l.length + 1, 0);
+    for (const [a, b, index] of w.ranges) map.push({ start: offset + a, end: offset + b, voice: v, index });
     lines.push(w.music);
     if (v === 'S' && opts.showLyrics && score.lyrics.trim()) lines.push('w: ' + lyricLine(w.noteSlots, score.lyrics));
     if (opts.showSolfa && w.noteSlots.length) {
@@ -185,5 +210,5 @@ export function scoreToAbc(score: Score, opts: AbcOptions): string {
       lines.push('w: ' + solfaLine(w.noteSlots, score.key, doh));
     }
   }
-  return lines.join('\n') + '\n';
+  return { abc: lines.join('\n') + '\n', map };
 }
