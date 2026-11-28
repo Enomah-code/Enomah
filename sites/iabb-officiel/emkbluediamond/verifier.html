@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Sécurité -->
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+
+<title>Vérification de certificat — EMK Blue Diamond</title>
+<meta name="description" content="Vérifiez l'authenticité d'un certificat EMK Blue Diamond IA Business Builder en saisissant le numéro figurant sur le document.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --amber:#1B3070; --amber-dark:#13245A; --amber-soft:#E6EAF4; --amber-glow:#F3F5FA;
+    --sage:#059669; --sage-soft:#D1FAE5; --sage-deep:#065F46;
+    --sun:#D4AF37;
+    --ruby:#BE123C; --ruby-soft:#FFE4E6;
+    --ink:#0B1A3F; --ink-2:#334155; --muted:#64748B;
+    --border:#E2E8F0; --border-soft:#F1F5F9;
+    --cream:#F7F9FD; --cream-2:#EEF2FB; --card:#FFFFFF;
+    --navy:#0E1F4D; --gold:#C2A03A;
+    --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-pill:100px;
+    --shadow-md:0 6px 20px -4px rgba(11,26,63,.08);
+    --shadow-lg:0 20px 50px -12px rgba(11,26,63,.18);
+    --shadow-amber:0 12px 30px -8px rgba(27,48,112,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Manrope',sans-serif;background:var(--cream);color:var(--ink);
+    line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;
+    min-height:100vh;display:flex;flex-direction:column;
+  }
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  a{color:inherit;text-decoration:none}
+
+  nav.top{background:rgba(247,249,253,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,240,.5);padding:14px 20px}
+  .nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+  .logo{display:inline-flex;align-items:baseline;gap:6px}
+  .logo-emk{font-weight:800;font-size:14px;letter-spacing:.02em}
+  .logo-diamond{font-family:'Caveat',cursive;font-weight:700;font-size:24px;color:var(--amber)}
+
+  main{flex:1;padding:48px 20px 80px}
+  .wrap{max-width:640px;margin:0 auto;text-align:center}
+
+  .badge-icon{
+    width:80px;height:80px;margin:0 auto 24px;
+    border-radius:50%;background:var(--amber-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-size:38px;
+  }
+
+  .kicker{
+    display:inline-block;padding:7px 16px;border-radius:var(--r-pill);
+    background:var(--amber-soft);color:var(--amber-dark);
+    font-size:12px;font-weight:800;letter-spacing:.06em;
+    margin-bottom:18px;text-transform:uppercase;
+  }
+
+  h1{font-size:clamp(28px,5vw,42px);margin-bottom:14px}
+  h1 .hl{color:var(--amber)}
+
+  .lede{
+    font-size:16px;color:var(--muted);
+    max-width:480px;margin:0 auto 36px;line-height:1.55;
+  }
+
+  /* Formulaire */
+  .form-card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--r-lg);padding:28px;
+    box-shadow:var(--shadow-md);margin-bottom:32px;
+    text-align:left;
+  }
+  .form-card label{
+    display:block;font-size:13px;font-weight:700;
+    color:var(--ink-2);margin-bottom:8px;
+  }
+  .form-card .hint{font-size:12px;color:var(--muted);font-weight:500;margin-top:6px}
+  .form-card input{
+    width:100%;padding:14px 16px;border:1.5px solid var(--border);
+    border-radius:var(--r-md);font-size:16px;font-family:inherit;
+    font-weight:600;letter-spacing:.02em;
+    color:var(--ink);background:var(--cream-2);
+    transition:all .2s;text-transform:uppercase;
+  }
+  .form-card input::placeholder{color:var(--muted);font-weight:500;letter-spacing:normal;text-transform:none}
+  .form-card input:focus{outline:none;border-color:var(--amber);background:#fff}
+
+  .form-card button{
+    width:100%;margin-top:16px;
+    background:var(--amber);color:#fff;
+    padding:15px;border:none;border-radius:var(--r-md);
+    font-weight:800;font-size:15px;font-family:inherit;
+    cursor:pointer;transition:all .2s;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .form-card button:hover:not(:disabled){background:var(--amber-dark);transform:translateY(-1px)}
+  .form-card button:disabled{opacity:.5;cursor:wait}
+  .form-card button .spinner{
+    width:14px;height:14px;border:2px solid rgba(255,255,255,.4);
+    border-top-color:#fff;border-radius:50%;
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Résultat */
+  .result{display:none;text-align:left}
+  .result.show{display:block;animation:fadeIn .4s ease-out}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* Résultat OK — carte façon certificat en miniature */
+  .result-ok{
+    background:linear-gradient(180deg,#F1EADB 0%,#EBE2CE 100%);
+    border:1px solid #D9BE7C;border-radius:var(--r-lg);
+    padding:32px 28px;box-shadow:var(--shadow-lg);
+    position:relative;overflow:hidden;
+  }
+  .result-ok::before{
+    content:"";position:absolute;top:-40px;right:-40px;
+    width:120px;height:120px;background:rgba(14,31,77,.04);
+    transform:rotate(45deg);
+  }
+  .result-ok-header{
+    display:flex;align-items:center;gap:14px;margin-bottom:24px;
+    padding-bottom:20px;border-bottom:1px solid rgba(194,160,58,.3);
+    position:relative;z-index:1;
+  }
+  .result-ok-seal{
+    flex-shrink:0;width:56px;height:56px;border-radius:50%;
+    background:var(--sage);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;box-shadow:0 8px 20px -4px rgba(5,150,105,.4);
+  }
+  .result-ok-title{
+    font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--sage-deep);font-weight:800;margin-bottom:2px;
+  }
+  .result-ok-subtitle{
+    font-size:18px;font-weight:800;color:var(--navy);
+  }
+
+  .result-row{
+    display:flex;justify-content:space-between;align-items:baseline;
+    gap:20px;padding:12px 0;font-size:14px;
+    border-bottom:1px dashed rgba(194,160,58,.25);
+  }
+  .result-row:last-child{border-bottom:none}
+  .result-row .label{
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:#8B7355;font-weight:700;flex-shrink:0;
+  }
+  .result-row .value{
+    font-weight:700;color:var(--navy);text-align:right;
+  }
+  .result-row .value.name{
+    font-family:'Fraunces',serif;font-size:20px;font-weight:600;
+  }
+  .result-row .value.big{font-size:15px}
+
+  .result-ok-footer{
+    margin-top:20px;padding-top:16px;border-top:1px solid rgba(194,160,58,.3);
+    text-align:center;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:#8B7355;font-weight:700;
+  }
+
+  /* Résultat KO */
+  .result-ko{
+    background:var(--ruby-soft);border:1px solid #FCA5A5;
+    border-radius:var(--r-lg);padding:28px;
+    text-align:center;
+  }
+  .result-ko-icon{
+    width:56px;height:56px;margin:0 auto 16px;
+    border-radius:50%;background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;box-shadow:0 4px 12px -2px rgba(190,18,60,.2);
+  }
+  .result-ko h3{
+    font-size:18px;color:#991B1B;margin-bottom:8px;
+  }
+  .result-ko p{
+    font-size:14px;color:#7F1D1D;font-weight:500;line-height:1.55;
+    max-width:400px;margin:0 auto 16px;
+  }
+  .result-ko a{
+    display:inline-block;padding:10px 20px;border-radius:var(--r-pill);
+    background:#fff;color:#991B1B;font-weight:700;font-size:13px;
+    border:1.5px solid #FCA5A5;transition:all .2s;
+  }
+  .result-ko a:hover{background:#FEE2E2}
+
+  /* Encart explicatif en bas de page */
+  .about{
+    background:var(--cream-2);border:1px solid var(--amber-soft);
+    border-radius:var(--r-lg);padding:22px 24px;
+    margin-top:40px;text-align:left;
+    display:flex;gap:14px;align-items:flex-start;
+  }
+  .about-icon{
+    flex-shrink:0;width:40px;height:40px;border-radius:var(--r-md);
+    background:var(--amber-soft);
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+  }
+  .about h4{font-size:14px;font-weight:800;margin-bottom:4px}
+  .about p{font-size:13px;color:var(--muted);font-weight:500;line-height:1.55}
+  .about p b{color:var(--ink)}
+
+  footer{
+    background:var(--ink);color:rgba(255,255,255,.6);
+    padding:32px 20px;text-align:center;font-size:13px;
+  }
+  footer .logo{margin-bottom:12px}
+  footer .logo-emk{color:#fff}
+  footer a{color:rgba(255,255,255,.6);margin:0 8px}
+  footer a:hover{color:var(--amber)}
+
+  /* ── Couleurs officielles IABB (refonte du 19/11/2026) ── */
+  :root{--iabb-nuit:#09163A;--iabb-nuit-2:#132B5B;--iabb-or:#D4AF37;--iabb-or-fonce:#A8862A;--iabb-bleu:#506EE6}
+  .logo-diamond,.brand-amber{color:var(--iabb-or-fonce)}
+  footer.product-footer .logo-diamond,.bonus-section .logo-diamond,.price-section .logo-diamond{color:var(--iabb-or)}
+  .price-btn,.product-nav-cta{background:linear-gradient(135deg,#E6C766 0%,#D4AF37 55%,#B8922A 100%);color:#09163A;box-shadow:0 12px 30px -8px rgba(212,175,55,.55)}
+  .price-btn:hover,.product-nav-cta:hover{background:linear-gradient(135deg,#EDD27A 0%,#DDB940 55%,#C29A2E 100%);color:#09163A}
+  .bonus-section,.price-section{background:linear-gradient(180deg,var(--iabb-nuit) 0%,var(--iabb-nuit-2) 100%)}
+  footer.product-footer{background:var(--iabb-nuit)}
+  .unlock-banner{background:linear-gradient(100deg,#09163A 0%,#13245A 55%,#1B3070 100%)}
+  .price-unlock-tag,.bonus-flash{background:linear-gradient(100deg,#B8922A,#D4AF37);color:#09163A}
+  .bonus-emoji{background:linear-gradient(135deg,#1B3070,#09163A);box-shadow:inset 0 0 0 1px rgba(212,175,55,.45)}
+
+  /* Logo officiel : EMK noir, Blue Diamond bleu (28/11/2026) */
+  .logo-emk,.brand{color:#0B1A3F !important}
+  .logo-diamond,.brand-amber{color:#1B3070 !important}
+  footer.product-footer .logo-emk,footer .brand,.bonus-section .logo-emk,.price-section .logo-emk{color:#fff !important}
+  footer.product-footer .logo-diamond,.bonus-section .logo-diamond,.price-section .logo-diamond,footer .brand-amber{color:#8FA4F5 !important}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-emk">EMK</span>
+      <span class="logo-diamond">Blue Diamond</span>
+    </a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <div class="badge-icon">🔍</div>
+    <div class="kicker">✓ Espace vérification</div>
+    <h1>Vérifier un <span class="hl">certificat</span></h1>
+    <p class="lede">
+      Saisis le numéro figurant en bas du certificat pour confirmer son authenticité.
+      Chaque certificat délivré par EMK Blue Diamond a un numéro unique et traçable.
+    </p>
+
+    <!-- Formulaire de recherche -->
+    <div class="form-card">
+      <label for="certNumber">Numéro du certificat</label>
+      <input
+        type="text"
+        id="certNumber"
+        placeholder="Ex : AIBB-A-2026-0001"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="30"
+      >
+      <div class="hint">Format : AIBB-A-2026-XXXX ou AIBB-AP-2026-XXXX (le numéro figure en bas à droite du certificat)</div>
+      <button id="verifyBtn" onclick="verifyCertificate()">
+        <span id="btnLabel">Vérifier ce certificat</span>
+      </button>
+    </div>
+
+    <!-- Résultat -->
+    <div class="result" id="result">
+      <!-- Injecté dynamiquement -->
+    </div>
+
+    <!-- À propos -->
+    <div class="about">
+      <div class="about-icon">💡</div>
+      <div>
+        <h4>À propos des certificats EMK Blue Diamond</h4>
+        <p>
+          Les certificats sont délivrés aux apprenants ayant complété les <b>8 modules</b> et <b>validé leur projet portfolio</b>.
+          Chaque numéro est unique et traçable depuis notre registre officiel. En cas de doute, contacte-nous directement.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="logo">
+    <span class="logo-emk">EMK</span>
+    <span class="logo-diamond">Blue Diamond</span>
+  </div>
+  <p>© 2026 EMK Blue Diamond · Registre officiel des certifications</p>
+  <p style="margin-top:12px">
+    <a href="mentions-legales.html">Mentions légales</a> ·
+    <a href="cgv.html">CGV</a> ·
+    <a href="confidentialite.html">Confidentialité</a> ·
+    <a href="contact.html">Contact</a>
+  </p>
+  <p style="margin-top:8px"><a href="demande-certificat.html">Demander un certificat</a></p>
+</footer>
+
+<script>
+  /* ============================================================
+   *  ⚠️ URL de ton Apps Script — MÊME URL que le webhook du tunnel
+   * ============================================================ */
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwURk44B53PNSlj850wxAcoSQGBsWQ73cxjQPuuOYqJi9B4N2PEFeI3Gwg96aZbq1ze/exec';
+
+  const input   = document.getElementById('certNumber');
+  const btn     = document.getElementById('verifyBtn');
+  const btnLbl  = document.getElementById('btnLabel');
+  const result  = document.getElementById('result');
+
+  // Auto-verify si un numéro est passé en URL : /verifier.html?n=AIBB-A-2026-0001
+  const urlParams = new URLSearchParams(window.location.search);
+  const preFill = urlParams.get('n');
+  if (preFill) {
+    input.value = preFill.toUpperCase();
+    setTimeout(verifyCertificate, 200);
+  }
+
+  // Permettre l'appui sur Entrée pour lancer
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') verifyCertificate();
+  });
+
+  // Normalisation automatique en majuscules pendant la saisie
+  input.addEventListener('input', () => {
+    input.value = input.value.toUpperCase();
+  });
+
+  async function verifyCertificate() {
+    const num = input.value.trim();
+
+    if (!num) {
+      showError('Merci de saisir un numéro de certificat.');
+      input.focus();
+      return;
+    }
+
+    // État de chargement
+    btn.disabled = true;
+    btnLbl.innerHTML = '<span class="spinner"></span> Vérification en cours…';
+    result.classList.remove('show');
+    result.innerHTML = '';
+
+    try {
+      const url = APPS_SCRIPT_URL + '?action=verify&n=' + encodeURIComponent(num);
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.status === 'ok' && data.found) {
+        showFound(data.data);
+      } else if (data.status === 'ok' && data.annule) {
+        showCancelled(data.data || {}, num);
+      } else {
+        showNotFound(num);
+      }
+    } catch (err) {
+      showError('Impossible de contacter le serveur de vérification. Réessaie dans un instant.');
+    } finally {
+      btn.disabled = false;
+      btnLbl.textContent = 'Vérifier un autre certificat';
+      // Mise à jour de l'URL pour partage
+      const url = new URL(window.location);
+      url.searchParams.set('n', num);
+      window.history.replaceState({}, '', url);
+    }
+  }
+
+  function showFound(cert) {
+    result.innerHTML = `
+      <div class="result-ok">
+        <div class="result-ok-header">
+          <div class="result-ok-seal">✓</div>
+          <div>
+            <div class="result-ok-title">Certificat authentique</div>
+            <div class="result-ok-subtitle">Vérifié dans le registre officiel</div>
+          </div>
+        </div>
+
+        <div class="result-row">
+          <span class="label">Diplômé</span>
+          <span class="value name">${escapeHtml(cert.prenom)} ${escapeHtml(cert.nom)}</span>
+        </div>
+        <div class="result-row">
+          <span class="label">Programme</span>
+          <span class="value big">${escapeHtml(cert.programme)}</span>
+        </div>
+        <div class="result-row">
+          <span class="label">Délivré le</span>
+          <span class="value">${escapeHtml(cert.date)}</span>
+        </div>
+        <div class="result-row">
+          <span class="label">N° de certificat</span>
+          <span class="value" style="font-family:monospace;letter-spacing:.05em">${escapeHtml(cert.numero)}</span>
+        </div>
+        <div class="result-row">
+          <span class="label">Statut</span>
+          <span class="value" style="color:var(--sage-deep)">● ${escapeHtml(cert.statut)}</span>
+        </div>
+
+        <div class="result-ok-footer">
+          Registre EMK Blue Diamond · Vérifié le ${new Date().toLocaleDateString('fr-FR', {day:'2-digit', month:'long', year:'numeric'})}
+        </div>
+      </div>
+    `;
+    result.classList.add('show');
+    result.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function showNotFound(num) {
+    result.innerHTML = `
+      <div class="result-ko">
+        <div class="result-ko-icon">⚠️</div>
+        <h3>Numéro non reconnu</h3>
+        <p>
+          Le numéro <b style="font-family:monospace">${escapeHtml(num)}</b> ne correspond à aucun certificat dans notre registre.
+          Vérifie que tu as bien saisi le numéro exact figurant sur le certificat, ou contacte-nous en cas de doute.
+        </p>
+        <a href="mailto:contact@emkbluediamond.online?subject=Vérification certificat ${encodeURIComponent(num)}">
+          Contacter le support
+        </a>
+      </div>
+    `;
+    result.classList.add('show');
+    result.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // v3.13 : certificat retrouvé dans le registre mais annulé : jamais présenté comme valide
+  function showCancelled(cert, num) {
+    result.innerHTML = `
+      <div class="result-ko">
+        <div class="result-ko-icon">⛔</div>
+        <h3>Certificat annulé</h3>
+        <p>
+          Le numéro <b style="font-family:monospace">${escapeHtml(cert.numero || num)}</b> a bien été émis par EMK Blue Diamond,
+          mais il a été <b>annulé</b> : il ne constitue plus une preuve de certification.
+          En cas de question, contacte-nous.
+        </p>
+        <a href="mailto:contact@emkbluediamond.online?subject=Vérification certificat ${encodeURIComponent(num)}">
+          Contacter le support
+        </a>
+      </div>
+    `;
+    result.classList.add('show');
+    result.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function showError(message) {
+    result.innerHTML = `
+      <div class="result-ko">
+        <div class="result-ko-icon">⚠️</div>
+        <h3>Erreur de vérification</h3>
+        <p>${escapeHtml(message)}</p>
+      </div>
+    `;
+    result.classList.add('show');
+  }
+
+  // Anti-XSS minimal pour l'injection dans le HTML
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+</script>
+
+</body>
+</html>

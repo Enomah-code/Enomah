@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Sécurité -->
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+
+<title>Demander mon attestation — EMK Blue Diamond</title>
+<meta name="description" content="Formulaire officiel pour recevoir ton attestation de fin de formation IA Business Building.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --amber:#1B3070; --amber-dark:#13245A; --amber-soft:#E6EAF4; --amber-glow:#F3F5FA;
+    --sage:#059669; --sage-soft:#D1FAE5; --sage-deep:#065F46;
+    --sun:#D4AF37;
+    --ruby:#BE123C; --ruby-soft:#FFE4E6;
+    --ink:#0B1A3F; --ink-2:#334155; --muted:#64748B;
+    --border:#E2E8F0; --border-soft:#F1F5F9;
+    --cream:#F7F9FD; --cream-2:#EEF2FB; --card:#FFFFFF;
+    --navy:#0E1F4D; --gold:#C2A03A;
+    --r-sm:8px; --r-md:14px; --r-lg:20px; --r-xl:28px; --r-pill:100px;
+    --shadow-md:0 6px 20px -4px rgba(11,26,63,.08);
+    --shadow-lg:0 20px 50px -12px rgba(11,26,63,.18);
+    --shadow-amber:0 12px 30px -8px rgba(27,48,112,.4);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Manrope',sans-serif;background:var(--cream);color:var(--ink);
+    line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;
+    min-height:100vh;display:flex;flex-direction:column;
+  }
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  a{color:inherit;text-decoration:none}
+
+  nav.top{background:rgba(247,249,253,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,240,.5);padding:14px 20px}
+  .nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+  .logo{display:inline-flex;align-items:baseline;gap:6px}
+  .logo-emk{font-weight:800;font-size:14px;letter-spacing:.02em}
+  .logo-diamond{font-family:'Caveat',cursive;font-weight:700;font-size:24px;color:var(--amber)}
+
+  main{flex:1;padding:48px 20px 80px}
+  .wrap{max-width:640px;margin:0 auto;text-align:center}
+
+  .badge-icon{
+    width:80px;height:80px;margin:0 auto 24px;
+    border-radius:50%;background:var(--amber-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-size:38px;
+  }
+
+  .kicker{
+    display:inline-block;padding:7px 16px;border-radius:var(--r-pill);
+    background:var(--amber-soft);color:var(--amber-dark);
+    font-size:12px;font-weight:800;letter-spacing:.06em;
+    margin-bottom:18px;text-transform:uppercase;
+  }
+
+  h1{font-size:clamp(28px,5vw,42px);margin-bottom:14px}
+  h1 .hl{color:var(--amber)}
+
+  .lede{
+    font-size:16px;color:var(--muted);
+    max-width:520px;margin:0 auto 36px;line-height:1.55;
+  }
+
+  /* Formulaire */
+  form{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:var(--r-lg);padding:32px 28px;
+    box-shadow:var(--shadow-md);text-align:left;
+  }
+  .row{margin-bottom:20px}
+  .row.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:520px){.row.two{grid-template-columns:1fr}}
+
+  label{
+    display:block;font-size:13px;font-weight:700;
+    color:var(--ink-2);margin-bottom:8px;
+  }
+  label .req{color:var(--ruby);margin-left:3px}
+  label .opt{color:var(--muted);font-weight:500;margin-left:5px;font-size:12px}
+
+  input[type="text"],input[type="email"],input[type="url"]{
+    width:100%;padding:13px 15px;border:1.5px solid var(--border);
+    border-radius:var(--r-md);font-size:15px;font-family:inherit;
+    color:var(--ink);background:var(--cream-2);
+    transition:all .2s;
+  }
+  input:focus{outline:none;border-color:var(--amber);background:#fff}
+  input.error{border-color:var(--ruby);background:var(--ruby-soft)}
+
+  .hint{font-size:12px;color:var(--muted);font-weight:500;margin-top:6px;line-height:1.4}
+  .field-error{font-size:12px;color:var(--ruby);font-weight:600;margin-top:6px;display:none}
+  .field-error.show{display:block}
+
+  /* Choix du type */
+  .choice-group{display:grid;gap:12px;margin-top:6px}
+  .choice{
+    position:relative;padding:16px 18px;border:1.5px solid var(--border);
+    border-radius:var(--r-md);cursor:pointer;transition:all .2s;
+    background:var(--cream-2);display:flex;gap:14px;align-items:flex-start;
+  }
+  .choice:hover{border-color:var(--amber);background:#fff}
+  .choice input{position:absolute;opacity:0;pointer-events:none}
+  .choice-radio{
+    flex-shrink:0;width:20px;height:20px;border-radius:50%;
+    border:2px solid var(--border);background:#fff;
+    margin-top:2px;position:relative;transition:all .2s;
+  }
+  .choice.selected{border-color:var(--amber);background:var(--amber-glow)}
+  .choice.selected .choice-radio{border-color:var(--amber)}
+  .choice.selected .choice-radio::after{
+    content:"";position:absolute;top:3px;left:3px;
+    width:10px;height:10px;border-radius:50%;background:var(--amber);
+  }
+  .choice-content{flex:1}
+  .choice-title{font-weight:800;font-size:15px;margin-bottom:2px}
+  .choice-desc{font-size:13px;color:var(--muted);font-weight:500;line-height:1.5}
+
+  /* Champ portfolio conditionnel */
+  #portfolioField{display:none;animation:slideDown .3s ease-out}
+  #portfolioField.show{display:block}
+  @keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+  /* CTA */
+  .submit-btn{
+    width:100%;margin-top:8px;
+    background:var(--amber);color:#fff;
+    padding:16px;border:none;border-radius:var(--r-md);
+    font-weight:800;font-size:16px;font-family:inherit;
+    cursor:pointer;transition:all .2s;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:var(--shadow-amber);
+  }
+  .submit-btn:hover:not(:disabled){background:var(--amber-dark);transform:translateY(-1px)}
+  .submit-btn:disabled{opacity:.6;cursor:wait}
+  .submit-btn .spinner{
+    width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);
+    border-top-color:#fff;border-radius:50%;
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Note importante */
+  .note{
+    background:var(--cream-2);border:1px solid var(--amber-soft);
+    border-radius:var(--r-md);padding:14px 16px;margin-top:20px;
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .note-icon{flex-shrink:0;font-size:20px;line-height:1.4}
+  .note p{font-size:13px;color:var(--ink-2);font-weight:500;line-height:1.55}
+  .note p b{color:var(--ink);font-weight:700}
+
+  /* Écran de succès */
+  .success{display:none;text-align:center;animation:fadeIn .5s ease-out}
+  .success.show{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .success-badge{
+    width:100px;height:100px;margin:0 auto 24px;
+    border-radius:50%;background:var(--sage-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-size:52px;
+    animation:popIn .6s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+  .success h2{font-size:26px;margin-bottom:12px}
+  .success h2 .hl{color:var(--sage-deep)}
+  .success p{font-size:15px;color:var(--muted);max-width:460px;margin:0 auto 8px;line-height:1.6}
+  .success p b{color:var(--ink);font-weight:700}
+  .success .delay-info{
+    background:var(--cream-2);border-radius:var(--r-md);
+    padding:16px;margin-top:24px;font-size:13px;
+    color:var(--ink-2);line-height:1.6;text-align:left;
+    display:flex;gap:12px;align-items:flex-start;border:1px solid var(--amber-soft);
+  }
+  .success .delay-info b{color:var(--ink);font-weight:700}
+
+  /* Écran alerte duplicata (design ambre professionnel) */
+  .duplicate-alert{
+    display:none;animation:fadeIn .5s ease-out;
+    background:#fff;border:1px solid var(--border);
+    border-radius:var(--r-lg);padding:32px 24px;
+    box-shadow:var(--shadow-md);text-align:left;
+  }
+  .duplicate-alert.show{display:block}
+  .dup-icon-wrap{text-align:center;margin-bottom:20px}
+  .dup-icon{
+    width:76px;height:76px;margin:0 auto;
+    border-radius:50%;background:var(--amber-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-size:38px;animation:popIn .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  .dup-title{
+    font-size:22px;color:var(--ink);text-align:center;
+    margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border-soft);
+    font-weight:700;line-height:1.3;
+  }
+  .dup-context{
+    background:var(--amber-glow);border-left:4px solid var(--amber);
+    border-radius:8px;padding:18px 20px;margin-bottom:20px;
+    color:var(--ink);line-height:1.6;font-size:14.5px;
+  }
+  .dup-context p{margin:0 0 10px}
+  .dup-context p:last-child{margin-bottom:0}
+  .dup-context b{color:var(--amber-dark);font-weight:700}
+  .dup-context .dup-name{font-weight:800;color:var(--amber-dark)}
+  .dup-context .dup-model-tag{
+    display:inline-block;background:#fff;border:1.5px solid var(--amber);
+    color:var(--amber-dark);padding:2px 9px;border-radius:6px;
+    font-weight:700;font-size:12.5px;letter-spacing:.02em;
+  }
+  .dup-pricing{
+    text-align:center;background:linear-gradient(135deg, #F3F5FA 0%, #E6EAF4 100%);
+    border:1px solid var(--amber-soft);border-radius:var(--r-md);
+    padding:22px;margin-bottom:22px;
+  }
+  .dup-pricing-label{
+    font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+    font-weight:700;color:var(--amber-dark);margin-bottom:6px;
+  }
+  .dup-pricing-value{
+    font-size:40px;font-weight:800;color:var(--ink);
+    letter-spacing:-.02em;line-height:1;
+  }
+  .dup-pricing-value span{font-size:18px;font-weight:600;color:var(--ink-2);margin-left:6px}
+  .dup-pricing-note{
+    font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5;
+  }
+  .dup-actions{text-align:center}
+  .dup-actions .submit-btn{margin-bottom:10px}
+  .dup-actions-note{
+    font-size:12px;color:var(--muted);line-height:1.5;margin-top:6px;
+  }
+
+  /* Erreur globale */
+  .error-box{
+    background:var(--ruby-soft);border:1px solid #FCA5A5;
+    border-radius:var(--r-md);padding:14px 16px;margin-bottom:20px;
+    color:#7F1D1D;font-size:14px;font-weight:600;
+    display:none;
+  }
+  .error-box.show{display:block}
+
+  footer{
+    background:var(--ink);color:rgba(255,255,255,.6);
+    padding:32px 20px;text-align:center;font-size:13px;
+  }
+  footer .logo{margin-bottom:12px}
+  footer .logo-emk{color:#fff}
+  footer a{color:rgba(255,255,255,.6);margin:0 8px}
+  footer a:hover{color:var(--amber)}
+
+  /* ── Couleurs officielles IABB (refonte du 19/11/2026) ── */
+  :root{--iabb-nuit:#09163A;--iabb-nuit-2:#132B5B;--iabb-or:#D4AF37;--iabb-or-fonce:#A8862A;--iabb-bleu:#506EE6}
+  .logo-diamond,.brand-amber{color:var(--iabb-or-fonce)}
+  footer.product-footer .logo-diamond,.bonus-section .logo-diamond,.price-section .logo-diamond{color:var(--iabb-or)}
+  .price-btn,.product-nav-cta{background:linear-gradient(135deg,#E6C766 0%,#D4AF37 55%,#B8922A 100%);color:#09163A;box-shadow:0 12px 30px -8px rgba(212,175,55,.55)}
+  .price-btn:hover,.product-nav-cta:hover{background:linear-gradient(135deg,#EDD27A 0%,#DDB940 55%,#C29A2E 100%);color:#09163A}
+  .bonus-section,.price-section{background:linear-gradient(180deg,var(--iabb-nuit) 0%,var(--iabb-nuit-2) 100%)}
+  footer.product-footer{background:var(--iabb-nuit)}
+  .unlock-banner{background:linear-gradient(100deg,#09163A 0%,#13245A 55%,#1B3070 100%)}
+  .price-unlock-tag,.bonus-flash{background:linear-gradient(100deg,#B8922A,#D4AF37);color:#09163A}
+  .bonus-emoji{background:linear-gradient(135deg,#1B3070,#09163A);box-shadow:inset 0 0 0 1px rgba(212,175,55,.45)}
+
+  /* Logo officiel : EMK noir, Blue Diamond bleu (28/11/2026) */
+  .logo-emk,.brand{color:#0B1A3F !important}
+  .logo-diamond,.brand-amber{color:#1B3070 !important}
+  footer.product-footer .logo-emk,footer .brand,.bonus-section .logo-emk,.price-section .logo-emk{color:#fff !important}
+  footer.product-footer .logo-diamond,.bonus-section .logo-diamond,.price-section .logo-diamond,footer .brand-amber{color:#8FA4F5 !important}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-emk">EMK</span>
+      <span class="logo-diamond">Blue Diamond</span>
+    </a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <!-- Formulaire -->
+    <div id="formView">
+      <div class="badge-icon">🎓</div>
+      <div class="kicker">✓ Demande officielle</div>
+      <h1>Demander mon <span class="hl">attestation</span></h1>
+      <p class="lede">
+        Bravo pour avoir terminé la formation IA Business Building ! Remplis ce formulaire pour recevoir ton attestation officielle personnalisée par email.
+      </p>
+
+      <form id="certForm" onsubmit="submitForm(event)">
+
+        <div class="error-box" id="errorBox"></div>
+
+        <div class="row two">
+          <div>
+            <label for="prenom">Prénom<span class="req">*</span></label>
+            <input type="text" id="prenom" name="prenom" required autocomplete="given-name" maxlength="40">
+            <div class="field-error" id="err-prenom"></div>
+          </div>
+          <div>
+            <label for="nom">Nom<span class="req">*</span></label>
+            <input type="text" id="nom" name="nom" required autocomplete="family-name" maxlength="40">
+            <div class="field-error" id="err-nom"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="email">Adresse email<span class="req">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="celle utilisée pour ton achat">
+          <div class="hint">C'est sur cette adresse que ton attestation sera envoyée. Utilise la même que lors de ton inscription.</div>
+          <div class="field-error" id="err-email"></div>
+        </div>
+
+        <div class="row">
+          <label>Type d'attestation demandée<span class="req">*</span></label>
+          <div class="choice-group">
+            <label class="choice" data-value="A" onclick="selectChoice('A')">
+              <input type="radio" name="type" value="A">
+              <div class="choice-radio"></div>
+              <div class="choice-content">
+                <div class="choice-title">📜 Attestation de Fin de Formation</div>
+                <div class="choice-desc">Tu as complété les 8 modules. Reçois ton attestation nominative de suivi complet.</div>
+              </div>
+            </label>
+            <label class="choice" data-value="AP" onclick="selectChoice('AP')">
+              <input type="radio" name="type" value="AP">
+              <div class="choice-radio"></div>
+              <div class="choice-content">
+                <div class="choice-title">🏆 Attestation + Portfolio Validé</div>
+                <div class="choice-desc">Tu as construit un projet portfolio concret. Ton attestation mentionnera la validation pratique.</div>
+              </div>
+            </label>
+          </div>
+          <div class="field-error" id="err-type"></div>
+        </div>
+
+        <div class="row" id="portfolioField">
+          <label for="portfolio">Lien vers ton projet portfolio<span class="req">*</span></label>
+          <input type="url" id="portfolio" name="portfolio" placeholder="https://mon-site.com, GitHub, YouTube, PDF Google Drive...">
+          <div class="hint">Lien vers ton livrable final : site web, application, vidéo de démo, document PDF public, dépôt GitHub, etc.</div>
+          <div class="field-error" id="err-portfolio"></div>
+        </div>
+
+        <div class="note">
+          <span class="note-icon">⏱️</span>
+          <p>
+            Après ta demande, on vérifie ton inscription et — pour l'option Portfolio — on examine ton projet.
+            <b>Ton attestation te sera envoyée sous 24 à 72 heures</b> depuis <b>contact@emkbluediamond.online</b>.
+          </p>
+        </div>
+
+        <!-- Honeypot anti-bot : caché aux humains, piège les bots -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;visibility:hidden;height:0;overflow:hidden">
+          <label for="hp_website">Site web (laisser vide)</label>
+          <input type="text" id="hp_website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span id="btnLabel">Envoyer ma demande</span>
+        </button>
+
+      </form>
+    </div>
+
+    <!-- Écran de succès (le texte s'adapte au type A ou AP) -->
+    <div class="success" id="successView">
+      <div class="success-badge">✅</div>
+      <h2>Votre demande <span class="hl">a bien été enregistrée</span></h2>
+      <p id="successMainMessage" style="font-size:16px;line-height:1.6;margin-top:16px">
+        Votre certificat sera envoyé sous peu.
+      </p>
+
+      <div class="delay-info">
+        <span style="font-size:20px">📬</span>
+        <div>
+          <b>Vérification importante :</b> consultez votre boîte de réception principale, ainsi que vos dossiers <b>spam</b> et <b>promotions</b>. L'envoi provient de l'adresse <b>contact@emkbluediamond.online</b>.
+        </div>
+      </div>
+
+      <div class="delay-info" style="background:#EEF2FB;border-color:#D4AF37;margin-top:12px">
+        <span style="font-size:20px">⏱</span>
+        <div id="successFooterMessage">
+          Pour toute question, contactez notre équipe à <b>contact@emkbluediamond.online</b>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Écran alerte duplicata (design ambre professionnel) -->
+    <div class="duplicate-alert" id="duplicateView">
+      <div class="dup-icon-wrap">
+        <div class="dup-icon">📜</div>
+      </div>
+      <h2 class="dup-title">Demande déjà traitée pour cet email</h2>
+
+      <div class="dup-context" id="duplicateContext">
+        <!-- Contexte injecté dynamiquement -->
+      </div>
+
+      <div class="dup-pricing">
+        <div class="dup-pricing-label">Tarif du duplicata</div>
+        <div class="dup-pricing-value">5 000 <span>F CFA</span></div>
+        <div class="dup-pricing-note">Paiement unique · Génération et envoi automatique après paiement</div>
+      </div>
+
+      <div class="dup-actions" id="duplicateActions">
+        <button type="button" class="submit-btn" id="proceedPayBtn">
+          <span>Poursuivre et payer</span>
+        </button>
+        <p class="dup-actions-note">
+          🔒 Paiement sécurisé via Chariow · Mobile Money ou carte bancaire acceptés
+        </p>
+      </div>
+
+      <div id="chariowWidgetContainer" style="display:none;margin-top:28px;padding-top:24px;border-top:1px solid #F1F5F9"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="logo">
+    <span class="logo-emk">EMK</span>
+    <span class="logo-diamond">Blue Diamond</span>
+  </div>
+  <p>© 2026 EMK Blue Diamond · Tous droits réservés</p>
+  <p style="margin-top:12px">
+    <a href="mentions-legales.html">Mentions légales</a> ·
+    <a href="cgv.html">CGV</a> ·
+    <a href="confidentialite.html">Confidentialité</a> ·
+    <a href="contact.html">Contact</a>
+  </p>
+  <p style="margin-top:8px"><a href="verifier.html">Vérifier un certificat</a></p>
+</footer>
+
+<script>
+  /* ============================================================
+   *  ⚠️ URL de ton Apps Script — MÊME URL que le webhook du tunnel
+   * ============================================================ */
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwURk44B53PNSlj850wxAcoSQGBsWQ73cxjQPuuOYqJi9B4N2PEFeI3Gwg96aZbq1ze/exec';
+
+  let currentType = null;
+
+  function selectChoice(value) {
+    currentType = value;
+    document.querySelectorAll('.choice').forEach(c => {
+      c.classList.toggle('selected', c.dataset.value === value);
+    });
+    document.querySelector('input[name="type"][value="' + value + '"]').checked = true;
+
+    // Affichage conditionnel du champ portfolio
+    const pf = document.getElementById('portfolioField');
+    if (value === 'AP') {
+      pf.classList.add('show');
+      document.getElementById('portfolio').required = true;
+    } else {
+      pf.classList.remove('show');
+      document.getElementById('portfolio').required = false;
+    }
+
+    document.getElementById('err-type').classList.remove('show');
+  }
+
+  function showFieldError(fieldId, message) {
+    const errEl = document.getElementById('err-' + fieldId);
+    errEl.textContent = message;
+    errEl.classList.add('show');
+    document.getElementById(fieldId).classList.add('error');
+  }
+
+  function clearFieldError(fieldId) {
+    document.getElementById('err-' + fieldId).classList.remove('show');
+    document.getElementById(fieldId).classList.remove('error');
+  }
+
+  async function submitForm(event) {
+    event.preventDefault();
+
+    // Reset erreurs
+    ['prenom','nom','email','portfolio','type'].forEach(f => {
+      const el = document.getElementById('err-' + f);
+      if (el) el.classList.remove('show');
+      const input = document.getElementById(f);
+      if (input) input.classList.remove('error');
+    });
+    document.getElementById('errorBox').classList.remove('show');
+
+    // Récupération des valeurs
+    const prenom    = document.getElementById('prenom').value.trim();
+    const nom       = document.getElementById('nom').value.trim();
+    const email     = document.getElementById('email').value.trim();
+    const portfolio = document.getElementById('portfolio').value.trim();
+
+    // Validations
+    let hasError = false;
+
+    if (prenom.length < 2) {
+      showFieldError('prenom', 'Prénom trop court');
+      hasError = true;
+    }
+    if (nom.length < 2) {
+      showFieldError('nom', 'Nom trop court');
+      hasError = true;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showFieldError('email', 'Email invalide');
+      hasError = true;
+    }
+    if (!currentType) {
+      document.getElementById('err-type').textContent = 'Choisis un type d\'attestation';
+      document.getElementById('err-type').classList.add('show');
+      hasError = true;
+    }
+    if (currentType === 'AP' && !portfolio) {
+      showFieldError('portfolio', 'Ajoute le lien vers ton projet');
+      hasError = true;
+    }
+    if (currentType === 'AP' && portfolio && !/^https?:\/\/.+/.test(portfolio)) {
+      showFieldError('portfolio', 'Le lien doit commencer par http:// ou https://');
+      hasError = true;
+    }
+
+    if (hasError) {
+      window.scrollTo({top:0,behavior:'smooth'});
+      return;
+    }
+
+    // État de chargement
+    const btn = document.getElementById('submitBtn');
+    const lbl = document.getElementById('btnLabel');
+    btn.disabled = true;
+    lbl.innerHTML = '<span class="spinner"></span> Vérification en cours…';
+
+    // Honeypot (protection anti-bot)
+    const hp = document.getElementById('hp_website').value;
+
+    const payload = {
+      action:    'certificate_request',
+      prenom:    prenom,
+      nom:       nom,
+      email:     email,
+      type:      currentType,
+      portfolio: currentType === 'AP' ? portfolio : '',
+      website:   hp,
+      timestamp: new Date().toISOString(),
+      source:    new URLSearchParams(window.location.search).get('utm_source') || 'direct',
+      page:      window.location.href
+    };
+
+    try {
+      // Mode CORS + text/plain = simple request (pas de préflight)
+      // On peut LIRE la réponse pour détecter le duplicata
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method:  'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body:    JSON.stringify(payload)
+      });
+
+      let result = { ok: true };
+      try {
+        const text = await response.text();
+        if (text) result = JSON.parse(text);
+      } catch (parseErr) {
+        // Réponse non-JSON : on considère succès par défaut
+      }
+
+      // Erreur validation serveur
+      if (result && result.ok === false) {
+        const errBox = document.getElementById('errorBox');
+        errBox.textContent = result.error || 'Une erreur est survenue. Réessayez.';
+        errBox.classList.add('show');
+        btn.disabled = false;
+        lbl.textContent = 'Envoyer ma demande';
+        window.scrollTo({top:0,behavior:'smooth'});
+        return;
+      }
+
+      if (result && result.isDuplicate === true) {
+        // ═══ DUPLICATA : afficher l'alerte ambre professionnelle ═══
+        showDuplicateAlert(result, prenom);
+      } else {
+        // ═══ CAS NORMAL : succès adapté au type A ou AP ═══
+        showSuccessView(currentType, prenom);
+      }
+
+    } catch (err) {
+      const errBox = document.getElementById('errorBox');
+      errBox.textContent = 'Une erreur est survenue. Réessayez dans un instant ou contactez-nous à contact@emkbluediamond.online';
+      errBox.classList.add('show');
+      btn.disabled = false;
+      lbl.textContent = 'Envoyer ma demande';
+    }
+  }
+
+  /* Affiche l'écran de succès avec le bon message selon le type */
+  function showSuccessView(type, prenom) {
+    const mainMsg = document.getElementById('successMainMessage');
+    const footerMsg = document.getElementById('successFooterMessage');
+
+    if (type === 'A') {
+      mainMsg.innerHTML = 'Votre certificat sera généré et envoyé automatiquement à votre adresse email dans un délai maximum de <b>5 minutes</b>.';
+      footerMsg.innerHTML = 'Si vous ne recevez pas votre certificat au bout de <b>15 minutes</b>, contactez notre équipe à <b>contact@emkbluediamond.online</b> en précisant le nom utilisé lors de la demande.';
+    } else {
+      mainMsg.innerHTML = 'Votre certificat sera généré et envoyé à votre adresse email dans un délai de <b>24 à 72 heures</b>, après vérification de votre projet par notre équipe pédagogique.';
+      footerMsg.innerHTML = 'Pour toute question, contactez notre équipe à <b>contact@emkbluediamond.online</b> en précisant le nom utilisé lors de la demande.';
+    }
+
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('successView').classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  /* Affiche l'alerte duplicata avec message contextualisé */
+  function showDuplicateAlert(result, prenom) {
+    const prevType = result.previousType;
+    const reqType  = result.requestedType;
+    const prevDate = result.previousDate || 'une date antérieure';
+
+    let ctxHTML = '';
+    if (prevType === reqType) {
+      // Duplicata pur
+      ctxHTML =
+        '<p>Bonjour <span class="dup-name">' + escapeHTML(prenom) + '</span>,</p>' +
+        '<p>Après vérification de notre registre, votre certificat <span class="dup-model-tag">Modèle ' + prevType + '</span> vous a déjà été envoyé le <b>' + escapeHTML(prevDate) + '</b> à cette adresse email.</p>' +
+        '<p>En poursuivant, il s\'agira d\'une demande de <b>duplicata</b>. Votre nouveau certificat conservera le <b>même numéro</b> que celui déjà délivré.</p>';
+    } else {
+      // Nouveau modèle
+      ctxHTML =
+        '<p>Bonjour <span class="dup-name">' + escapeHTML(prenom) + '</span>,</p>' +
+        '<p>Après vérification de notre registre, vous avez déjà obtenu votre certificat <span class="dup-model-tag">Modèle ' + prevType + '</span> le <b>' + escapeHTML(prevDate) + '</b>.</p>' +
+        '<p>Cette nouvelle demande concerne le <span class="dup-model-tag">Modèle ' + reqType + '</span>. Le nouveau certificat conservera votre <b>numéro d\'apprenant</b>, avec le préfixe du nouveau modèle.</p>';
+    }
+
+    document.getElementById('duplicateContext').innerHTML = ctxHTML;
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('duplicateView').classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+
+    document.getElementById('proceedPayBtn').onclick = function() {
+      loadChariowWidget(result.productId || 'prd_hsrrg7pr');
+    };
+  }
+
+  /* Charge le widget Chariow à la demande */
+  function loadChariowWidget(productId) {
+    document.getElementById('duplicateActions').style.display = 'none';
+    const container = document.getElementById('chariowWidgetContainer');
+    container.style.display = 'block';
+
+    const widgetDiv = document.createElement('div');
+    widgetDiv.id = 'chariow-widget';
+    widgetDiv.setAttribute('data-product-id', productId);
+    widgetDiv.setAttribute('data-store-domain', 'emkbluediamond.mychariow.shop');
+    widgetDiv.setAttribute('data-style', 'frame');
+    widgetDiv.setAttribute('data-border-style', 'rounded');
+    widgetDiv.setAttribute('data-cta-width', 'xs');
+    widgetDiv.setAttribute('data-cta-animation', 'pulse_glow');
+    widgetDiv.setAttribute('data-locale', 'fr');
+    widgetDiv.setAttribute('data-primary-color', '#1B3070');
+    widgetDiv.setAttribute('data-background-color', '#FFFFFF');
+    container.appendChild(widgetDiv);
+
+    if (!document.querySelector('link[href*="chariowcdn.com"]')) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://js.chariowcdn.com/v1/widget.min.css';
+      document.head.appendChild(link);
+    }
+    if (!document.querySelector('script[src*="chariowcdn.com"]')) {
+      const script = document.createElement('script');
+      script.src = 'https://js.chariowcdn.com/v1/widget.min.js';
+      script.async = true;
+      document.head.appendChild(script);
+    }
+
+    const info = document.createElement('p');
+    info.style.cssText = 'text-align:center;margin-top:16px;color:#666;font-size:13px';
+    info.innerHTML = 'Une fois le paiement effectué, votre certificat sera généré automatiquement et envoyé à votre email.';
+    container.appendChild(info);
+  }
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+</script>
+
+<script>
+/* Ajout v3.14 : l'email arrive prérempli depuis la page d'évaluation (?email=…). Rien d'autre ne change. */
+(function(){ try { var e = new URLSearchParams(location.search).get('email'); var c = document.getElementById('email');
+  if (e && c && !c.value) c.value = e; } catch(err) {} })();
+</script>
+</body>
+</html>
