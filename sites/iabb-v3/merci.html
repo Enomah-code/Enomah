@@ -274,6 +274,24 @@ h1,h3{text-wrap:balance}
       Connecte-toi avec l’adresse email utilisée lors de ton inscription. Tu peux définir un mot de passe si tu le souhaites, mais ce n’est pas obligatoire.
     </div>
 
+    <!-- Communauté WhatsApp : affichée seulement à partir du 1er décembre 2026 (heure du Bénin) -->
+    <div id="communaute" hidden style="background:#ECFDF5;border:2px solid #065F46;border-radius:16px;padding:24px 22px;margin:0 0 28px;text-align:center">
+      <div style="font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#065F46;font-weight:800;margin-bottom:10px">🤝 Communauté WhatsApp</div>
+      <p style="margin:0 0 6px;font-weight:700;color:#0F172A">Rejoins la communauté de partage et d’entraide.</p>
+      <p style="margin:0 0 16px;font-size:14px;color:#334155">Elle rassemble tous les apprenants qui suivent la formation. Tu n’es pas seul.</p>
+      <a href="https://chat.whatsapp.com/IgTjIMcYrXLLvYrjfPO5MW?s=cl&amp;p=i&amp;iam=2" style="display:inline-block;background:#065F46;color:#fff;padding:14px 32px;border-radius:100px;text-decoration:none;font-weight:800;font-size:15px">Rejoindre la communauté</a>
+    </div>
+    <script>
+      (function () {
+        try {
+          if (Date.now() >= Date.parse('2026-12-01T00:00:00+01:00')) {
+            var c = document.getElementById('communaute');
+            if (c) c.hidden = false;
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <div class="reassure">
       <div class="reassure-icon"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></div>
       <div>
