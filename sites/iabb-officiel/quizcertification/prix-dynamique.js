@@ -9,7 +9,7 @@
  *   data-emk-prix-cad     → « ~10,50 CAD »   data-emk-prix-usd → « ~8,50 $ »
  * window.EMK_PRIX donne le prix en nombre (pour la valeur envoyée au Pixel).
  *
- * Sans réponse du serveur en 3 secondes, la page garde le prix écrit dans son HTML :
+ * Sans réponse du serveur en 8 secondes, la page garde le prix écrit dans son HTML :
  * elle n'est jamais bloquée et n'affiche jamais de case vide.
  */
 (function () {
@@ -39,11 +39,11 @@
 
   var garde = null;
   try { garde = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (e) {}
-  if (garde && garde.c) appliquer(garde.c);                       // visiteur déjà venu : prix juste tout de suite
+  if (garde && garde.c && Date.now() - garde.t < 24 * 3600 * 1000) appliquer(garde.c);   // visiteur venu dans les 24 h : prix gardé (un ancien prix n'est plus réaffiché)
   if (garde && Date.now() - garde.t < DUREE) return;              // encore frais : pas d'appel
 
   var ctl = window.AbortController ? new AbortController() : null;
-  var minuterie = setTimeout(function () { if (ctl) ctl.abort(); }, 3000);
+  var minuterie = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
   fetch(API, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); }).then(function (c) {
     clearTimeout(minuterie);
     if (!valide(c)) return;
