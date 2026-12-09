@@ -1,0 +1,824 @@
+{
+  "title": "Léo et le monstre de la nuit",
+  "series": "Conte 6 · Courage et confiance",
+  "images_dir": "images",
+  "voice": {
+    "engine": "piper",
+    "length_scale": 1.08
+  },
+  "pages": [
+    {
+      "image": "01-couverture.jpg",
+      "ambience": "crickets",
+      "overlay_title": "Léo et le monstre\nde la nuit",
+      "cam": [
+        [
+          0,
+          420,
+          1050,
+          1.12
+        ],
+        [
+          0.55,
+          700,
+          820,
+          1.12
+        ],
+        [
+          1,
+          900,
+          640,
+          1.2
+        ]
+      ],
+      "effects": [
+        {
+          "type": "glow",
+          "x": 506,
+          "y": 1294,
+          "r": 170,
+          "strength": 0.4
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Léo et le monstre de la nuit.",
+          "caption": false,
+          "pause_after": 0.9
+        },
+        {
+          "text": "La lune est levée, les étoiles sont allumées."
+        },
+        {
+          "text": "Approche-toi, écoute bien..."
+        }
+      ]
+    },
+    {
+      "image": "02-leo-le-jour.jpg",
+      "ambience": "birds",
+      "ambience_until": {
+        "s": 3
+      },
+      "cam": [
+        [
+          0,
+          520,
+          880,
+          1.1
+        ],
+        [
+          1,
+          680,
+          960,
+          1.18
+        ]
+      ],
+      "effects": [
+        {
+          "type": "night",
+          "at": {
+            "s": 3
+          },
+          "amount": 0.55
+        }
+      ],
+      "sfx": [
+        {
+          "sfx": "crickets_in",
+          "at": {
+            "s": 3
+          }
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Il était une fois un petit garçon nommé Léo."
+        },
+        {
+          "text": "Le jour, Léo courait, sautait, riait."
+        },
+        {
+          "text": "Il n'avait peur de rien."
+        },
+        {
+          "text": "Mais la nuit... c'était une autre histoire."
+        }
+      ]
+    },
+    {
+      "image": "03-coupure.jpg",
+      "ambience": "crickets",
+      "cam": [
+        [
+          0,
+          700,
+          760,
+          1.08
+        ],
+        [
+          0.35,
+          690,
+          780,
+          1.1
+        ],
+        [
+          1,
+          500,
+          930,
+          1.38
+        ]
+      ],
+      "effects": [
+        {
+          "type": "darken",
+          "at": {
+            "s": 1,
+            "edge": "end",
+            "dt": -0.3
+          },
+          "amount": 0.42,
+          "flash": true
+        }
+      ],
+      "sfx": [
+        {
+          "sfx": "clac",
+          "at": {
+            "s": 1,
+            "edge": "end",
+            "dt": -0.3
+          }
+        },
+        {
+          "sfx": "fan_down",
+          "at": {
+            "s": 1,
+            "edge": "end",
+            "dt": -0.2
+          }
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Un soir, Léo était couché dans son lit."
+        },
+        {
+          "text": "Et tout à coup... clac !",
+          "pause_after": 0.5
+        },
+        {
+          "text": "Le courant fut coupé."
+        },
+        {
+          "text": "Plus de lumière. Plus de ventilateur."
+        },
+        {
+          "text": "La maison devint toute noire."
+        },
+        {
+          "text": "Léo ouvrit grand les yeux."
+        }
+      ]
+    },
+    {
+      "image": "04-l-ombre.jpg",
+      "ambience": "crickets",
+      "cam": [
+        [
+          0,
+          960,
+          1000,
+          1.28
+        ],
+        [
+          0.5,
+          880,
+          1060,
+          1.22
+        ],
+        [
+          1,
+          470,
+          1250,
+          1.32
+        ]
+      ],
+      "effects": [
+        {
+          "type": "sway",
+          "box": [
+            675,
+            650,
+            1350,
+            1700
+          ],
+          "amp": 7,
+          "freq": 0.35
+        },
+        {
+          "type": "shake",
+          "amp": 2.2,
+          "from": {
+            "s": 2
+          },
+          "to": {
+            "s": 4,
+            "edge": "end"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "sfx": "wind",
+          "from": 0.0,
+          "to": 1.0,
+          "gain": 0.6
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Sur le mur de sa chambre, il vit une grande ombre."
+        },
+        {
+          "text": "Elle avait des bras très longs, très longs... et ils bougeaient !"
+        },
+        {
+          "text": "« Un monstre ! » chuchota Léo."
+        },
+        {
+          "text": "Il tira son pagne jusque sur sa tête et murmura :"
+        },
+        {
+          "text": "« Monstre de la nuit, qui es-tu ? »"
+        }
+      ]
+    },
+    {
+      "image": "05-les-bruits.jpg",
+      "ambience": "crickets",
+      "cam": [
+        [
+          0,
+          360,
+          620,
+          1.36
+        ],
+        [
+          0.36,
+          900,
+          640,
+          1.3
+        ],
+        [
+          0.72,
+          690,
+          880,
+          1.26
+        ],
+        [
+          1,
+          680,
+          860,
+          1.34
+        ]
+      ],
+      "effects": [
+        {
+          "type": "sway",
+          "box": [
+            0,
+            110,
+            260,
+            960
+          ],
+          "amp": 5,
+          "freq": 0.3
+        },
+        {
+          "type": "shake",
+          "amp": 1.8,
+          "from": {
+            "s": 2
+          },
+          "to": {
+            "s": 4,
+            "edge": "end"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "sfx": "scratch",
+          "at": {
+            "s": 0,
+            "edge": "end",
+            "dt": 0.1
+          }
+        },
+        {
+          "sfx": "snore",
+          "at": {
+            "s": 1,
+            "edge": "end",
+            "dt": 0.1
+          },
+          "dur": 2.6,
+          "gain": 0.8
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Puis il entendit à la fenêtre : gratt, gratt, gratt...",
+          "pause_after": 1.3
+        },
+        {
+          "text": "Et dans le couloir : hmmm... hmmm... hmmm...",
+          "say": "Et dans le couloir : heum... heum... heum...",
+          "pause_after": 2.4
+        },
+        {
+          "text": "« Il y a deux monstres ! »"
+        },
+        {
+          "text": "Léo se fit tout petit sous son pagne."
+        },
+        {
+          "text": "« Monstre de la nuit, qui es-tu ? »"
+        }
+      ]
+    },
+    {
+      "image": "06-papa.jpg",
+      "ambience": "crickets",
+      "cam": [
+        [
+          0,
+          450,
+          780,
+          1.26
+        ],
+        [
+          0.55,
+          720,
+          900,
+          1.15
+        ],
+        [
+          1,
+          880,
+          1000,
+          1.26
+        ]
+      ],
+      "effects": [
+        {
+          "type": "glow",
+          "x": 759,
+          "y": 1209,
+          "r": 150,
+          "strength": 0.45
+        }
+      ],
+      "sentences": [
+        {
+          "text": "« Papaaaa ! »"
+        },
+        {
+          "text": "Papa arriva avec une lampe torche."
+        },
+        {
+          "text": "« Qu'est-ce qui se passe, mon grand ? »"
+        },
+        {
+          "text": "« Il y a un monstre avec des longs bras !"
+        },
+        {
+          "text": "Et un monstre qui gratte !"
+        },
+        {
+          "text": "Et un monstre qui fait hmmm ! »",
+          "say": "Et un monstre qui fait heum !"
+        },
+        {
+          "text": "Papa ne rit pas."
+        },
+        {
+          "text": "Il s'assit sur le lit et lui donna la lampe."
+        },
+        {
+          "text": "« Viens. On va regarder ensemble. »"
+        }
+      ]
+    },
+    {
+      "image": "07-le-papayer.jpg",
+      "ambience": "crickets",
+      "cam": [
+        [
+          0,
+          600,
+          880,
+          1.16
+        ],
+        [
+          0.5,
+          820,
+          700,
+          1.16
+        ],
+        [
+          1,
+          1010,
+          560,
+          1.3
+        ]
+      ],
+      "effects": [
+        {
+          "type": "sway",
+          "box": [
+            880,
+            200,
+            1350,
+            1300
+          ],
+          "amp": 7,
+          "freq": 0.5
+        },
+        {
+          "type": "glow",
+          "x": 872,
+          "y": 1209,
+          "r": 140,
+          "strength": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "sfx": "wind",
+          "from": 0.0,
+          "to": 1.0,
+          "gain": 0.8
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Léo tenait la lampe d'une main, et la main de Papa de l'autre."
+        },
+        {
+          "text": "Ils regardèrent par la fenêtre."
+        },
+        {
+          "text": "Dans la cour, le vent soufflait dans le papayer, et la lune l'éclairait."
+        },
+        {
+          "text": "« Regarde, dit Papa. Les longs bras du monstre..."
+        },
+        {
+          "text": "ce sont les feuilles du papayer qui dansent ! »"
+        }
+      ]
+    },
+    {
+      "image": "08-la-chevre.jpg",
+      "ambience": "crickets",
+      "pre": 1.6,
+      "cam": [
+        [
+          0,
+          520,
+          900,
+          1.2
+        ],
+        [
+          1,
+          940,
+          1230,
+          1.3
+        ]
+      ],
+      "effects": [
+        {
+          "type": "glow",
+          "x": 675,
+          "y": 1265,
+          "r": 130,
+          "strength": 0.35
+        }
+      ],
+      "sfx": [
+        {
+          "sfx": "scratch",
+          "at": {
+            "f": 0.0,
+            "dt": 0.25
+          }
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Gratt, gratt, gratt..."
+        },
+        {
+          "text": "Léo dirigea la lampe vers le bas."
+        },
+        {
+          "text": "C'était la chèvre !"
+        },
+        {
+          "text": "Elle se frottait le dos contre le mur, tranquillement."
+        },
+        {
+          "text": "« Bêêê ! » fit la chèvre, toute surprise par la lumière."
+        },
+        {
+          "text": "Léo éclata de rire."
+        }
+      ]
+    },
+    {
+      "image": "09-grand-pere.jpg",
+      "ambience": "crickets",
+      "cam": [
+        [
+          0,
+          360,
+          900,
+          1.2
+        ],
+        [
+          0.5,
+          650,
+          940,
+          1.1
+        ],
+        [
+          1,
+          950,
+          950,
+          1.3
+        ]
+      ],
+      "sfx": [
+        {
+          "sfx": "snore",
+          "at": {
+            "s": 2,
+            "edge": "end",
+            "dt": 0.1
+          },
+          "dur": 2.4,
+          "gain": 0.9
+        },
+        {
+          "sfx": "snore",
+          "at": {
+            "s": 4,
+            "edge": "end",
+            "dt": 0.2
+          },
+          "dur": 2.4,
+          "gain": 0.6
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Et le hmmm ?",
+          "say": "Et le heum ?"
+        },
+        {
+          "text": "Ils avancèrent doucement dans le couloir..."
+        },
+        {
+          "text": "Dans son fauteuil, Grand-père dormait, la bouche ouverte : « Hmmm... hmmm... hmmm... »",
+          "say": "Dans son fauteuil, Grand-père dormait, la bouche ouverte : heum... heum... heum...",
+          "pause_after": 2.2
+        },
+        {
+          "text": "Léo mit sa main devant sa bouche pour ne pas rire trop fort."
+        },
+        {
+          "text": "Le dernier monstre, c'était Grand-père qui ronflait !",
+          "pause_after": 1.6
+        }
+      ]
+    },
+    {
+      "image": "10-tout-seul.jpg",
+      "ambience": "crickets",
+      "cam": [
+        [
+          0,
+          420,
+          1000,
+          1.2
+        ],
+        [
+          0.6,
+          800,
+          760,
+          1.15
+        ],
+        [
+          1,
+          500,
+          950,
+          1.26
+        ]
+      ],
+      "effects": [
+        {
+          "type": "sway",
+          "box": [
+            560,
+            220,
+            1070,
+            960
+          ],
+          "amp": 5,
+          "freq": 0.4
+        },
+        {
+          "type": "glow",
+          "x": 650,
+          "y": 1200,
+          "r": 150,
+          "strength": 0.35
+        }
+      ],
+      "sfx": [
+        {
+          "sfx": "clac",
+          "at": {
+            "s": 0,
+            "edge": "end",
+            "dt": -0.3
+          }
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Le lendemain soir... clac !",
+          "pause_after": 0.4
+        },
+        {
+          "text": "Le courant fut encore coupé."
+        },
+        {
+          "text": "Les longs bras revinrent sur le mur."
+        },
+        {
+          "text": "Léo eut un peu peur."
+        },
+        {
+          "text": "Mais cette fois, il prit la lampe, tout seul, et il alla regarder."
+        },
+        {
+          "text": "Le papayer. La chèvre. Grand-père."
+        },
+        {
+          "text": "Léo sourit : « Monstre de la nuit, je sais qui tu es ! »"
+        }
+      ]
+    },
+    {
+      "image": "11-ama.jpg",
+      "ambience": "crickets",
+      "cam": [
+        [
+          0,
+          500,
+          900,
+          1.25
+        ],
+        [
+          0.6,
+          650,
+          1000,
+          1.18
+        ],
+        [
+          1,
+          700,
+          1050,
+          1.3
+        ]
+      ],
+      "effects": [
+        {
+          "type": "glow",
+          "x": 534,
+          "y": 1209,
+          "r": 130,
+          "strength": 0.4
+        }
+      ],
+      "music_boost": true,
+      "sentences": [
+        {
+          "text": "Dans la chambre d'à côté, sa petite sœur Ama pleurait :"
+        },
+        {
+          "text": "« Léo, il y a un monstre ! »"
+        },
+        {
+          "text": "Léo vint s'asseoir près d'elle, avec la lampe."
+        },
+        {
+          "text": "« Viens. On va regarder ensemble. »"
+        },
+        {
+          "text": "Et cette nuit-là, Ama s'endormit en souriant, sa main dans la main de son grand frère."
+        }
+      ]
+    },
+    {
+      "image": "vignette-morale.jpg",
+      "ambience": "crickets",
+      "overlay_title": "Morale de l'histoire",
+      "cam": [
+        [
+          0,
+          650,
+          1000,
+          1.3
+        ],
+        [
+          1,
+          675,
+          900,
+          1.07
+        ]
+      ],
+      "effects": [
+        {
+          "type": "glow",
+          "x": 562,
+          "y": 1294,
+          "r": 140,
+          "strength": 0.4
+        }
+      ],
+      "music_boost": true,
+      "sentences": [
+        {
+          "text": "Morale de l'histoire :",
+          "caption": false
+        },
+        {
+          "text": "Quand on a peur, on va regarder avec de la lumière."
+        },
+        {
+          "text": "Souvent, le monstre n'est qu'une ombre.",
+          "pause_after": 1.0
+        },
+        {
+          "text": "Et mon conte s'arrête ici."
+        },
+        {
+          "text": "Celui qui l'a entendu le racontera à son tour."
+        }
+      ]
+    },
+    {
+      "image": "01-couverture.jpg",
+      "ambience": "crickets",
+      "overlay_title": "Parlons-en ensemble",
+      "post": 3.0,
+      "music_boost": true,
+      "cam": [
+        [
+          0,
+          720,
+          800,
+          1.25
+        ],
+        [
+          1,
+          675,
+          900,
+          1.06
+        ]
+      ],
+      "effects": [
+        {
+          "type": "glow",
+          "x": 506,
+          "y": 1294,
+          "r": 170,
+          "strength": 0.4
+        }
+      ],
+      "sentences": [
+        {
+          "text": "Et toi, qu'est-ce qui te fait un peu peur la nuit ?",
+          "pause_after": 1.2
+        },
+        {
+          "text": "Qu'est-ce qui t'aide ?"
+        }
+      ]
+    }
+  ]
+}
