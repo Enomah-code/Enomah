@@ -1,0 +1,122 @@
+"""Familles, secteurs et ambiances de la bibliothèque.
+
+Teintes en degrés OKLCH : rouge ~25, orange ~55, jaune ~90, vert ~145,
+sarcelle ~190, bleu ~250, violet ~300, rose ~355.
+"""
+
+# Ambiances : plages de clarté (L) et de chroma (C) en OKLCH.
+AMBIANCES = {
+    "Sobre": dict(dark=0.10, pL=(0.32, 0.48), pC=(0.03, 0.09), aC=(0.08, 0.14), aL=(0.55, 0.72), bgC=(0.004, 0.012),
+                  harm=["mono", "analogue", "complementaire"],
+                  desc="discrète et professionnelle"),
+    "Premium": dict(dark=0.45, pL=(0.24, 0.40), pC=(0.04, 0.11), aC=(0.07, 0.12), aL=(0.68, 0.80), bgC=(0.006, 0.02),
+                    harm=["mono", "complementaire", "analogue"],
+                    desc="raffinée et haut de gamme"),
+    "Chaleureuse": dict(dark=0.10, pL=(0.42, 0.58), pC=(0.10, 0.16), aC=(0.10, 0.16), aL=(0.62, 0.78), bgC=(0.012, 0.03),
+                        harm=["analogue", "complementaire", "split"],
+                        desc="accueillante et humaine"),
+    "Audacieuse": dict(dark=0.25, pL=(0.45, 0.62), pC=(0.15, 0.24), aC=(0.15, 0.22), aL=(0.62, 0.85), bgC=(0.006, 0.02),
+                       harm=["complementaire", "triadique", "split"],
+                       desc="énergique et mémorable"),
+    "Douce": dict(dark=0.0, pL=(0.48, 0.62), pC=(0.06, 0.11), aC=(0.06, 0.11), aL=(0.78, 0.88), bgC=(0.010, 0.025),
+                  harm=["analogue", "split", "mono"],
+                  desc="apaisante et rassurante"),
+    "Nature": dict(dark=0.10, pL=(0.36, 0.55), pC=(0.05, 0.12), aC=(0.08, 0.14), aL=(0.62, 0.80), bgC=(0.010, 0.025),
+                   harm=["analogue", "terre", "complementaire"],
+                   desc="organique et authentique"),
+    "Tech": dict(dark=0.65, pL=(0.50, 0.68), pC=(0.12, 0.20), aC=(0.16, 0.24), aL=(0.78, 0.90), bgC=(0.008, 0.025),
+                 harm=["split", "triadique", "complementaire"],
+                 desc="moderne et précise"),
+    "Solaire": dict(dark=0.10, pL=(0.45, 0.62), pC=(0.13, 0.20), aC=(0.13, 0.20), aL=(0.68, 0.85), bgC=(0.015, 0.035),
+                    harm=["triadique", "complementaire", "analogue"],
+                    desc="vibrante et pleine de vie"),
+    "Minimaliste": dict(dark=0.30, pL=(0.22, 0.36), pC=(0.01, 0.05), aC=(0.12, 0.20), aL=(0.55, 0.72), bgC=(0.002, 0.008),
+                        harm=["mono"],
+                        desc="épurée, où une seule couleur parle"),
+}
+
+# (code, nom, teintes d'ancrage, ambiances privilégiées, idéal pour)
+FAMILLES = [
+    ("Tech & numérique", [
+        ("SAAS", "Start-up & SaaS", [150, 190, 25, 55, 230], ["Tech", "Audacieuse", "Minimaliste", "Sobre"], "logiciels, applications, plateformes en ligne"),
+        ("FINT", "Fintech & paiement mobile", [160, 145, 240, 85], ["Tech", "Sobre", "Audacieuse", "Premium"], "mobile money, néobanques, portefeuilles"),
+        ("CYBR", "Cybersécurité", [150, 195, 220, 30], ["Tech", "Minimaliste", "Premium"], "sécurité informatique, réseaux, cloud"),
+        ("AGWB", "Agence web & digitale", [30, 60, 175, 340, 100], ["Audacieuse", "Minimaliste", "Solaire", "Tech"], "agences, studios, freelances du web"),
+        ("DATA", "IA & data", [185, 130, 60, 215], ["Tech", "Minimaliste", "Sobre"], "intelligence artificielle, analyse de données"),
+        ("GAME", "Jeux vidéo & e-sport", [145, 25, 340, 95, 200], ["Tech", "Audacieuse"], "jeux, streaming, compétitions"),
+        ("TELC", "Télécoms & internet", [55, 230, 25, 150], ["Audacieuse", "Sobre", "Tech"], "opérateurs, fournisseurs d'accès, cybercafés"),
+    ]),
+    ("Finance, droit & conseil", [
+        ("BANK", "Banque & microfinance", [245, 160, 60, 25], ["Sobre", "Premium", "Chaleureuse"], "banques, SFD, coopératives d'épargne"),
+        ("ASSU", "Assurance & mutuelle", [235, 175, 40, 145], ["Sobre", "Douce", "Premium"], "assureurs, mutuelles de santé"),
+        ("COMP", "Expertise comptable", [235, 165, 85, 200], ["Sobre", "Minimaliste", "Premium"], "comptables, fiscalistes, auditeurs"),
+        ("JURI", "Cabinet d'avocats & notaires", [20, 250, 80, 160], ["Premium", "Sobre", "Minimaliste"], "avocats, notaires, huissiers"),
+        ("CONS", "Conseil & consulting", [215, 155, 45, 280], ["Sobre", "Premium", "Minimaliste"], "consultants, cabinets RH, stratégie"),
+        ("IMMO", "Immobilier", [65, 165, 230, 30], ["Premium", "Chaleureuse", "Sobre"], "agences immobilières, promoteurs, syndics"),
+        ("INVS", "Investissement & bourse", [150, 245, 85], ["Premium", "Tech", "Sobre"], "gestion de patrimoine, trading, crowdfunding"),
+    ]),
+    ("Santé & bien-être", [
+        ("CLIN", "Clinique & centre médical", [200, 165, 240, 25], ["Douce", "Sobre"], "cliniques, laboratoires, cabinets médicaux"),
+        ("PHAR", "Pharmacie & parapharmacie", [150, 175, 30, 240], ["Sobre", "Douce", "Nature"], "pharmacies, grossistes, parapharmacie"),
+        ("DENT", "Cabinet dentaire", [195, 215, 160, 15], ["Douce", "Sobre", "Minimaliste"], "dentistes, orthodontistes"),
+        ("PSYC", "Psychologie & santé mentale", [130, 290, 55, 200], ["Douce", "Nature", "Chaleureuse"], "psychologues, thérapeutes, coachs bien-être"),
+        ("SPAA", "Spa, massage & soins", [70, 130, 20, 330], ["Douce", "Premium", "Nature"], "spas, instituts, hammams"),
+        ("FITN", "Fitness & salle de sport", [30, 120, 55, 250], ["Audacieuse", "Tech", "Solaire"], "salles de sport, coachs sportifs, crossfit"),
+        ("NUTR", "Nutrition & diététique", [130, 90, 55, 160], ["Nature", "Solaire", "Douce"], "diététiciens, jus, compléments"),
+    ]),
+    ("Éducation & formation", [
+        ("ECOL", "École & collège", [250, 90, 25, 145], ["Chaleureuse", "Solaire", "Sobre"], "établissements scolaires, cours de soutien"),
+        ("FORM", "Formation en ligne", [55, 185, 280, 140], ["Audacieuse", "Chaleureuse", "Tech"], "e-learning, infoproduits, académies"),
+        ("ENFA", "Petite enfance & crèche", [85, 20, 200, 140, 330], ["Douce", "Solaire"], "crèches, jardins d'enfants, jouets"),
+        ("UNIV", "Université & recherche", [20, 250, 160, 75], ["Premium", "Sobre"], "universités, grandes écoles, instituts"),
+        ("COAC", "Coaching & développement personnel", [55, 30, 160, 300], ["Chaleureuse", "Premium", "Audacieuse"], "coachs, conférenciers, mentors"),
+        ("LANG", "Langues & centres culturels", [25, 220, 95, 160], ["Solaire", "Chaleureuse", "Audacieuse"], "écoles de langues, centres culturels"),
+    ]),
+    ("Restauration & alimentation", [
+        ("REST", "Restaurant & gastronomie", [30, 15, 140, 70], ["Premium", "Chaleureuse", "Nature"], "restaurants, chefs, tables d'hôtes"),
+        ("FAST", "Fast-food & street food", [30, 80, 55, 145], ["Audacieuse", "Solaire"], "fast-foods, maquis, food trucks"),
+        ("CAFE", "Café & salon de thé", [55, 70, 140, 25], ["Chaleureuse", "Nature", "Premium"], "cafés, coffee shops, salons de thé"),
+        ("PATI", "Pâtisserie & boulangerie", [60, 10, 85, 330], ["Douce", "Chaleureuse"], "pâtissiers, boulangeries, cake designers"),
+        ("TRAI", "Traiteur & cuisine maison", [55, 140, 30, 95], ["Chaleureuse", "Solaire", "Nature"], "traiteurs, cuisine à domicile, plats livrés"),
+        ("BARL", "Bar, lounge & boîte de nuit", [350, 300, 80, 200], ["Premium", "Tech", "Audacieuse"], "bars, lounges, clubs, rooftops"),
+        ("BIOE", "Épicerie & produits bio", [135, 95, 60, 30], ["Nature", "Chaleureuse"], "épiceries fines, bio, produits locaux"),
+    ]),
+    ("Mode, beauté & lifestyle", [
+        ("MODE", "Mode & prêt-à-porter", [20, 60, 350, 240], ["Minimaliste", "Premium", "Audacieuse"], "marques de vêtements, boutiques, créateurs"),
+        ("WAXA", "Mode africaine & wax", [55, 25, 145, 250, 90], ["Solaire", "Audacieuse", "Chaleureuse"], "créateurs pagne, wax, bogolan, kente"),
+        ("COSM", "Cosmétiques & skincare", [30, 60, 140, 345], ["Douce", "Premium", "Nature"], "soins, savons, karité, cosmétique naturelle"),
+        ("COIF", "Coiffure & barbier", [40, 25, 230, 85], ["Premium", "Minimaliste", "Audacieuse"], "salons de coiffure, barbiers, perruques"),
+        ("BIJX", "Bijouterie & accessoires", [80, 15, 170, 300], ["Premium", "Minimaliste"], "bijoutiers, maroquinerie, montres"),
+        ("ONGL", "Onglerie & maquillage", [350, 20, 300, 60], ["Douce", "Audacieuse", "Premium"], "prothésistes ongulaires, maquilleuses, lash"),
+        ("DECO", "Décoration & ameublement", [55, 140, 30, 220], ["Nature", "Minimaliste", "Chaleureuse"], "décorateurs, meubles, home staging"),
+    ]),
+    ("Bâtiment, industrie & mobilité", [
+        ("ARCH", "Architecture & design d'intérieur", [55, 200, 30, 100], ["Minimaliste", "Premium", "Nature"], "architectes, urbanistes, designers"),
+        ("BTPC", "BTP & construction", [70, 40, 240, 95], ["Audacieuse", "Sobre", "Solaire"], "entreprises du BTP, quincailleries"),
+        ("ARTI", "Atelier & artisanat", [50, 30, 140, 75], ["Nature", "Chaleureuse"], "menuisiers, soudeurs, couturiers, artisans d'art"),
+        ("LOGI", "Logistique & transport", [55, 240, 30, 150], ["Sobre", "Audacieuse", "Tech"], "transitaires, livraison, coursiers, fret"),
+        ("AUTO", "Automobile & garage", [25, 240, 85, 200], ["Audacieuse", "Premium", "Tech"], "garages, concessionnaires, location, VTC"),
+        ("ENER", "Énergie solaire & environnement", [95, 145, 200, 60], ["Solaire", "Nature", "Tech"], "solaire, recyclage, eau, énergies propres"),
+        ("AGRI", "Agriculture & agro-business", [130, 85, 55, 160], ["Nature", "Solaire", "Chaleureuse"], "coopératives, élevage, transformation agricole"),
+    ]),
+    ("Tourisme, culture & événementiel", [
+        ("HOTL", "Hôtel & résidence", [75, 200, 30, 160], ["Premium", "Douce", "Chaleureuse"], "hôtels, résidences meublées, Airbnb"),
+        ("VOYG", "Agence de voyage & tourisme", [210, 55, 160, 30], ["Solaire", "Audacieuse", "Douce"], "agences de voyage, guides, écotourisme"),
+        ("EVNT", "Événementiel & mariage", [20, 80, 330, 160], ["Premium", "Douce", "Audacieuse"], "wedding planners, décorateurs, salles"),
+        ("MUSI", "Musique, label & artistes", [300, 25, 95, 200], ["Audacieuse", "Tech", "Premium"], "artistes, labels, studios, DJ"),
+        ("PHOT", "Photo, vidéo & création", [55, 220, 25], ["Minimaliste", "Premium", "Audacieuse"], "photographes, vidéastes, créateurs de contenu"),
+        ("SPRT", "Club & association sportive", [25, 145, 250, 90], ["Audacieuse", "Solaire"], "clubs, académies de foot, tournois"),
+        ("ARTS", "Galerie, musée & arts", [30, 90, 250, 350], ["Minimaliste", "Premium", "Audacieuse"], "galeries, artistes plasticiens, festivals"),
+    ]),
+    ("Commerce, services & société", [
+        ("ECOM", "E-commerce & boutique en ligne", [30, 55, 160, 240, 330], ["Audacieuse", "Chaleureuse", "Solaire"], "boutiques en ligne, dropshipping, marketplaces"),
+        ("SUPR", "Supermarché & distribution", [30, 145, 85, 250], ["Audacieuse", "Solaire", "Sobre"], "supérettes, grossistes, boutiques de quartier"),
+        ("SERV", "Nettoyage & services à domicile", [200, 145, 85, 240], ["Douce", "Sobre", "Solaire"], "pressing, ménage, plomberie, dépannage"),
+        ("ONGA", "ONG & association", [55, 145, 210, 25], ["Chaleureuse", "Nature", "Solaire"], "ONG, fondations, associations caritatives"),
+        ("RELI", "Église & communauté", [80, 250, 300, 20], ["Premium", "Chaleureuse", "Douce"], "églises, mosquées, communautés, chorales"),
+        ("MEDI", "Média, presse & podcast", [25, 250, 90, 0], ["Minimaliste", "Audacieuse", "Sobre"], "médias en ligne, magazines, podcasts, radios"),
+        ("PUBL", "Administration & collectivité", [245, 145, 85, 25], ["Sobre", "Chaleureuse"], "mairies, services publics, agences d'État"),
+    ]),
+]
+
+PALETTES_PAR_SECTEUR = 10

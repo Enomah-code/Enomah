@@ -1,0 +1,99 @@
+# NUANCES : fiche produit Chariow et plan de lancement
+
+## Réglages du produit
+
+| Champ | Valeur |
+|---|---|
+| Type | Produit numérique (téléchargement) |
+| Fichier à livrer | `livrables/NUANCES-pack-acheteur.zip` (4,9 Mo) |
+| Prix | **5 500 FCFA** |
+| Boutique | Boutique actuelle |
+| Visuels | `livrables/visuels/couverture.png` (principal), `livrables/visuels/apercu.png` |
+| Mise en ligne | 1er janvier 2027 |
+
+## Titre
+
+**NUANCES : 620 palettes de couleurs pour créer un site, une app ou une marque qui ne ressemble à personne**
+
+## Description courte (≈ 160 caractères)
+
+620 palettes de couleurs prêtes à copier, classées par secteur (restaurant, banque, mode, école…). Fini les sites « faits par l'IA » qui se ressemblent tous.
+
+## Description longue
+
+Vous avez remarqué ? Tous les sites créés avec l'intelligence artificielle se ressemblent : même dégradé violet-bleu, mêmes boutons indigo, même gris. On les reconnaît de loin.
+
+**NUANCES vous donne les couleurs pour vous démarquer.**
+
+Dans ce pack, vous trouverez **620 palettes complètes** pensées pour le numérique : sites web, applications, logos, réseaux sociaux. Chaque palette est rangée par **secteur d'activité** (62 métiers) et par **ambiance** (sobre, premium, chaleureuse, audacieuse, douce, nature, tech, solaire, minimaliste).
+
+**Pour chaque palette, vous avez :**
+- 7 couleurs avec leur rôle précis : fond, surface, texte, texte doux, couleur principale, secondaire, accent
+- les codes **HEX, RGB, HSL et CMJN**, prêts à copier
+- un aperçu de la palette appliquée sur une maquette de site
+- l'effet obtenu et un conseil d'utilisation
+- un **contraste vérifié** pour que vos textes restent lisibles (norme internationale WCAG)
+
+**62 secteurs couverts**, dont : start-up, fintech et mobile money, banque et microfinance, comptabilité, cabinet d'avocats, immobilier, clinique, pharmacie, salle de sport, école, formation en ligne, restaurant, fast-food et maquis, pâtisserie, traiteur, mode africaine et wax, cosmétiques, coiffure et barbier, architecture, BTP, atelier et artisanat, transport et logistique, agriculture, énergie solaire, hôtel, événementiel et mariage, musique, église, ONG, e-commerce…
+
+**Ce que contient le pack :**
+- 📘 Le guide PDF de 264 pages
+- 📊 Le tableau Excel / Google Sheets de toutes les palettes
+- 🎨 Les codes détaillés pour Canva, Figma, Photoshop et votre imprimeur
+- 💻 Les fichiers CSS et Tailwind pour les développeurs
+- 🤖 Un message prêt à copier pour que ChatGPT, Claude ou Lovable utilise VOS couleurs
+
+**Pour qui ?** Entrepreneurs, freelances, graphistes, développeurs web, community managers, créateurs de contenu : toute personne qui crée un site, une application ou une identité de marque.
+
+Téléchargement immédiat après paiement.
+
+## FAQ
+
+**Je ne suis pas graphiste, est-ce que je vais m'en sortir ?**
+Oui. Le guide commence par un mode d'emploi simple : vous choisissez votre secteur, vous prenez une palette, vous copiez les codes. La règle des 60-30-10 vous dit quelle couleur mettre où.
+
+**Est-ce que ça marche avec Canva ?**
+Oui. Copiez les codes HEX dans votre « Kit de marque » Canva. C'est expliqué dans le guide.
+
+**Et si un autre acheteur choisit la même palette que moi ?**
+Avec 620 palettes, c'est peu probable. Et le guide vous montre comment rendre votre palette unique en 3 minutes, sans casser l'harmonie.
+
+**Puis-je utiliser les palettes pour mes clients ?**
+Oui, sans limite : sites, applications, logos, supports imprimés. Seule la revente ou le partage du guide et des fichiers est interdit.
+
+**C'est pour les vêtements ou la décoration ?**
+Non. NUANCES est pensé pour le numérique : sites web, applications, logos et identités de marque.
+
+**Comment je reçois le produit ?**
+Vous recevez un fichier ZIP à télécharger juste après le paiement. Il contient le guide PDF et tous les fichiers de codes.
+
+## Référencement (SEO)
+
+- **Titre SEO** : Palettes de couleurs pour site web et marque : 620 palettes | NUANCES
+- **Méta-description** : 620 palettes de couleurs prêtes à l'emploi pour sites web, applications et logos, classées par secteur. Codes HEX, RGB, CMJN. Téléchargement immédiat.
+- **Mots-clés** : palette de couleurs, couleurs site web, charte graphique, identité visuelle, couleurs logo, branding, code couleur HEX, palette Canva
+
+---
+
+## Plan de lancement (16 décembre → 1er janvier)
+
+| Dates | À faire | Statut |
+|---|---|---|
+| 16 déc. | Cadrage (PDF, 5 500 FCFA, boutique actuelle) | ✅ Fait |
+| 16 déc. | Production des 620 palettes, du PDF, des fichiers de codes et des visuels | ✅ Fait |
+| 17–19 déc. | **Relire le PDF** en entier et noter ce qu'il faut changer (noms, textes, palettes à remplacer) | À faire |
+| 20 déc. | Créer le produit **en brouillon** sur Chariow : textes ci-dessus, visuels, fichier ZIP | À faire |
+| 21–23 déc. | Faire un achat test (paiement + téléchargement) avec un proche | À faire |
+| 22–30 déc. | Tourner et programmer 5 vidéos courtes Instagram / TikTok (idées ci-dessous) | À faire |
+| 27–31 déc. | Teasing : « Le 1er janvier, je sors quelque chose pour ceux qui créent des sites » + liste d'attente en DM | À faire |
+| **1er janv.** | **Publication du produit** + annonce sur tous les réseaux + envoi aux personnes de la liste d'attente | À faire |
+
+### 5 idées de vidéos courtes (15–30 s)
+
+1. **« Ce site a été fait par l'IA, et ça se voit »** : montrer le violet-bleu typique, puis la même page avec une palette NUANCES. Avant / après.
+2. **« 3 couleurs pour un restaurant qui donne faim »** : une palette du secteur Restaurant, appliquée en direct sur un menu.
+3. **« Ta banque est bleue ? Toutes les banques sont bleues. »** : montrer 3 palettes « Hors des sentiers » du secteur Banque.
+4. **« La règle 60-30-10 en 20 secondes »** : extrait du guide, très pédagogique, idéal pour être partagé.
+5. **« Ton salon de coiffure mérite mieux que du noir et doré »** : défilement des 10 palettes Coiffure & barbier.
+
+Chaque vidéo se termine par : « 620 palettes pour 62 métiers, lien en bio ».

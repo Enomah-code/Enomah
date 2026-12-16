@@ -1,0 +1,621 @@
+﻿ID;Nom;Famille;Secteur;Ambiance;Thème;Harmonie;Fond;Surface;Texte;Texte_doux;Primaire;Secondaire;Accent;Texte sur bouton;Contraste texte/fond;Contraste bouton
+SAAS-01;Sarcelle & Citron;Tech & numérique;Start-up & SaaS;Tech;clair;Triadique;#FFFBF0;#FDE5F1;#001F28;#5D6C71;#007C98;#CA74A7;#FFD76B;#FFFFFF;16.6;4.8
+SAAS-02;Bleu canard & Moutarde;Tech & numérique;Start-up & SaaS;Audacieuse;clair;Complémentaire adjacente;#FBF7F0;#F5E3E0;#051D2B;#5F6B73;#0075A8;#6D0004;#D2A600;#FFFFFF;16.2;5.1
+SAAS-03;Anthracite & Turquoise;Tech & numérique;Start-up & SaaS;Minimaliste;clair;Monochrome + accent;#F7F4F4;#EBE1DF;#201716;#746563;#3A3231;#7C7877;#00B9BA;#FFFFFF;16.1;12.5
+SAAS-04;Bleu horizon & Vert jade;Tech & numérique;Start-up & SaaS;Sobre;sombre;Analogue;#181109;#271F16;#F2EEE9;#B6ACA1;#5096B2;#3E6789;#449C87;#181109;16.2;5.7
+SAAS-05;Brique & Cyan électrique;Tech & numérique;Start-up & SaaS;Tech;clair;Complémentaire;#FEFBF5;#F3E8E1;#321A13;#746561;#B95437;#C97D4A;#2CE2FF;#FFFFFF;15.7;4.8
+SAAS-06;Vert palmier & Mandarine;Tech & numérique;Start-up & SaaS;Audacieuse;clair;Triadique;#F3FAF6;#E0F1E8;#082318;#5F6D66;#006D4A;#8181F8;#FF8839;#FFFFFF;15.7;6.4
+SAAS-07;Bleu nuit & Caramel;Tech & numérique;Start-up & SaaS;Minimaliste;clair;Monochrome + accent;#F6FAFC;#E4ECF0;#172A31;#5D6C72;#012632;#4D6872;#BB6F00;#FFFFFF;14.2;15.9
+SAAS-08;Bronze & Bleu lavande;Tech & numérique;Start-up & SaaS;Douce;clair;Complémentaire adjacente;#F9F8FF;#D7F4FB;#2B1D08;#70675C;#8C6A3B;#1F4A53;#BAB3E5;#FFFFFF;15.5;5.0
+SAAS-09;Bordeaux nuit & Bleu horizon;Tech & numérique;Start-up & SaaS;Minimaliste;clair;Monochrome + accent;#F8F3F2;#ECE2E1;#2E1D1A;#746562;#2F140F;#4F3836;#65A3FA;#FFFFFF;14.6;17.1
+SAAS-10;Rouge carmin & Rose orchidée;Tech & numérique;Start-up & SaaS;Solaire;clair;Analogue;#FFF4FA;#F6E0CD;#321B14;#746561;#9F2C00;#C57100;#FF80D5;#FFFFFF;15.0;7.4
+FINT-01;Vert émeraude & Pêche;Tech & numérique;Fintech & paiement mobile;Tech;clair;Triadique;#FFF5F4;#F1E0DE;#0D2518;#606D64;#00824F;#35228B;#FFCFC8;#FFFFFF;15.2;4.9
+FINT-02;Tabac & Vert moringa;Tech & numérique;Fintech & paiement mobile;Sobre;clair;Analogue;#FBF9F5;#F5E6DD;#241A07;#6F685C;#675128;#411E05;#6F935F;#FFFFFF;16.3;7.5
+FINT-03;Vert émeraude & Rose bonbon;Tech & numérique;Fintech & paiement mobile;Audacieuse;clair;Complémentaire;#EFFCF2;#DFF3E1;#122818;#616C63;#00833F;#33A250;#FFA9E5;#FFFFFF;14.8;4.9
+FINT-04;Laiton & Lavande;Tech & numérique;Fintech & paiement mobile;Premium;sombre;Monochrome + accent;#100C05;#201A11;#F1EEE9;#B5ADA0;#A78A59;#837865;#BBA1E5;#100C05;16.9;6.0
+FINT-05;Bleu cobalt & Pêche;Tech & numérique;Fintech & paiement mobile;Tech;clair;Complémentaire;#F5FAFF;#DFEBFC;#09192A;#616A74;#0074CA;#003C89;#FFCE91;#FFFFFF;16.9;4.8
+FINT-06;Vert forêt & Mauve;Tech & numérique;Fintech & paiement mobile;Sobre;clair;Complémentaire;#F5FBF6;#E2EFE4;#0A1F11;#616C63;#1F5030;#053124;#AC6CA6;#FFFFFF;16.4;9.3
+FINT-07;Bleu cobalt & Ocre;Tech & numérique;Fintech & paiement mobile;Audacieuse;clair;Complémentaire;#F1F5FB;#DDEAF7;#0C182A;#626A75;#0060CB;#3690D8;#BF9300;#FFFFFF;16.3;5.9
+FINT-08;Tabac & Glycine;Tech & numérique;Fintech & paiement mobile;Sobre;clair;Monochrome + accent;#FDFBF5;#F0EEE4;#2A240B;#6C695C;#5E4D00;#7A7351;#B080C5;#FFFFFF;15.0;8.3
+FINT-09;Bissap & Saumon;Tech & numérique;Fintech & paiement mobile;Nature;clair;Tons de terre;#FFF7F6;#F8E9D2;#291421;#72656C;#702B58;#392400;#F59E99;#FFFFFF;16.4;9.7
+FINT-10;Vert nuit & Mauve;Tech & numérique;Fintech & paiement mobile;Minimaliste;clair;Monochrome + accent;#F6FCF9;#DDEBE4;#0C1C15;#5F6D66;#052117;#36413C;#C36C9D;#FFFFFF;16.9;17.0
+CYBR-01;Hibiscus & Cyan électrique;Tech & numérique;Cybersécurité;Tech;clair;Complémentaire;#FDF4F4;#F7E5E5;#2D1517;#746565;#CD334E;#6A1635;#00D9E0;#FFFFFF;15.8;5.0
+CYBR-02;Vert sapin & Orange fluo;Tech & numérique;Cybersécurité;Minimaliste;clair;Monochrome + accent;#FDFBFA;#F3ECE9;#0E1F1D;#5D6D6A;#233C39;#70807E;#FF6C3B;#FFFFFF;16.5;11.8
+CYBR-03;Cacao & Abricot;Tech & numérique;Cybersécurité;Premium;clair;Analogue;#F9F2F2;#E9E0E7;#2F1619;#746465;#4C1921;#886281;#FAA67D;#FFFFFF;15.2;14.3
+CYBR-04;Vert prairie & Rose bonbon;Tech & numérique;Cybersécurité;Tech;sombre;Complémentaire;#06110A;#16231A;#E8F1EA;#A5B2A8;#00AF65;#006F5B;#FF89D2;#06110A;16.7;6.7
+CYBR-05;Cacao & Sarcelle;Tech & numérique;Cybersécurité;Minimaliste;clair;Monochrome + accent;#F7F2F1;#EEDFDB;#2F221F;#746562;#332320;#61534F;#00897C;#FFFFFF;13.8;15.0
+CYBR-06;Vert bouteille & Vert sauge;Tech & numérique;Cybersécurité;Premium;clair;Analogue;#ECF7F1;#DDEDE4;#03272B;#5C6C6F;#00454D;#002C46;#83BB9E;#FFFFFF;14.4;10.7
+CYBR-07;Vert émeraude & Rose orchidée;Tech & numérique;Cybersécurité;Tech;clair;Complémentaire;#F1FDF0;#DCEFDC;#162816;#626C62;#008610;#00430D;#E595FF;#FFFFFF;14.9;4.8
+CYBR-08;Bois de rose & Menthe;Tech & numérique;Cybersécurité;Douce;clair;Complémentaire adjacente;#E8FBF6;#DEE6CF;#271728;#6F656F;#8F6190;#3D4E0E;#98E9D7;#FFFFFF;15.8;4.9
+CYBR-09;Fuchsia & Vert menthe vif;Tech & numérique;Cybersécurité;Tech;clair;Complémentaire;#FFF7FC;#F4E5F2;#351F2D;#71656C;#C23A9C;#BF79B8;#1CE379;#FFFFFF;14.4;4.8
+CYBR-10;Anthracite & Fuchsia;Tech & numérique;Cybersécurité;Minimaliste;clair;Monochrome + accent;#FCFAF4;#EBE6DB;#1E251F;#616C63;#262C27;#6B6F6B;#C0469D;#FFFFFF;15.0;14.3
+AGWB-01;Magenta & Lagon;Tech & numérique;Agence web & digitale;Audacieuse;clair;Triadique;#FEF2FA;#F4E2EF;#311D2C;#71656D;#AE1995;#998F00;#00B8D3;#FFFFFF;14.4;6.2
+AGWB-02;Charbon & Vert mousse;Tech & numérique;Agence web & digitale;Minimaliste;clair;Monochrome + accent;#F7F3EF;#F0E4EC;#292026;#71656D;#20191E;#423C40;#737A00;#FFFFFF;14.3;17.2
+AGWB-03;Violine & Saumon;Tech & numérique;Agence web & digitale;Solaire;clair;Analogue;#FFEFFD;#F4DAF1;#251424;#70656F;#8E328A;#967FD6;#FF8C81;#FFFFFF;15.8;7.1
+AGWB-04;Orchidée & Vert néon;Tech & numérique;Agence web & digitale;Tech;sombre;Complémentaire;#20121E;#342432;#F7EAF5;#B6AAB4;#D772CA;#84538A;#27FFA3;#20121E;15.5;6.1
+AGWB-05;Rouge carmin & Turquoise;Tech & numérique;Agence web & digitale;Audacieuse;clair;Complémentaire;#FFF3F3;#F4DEDF;#270F11;#746565;#A70033;#E46177;#00A6A8;#FFFFFF;16.7;7.8
+AGWB-06;Aubergine & Moutarde;Tech & numérique;Agence web & digitale;Minimaliste;clair;Monochrome + accent;#F8F6F1;#F0E6ED;#251822;#71656D;#452C3F;#766171;#AFA500;#FFFFFF;15.8;12.5
+AGWB-07;Orchidée & Lagon;Tech & numérique;Agence web & digitale;Solaire;sombre;Triadique;#170A15;#291A26;#F7EAF4;#B6A9B4;#E56AD6;#B79800;#00BCC7;#170A15;16.5;6.8
+AGWB-08;Violine & Vert prairie;Tech & numérique;Agence web & digitale;Solaire;clair;Complémentaire;#FFF5EA;#F3DCEB;#261524;#70656E;#963A8E;#580047;#04B67C;#FFFFFF;16.0;6.4
+AGWB-09;Mandarine & Lagon;Tech & numérique;Agence web & digitale;Solaire;sombre;Complémentaire;#130C00;#201805;#F5EEE0;#B4ADA0;#FF914E;#C2705F;#00C1FC;#130C00;16.8;8.7
+AGWB-10;Glycine & Corail;Tech & numérique;Agence web & digitale;Chaleureuse;sombre;Analogue;#241112;#372021;#FCE9EA;#BAA9A9;#B177BA;#5E5DA4;#E57B82;#241112;15.5;5.3
+DATA-01;Sarcelle & Saumon;Tech & numérique;IA & data;Tech;clair;Complémentaire;#FFF7F6;#D7F2F8;#072B2F;#5C6C6E;#007E89;#005362;#FF9895;#FFFFFF;14.2;4.8
+DATA-02;Anthracite & Rouge vif;Tech & numérique;IA & data;Minimaliste;clair;Monochrome + accent;#FEF9F8;#E2EFF2;#1B2729;#5C6C70;#263335;#4E5658;#CE3521;#FFFFFF;14.7;13.1
+DATA-03;Grège & Améthyste;Tech & numérique;IA & data;Sobre;sombre;Complémentaire;#170F07;#251C12;#F3EDE7;#B6ACA1;#A8B69D;#8C9983;#8169A5;#170F07;16.3;8.9
+DATA-04;Bleu horizon & Pêche;Tech & numérique;IA & data;Tech;sombre;Complémentaire adjacente;#21180F;#30251B;#F4EDE6;#B7ACA1;#00ACDD;#DF8586;#FFC78E;#21180F;15.1;6.6
+DATA-05;Pétrole nuit & Moutarde;Tech & numérique;IA & data;Minimaliste;clair;Monochrome + accent;#FBF8F5;#D9E9ED;#152A30;#5D6C71;#001F27;#324246;#CB9700;#FFFFFF;14.1;17.1
+DATA-06;Bleu pétrole & Eucalyptus;Tech & numérique;IA & data;Sobre;clair;Analogue;#F4F7F9;#E3EAED;#061A19;#5C6D6B;#375C58;#7A937F;#3491B4;#FFFFFF;16.7;7.4
+DATA-07;Vert mousse & Rose poudré;Tech & numérique;IA & data;Tech;clair;Complémentaire adjacente;#FDF8ED;#DAE7F6;#1C1E06;#686A5D;#6F7700;#3990EF;#FFB7F5;#FFFFFF;16.0;4.9
+DATA-08;Vert gazon & Rose poudré;Tech & numérique;IA & data;Solaire;sombre;Triadique;#1E0F00;#31200A;#F8ECE0;#B6ACA1;#789900;#37A2EE;#FFB6BF;#1E0F00;16.1;5.7
+DATA-09;Vert sapin & Améthyste;Tech & numérique;IA & data;Minimaliste;clair;Monochrome + accent;#FEFBF6;#ECF1E3;#222616;#676B5E;#383E23;#7C846D;#A14FB4;#FFFFFF;15.0;11.2
+DATA-10;Vert olive & Menthe;Tech & numérique;IA & data;Douce;clair;Analogue;#F6F8F0;#E3E6D7;#232713;#686B5E;#6B734A;#988F6E;#96E4C2;#FFFFFF;14.3;5.0
+GAME-01;Brique & Bleu lavande;Tech & numérique;Jeux vidéo & e-sport;Tech;clair;Triadique;#FCF7EF;#DEE9DB;#2F1714;#746563;#BB5047;#174E00;#B9C5FF;#FFFFFF;15.7;4.8
+GAME-02;Hibiscus & Bleu lavande;Tech & numérique;Jeux vidéo & e-sport;Audacieuse;clair;Triadique;#F5F8FE;#E0ECDE;#392023;#746466;#DD0656;#2DA40E;#8CB7FF;#FFFFFF;14.1;5.0
+GAME-03;Rouge carmin & Bleu ciel;Tech & numérique;Jeux vidéo & e-sport;Tech;clair;Complémentaire adjacente;#FFF2EF;#F5E0DA;#341C16;#746561;#B42900;#009C96;#74C2FF;#FFFFFF;14.5;6.4
+GAME-04;Rouge vif & Lagon;Tech & numérique;Jeux vidéo & e-sport;Audacieuse;sombre;Complémentaire;#041317;#0F2227;#E5F1F4;#A0B1B6;#F72B3E;#B82800;#00C8E8;#041317;16.4;4.8
+GAME-05;Bois de rose & Cyan électrique;Tech & numérique;Jeux vidéo & e-sport;Tech;clair;Complémentaire adjacente;#ECFBFA;#D8F2F2;#351D26;#736469;#A3476E;#6C9A68;#00F7F9;#FFFFFF;14.6;5.7
+GAME-06;Violine & Turquoise;Tech & numérique;Jeux vidéo & e-sport;Audacieuse;clair;Complémentaire adjacente;#EAFCFD;#D4EEF1;#301B28;#72656C;#980074;#1F3300;#00A2AE;#FFFFFF;15.1;8.1
+GAME-07;Violine & Turquoise vive;Tech & numérique;Jeux vidéo & e-sport;Tech;clair;Complémentaire adjacente;#EFF6F5;#D9ECE8;#201021;#6F656F;#98289F;#454200;#00DFC6;#FFFFFF;16.6;6.7
+GAME-08;Vert pomme & Rose bonbon;Tech & numérique;Jeux vidéo & e-sport;Audacieuse;sombre;Triadique;#0D0D04;#19180D;#EFEFE8;#AFAFA1;#C4BC00;#008DA7;#FD77C0;#0D0D04;16.9;9.8
+GAME-09;Améthyste & Vert pomme;Tech & numérique;Jeux vidéo & e-sport;Tech;clair;Complémentaire;#F7F2FA;#EAE1EE;#1D1123;#6D6671;#9058AB;#513B7E;#59E12F;#FFFFFF;16.5;5.0
+GAME-10;Sarcelle & Pistache;Tech & numérique;Jeux vidéo & e-sport;Nature;clair;Tons de terre;#EFFEF9;#DDF2EC;#0E2E27;#5D6D68;#127D6A;#603100;#81CB7B;#FFFFFF;14.1;5.0
+TELC-01;Rouge carmin & Bleu horizon;Tech & numérique;Télécoms & internet;Audacieuse;clair;Complémentaire adjacente;#E8F6FF;#D1E6F3;#291110;#746563;#B11C28;#003C2F;#00A0E1;#FFFFFF;16.1;6.8
+TELC-02;Bleu pétrole & Cuivre;Tech & numérique;Télécoms & internet;Sobre;clair;Complémentaire;#FEFAF7;#E0ECF4;#071F26;#5D6C71;#346370;#243E4C;#B15F36;#FFFFFF;16.4;6.6
+TELC-03;Orange brûlé & Bleu glacier;Tech & numérique;Télécoms & internet;Tech;clair;Complémentaire;#EFF9FC;#DBECF1;#382216;#73665F;#BA5200;#642600;#A1EAFF;#FFFFFF;13.9;4.9
+TELC-04;Corail & Vert jade;Tech & numérique;Télécoms & internet;Audacieuse;sombre;Complémentaire;#231516;#342425;#F7EBEC;#BAA9AA;#FF7284;#E33815;#00A497;#231516;15.2;6.7
+TELC-05;Châtaigne & Sarcelle;Tech & numérique;Télécoms & internet;Sobre;clair;Complémentaire;#FFFBF6;#F7ECE8;#39201E;#746563;#7C3D3B;#AB8070;#2C8481;#FFFFFF;14.6;8.1
+TELC-06;Bronze & Rose orchidée;Tech & numérique;Télécoms & internet;Tech;clair;Triadique;#F9F4FA;#E1EFEC;#2D1D09;#70675D;#9A6300;#349B8C;#E8AFFF;#FFFFFF;15.0;5.0
+TELC-07;Cannelle & Cyan électrique;Tech & numérique;Télécoms & internet;Audacieuse;clair;Complémentaire;#FEF0EB;#F7DED5;#261008;#746560;#923000;#5A0A00;#00D1FB;#FFFFFF;16.3;7.9
+TELC-08;Bois de rose & Corail;Tech & numérique;Télécoms & internet;Nature;clair;Tons de terre;#FFF6ED;#F4E9D9;#291825;#71656E;#87617E;#9E8D76;#ED8279;#FFFFFF;15.7;5.2
+TELC-09;Bleu denim & Mauve;Tech & numérique;Télécoms & internet;Sobre;clair;Analogue;#FBF9F3;#F4ECDD;#29243A;#696774;#514478;#718BBC;#B876AB;#FFFFFF;14.2;8.6
+TELC-10;Bleu canard & Abricot;Tech & numérique;Télécoms & internet;Tech;clair;Complémentaire;#FFF4EF;#DAEDFF;#092230;#5E6B73;#0078A8;#1890EB;#FFB08B;#FFFFFF;15.1;4.9
+BANK-01;Bordeaux & Bois de rose;Finance, droit & conseil;Banque & microfinance;Sobre;clair;Analogue;#FFF8F7;#F4E3D7;#341B18;#746562;#642922;#421D00;#AD5281;#FFFFFF;15.2;11.2
+BANK-02;Bleu marine & Lagon;Finance, droit & conseil;Banque & microfinance;Premium;clair;Analogue;#F6F9FD;#E0E9F6;#1C293C;#626A75;#092E61;#58437E;#67B4BE;#FFFFFF;13.9;13.3
+BANK-03;Vert moringa & Vert gazon;Finance, droit & conseil;Banque & microfinance;Chaleureuse;sombre;Tons de terre;#1D1301;#2F240D;#F5EEE0;#B4ADA0;#579B58;#987643;#7BA737;#1D1301;15.9;5.4
+BANK-04;Vieux rose & Bronze;Finance, droit & conseil;Banque & microfinance;Sobre;sombre;Analogue;#19150D;#28231A;#F0EEEA;#B4ADA0;#C28272;#805A5D;#8F743D;#19150D;15.7;5.8
+BANK-05;Vert sapin & Bleu lavande;Finance, droit & conseil;Banque & microfinance;Premium;clair;Monochrome + accent;#ECF8EE;#D9EFDD;#0E2314;#616C63;#003817;#356341;#A9B2F0;#FFFFFF;15.1;13.3
+BANK-06;Bleu pétrole & Ambre;Finance, droit & conseil;Banque & microfinance;Chaleureuse;clair;Complémentaire adjacente;#FFF3E6;#FDE2DE;#051E2B;#5E6B73;#005477;#AE665B;#E19903;#FFFFFF;15.7;8.3
+BANK-07;Saumon & Bleu canard;Finance, droit & conseil;Banque & microfinance;Sobre;sombre;Complémentaire;#1A100A;#2C1F18;#F5ECE8;#B9ABA3;#DBA080;#96715D;#007BB0;#1A100A;16.1;8.3
+BANK-08;Vert menthe vif & Rose poudré;Finance, droit & conseil;Banque & microfinance;Audacieuse;sombre;Complémentaire adjacente;#20160A;#312618;#F6EDE3;#B6ACA1;#00D78E;#B381D7;#FFB5C4;#20160A;15.4;9.4
+BANK-09;Vert palmier & Rose néon;Finance, droit & conseil;Banque & microfinance;Audacieuse;clair;Complémentaire adjacente;#F1F6EA;#DCE3F4;#121A05;#666B5F;#456100;#6A87E5;#FF68CD;#FFFFFF;16.3;7.1
+BANK-10;Bois de rose & Turquoise;Finance, droit & conseil;Banque & microfinance;Nature;clair;Complémentaire;#ECFFFB;#FFE8EA;#30181D;#746467;#A15364;#6A3C44;#11AA9A;#FFFFFF;15.9;5.3
+ASSU-01;Vert forêt & Sarcelle;Finance, droit & conseil;Assurance & mutuelle;Sobre;clair;Analogue;#FAF7F3;#EAECE1;#182917;#626C62;#1C471B;#626631;#008881;#FFFFFF;14.4;10.7
+ASSU-02;Vert palmier & Bleu glacier;Finance, droit & conseil;Assurance & mutuelle;Douce;clair;Monochrome + accent;#F6FDEF;#E7EFDD;#222D17;#656B5F;#4E692A;#212E07;#DBC9FD;#FFFFFF;13.9;6.2
+ASSU-03;Chocolat & Lagon;Finance, droit & conseil;Assurance & mutuelle;Premium;clair;Complémentaire;#F3FCFF;#DAF3FA;#392119;#746560;#5D1C00;#8A4A22;#6BBED4;#FFFFFF;14.4;12.9
+ASSU-04;Bleu marine & Bleu horizon;Finance, droit & conseil;Assurance & mutuelle;Sobre;clair;Analogue;#F6FCFF;#E3F0F6;#0A2833;#5D6C72;#003D4E;#2F6265;#799CE3;#FFFFFF;14.9;11.8
+ASSU-05;Bleu canard & Aqua;Finance, droit & conseil;Assurance & mutuelle;Douce;clair;Analogue;#F2FAFF;#E4E9F8;#0A2331;#5E6B73;#26688A;#2E3B62;#87E3D9;#FFFFFF;15.3;6.1
+ASSU-06;Vert forêt & Vert sauge;Finance, droit & conseil;Assurance & mutuelle;Premium;clair;Analogue;#EBF9F0;#CAEAE8;#0C1D13;#606D64;#2B4C39;#436E6C;#98AA53;#FFFFFF;16.1;9.6
+ASSU-07;Gris galet & Cuivre;Finance, droit & conseil;Assurance & mutuelle;Sobre;sombre;Complémentaire;#1C1610;#2C251E;#F1EEEB;#B7ACA1;#91A5BB;#506778;#A76509;#1C1610;15.5;7.1
+ASSU-08;Orange fluo & Bleu lavande;Finance, droit & conseil;Assurance & mutuelle;Tech;sombre;Triadique;#191305;#2B2414;#F4EEE1;#B4ADA0;#F76022;#399760;#C8C1FF;#191305;16.0;5.9
+ASSU-09;Eucalyptus & Corail;Finance, droit & conseil;Assurance & mutuelle;Sobre;sombre;Complémentaire;#19130C;#272018;#F1EEEA;#B6ACA1;#5F8F9F;#8DAABB;#DF8163;#19130C;15.9;5.2
+ASSU-10;Bleu nuit & Vieux rose;Finance, droit & conseil;Assurance & mutuelle;Premium;clair;Analogue;#FCFBFF;#E5EEFE;#1B1326;#6B6673;#2C0B48;#4A618E;#C880A7;#FFFFFF;17.5;16.8
+COMP-01;Bleu pétrole & Bleu horizon;Finance, droit & conseil;Expertise comptable;Sobre;clair;Analogue;#FCF6EE;#E4EBDF;#06231B;#5E6D67;#236351;#243713;#009CC3;#FFFFFF;15.5;7.1
+COMP-02;Anthracite & Corail;Finance, droit & conseil;Expertise comptable;Minimaliste;clair;Monochrome + accent;#F9F6F6;#F0E5E5;#101A23;#606A74;#2F3F4C;#1F2A34;#DA7276;#FFFFFF;16.4;10.8
+COMP-03;Olive nuit & Vert menthe vif;Finance, droit & conseil;Expertise comptable;Premium;clair;Analogue;#FBFAED;#E9E7D3;#2C2912;#6B6A5C;#262100;#785C42;#75D29F;#FFFFFF;14.0;16.2
+COMP-04;Vert jade & Vieux rose;Finance, droit & conseil;Expertise comptable;Sobre;sombre;Monochrome + accent;#130809;#221516;#F6ECED;#BAA9AB;#6BA07C;#4F6256;#D08790;#130809;17.0;6.5
+COMP-05;Anthracite & Bronze;Finance, droit & conseil;Expertise comptable;Minimaliste;clair;Monochrome + accent;#F3F7FA;#D8E5EE;#1B2328;#5F6B73;#373E42;#6A6E71;#8B7000;#FFFFFF;14.8;10.9
+COMP-06;Chocolat & Saumon;Finance, droit & conseil;Expertise comptable;Premium;clair;Analogue;#FFFAF0;#F3EAD6;#221402;#70675D;#513300;#767146;#F39981;#FFFFFF;17.3;11.5
+COMP-07;Bleu denim & Sarcelle;Finance, droit & conseil;Expertise comptable;Sobre;clair;Analogue;#EFF6FC;#DFE4F2;#071D2B;#5F6B74;#265B7E;#1C2648;#00857D;#FFFFFF;15.8;7.3
+COMP-08;Mûre & Rose poudré;Finance, droit & conseil;Expertise comptable;Douce;clair;Analogue;#F9F0FF;#ECDFF5;#1E1226;#6C6672;#7F5E96;#433B72;#E1B1C3;#FFFFFF;16.2;5.3
+COMP-09;Bleu canard & Jaune soleil;Finance, droit & conseil;Expertise comptable;Tech;clair;Complémentaire adjacente;#EDF6FF;#D8E6F4;#132637;#606A74;#0072BB;#C9756D;#D3BB00;#FFFFFF;14.1;5.1
+COMP-10;Fuchsia & Lagon;Finance, droit & conseil;Expertise comptable;Tech;clair;Complémentaire adjacente;#FFF8F0;#E9F3E1;#351E2A;#72646B;#C53C8E;#345400;#00D1D8;#FFFFFF;14.5;4.8
+JURI-01;Café & Lagon;Finance, droit & conseil;Cabinet d'avocats & notaires;Premium;clair;Monochrome + accent;#FFF9FA;#F8E3E5;#311C20;#746467;#603940;#382126;#53CEC3;#FFFFFF;15.3;9.7
+JURI-02;Grège & Caramel;Finance, droit & conseil;Cabinet d'avocats & notaires;Sobre;sombre;Analogue;#160F08;#292017;#F2EEE8;#B6ACA1;#CDADB4;#A48D9C;#C97646;#160F08;16.4;9.3
+JURI-03;Bleu nuit & Vert gazon;Finance, droit & conseil;Cabinet d'avocats & notaires;Minimaliste;clair;Monochrome + accent;#F2F5F8;#DDE6EE;#192532;#606A74;#152B41;#5F6E7D;#91AC00;#FFFFFF;14.2;14.4
+JURI-04;Vert menthe vif & Vieux rose;Finance, droit & conseil;Cabinet d'avocats & notaires;Premium;sombre;Monochrome + accent;#1D1013;#302024;#F7EBED;#BAA9AD;#65C7A1;#4C9275;#C98093;#1D1013;15.9;9.0
+JURI-05;Vert sauge & Sarcelle;Finance, droit & conseil;Cabinet d'avocats & notaires;Sobre;sombre;Analogue;#080F0B;#141E19;#ECEFED;#A3B2AA;#86B99F;#5C663F;#208195;#080F0B;16.7;8.7
+JURI-06;Olive nuit & Bleu horizon;Finance, droit & conseil;Cabinet d'avocats & notaires;Minimaliste;clair;Monochrome + accent;#F6F5F0;#EDE9D8;#221E10;#6D695C;#211A04;#605B4D;#0095C9;#FFFFFF;15.3;17.3
+JURI-07;Bordeaux nuit & Turquoise;Finance, droit & conseil;Cabinet d'avocats & notaires;Premium;clair;Monochrome + accent;#F0F9F8;#DBEDEA;#392026;#746467;#46021C;#6D414C;#3EB4A6;#FFFFFF;13.9;16.3
+JURI-08;Bleu acier & Vert amande;Finance, droit & conseil;Cabinet d'avocats & notaires;Douce;clair;Complémentaire adjacente;#F4F6FE;#F4E8D8;#1B1D32;#666875;#5D6291;#A48962;#C2E39D;#FFFFFF;15.3;5.8
+JURI-09;Vert émeraude & Pêche II;Finance, droit & conseil;Cabinet d'avocats & notaires;Tech;clair;Complémentaire adjacente;#EFFFF7;#F5ECFF;#122E23;#5F6D66;#00815D;#B16FE5;#FFC5C9;#FFFFFF;14.1;4.9
+JURI-10;Saumon & Bleu lavande;Finance, droit & conseil;Cabinet d'avocats & notaires;Solaire;sombre;Triadique;#28110D;#371D19;#FCEAE6;#BAAAA6;#FF9480;#6DC275;#A5ABFF;#28110D;15.3;8.3
+CONS-01;Bleu indigo & Améthyste;Finance, droit & conseil;Conseil & consulting;Sobre;clair;Analogue;#FCF5FB;#EBE0EB;#1A192E;#676874;#464376;#112B41;#A95DA8;#FFFFFF;16.0;9.0
+CONS-02;Bleu indigo & Miel;Finance, droit & conseil;Conseil & consulting;Premium;clair;Monochrome + accent;#F2F5FD;#E4E8F2;#1B2236;#646975;#314181;#1F2645;#DBB258;#FFFFFF;14.5;9.5
+CONS-03;Aubergine & Vert mousse;Finance, droit & conseil;Conseil & consulting;Minimaliste;clair;Monochrome + accent;#F7F7F5;#E4E7DF;#231E2E;#6A6773;#312944;#615E6B;#677E13;#FFFFFF;15.1;13.7
+CONS-04;Lavande & Mauve;Finance, droit & conseil;Conseil & consulting;Sobre;sombre;Analogue;#160E13;#22191F;#F2EDF0;#B7A9B2;#B5ADDF;#6E7DA9;#BC7AA6;#160E13;16.4;9.0
+CONS-05;Bleu marine & Abricot;Finance, droit & conseil;Conseil & consulting;Premium;clair;Monochrome + accent;#F0F5FF;#E0EBFE;#121B2E;#636975;#243963;#70819E;#D7B47E;#FFFFFF;15.7;11.4
+CONS-06;Vert nuit & Hibiscus;Finance, droit & conseil;Conseil & consulting;Minimaliste;clair;Monochrome + accent;#F8F6F0;#DDE7E1;#1B261F;#606D64;#111F16;#555E58;#D73B51;#FFFFFF;14.5;17.1
+CONS-07;Bleu pétrole & Brique;Finance, droit & conseil;Conseil & consulting;Sobre;clair;Complémentaire;#EFF7F9;#D2E7EC;#012129;#5C6C70;#005261;#36757D;#B55233;#FFFFFF;15.5;8.8
+CONS-08;Glycine & Bleu horizon;Finance, droit & conseil;Conseil & consulting;Premium;sombre;Analogue;#061015;#141F26;#E9F0F3;#A2B0B9;#9189CF;#72557D;#5BB2DF;#061015;16.7;6.1
+CONS-09;Mûre & Pêche;Finance, droit & conseil;Conseil & consulting;Douce;clair;Analogue;#FFF0F4;#F0DFF0;#351D24;#736468;#8E445D;#472148;#FFC8B5;#FFFFFF;14.1;6.7
+CONS-10;Bleu ciel & Lagon;Finance, droit & conseil;Conseil & consulting;Chaleureuse;sombre;Analogue;#041A1A;#122B2B;#E1F3F2;#A0B2B2;#74BDFF;#7D9AF0;#3AC9C9;#041A1A;15.7;9.0
+IMMO-01;Olive nuit & Saumon;Finance, droit & conseil;Immobilier;Premium;clair;Analogue;#FDF7F7;#EAEADD;#221505;#70675D;#301B00;#525231;#F09292;#FFFFFF;16.8;16.4
+IMMO-02;Ocre & Caramel;Finance, droit & conseil;Immobilier;Chaleureuse;sombre;Analogue;#191104;#271E0F;#F5EDE2;#B5ADA0;#CE9100;#696600;#C47550;#191104;16.1;6.8
+IMMO-03;Café & Sarcelle;Finance, droit & conseil;Immobilier;Sobre;clair;Monochrome + accent;#F1F7F9;#DFEBF0;#301916;#746562;#5F302A;#846059;#008BAD;#FFFFFF;15.2;10.8
+IMMO-04;Vieux rose & Aqua;Finance, droit & conseil;Immobilier;Premium;sombre;Complémentaire;#231516;#352425;#F8EBEB;#BAA9AA;#B57277;#D5939B;#83C9C0;#231516;15.2;4.7
+IMMO-05;Cannelle & Moutarde;Finance, droit & conseil;Immobilier;Chaleureuse;clair;Analogue;#FFF1E5;#FED8D5;#291806;#72675D;#905303;#B87D79;#B7A939;#FFFFFF;15.4;6.1
+IMMO-06;Bleu pétrole & Turquoise;Finance, droit & conseil;Immobilier;Sobre;clair;Analogue;#F7FDFC;#E5EAF4;#142A38;#5F6B73;#1E4D69;#5B6989;#51B7B0;#FFFFFF;14.4;9.0
+IMMO-07;Anthracite & Rose poudré;Finance, droit & conseil;Immobilier;Premium;clair;Complémentaire;#EFF6F8;#DCE8EB;#001E24;#5C6C70;#003039;#00566B;#E6AF9B;#FFFFFF;15.9;14.2
+IMMO-08;Rose bonbon & Vert menthe vif;Finance, droit & conseil;Immobilier;Solaire;sombre;Complémentaire;#160F03;#282010;#F4EEE1;#B4ADA0;#FF88AC;#AB5169;#00D8BA;#160F03;16.5;8.5
+IMMO-09;Rouille & Corail;Finance, droit & conseil;Immobilier;Nature;clair;Tons de terre;#FFFAF1;#F9EAE0;#2A130D;#746561;#A4533E;#552A00;#E47B69;#FFFFFF;16.9;5.4
+IMMO-10;Prune & Rose bonbon;Finance, droit & conseil;Immobilier;Premium;clair;Analogue;#FFF4FB;#F8E5F2;#231A2F;#6B6673;#493465;#4D618F;#EC9FD5;#FFFFFF;15.5;10.7
+INVS-01;Café & Bleu lavande;Finance, droit & conseil;Investissement & bourse;Premium;clair;Monochrome + accent;#FFF8EF;#ECEAD8;#252007;#6C695C;#524600;#2F2900;#B7B3FF;#FFFFFF;15.5;9.4
+INVS-02;Bleu acier & Vert néon;Finance, droit & conseil;Investissement & bourse;Tech;clair;Triadique;#F5FFF1;#FFE1DF;#0D182A;#626975;#4472BC;#6D1F23;#95F267;#FFFFFF;17.3;4.8
+INVS-03;Vert sauge & Turquoise;Finance, droit & conseil;Investissement & bourse;Sobre;sombre;Analogue;#080D07;#151B13;#ECEFEC;#A8B1A5;#86AD7B;#858758;#61B5A7;#080D07;16.9;7.7
+INVS-04;Bleu horizon & Bleu lavande;Finance, droit & conseil;Investissement & bourse;Premium;sombre;Analogue;#22180D;#352A1E;#F5EDE4;#B6ACA1;#5DA7CE;#228C8E;#98A5E0;#22180D;15.0;6.5
+INVS-05;Vert olive & Bleu lavande;Finance, droit & conseil;Investissement & bourse;Tech;clair;Complémentaire;#FFF9EC;#F8EDD3;#31270F;#6E685C;#7F6000;#B78600;#AFBEFF;#FFFFFF;14.0;5.9
+INVS-06;Café & Vert gazon;Finance, droit & conseil;Investissement & bourse;Sobre;clair;Analogue;#FCFAF3;#EDE9DE;#201902;#6D695C;#534200;#947254;#6CB765;#FFFFFF;16.7;9.8
+INVS-07;Bleu indigo & Lavande;Finance, droit & conseil;Investissement & bourse;Premium;clair;Analogue;#F5FAFF;#DFEEF1;#122233;#616A74;#104273;#002F36;#AAA4EA;#FFFFFF;15.4;10.2
+INVS-08;Framboise & Abricot;Finance, droit & conseil;Investissement & bourse;Solaire;clair;Analogue;#FFF4EB;#FEE0C9;#31191E;#746467;#C63562;#C66EB9;#FFAE69;#FFFFFF;15.1;5.1
+INVS-09;Sarcelle & Bleu horizon;Finance, droit & conseil;Investissement & bourse;Solaire;clair;Analogue;#F9F3E6;#CFE9E3;#072C2D;#5C6D6D;#007B81;#009D8C;#68B5FF;#FFFFFF;13.5;5.1
+INVS-10;Prune & Bleu horizon;Finance, droit & conseil;Investissement & bourse;Premium;clair;Analogue;#F6F3FB;#ECDDE7;#20172B;#6B6672;#493064;#3C1B34;#83A5D2;#FFFFFF;15.7;11.1
+CLIN-01;Cannelle & Rose poudré;Santé & bien-être;Clinique & centre médical;Douce;clair;Analogue;#FAF2EA;#F0E4D8;#321918;#746564;#874B49;#A47B58;#E9B8DF;#FFFFFF;14.7;6.7
+CLIN-02;Eucalyptus & Vert gazon;Santé & bien-être;Clinique & centre médical;Sobre;sombre;Analogue;#120A03;#20170D;#F4EDE6;#B6ACA1;#599C93;#76B2C0;#5FB76A;#120A03;16.9;6.2
+CLIN-03;Bleu acier & Lavande;Santé & bien-être;Clinique & centre médical;Douce;clair;Analogue;#F5F9FF;#D8F2FF;#142234;#616A75;#4B72A6;#003F55;#CFA5EC;#FFFFFF;15.2;4.9
+CLIN-04;Eucalyptus & Turquoise;Santé & bien-être;Clinique & centre médical;Sobre;sombre;Analogue;#071718;#112324;#E6F1F1;#A0B2B3;#759485;#5A6754;#00B3BB;#071718;15.9;5.5
+CLIN-05;Sarcelle & Saumon II;Santé & bien-être;Clinique & centre médical;Douce;clair;Monochrome + accent;#F0FFFC;#DEF2EF;#06231F;#5D6D6A;#447C75;#789995;#F1A0A0;#FFFFFF;16.1;4.8
+CLIN-06;Lagon & Pervenche;Santé & bien-être;Clinique & centre médical;Sobre;sombre;Analogue;#121A21;#1F2831;#EAEFF4;#A4AFBA;#6DBFC9;#5DA89B;#588AB8;#121A21;15.2;8.3
+CLIN-07;Bois de rose & Karité;Santé & bien-être;Clinique & centre médical;Douce;clair;Analogue;#FFFBF4;#FCEFDB;#351C1A;#746563;#A65E5A;#B3819D;#EECE9C;#FFFFFF;15.3;4.8
+CLIN-08;Vert palmier & Terracotta;Santé & bien-être;Clinique & centre médical;Nature;clair;Tons de terre;#FEF7E9;#EEE3CC;#172B1B;#616C63;#3B6544;#A47863;#C46A46;#FFFFFF;14.1;6.7
+CLIN-09;Vert forêt & Rose bonbon;Santé & bien-être;Clinique & centre médical;Premium;clair;Monochrome + accent;#FFF7F9;#E2F2E3;#132514;#626C62;#0E4C19;#5B7B5F;#E68CA5;#FFFFFF;15.3;10.2
+CLIN-10;Mûre & Vert menthe vif;Santé & bien-être;Clinique & centre médical;Nature;clair;Complémentaire;#FFF1F8;#FFDEE4;#2C1621;#72646B;#884168;#B87A86;#41CDAC;#FFFFFF;15.4;7.0
+PHAR-01;Châtaigne & Cuivre;Santé & bien-être;Pharmacie & parapharmacie;Sobre;clair;Analogue;#FDF9F6;#F3E3EA;#311C1E;#746466;#684044;#3C1D2E;#A3623A;#FFFFFF;15.2;8.7
+PHAR-02;Bleu canard & Aqua II;Santé & bien-être;Pharmacie & parapharmacie;Douce;clair;Analogue;#FFF7ED;#E3EDFF;#0E2332;#5F6B74;#306891;#778FBB;#69DBEA;#FFFFFF;15.2;6.0
+PHAR-03;Bleu denim & Vieux rose;Santé & bien-être;Pharmacie & parapharmacie;Nature;clair;Tons de terre;#FFF1EF;#FDE2DF;#17283A;#616A74;#1A5B94;#441B00;#CE7E76;#FFFFFF;13.6;7.1
+PHAR-04;Saumon & Turquoise;Santé & bien-être;Pharmacie & parapharmacie;Sobre;sombre;Monochrome + accent;#1C1212;#2C1F20;#F4ECED;#BAA9AA;#E0A1A5;#B1898B;#00B89D;#1C1212;15.8;8.6
+PHAR-05;Bois de rose & Bleu ciel;Santé & bien-être;Pharmacie & parapharmacie;Douce;clair;Complémentaire adjacente;#FFF5F4;#D4EFE5;#311B1A;#746563;#936561;#729488;#6AC6E5;#FFFFFF;15.1;4.9
+PHAR-06;Bleu lavande & Saumon;Santé & bien-être;Pharmacie & parapharmacie;Nature;sombre;Tons de terre;#0B131F;#1B2533;#E7EFFA;#A6AFBB;#92B4E2;#CB977F;#FC8F80;#0B131F;16.1;8.7
+PHAR-07;Saumon & Mauve;Santé & bien-être;Pharmacie & parapharmacie;Sobre;sombre;Analogue;#1D1112;#2C1F1F;#F5ECEC;#BAA9AA;#D49598;#84593A;#B1729D;#1D1112;15.9;7.5
+PHAR-08;Mûre & Vert moringa;Santé & bien-être;Pharmacie & parapharmacie;Sobre;clair;Monochrome + accent;#FAFCF8;#F2EDFA;#2C2335;#6C6672;#614F74;#948D9E;#6B863F;#FFFFFF;14.5;7.3
+PHAR-09;Miel & Vert pomme;Santé & bien-être;Pharmacie & parapharmacie;Nature;sombre;Analogue;#150C01;#241908;#F6EDE0;#B5ADA0;#DDA959;#B76844;#96B04F;#150C01;16.7;9.1
+PHAR-10;Aubergine & Pistache;Santé & bien-être;Pharmacie & parapharmacie;Premium;clair;Monochrome + accent;#F9F3FC;#F2E5F8;#231628;#6D6671;#30153A;#6F5B7B;#8CC5A4;#FFFFFF;15.8;16.2
+DENT-01;Sarcelle & Abricot;Santé & bien-être;Cabinet dentaire;Douce;clair;Complémentaire adjacente;#FFF9EB;#FDE7F1;#0A2E2D;#5C6D6C;#006E6C;#501438;#FCB59A;#FFFFFF;13.9;6.1
+DENT-02;Vert forêt & Vert mousse;Santé & bien-être;Cabinet dentaire;Sobre;clair;Analogue;#F7FBF9;#DFE9EA;#12281E;#5F6D66;#2C5745;#003032;#657F00;#FFFFFF;14.9;8.2
+DENT-03;Vert sapin & Rose orchidée;Santé & bien-être;Cabinet dentaire;Minimaliste;clair;Monochrome + accent;#F3F8F5;#DEEBE2;#16271E;#5F6D65;#1D3A2B;#677E70;#D07ECE;#FFFFFF;14.6;12.4
+DENT-04;Bleu pétrole & Pistache;Santé & bien-être;Cabinet dentaire;Douce;clair;Analogue;#FDF9F0;#F5ECD9;#082B27;#5D6D6A;#0A6D64;#578A9C;#A1DA96;#FFFFFF;14.4;6.2
+DENT-05;Turquoise & Sarcelle;Santé & bien-être;Cabinet dentaire;Sobre;sombre;Analogue;#0E1918;#1C2928;#EAF0EF;#A0B2B1;#69A4A1;#628A75;#008FB7;#0E1918;15.6;6.3
+DENT-06;Anthracite & Framboise;Santé & bien-être;Cabinet dentaire;Minimaliste;clair;Monochrome + accent;#FAF6F2;#DBE7EE;#1B2930;#5E6B72;#253A44;#707F86;#C84075;#FFFFFF;13.9;11.9
+DENT-07;Moka & Bleu ciel;Santé & bien-être;Cabinet dentaire;Douce;clair;Complémentaire adjacente;#FFF1F1;#D9F0E9;#331D1E;#746465;#825356;#11362E;#5FCBEA;#FFFFFF;14.3;6.3
+DENT-08;Glycine & Vert sauge;Santé & bien-être;Cabinet dentaire;Premium;sombre;Complémentaire;#12101B;#22202D;#EEEDF6;#AEACBA;#8979C2;#AB96C5;#B4B46E;#12101B;16.2;5.0
+DENT-09;Prune & Bleu horizon II;Santé & bien-être;Cabinet dentaire;Premium;clair;Analogue;#FFF7ED;#F2E2D0;#2A1E32;#6D6672;#47215E;#A06297;#889ADA;#FFFFFF;14.9;12.7
+DENT-10;Vert mousse & Rose bonbon;Santé & bien-être;Cabinet dentaire;Tech;clair;Triadique;#F4F9EF;#E1E9D8;#151E09;#656B5F;#537B00;#003858;#FF95AD;#FFFFFF;16.1;5.0
+PSYC-01;Bleu acier & Rose poudré;Santé & bien-être;Psychologie & santé mentale;Douce;clair;Analogue;#FCF7EC;#F1E8D8;#1D172B;#6A6773;#6F6390;#878DAD;#F3BCDD;#FFFFFF;16.2;5.4
+PSYC-02;Bleu horizon & Vert sauge;Santé & bien-être;Psychologie & santé mentale;Nature;sombre;Tons de terre;#160F07;#281F15;#F3EDE7;#B6ACA1;#919FEA;#A7835A;#80C194;#160F07;16.4;7.6
+PSYC-03;Bronze & Vert gazon;Santé & bien-être;Psychologie & santé mentale;Chaleureuse;clair;Tons de terre;#F2FEEE;#E4F6DD;#33220F;#71675D;#A2630A;#5B4000;#5B9E3A;#FFFFFF;14.7;4.9
+PSYC-04;Bronze & Vert amande;Santé & bien-être;Psychologie & santé mentale;Douce;clair;Analogue;#F8F9EE;#E8EAD4;#30210C;#70675D;#88590A;#562800;#D7DA89;#FFFFFF;14.7;6.0
+PSYC-05;Bleu denim & Laiton;Santé & bien-être;Psychologie & santé mentale;Nature;clair;Complémentaire;#F9F8E7;#EAE9CF;#1C192E;#686774;#63569C;#302363;#988F00;#FFFFFF;16.0;6.3
+PSYC-06;Vert gazon & Or;Santé & bien-être;Psychologie & santé mentale;Chaleureuse;sombre;Analogue;#1E1401;#2D2109;#F5EEE0;#B4ADA0;#92AE28;#247128;#C4983C;#1E1401;15.7;7.2
+PSYC-07;Sarcelle & Vert d'eau;Santé & bien-être;Psychologie & santé mentale;Douce;clair;Analogue;#E4F9F6;#D4EBDE;#0C2F2B;#5D6D6B;#07726A;#0B3221;#A8DEF3;#FFFFFF;13.2;5.8
+PSYC-08;Vert jade & Corail;Santé & bien-être;Psychologie & santé mentale;Audacieuse;sombre;Triadique;#140D01;#251D0C;#F5EEE0;#B4ADA0;#00B178;#8F60FC;#E36A5A;#140D01;16.7;7.0
+PSYC-09;Turquoise & Vert lime;Santé & bien-être;Psychologie & santé mentale;Solaire;sombre;Analogue;#071C17;#142A24;#E2F3EE;#A2B2AD;#00B899;#00A8C1;#ADDD2C;#071C17;15.4;7.0
+PSYC-10;Fuchsia & Turquoise vive;Santé & bien-être;Psychologie & santé mentale;Tech;clair;Complémentaire;#FFF7FB;#FCE8F4;#26111D;#72646B;#BE388E;#6D0054;#00FAD2;#FFFFFF;16.9;5.1
+SPAA-01;Vert olive & Abricot;Santé & bien-être;Spa, massage & soins;Douce;clair;Analogue;#FDF6E8;#F4EAD7;#272A12;#686A5D;#6F7541;#2E4724;#F4B987;#FFFFFF;13.7;4.9
+SPAA-02;Vert nuit & Miel;Santé & bien-être;Spa, massage & soins;Premium;clair;Analogue;#F2FCF1;#D5EFE5;#0C1D0C;#626C62;#052B07;#3C705F;#D0AB51;#FFFFFF;16.7;15.5
+SPAA-03;Vert moringa & Saumon;Santé & bien-être;Spa, massage & soins;Nature;sombre;Tons de terre;#10180D;#212A1D;#EAF1E7;#A9B1A4;#7A9F67;#D1977D;#FB9679;#10180D;15.7;6.0
+SPAA-04;Vert palmier & Rose poudré;Santé & bien-être;Spa, massage & soins;Douce;clair;Complémentaire adjacente;#F6FEED;#EAEBFF;#18200A;#666B5F;#536730;#7D7EAF;#E7BCE8;#FFFFFF;16.3;6.3
+SPAA-05;Prune & Vert sauge;Santé & bien-être;Spa, massage & soins;Premium;clair;Complémentaire;#FFFAF5;#EFEDF8;#302236;#6D6671;#593768;#7E739D;#82AD79;#FFFFFF;14.4;9.7
+SPAA-06;Vert olive & Vieux rose;Santé & bien-être;Spa, massage & soins;Nature;clair;Tons de terre;#FAFCED;#EEF1D9;#1B1D06;#696A5D;#666C22;#5A2909;#B4736A;#FFFFFF;16.5;5.6
+SPAA-07;Bois de rose & Bleu ciel II;Santé & bien-être;Spa, massage & soins;Douce;clair;Monochrome + accent;#FFF7F6;#FAEBE9;#301815;#746563;#A55C55;#552B27;#89C8DA;#FFFFFF;15.7;4.9
+SPAA-08;Mauve & Vert sauge;Santé & bien-être;Spa, massage & soins;Sobre;sombre;Monochrome + accent;#0F120A;#20241A;#EDEFEA;#ABB0A3;#B184A3;#73596B;#94A96E;#0F120A;16.3;6.0
+SPAA-09;Sarcelle & Caramel;Santé & bien-être;Spa, massage & soins;Audacieuse;clair;Complémentaire adjacente;#EAF6F8;#D4EDF2;#001C21;#5C6C6F;#007A8A;#DF6582;#BA7600;#FFFFFF;16.0;5.1
+SPAA-10;Vert mousse & Laiton;Santé & bien-être;Spa, massage & soins;Chaleureuse;clair;Analogue;#F0F7EE;#DAEEE5;#182512;#646C60;#4E7B38;#429B7B;#A39002;#FFFFFF;14.7;5.0
+FITN-01;Bleu cobalt & Vert pomme;Santé & bien-être;Fitness & salle de sport;Audacieuse;clair;Triadique;#EDF4FF;#D5E2F4;#0D1A2C;#626A75;#0059BE;#540004;#51C56F;#FFFFFF;15.8;6.6
+FITN-02;Vert olive & Rose pâle;Santé & bien-être;Fitness & salle de sport;Tech;clair;Complémentaire adjacente;#F8F5EE;#E3E9F4;#212008;#6A6A5D;#777100;#103386;#FDC5FF;#FFFFFF;15.1;5.1
+FITN-03;Mandarine & Moutarde;Santé & bien-être;Fitness & salle de sport;Solaire;sombre;Analogue;#1E0F00;#311F07;#F8ECE0;#B6ACA1;#ED8800;#FF7F7F;#C3A700;#1E0F00;16.1;7.2
+FITN-04;Vert gazon & Bleu lavande;Santé & bien-être;Fitness & salle de sport;Audacieuse;sombre;Complémentaire;#131019;#26222C;#F0EDF3;#B0ABB9;#5FB100;#8EC054;#DABFFF;#131019;16.2;7.0
+FITN-05;Bleu cobalt & Vert néon;Santé & bien-être;Fitness & salle de sport;Tech;clair;Triadique;#FCF7ED;#EDE6D8;#162235;#626975;#1E67D0;#E76173;#52F97A;#FFFFFF;15.0;5.4
+FITN-06;Bleu ciel & Vert pomme;Santé & bien-être;Fitness & salle de sport;Solaire;sombre;Triadique;#191204;#2A2211;#F4EEE1;#B4ADA0;#40C0FF;#BF446A;#A3CB58;#191204;16.1;9.0
+FITN-07;Bleu denim & Vert pomme;Santé & bien-être;Fitness & salle de sport;Audacieuse;clair;Triadique;#F4F8FC;#F5E4E5;#071B2B;#5F6A74;#005A8E;#EC4F6F;#79BF45;#FFFFFF;16.4;7.4
+FITN-08;Gris galet & Framboise;Santé & bien-être;Fitness & salle de sport;Minimaliste;sombre;Monochrome + accent;#151C1A;#262F2C;#EDEFEE;#A2B2AC;#79A093;#70827C;#CE2A5D;#151C1A;15.0;6.0
+FITN-09;Vert palmier & Or;Santé & bien-être;Fitness & salle de sport;Nature;clair;Analogue;#FAFCF1;#ECEFDF;#142919;#616C63;#2D7340;#00322C;#A1A953;#FFFFFF;14.9;5.8
+FITN-10;Prune & Vieux rose;Santé & bien-être;Fitness & salle de sport;Nature;clair;Tons de terre;#FFF2F1;#FDE1DF;#21101D;#71656E;#5B3954;#816949;#D8807C;#FFFFFF;16.6;9.7
+NUTR-01;Vert forêt & Pistache;Santé & bien-être;Nutrition & diététique;Nature;clair;Tons de terre;#FCF2E8;#F3E6D6;#172512;#636C61;#2E571F;#3B2300;#A9C47D;#FFFFFF;14.5;8.4
+NUTR-02;Safran & Bleu ciel;Santé & bien-être;Nutrition & diététique;Solaire;sombre;Complémentaire;#061021;#162236;#E7EFFC;#A7AEBB;#E8A800;#916C00;#99BEFF;#061021;16.4;9.1
+NUTR-03;Vert mousse & Aqua;Santé & bien-être;Nutrition & diététique;Douce;clair;Analogue;#EEFFFB;#F2F1DC;#0E1B08;#646C60;#557C44;#514E26;#77D3C3;#FFFFFF;17.2;4.8
+NUTR-04;Vert forêt & Caramel;Santé & bien-être;Nutrition & diététique;Nature;clair;Analogue;#FFFAF4;#FAE6D0;#151A05;#676B5E;#3D4D00;#0D3209;#BD7812;#FFFFFF;17.1;9.3
+NUTR-05;Vert mousse & Corail;Santé & bien-être;Nutrition & diététique;Solaire;clair;Triadique;#FFF9F2;#DBEBFA;#152310;#646C61;#408123;#5095D0;#FE7362;#FFFFFF;15.7;4.8
+NUTR-06;Vert olive & Pêche;Santé & bien-être;Nutrition & diététique;Douce;clair;Analogue;#FFF9F7;#E6E9D8;#2B260D;#6C695C;#847316;#8D9757;#FFC7B0;#FFFFFF;14.5;4.7
+NUTR-07;Or & Saumon;Santé & bien-être;Nutrition & diététique;Nature;sombre;Tons de terre;#170704;#2B1711;#FBEAE5;#BAAAA5;#C8B657;#C09867;#DA9985;#170704;16.8;9.6
+NUTR-08;Mûre & Pistache;Santé & bien-être;Nutrition & diététique;Douce;clair;Monochrome + accent;#FCF1FF;#F3E5F7;#2A1C2E;#6E6570;#764E81;#342137;#85D2A1;#FFFFFF;14.7;6.6
+NUTR-09;Framboise & Turquoise vive;Santé & bien-être;Nutrition & diététique;Tech;clair;Complémentaire;#EEFCF9;#F7E1E8;#2F171F;#736468;#B42E64;#C97493;#00EED1;#FFFFFF;15.8;6.0
+NUTR-10;Bleu nuit & Pistache;Santé & bien-être;Nutrition & diététique;Premium;clair;Monochrome + accent;#FCFBEC;#EDECD8;#1F283D;#636975;#07194F;#405171;#BDB86C;#FFFFFF;14.1;16.7
+ECOL-01;Hibiscus & Rose orchidée;Éducation & formation;École & collège;Chaleureuse;sombre;Analogue;#160900;#241504;#F8ECE0;#B6ACA1;#D46275;#AC5444;#E28FCF;#160900;16.8;5.4
+ECOL-02;Bleu horizon & Mandarine;Éducation & formation;École & collège;Solaire;sombre;Complémentaire;#1F0B00;#2F1806;#FAEBE2;#B8ABA2;#3FB2F9;#006990;#FF9945;#1F0B00;16.3;8.1
+ECOL-03;Laiton & Vert émeraude;Éducation & formation;École & collège;Sobre;sombre;Analogue;#111007;#1E1D13;#EFEFE9;#B0AFA0;#A19957;#775D32;#468866;#111007;16.5;6.5
+ECOL-04;Bleu denim & Caramel;Éducation & formation;École & collège;Chaleureuse;clair;Complémentaire;#FFF6EC;#FEEAD3;#112736;#5F6B73;#0A608C;#4991B4;#CA7C3F;#FFFFFF;14.4;6.9
+ECOL-05;Framboise & Rose orchidée;Éducation & formation;École & collège;Solaire;clair;Analogue;#FFEFF1;#FFDCD5;#32191D;#746466;#BE2750;#790C00;#EF9EFB;#FFFFFF;14.6;5.8
+ECOL-06;Vert forêt & Vert jade;Éducation & formation;École & collège;Sobre;clair;Analogue;#EDF6F4;#E9E9D6;#182314;#646C61;#2E4426;#2C2B03;#009786;#FFFFFF;14.8;10.7
+ECOL-07;Moutarde & Orchidée;Éducation & formation;École & collège;Chaleureuse;sombre;Complémentaire adjacente;#1C1703;#2D2811;#F2EFE0;#B1AEA0;#B19E38;#64B5E5;#AF6AC4;#1C1703;15.5;6.7
+ECOL-08;Tabac & Rose orchidée;Éducation & formation;École & collège;Solaire;clair;Triadique;#FEF2DB;#C6F0F2;#231803;#6E685C;#765700;#003032;#E67BD7;#FFFFFF;15.7;6.7
+ECOL-09;Laiton & Abricot;Éducation & formation;École & collège;Solaire;sombre;Analogue;#150804;#26160F;#F9EBE6;#BAAAA4;#AD8A00;#76A100;#FFB08D;#150804;16.9;6.0
+ECOL-10;Pervenche & Saumon;Éducation & formation;École & collège;Nature;sombre;Tons de terre;#0B121B;#1A212C;#EAEFF7;#A6AFBB;#638AC2;#CE9368;#FA9D7A;#0B121B;16.3;5.3
+FORM-01;Cannelle & Bleu horizon;Éducation & formation;Formation en ligne;Audacieuse;clair;Complémentaire;#FEF8F5;#F2E2DD;#271107;#736660;#913A00;#DB643F;#009DD9;#FFFFFF;17.1;7.5
+FORM-02;Vert jade & Corail II;Éducation & formation;Formation en ligne;Chaleureuse;sombre;Tons de terre;#161004;#241D0F;#F3EEE3;#B4ADA0;#1AA282;#B88D44;#D67564;#161004;16.4;5.9
+FORM-03;Sarcelle & Safran;Éducation & formation;Formation en ligne;Tech;clair;Triadique;#FAF6F0;#EDE2F0;#052928;#5C6D6C;#007E7B;#610776;#FFAE30;#FFFFFF;14.4;4.9
+FORM-04;Ocre & Bleu horizon;Éducation & formation;Formation en ligne;Audacieuse;sombre;Complémentaire;#170E05;#251A0F;#F6EDE5;#B7ACA1;#C97800;#D89700;#009DD6;#170E05;16.5;5.6
+FORM-05;Vert pomme & Mauve;Éducation & formation;Formation en ligne;Chaleureuse;sombre;Complémentaire adjacente;#0F190B;#202B1C;#E8F2E5;#A8B1A5;#74BC5D;#B092F6;#C25F98;#0F190B;15.7;7.8
+FORM-06;Rouille & Lavande;Éducation & formation;Formation en ligne;Tech;clair;Triadique;#FFF2EB;#F9DCCD;#372115;#73665F;#A94C00;#003D31;#BDB0FF;#FFFFFF;13.8;5.6
+FORM-07;Orange brûlé & Bleu horizon;Éducation & formation;Formation en ligne;Audacieuse;clair;Complémentaire adjacente;#F1F8FF;#DAE8F5;#331C13;#746560;#C34A00;#00605C;#56B0FF;#FFFFFF;14.9;4.9
+FORM-08;Taupe & Turquoise;Éducation & formation;Formation en ligne;Minimaliste;sombre;Monochrome + accent;#110A06;#231A14;#F2EDEB;#B8ABA2;#908882;#ACA7A4;#009BB2;#110A06;16.9;5.6
+FORM-09;Chocolat & Laiton;Éducation & formation;Formation en ligne;Sobre;clair;Analogue;#F7F8F1;#E4E5D8;#221402;#70675D;#4B2E00;#7E473E;#989A5C;#FFFFFF;16.8;12.4
+FORM-10;Améthyste & Turquoise vive;Éducation & formation;Formation en ligne;Tech;clair;Complémentaire adjacente;#FFF8FE;#ECEEDC;#2E1C2C;#70656E;#AB51A1;#939619;#26EBB9;#FFFFFF;15.3;4.7
+ENFA-01;Bois de rose & Aqua;Éducation & formation;Petite enfance & crèche;Douce;clair;Complémentaire adjacente;#EAFAF5;#D5EFE6;#2C1B2C;#6F656F;#8E628C;#909157;#7DDABE;#FFFFFF;15.0;4.9
+ENFA-02;Brique & Safran;Éducation & formation;Petite enfance & crèche;Solaire;clair;Analogue;#FEF4E5;#F3E4D0;#29120E;#746562;#C54330;#7F1951;#F8A900;#FFFFFF;16.2;5.0
+ENFA-03;Bronze & Bleu glacier;Éducation & formation;Petite enfance & crèche;Douce;clair;Complémentaire adjacente;#F4F6FF;#E2E7F9;#332614;#70675C;#866A45;#6A95A4;#CBD5FF;#FFFFFF;13.6;5.0
+ENFA-04;Rose orchidée & Vert gazon;Éducation & formation;Petite enfance & crèche;Solaire;sombre;Complémentaire;#150618;#28172B;#F5EAF7;#B4AAB6;#E989FF;#B75DC9;#7DB541;#150618;16.8;8.9
+ENFA-05;Mûre & Lavande;Éducation & formation;Petite enfance & crèche;Douce;clair;Analogue;#FDF2E5;#EDDDCC;#351F2B;#72646B;#885471;#592B33;#D0B4F8;#FFFFFF;13.8;5.9
+ENFA-06;Vieux rose & Bleu lavande;Éducation & formation;Petite enfance & crèche;Solaire;sombre;Triadique;#050A1D;#0F162B;#E9EEFC;#A8AEBB;#D86D74;#8BA466;#95B1FF;#050A1D;17.0;6.0
+ENFA-07;Vert mousse & Rose poudré II;Éducation & formation;Petite enfance & crèche;Douce;clair;Complémentaire adjacente;#FFF7EE;#EDE8F9;#0B2013;#606D64;#4E7B5D;#413557;#F0BBBD;#FFFFFF;16.1;4.9
+ENFA-08;Lagon & Moutarde;Éducation & formation;Petite enfance & crèche;Solaire;sombre;Triadique;#0F0C02;#1F1C0D;#F1EFE3;#B1AEA0;#00BAD5;#D67FD6;#B29B00;#0F0C02;16.9;8.4
+ENFA-09;Prune nuit & Moutarde;Éducation & formation;Petite enfance & crèche;Minimaliste;clair;Monochrome + accent;#FEFAF5;#F5EBE0;#271C29;#6E6570;#251329;#635665;#B0A700;#FFFFFF;15.7;17.4
+ENFA-10;Violine & Vert pomme;Éducation & formation;Petite enfance & crèche;Audacieuse;clair;Complémentaire;#F5F2F7;#EBE6F3;#281A2C;#6E6671;#7C3992;#967ABB;#7DBC00;#FFFFFF;14.9;7.3
+UNIV-01;Cacao & Glycine;Éducation & formation;Université & recherche;Premium;clair;Analogue;#FFF7F9;#F1E5E0;#271619;#746467;#44252B;#725C52;#B183CA;#FFFFFF;16.4;13.6
+UNIV-02;Tabac & Vert jade;Éducation & formation;Université & recherche;Sobre;clair;Complémentaire;#F3FCFC;#DCEFEE;#321A1B;#746565;#794648;#4B222F;#009794;#FFFFFF;15.5;7.5
+UNIV-03;Bordeaux & Lilas;Éducation & formation;Université & recherche;Premium;clair;Analogue;#FFF8F8;#F7EAE3;#30171B;#746466;#5D1A29;#A56B49;#DCAAD8;#FFFFFF;15.8;12.8
+UNIV-04;Vert palmier & Orchidée;Éducation & formation;Université & recherche;Sobre;clair;Monochrome + accent;#F7F3F7;#DCEBE1;#061F12;#606D65;#206041;#67967A;#C076C3;#FFFFFF;15.8;7.5
+UNIV-05;Bissap & Bleu ciel;Éducation & formation;Université & recherche;Premium;clair;Monochrome + accent;#F5FBFF;#FDE6EB;#250E14;#746467;#6C3140;#98777F;#87BADB;#FFFFFF;17.5;9.8
+UNIV-06;Moka & Bronze;Éducation & formation;Université & recherche;Sobre;clair;Analogue;#FEF9F4;#F5EDE5;#2C1918;#746563;#77524E;#A58187;#9F6300;#FFFFFF;15.9;6.8
+UNIV-07;Bleu nuit & Lavande;Éducation & formation;Université & recherche;Premium;clair;Analogue;#FDF6E9;#F0E5CF;#112736;#5F6B74;#002339;#256C7D;#BCA7F3;#FFFFFF;14.3;16.2
+UNIV-08;Bleu acier & Vert sauge;Éducation & formation;Université & recherche;Nature;clair;Tons de terre;#F2FCF5;#F4EAD8;#162437;#616A75;#426897;#422D00;#63B27F;#FFFFFF;14.9;5.7
+UNIV-09;Bleu canard & Pêche;Éducation & formation;Université & recherche;Douce;clair;Complémentaire adjacente;#FFFAF0;#FCE8ED;#06242A;#5C6C70;#2C6875;#AD7D8A;#EFCA9E;#FFFFFF;15.6;6.3
+UNIV-10;Violine & Vert pomme II;Éducation & formation;Université & recherche;Audacieuse;clair;Complémentaire;#FAF3FF;#EFDFEF;#201427;#6D6672;#78259F;#46004B;#9BD00C;#FFFFFF;16.2;8.2
+COAC-01;Violet & Mandarine;Éducation & formation;Coaching & développement personnel;Chaleureuse;clair;Tons de terre;#FFF7F3;#FFE7DE;#282237;#6A6773;#7056A2;#533100;#F18457;#FFFFFF;14.4;5.9
+COAC-02;Vert sapin & Pistache;Éducation & formation;Coaching & développement personnel;Premium;clair;Analogue;#E9F8F4;#D4EDE6;#072821;#5D6D68;#003B31;#448185;#92C888;#FFFFFF;14.4;12.6
+COAC-03;Vert palmier & Corail;Éducation & formation;Coaching & développement personnel;Audacieuse;clair;Complémentaire adjacente;#F1F8F4;#DEE8E3;#0F2A1E;#5F6D65;#006947;#4B0076;#EF6A7B;#FFFFFF;14.2;6.7
+COAC-04;Ocre & Vert pomme;Éducation & formation;Coaching & développement personnel;Chaleureuse;sombre;Tons de terre;#170D05;#261B11;#F6EDE5;#B8ABA1;#C57F3B;#825A17;#87BD4D;#170D05;16.6;5.9
+COAC-05;Cacao & Bleu horizon;Éducation & formation;Coaching & développement personnel;Premium;clair;Monochrome + accent;#FCF6E9;#F6E2D3;#301C0D;#72665E;#3C1B00;#7B6250;#7AA8CB;#FFFFFF;15.0;15.6
+COAC-06;Bronze & Bleu horizon;Éducation & formation;Coaching & développement personnel;Audacieuse;clair;Complémentaire;#F0F5FC;#F1E6DF;#2F1E0C;#71675D;#9B5A00;#673200;#56A6FF;#FFFFFF;14.6;5.4
+COAC-07;Terracotta & Ambre;Éducation & formation;Coaching & développement personnel;Chaleureuse;sombre;Analogue;#1E1101;#30200D;#F7EDE0;#B6ACA1;#D25F52;#DC70A7;#DE941E;#1E1101;16.0;4.8
+COAC-08;Gris galet & Bleu horizon;Éducation & formation;Coaching & développement personnel;Minimaliste;sombre;Monochrome + accent;#141008;#221D14;#F0EEE9;#B4ADA0;#B39992;#6B5E5A;#23A4F6;#141008;16.4;7.1
+COAC-09;Vert bouteille & Turquoise;Éducation & formation;Coaching & développement personnel;Premium;clair;Analogue;#FDF7EC;#DBE9D8;#022018;#5E6D67;#004535;#658C5D;#34AAC8;#FFFFFF;16.1;11.0
+COAC-10;Violine & Bleu lavande;Éducation & formation;Coaching & développement personnel;Solaire;clair;Analogue;#FCF1FF;#EBDDEF;#1F1122;#6E6570;#9132A8;#79004B;#B3B6FF;#FFFFFF;16.5;6.5
+LANG-01;Vert palmier & Cyan électrique;Éducation & formation;Langues & centres culturels;Solaire;clair;Analogue;#E8FDED;#D0ECD8;#112719;#606C64;#00723C;#6E9D2D;#00DEDB;#FFFFFF;14.8;6.0
+LANG-02;Vert émeraude & Mauve;Éducation & formation;Langues & centres culturels;Chaleureuse;clair;Complémentaire;#FFF6FD;#DAF4EA;#0D2619;#606D65;#198052;#004F3C;#B469A8;#FFFFFF;15.2;4.9
+LANG-03;Vert palmier & Rouge vif;Éducation & formation;Langues & centres culturels;Audacieuse;clair;Triadique;#F3FAF2;#DEE9DD;#122311;#636C61;#016900;#546AE3;#EF5042;#FFFFFF;15.5;6.9
+LANG-04;Rouge carmin & Rose orchidée II;Éducation & formation;Langues & centres culturels;Solaire;clair;Analogue;#FFF5EB;#F9E0CC;#39201C;#746562;#A40006;#3F2000;#E57FC7;#FFFFFF;14.0;8.1
+LANG-05;Acajou & Laiton;Éducation & formation;Langues & centres culturels;Chaleureuse;clair;Analogue;#FEF7EE;#F4E1E4;#361D18;#746562;#882816;#9C5F6C;#B28420;#FFFFFF;14.7;8.9
+LANG-06;Grenat & Bleu azur;Éducation & formation;Langues & centres culturels;Audacieuse;clair;Triadique;#FFF0F1;#F8E0E3;#2A1216;#746466;#A10040;#609D0B;#009BE0;#FFFFFF;15.9;8.1
+LANG-07;Laiton & Rose bonbon;Éducation & formation;Langues & centres culturels;Solaire;sombre;Triadique;#161201;#29240E;#F2EFE0;#B1AEA0;#A08700;#00C2DC;#FF8CCF;#161201;16.2;5.3
+LANG-08;Lagon & Saumon;Éducation & formation;Langues & centres culturels;Audacieuse;sombre;Complémentaire;#140E08;#231C14;#F1EEEA;#B6ACA1;#00C8E8;#00ACB4;#FFA280;#140E08;16.6;9.5
+LANG-09;Turquoise & Caramel;Éducation & formation;Langues & centres culturels;Chaleureuse;sombre;Complémentaire adjacente;#07181C;#172A2F;#E4F1F5;#A1B1B6;#00AFD0;#C45B64;#BF7100;#07181C;15.7;7.0
+LANG-10;Magenta & Vert prairie;Éducation & formation;Langues & centres culturels;Audacieuse;clair;Complémentaire;#EDF8EF;#F1E1E8;#2B1827;#71656D;#A12E8E;#D2699D;#00A84F;#FFFFFF;15.3;6.4
+REST-01;Bordeaux nuit & Rose bonbon;Restauration & alimentation;Restaurant & gastronomie;Premium;clair;Analogue;#FFF4FA;#F9E5D8;#2A120D;#746561;#420800;#865533;#ED9CD0;#FFFFFF;16.4;16.6
+REST-02;Rouille & Caramel;Restauration & alimentation;Restaurant & gastronomie;Chaleureuse;clair;Analogue;#FEF2F4;#F9E4EC;#2F171A;#746466;#9B3C4F;#6A1E46;#C37A31;#FFFFFF;15.3;6.7
+REST-03;Rouille & Vert jade;Restauration & alimentation;Restaurant & gastronomie;Nature;clair;Tons de terre;#FFF6F5;#FEEADB;#2C1411;#746563;#A35249;#B88257;#5C9B74;#FFFFFF;16.3;5.4
+REST-04;Rose bonbon & Saumon;Restauration & alimentation;Restaurant & gastronomie;Premium;sombre;Analogue;#1D0E12;#2C1B1F;#F9EAED;#BAA9AC;#DF8FA3;#A581AB;#EEA690;#1D0E12;16.0;7.6
+REST-05;Ocre & Pervenche;Restauration & alimentation;Restaurant & gastronomie;Chaleureuse;sombre;Complémentaire adjacente;#180C01;#2C1E0D;#F8ECE0;#B6ACA1;#D18B57;#58A4AA;#6590D4;#180C01;16.5;6.9
+REST-06;Acajou & Miel;Restauration & alimentation;Restaurant & gastronomie;Nature;clair;Analogue;#FFF1EF;#EEDCE1;#39201C;#746562;#762D23;#411A28;#E8AD5D;#FFFFFF;13.7;9.7
+REST-07;Bordeaux & Vieux rose;Restauration & alimentation;Restaurant & gastronomie;Premium;clair;Analogue;#FFF8F8;#F8EAF0;#2B1315;#746465;#64222A;#7E4F66;#C39474;#FFFFFF;16.6;11.6
+REST-08;Rose orchidée & Cyan électrique;Restauration & alimentation;Restaurant & gastronomie;Tech;sombre;Complémentaire adjacente;#001716;#0B2A29;#E0F3F2;#A0B2B1;#E28CCB;#88AA52;#00F6F1;#001716;16.1;7.8
+REST-09;Aubergine & Vert gazon;Restauration & alimentation;Restaurant & gastronomie;Minimaliste;clair;Monochrome + accent;#F6F7F5;#EDE6EB;#1D121B;#70656E;#342331;#554753;#8AA949;#FFFFFF;16.9;14.7
+REST-10;Améthyste & Vert prairie;Restauration & alimentation;Restaurant & gastronomie;Chaleureuse;clair;Tons de terre;#FEF3FF;#F3DFF6;#28182A;#6F6570;#955A9E;#5A3300;#409F50;#FFFFFF;15.5;5.0
+FAST-01;Tabac & Rose orchidée II;Restauration & alimentation;Fast-food & street food;Audacieuse;clair;Triadique;#FBF0FA;#D0EBF1;#2D220B;#6E685C;#765600;#0092A7;#F074F0;#FFFFFF;14.1;6.8
+FAST-02;Ocre & Bleu ciel;Restauration & alimentation;Fast-food & street food;Solaire;sombre;Complémentaire;#221701;#35290F;#F5EEE0;#B4ADA0;#B78600;#736800;#90BDFF;#221701;15.3;5.4
+FAST-03;Orange brûlé & Bleu horizon II;Restauration & alimentation;Fast-food & street food;Audacieuse;clair;Complémentaire;#FFF6F3;#FFE8E5;#2E1710;#746561;#CD3B00;#8C1E1C;#00A4D1;#FFFFFF;15.8;5.0
+FAST-04;Vert pomme & Turquoise vive;Restauration & alimentation;Fast-food & street food;Solaire;sombre;Analogue;#081705;#182914;#E8F2E5;#A8B1A5;#7FC86C;#849A2E;#00E3D0;#081705;16.1;9.1
+FAST-05;Vert palmier & Corail II;Restauration & alimentation;Fast-food & street food;Audacieuse;clair;Triadique;#EFF6EF;#DFE9DF;#112312;#626C62;#007D29;#2A2886;#FF625C;#FFFFFF;15.0;5.3
+FAST-06;Hibiscus & Rose orchidée II;Restauration & alimentation;Fast-food & street food;Solaire;clair;Analogue;#FFF9F9;#FFEADF;#351B1C;#746565;#C54755;#DE7435;#EDA0F3;#FFFFFF;15.2;4.8
+FAST-07;Rouge carmin & Vert jade;Restauration & alimentation;Fast-food & street food;Audacieuse;clair;Complémentaire;#FDF1F1;#F7E1E1;#321919;#746564;#B1263A;#5B002C;#009E9B;#FFFFFF;14.8;6.5
+FAST-08;Laiton & Corail;Restauration & alimentation;Fast-food & street food;Chaleureuse;sombre;Tons de terre;#17190C;#262819;#EEF0E6;#AEB0A1;#929939;#825F1C;#E87779;#17190C;15.4;5.8
+FAST-09;Aubergine & Lavande;Restauration & alimentation;Fast-food & street food;Premium;clair;Analogue;#FBF6EB;#EDE3CE;#321F2F;#70656E;#481042;#793F52;#A99FEE;#FFFFFF;14.2;14.7
+FAST-10;Bronze & Bleu glacier II;Restauration & alimentation;Fast-food & street food;Tech;clair;Complémentaire;#FCF4E3;#ECE4CF;#231A03;#6E685C;#8A6A00;#5D4200;#C7DDFF;#FFFFFF;15.7;5.1
+CAFE-01;Bronze & Bleu horizon II;Restauration & alimentation;Café & salon de thé;Chaleureuse;clair;Complémentaire;#FCF3EC;#F5E5D8;#261404;#72675D;#A55E00;#C47C3B;#4BA2E6;#FFFFFF;16.2;5.0
+CAFE-02;Tabac & Bleu horizon;Restauration & alimentation;Café & salon de thé;Nature;clair;Complémentaire;#FCF3EC;#EFE3D7;#261404;#72675D;#70471E;#A07F60;#5CB1EE;#FFFFFF;16.2;8.0
+CAFE-03;Cacao & Or;Restauration & alimentation;Café & salon de thé;Premium;clair;Analogue;#FFFBF9;#FDEDE7;#351E15;#746560;#401100;#613437;#C3AD5C;#FFFFFF;15.1;16.2
+CAFE-04;Vert gazon & Glycine;Restauration & alimentation;Café & salon de thé;Chaleureuse;sombre;Complémentaire;#1C1404;#29210E;#F5EEE0;#B4ADA0;#89A356;#516C3D;#8F7BC5;#1C1404;15.8;6.5
+CAFE-05;Vert palmier & Or II;Restauration & alimentation;Café & salon de thé;Nature;clair;Analogue;#FEFAEA;#EEE7D2;#1F2C18;#646C60;#315D18;#2C9B83;#BFA652;#FFFFFF;14.0;7.8
+CAFE-06;Café & Bleu lavande II;Restauration & alimentation;Café & salon de thé;Premium;clair;Monochrome + accent;#EFF5FF;#DEEAFE;#32210F;#71675D;#5B390F;#765E47;#A0BEF4;#FFFFFF;14.1;10.3
+CAFE-07;Saumon & Or;Restauration & alimentation;Café & salon de thé;Chaleureuse;sombre;Analogue;#1D1608;#2F2717;#F4EEE1;#B4ADA0;#F99B7E;#C56D85;#D0A850;#1D1608;15.5;8.6
+CAFE-08;Turquoise & Mandarine;Restauration & alimentation;Café & salon de thé;Nature;sombre;Tons de terre;#001111;#021E1F;#E0F3F3;#A0B2B2;#5BABAB;#93755F;#F68E62;#001111;16.8;7.2
+CAFE-09;Cacao & Bleu horizon II;Restauration & alimentation;Café & salon de thé;Minimaliste;clair;Monochrome + accent;#FCF7F3;#EDE5DD;#241915;#746560;#3A2D28;#5C5350;#00A9E6;#FFFFFF;16.1;13.2
+CAFE-10;Vert sapin & Mauve;Restauration & alimentation;Café & salon de thé;Minimaliste;clair;Monochrome + accent;#FBFAFB;#E8F2E9;#1F2C21;#616C63;#1B2E1E;#454E46;#A462A2;#FFFFFF;14.0;14.4
+PATI-01;Bois de rose & Pêche;Restauration & alimentation;Pâtisserie & boulangerie;Douce;clair;Analogue;#FFFAFB;#F3E2F3;#250F16;#736468;#996574;#624763;#FFC9AA;#FFFFFF;17.5;4.7
+PATI-02;Violine & Bleu lavande II;Restauration & alimentation;Pâtisserie & boulangerie;Chaleureuse;clair;Analogue;#FAF4FE;#EBE3F1;#2B1F32;#6D6671;#743692;#C76CA9;#89B2FF;#FFFFFF;14.5;7.8
+PATI-03;Cannelle & Rose poudré II;Restauration & alimentation;Pâtisserie & boulangerie;Douce;clair;Analogue;#FFFBF9;#FBE8D1;#2D170D;#736660;#905133;#3C2400;#F4B7D3;#FFFFFF;16.5;6.2
+PATI-04;Grenat & Saumon;Restauration & alimentation;Pâtisserie & boulangerie;Chaleureuse;clair;Tons de terre;#FEF2E6;#F3E3D2;#270F11;#746465;#822E39;#A16627;#FF927A;#FFFFFF;16.4;8.8
+PATI-05;Bronze & Rose bonbon;Restauration & alimentation;Pâtisserie & boulangerie;Douce;clair;Analogue;#FFF1F3;#EDE7D6;#2A1608;#73665E;#9E6034;#9C8A54;#F6A0B0;#FFFFFF;15.7;5.0
+PATI-06;Corail & Turquoise;Restauration & alimentation;Pâtisserie & boulangerie;Chaleureuse;sombre;Complémentaire;#021217;#0C2127;#E3F2F6;#A1B1B6;#DC815A;#8F522E;#269AB3;#021217;16.6;6.7
+PATI-07;Améthyste & Bleu glacier;Restauration & alimentation;Pâtisserie & boulangerie;Douce;clair;Analogue;#F1F3FF;#E3E6F9;#2A1D30;#6D6671;#895E9C;#BB789F;#C7CDFF;#FFFFFF;14.4;5.1
+PATI-08;Vert palmier & Rose poudré II;Restauration & alimentation;Pâtisserie & boulangerie;Douce;clair;Monochrome + accent;#F6FEFA;#DFEFE6;#021C11;#5F6D66;#076F4D;#629D7E;#F5C7DD;#FFFFFF;17.4;6.2
+PATI-09;Bleu denim & Vert jade;Restauration & alimentation;Pâtisserie & boulangerie;Chaleureuse;clair;Analogue;#FFF5EA;#E9E9FC;#0E2031;#606A74;#0063A4;#8A84E2;#00A0A0;#FFFFFF;15.4;6.3
+PATI-10;Bissap & Terracotta;Restauration & alimentation;Pâtisserie & boulangerie;Nature;clair;Analogue;#FFF7EF;#EDE3ED;#311A24;#73646A;#783153;#9C6C9C;#C96738;#FFFFFF;15.2;8.9
+TRAI-01;Acajou & Bleu horizon;Restauration & alimentation;Traiteur & cuisine maison;Chaleureuse;clair;Complémentaire adjacente;#FDF3EE;#D7EEF1;#2D190B;#73665E;#783A00;#002F35;#61A7FF;#FFFFFF;15.3;8.7
+TRAI-02;Moutarde & Vert pomme;Restauration & alimentation;Traiteur & cuisine maison;Solaire;sombre;Analogue;#181000;#271D02;#F4EEE0;#B3AEA0;#C79C00;#F48D50;#7BD77E;#181000;16.3;7.4
+TRAI-03;Châtaigne & Corail;Restauration & alimentation;Traiteur & cuisine maison;Nature;clair;Analogue;#FCF3EC;#F1E1D3;#291807;#71675D;#764300;#362600;#E48584;#FFFFFF;15.6;8.2
+TRAI-04;Bronze & Vert gazon II;Restauration & alimentation;Traiteur & cuisine maison;Chaleureuse;clair;Tons de terre;#FAF2E6;#F0E5D2;#332610;#6F685C;#8F6600;#AE8426;#60A334;#FFFFFF;13.3;5.2
+TRAI-05;Vert palmier & Lavande;Restauration & alimentation;Traiteur & cuisine maison;Solaire;clair;Complémentaire;#F0FBE2;#D8F0D3;#1A220C;#666B5F;#466000;#4F8843;#D1B6FF;#FFFFFF;15.3;7.2
+TRAI-06;Bronze & Pervenche;Restauration & alimentation;Traiteur & cuisine maison;Nature;clair;Complémentaire;#F7F5E4;#EFE5CE;#242210;#6B6A5C;#76714E;#453C28;#8589CC;#FFFFFF;14.6;5.0
+TRAI-07;Corail & Rose bonbon;Restauration & alimentation;Traiteur & cuisine maison;Chaleureuse;sombre;Analogue;#150F03;#231C0C;#F4EEE2;#B4ADA0;#DC8968;#967544;#F486AC;#150F03;16.5;7.1
+TRAI-08;Mauve & Lavande;Restauration & alimentation;Traiteur & cuisine maison;Premium;sombre;Analogue;#161009;#251E15;#F2EEE9;#B6ACA1;#7D85A4;#526275;#B193C9;#161009;16.3;5.2
+TRAI-09;Charbon & Mandarine;Restauration & alimentation;Traiteur & cuisine maison;Minimaliste;clair;Monochrome + accent;#F5FBFC;#E1F0F3;#0B1A1D;#5C6C70;#172B30;#4C5556;#E78355;#FFFFFF;17.0;14.7
+TRAI-10;Vert émeraude & Bleu ciel;Restauration & alimentation;Traiteur & cuisine maison;Douce;clair;Monochrome + accent;#F3FFF7;#D9F1E1;#071F12;#606D64;#2C8457;#0E4D30;#C0C7FF;#FFFFFF;16.9;4.6
+BARL-01;Chocolat & Pervenche;Restauration & alimentation;Bar, lounge & boîte de nuit;Premium;clair;Complémentaire;#FDFBF1;#F4ECDB;#252008;#6C695C;#3A3100;#6F5400;#9190DD;#FFFFFF;15.7;13.0
+BARL-02;Magenta & Turquoise vive;Restauration & alimentation;Bar, lounge & boîte de nuit;Tech;clair;Complémentaire adjacente;#FFF9FB;#F3E1E9;#2C1621;#72646B;#AF1777;#1C4500;#00F0E2;#FFFFFF;16.2;6.5
+BARL-03;Magenta & Turquoise;Restauration & alimentation;Bar, lounge & boîte de nuit;Audacieuse;clair;Triadique;#F4FAFB;#E2F1F6;#331F2F;#70656E;#B627A4;#564800;#009AB7;#FFFFFF;14.5;5.5
+BARL-04;Lagon & Saumon II;Restauration & alimentation;Bar, lounge & boîte de nuit;Premium;sombre;Complémentaire;#1D1306;#302415;#F7EDE2;#B6ACA1;#79C2D2;#397384;#F39B98;#1D1306;15.8;9.1
+BARL-05;Fuchsia & Bleu ciel;Restauration & alimentation;Bar, lounge & boîte de nuit;Tech;clair;Triadique;#FFF6F9;#E5E8D6;#281018;#736468;#CD3473;#8B9431;#A8D6FF;#FFFFFF;16.8;4.8
+BARL-06;Améthyste & Vert jade;Restauration & alimentation;Bar, lounge & boîte de nuit;Audacieuse;clair;Complémentaire adjacente;#FDFAFF;#F6EBFD;#1E1225;#6D6671;#9C29CF;#9E9200;#00A26C;#FFFFFF;17.4;5.8
+BARL-07;Bordeaux & Lilas II;Restauration & alimentation;Bar, lounge & boîte de nuit;Premium;clair;Analogue;#FDF5F6;#F2DDE1;#2E161B;#746467;#5B2734;#471804;#D4A5D4;#FFFFFF;15.7;11.8
+BARL-08;Grège & Vert moringa;Restauration & alimentation;Bar, lounge & boîte de nuit;Sobre;sombre;Analogue;#18130A;#2A2519;#F1EEE7;#B4ADA0;#C7AF80;#B08D7E;#6C8A57;#18130A;15.9;8.7
+BARL-09;Améthyste & Laiton;Restauration & alimentation;Bar, lounge & boîte de nuit;Chaleureuse;clair;Complémentaire;#F8F7FF;#E6E2F4;#1F1A2F;#696774;#7664AC;#868AC9;#9E9000;#FFFFFF;15.8;5.0
+BARL-10;Mûre & Cyan électrique;Restauration & alimentation;Bar, lounge & boîte de nuit;Tech;clair;Triadique;#FFF9EE;#F3E9D5;#2D1A2A;#70656E;#904386;#302C00;#00CCFA;#FFFFFF;15.5;6.3
+BIOE-01;Acajou & Vert menthe vif;Restauration & alimentation;Épicerie & produits bio;Nature;clair;Tons de terre;#FFF5F4;#FFE4E0;#2E1612;#746562;#773026;#876435;#70C99B;#FFFFFF;15.8;9.4
+BIOE-02;Vert mousse & Glycine;Restauration & alimentation;Épicerie & produits bio;Chaleureuse;clair;Complémentaire;#FFF4E9;#E1EDD5;#22260F;#686B5E;#687706;#739645;#9C7EC0;#FFFFFF;14.3;5.0
+BIOE-03;Vert palmier & Pistache;Restauration & alimentation;Épicerie & produits bio;Nature;clair;Tons de terre;#F5F9EF;#FAE7DC;#151C06;#666B5F;#485F0D;#A37155;#8BC699;#FFFFFF;16.4;7.2
+BIOE-04;Pistache & Lavande vive;Restauration & alimentation;Épicerie & produits bio;Chaleureuse;sombre;Complémentaire adjacente;#180F1A;#2A1F2C;#F3EBF5;#B4AAB6;#AABE6C;#8C9ACC;#C681D7;#180F1A;16.1;9.2
+BIOE-05;Acajou & Vert pomme;Restauration & alimentation;Épicerie & produits bio;Nature;clair;Tons de terre;#F8FEF6;#F4E5D8;#28110B;#746561;#863922;#3F2000;#7ABA5F;#FFFFFF;17.4;8.0
+BIOE-06;Corail & Bleu horizon;Restauration & alimentation;Épicerie & produits bio;Chaleureuse;sombre;Complémentaire adjacente;#00141C;#082732;#E1F2F9;#A1B1B8;#F67D79;#4AB9A5;#52AFD1;#00141C;16.4;7.3
+BIOE-07;Vert sauge & Saumon;Restauration & alimentation;Épicerie & produits bio;Nature;sombre;Tons de terre;#0A180B;#172718;#E6F2E7;#A6B2A6;#93BB95;#786035;#DB937D;#0A180B;15.9;8.5
+BIOE-08;Lilas & Vert prairie;Restauration & alimentation;Épicerie & produits bio;Minimaliste;sombre;Monochrome + accent;#130D07;#221B14;#F1EEEA;#B6ACA1;#B09CB5;#807684;#00B762;#130D07;16.7;7.6
+BIOE-09;Cuivre & Miel;Restauration & alimentation;Épicerie & produits bio;Nature;sombre;Analogue;#171103;#28200F;#F4EEE1;#B4ADA0;#B47462;#8E5162;#D6B360;#171103;16.2;5.0
+BIOE-10;Hibiscus & Aqua;Restauration & alimentation;Épicerie & produits bio;Tech;clair;Complémentaire adjacente;#F3FDFF;#D7F7FF;#3A2023;#746466;#C44962;#00654F;#84E8FF;#FFFFFF;14.4;4.7
+MODE-01;Chocolat & Vert émeraude;Mode, beauté & lifestyle;Mode & prêt-à-porter;Minimaliste;clair;Monochrome + accent;#FCFAF5;#FBEBEE;#2B1A1D;#746467;#4F3036;#7B6B6E;#159B5B;#FFFFFF;15.9;11.6
+MODE-02;Bleu marine & Lavande;Mode, beauté & lifestyle;Mode & prêt-à-porter;Premium;clair;Analogue;#FAF4E8;#F0E5D0;#162839;#606A74;#00365D;#458392;#C7B1EB;#FFFFFF;13.7;12.5
+MODE-03;Fuchsia & Vert jade;Mode, beauté & lifestyle;Mode & prêt-à-porter;Audacieuse;clair;Complémentaire;#F9F5ED;#ECE4D2;#371E25;#746468;#DA006C;#940051;#00A391;#FFFFFF;14.0;5.0
+MODE-04;Eucalyptus & Laiton;Mode, beauté & lifestyle;Mode & prêt-à-porter;Minimaliste;sombre;Monochrome + accent;#121C21;#1D282F;#EAEFF2;#A2B0B9;#768A96;#60686D;#9D8100;#121C21;14.9;4.8
+MODE-05;Aubergine & Vieux rose;Mode, beauté & lifestyle;Mode & prêt-à-porter;Premium;clair;Analogue;#FFF8EA;#F6EDDB;#250F1A;#73646A;#3D0D27;#6C4F70;#D3896A;#FFFFFF;17.1;16.3
+MODE-06;Bleu canard & Ambre;Mode, beauté & lifestyle;Mode & prêt-à-porter;Audacieuse;clair;Complémentaire;#FAF2EC;#EADFD3;#09202E;#5F6B73;#006898;#00386D;#DD8700;#FFFFFF;15.1;6.1
+MODE-07;Charbon & Turquoise;Mode, beauté & lifestyle;Mode & prêt-à-porter;Minimaliste;clair;Monochrome + accent;#F0F7F7;#F1E2DF;#211816;#746562;#28201E;#676262;#00BAC0;#FFFFFF;16.0;16.0
+MODE-08;Bleu denim & Saumon;Mode, beauté & lifestyle;Mode & prêt-à-porter;Nature;clair;Tons de terre;#F6F5FF;#E4E2F1;#1F1B30;#696774;#5D4E92;#BD7D5B;#FC8A89;#FFFFFF;15.4;7.1
+MODE-09;Caramel & Corail;Mode, beauté & lifestyle;Mode & prêt-à-porter;Solaire;sombre;Analogue;#190C03;#291A0D;#F9ECE2;#B8ABA2;#CB6E00;#9F7C00;#FF636E;#190C03;16.5;5.3
+MODE-10;Gris ardoise & Orchidée;Mode, beauté & lifestyle;Mode & prêt-à-porter;Sobre;clair;Complémentaire;#F8F4F7;#DDE9E3;#121B12;#626C62;#536253;#28332D;#C472B5;#FFFFFF;16.2;6.5
+WAXA-01;Bleu denim & Vert lime;Mode, beauté & lifestyle;Mode africaine & wax;Solaire;clair;Triadique;#F4F9E2;#FAD7E2;#0C2030;#5F6B74;#005E91;#650037;#C1D22D;#FFFFFF;15.4;7.0
+WAXA-02;Rouge carmin & Bleu ciel II;Mode, beauté & lifestyle;Mode africaine & wax;Audacieuse;clair;Triadique;#FBF4F4;#E1E8DF;#291113;#746465;#A30031;#0E3200;#9EC8FF;#FFFFFF;16.3;8.1
+WAXA-03;Bleu acier & Vert prairie;Mode, beauté & lifestyle;Mode africaine & wax;Chaleureuse;clair;Tons de terre;#ECFAEF;#F2E2D1;#081728;#616A74;#3572B3;#AE875B;#2BAB62;#FFFFFF;16.7;5.0
+WAXA-04;Vert pomme & Rose poudré;Mode, beauté & lifestyle;Mode africaine & wax;Solaire;sombre;Triadique;#0F1605;#1E2613;#EBF1E3;#AAB1A3;#94C14A;#2E7DC8;#FFB4B6;#0F1605;16.0;8.8
+WAXA-05;Vert palmier & Rose orchidée;Mode, beauté & lifestyle;Mode africaine & wax;Audacieuse;clair;Complémentaire;#FDF3FC;#D7EDE0;#122515;#626C62;#006825;#00A168;#FE87FD;#FFFFFF;14.9;7.0
+WAXA-06;Vert émeraude & Vieux rose;Mode, beauté & lifestyle;Mode africaine & wax;Chaleureuse;clair;Complémentaire adjacente;#F1FAF3;#DFECE1;#081D0F;#616C63;#387F4F;#A383B6;#CD7797;#FFFFFF;16.5;4.9
+WAXA-07;Laiton & Vert menthe vif;Mode, beauté & lifestyle;Mode africaine & wax;Solaire;sombre;Analogue;#1C1802;#2E2B11;#F1EFE0;#B0AFA0;#A59600;#A06B00;#3CDB84;#1C1802;15.4;5.9
+WAXA-08;Grège & Corail;Mode, beauté & lifestyle;Mode africaine & wax;Minimaliste;sombre;Monochrome + accent;#160F0E;#281F1E;#F0EEED;#BAA9A7;#A2AAA4;#808682;#F05C51;#160F0E;16.4;8.0
+WAXA-09;Vert olive & Lavande;Mode, beauté & lifestyle;Mode africaine & wax;Douce;clair;Complémentaire adjacente;#FEF2E5;#DCE6F9;#282814;#696A5D;#606138;#1C2A49;#C7AFDC;#FFFFFF;13.6;6.4
+WAXA-10;Bleu ardoise & Or;Mode, beauté & lifestyle;Mode africaine & wax;Sobre;clair;Complémentaire;#FBFBFF;#EDE9F6;#1D1E2C;#676874;#54556F;#383243;#B29C4A;#FFFFFF;16.0;7.2
+COSM-01;Cannelle & Abricot;Mode, beauté & lifestyle;Cosmétiques & skincare;Douce;clair;Analogue;#FFF8F4;#F9E9F2;#2C1417;#746466;#894750;#B47E9F;#E9A97F;#FFFFFF;16.4;6.8
+COSM-02;Prune & Turquoise;Mode, beauté & lifestyle;Cosmétiques & skincare;Premium;clair;Complémentaire;#FAF3EB;#F0E0ED;#25101D;#72656B;#5A1942;#976A8F;#5AC09D;#FFFFFF;16.3;12.7
+COSM-03;Vieux rose & Corail;Mode, beauté & lifestyle;Cosmétiques & skincare;Nature;sombre;Tons de terre;#1A0D0D;#2D1D1D;#F8EBEB;#BAA9A9;#BC8596;#CAA67E;#DC7A7B;#1A0D0D;16.3;6.3
+COSM-04;Bronze & Vert d'eau;Mode, beauté & lifestyle;Cosmétiques & skincare;Douce;clair;Monochrome + accent;#FAF4E9;#F2E1D4;#301D0C;#72675E;#955B22;#A68871;#9DE4E6;#FFFFFF;14.7;5.5
+COSM-05;Prune & Saumon;Mode, beauté & lifestyle;Cosmétiques & skincare;Premium;clair;Analogue;#FAF3F1;#EFE4E0;#32212A;#72656B;#513243;#2E233C;#D79983;#FFFFFF;13.8;11.1
+COSM-06;Bois de rose & Glycine;Mode, beauté & lifestyle;Cosmétiques & skincare;Nature;clair;Analogue;#FDF8EE;#FAE3E6;#34222D;#72656C;#876278;#593A3F;#947DB9;#FFFFFF;14.0;5.2
+COSM-07;Bois de rose & Lavande;Mode, beauté & lifestyle;Cosmétiques & skincare;Douce;clair;Analogue;#FAF6EF;#EDE5D5;#25101B;#72646B;#A1587F;#CA777A;#CEA7E5;#FFFFFF;16.7;5.0
+COSM-08;Orchidée & Vert menthe vif;Mode, beauté & lifestyle;Cosmétiques & skincare;Chaleureuse;sombre;Complémentaire adjacente;#1B0918;#2E1A2A;#F7EAF4;#B6A9B3;#CA72B9;#727B3D;#3CD2B6;#1B0918;16.4;6.0
+COSM-09;Vert mousse & Rose orchidée;Mode, beauté & lifestyle;Cosmétiques & skincare;Tech;clair;Complémentaire adjacente;#F3F9F1;#E7F0E4;#1F2D19;#646C61;#367D00;#9D7EDB;#FF9CE9;#FFFFFF;13.6;5.1
+COSM-10;Magenta & Saumon;Mode, beauté & lifestyle;Cosmétiques & skincare;Solaire;clair;Analogue;#FFF9FC;#F8E8FC;#341D2A;#72656B;#A5367C;#54265E;#FF9395;#FFFFFF;14.9;6.1
+COIF-01;Chocolat & Bleu lavande;Mode, beauté & lifestyle;Coiffure & barbier;Premium;clair;Complémentaire;#F7F5EA;#E6E4D4;#1C1806;#6C695C;#433C17;#88835D;#A1AADB;#FFFFFF;16.2;11.1
+COIF-02;Bleu nuit & Framboise;Mode, beauté & lifestyle;Coiffure & barbier;Minimaliste;clair;Monochrome + accent;#F7F2F3;#DBE5E8;#081E24;#5D6C71;#012E39;#42626B;#B84971;#FFFFFF;15.5;14.5
+COIF-03;Hibiscus & Lagon;Mode, beauté & lifestyle;Coiffure & barbier;Audacieuse;clair;Complémentaire;#FFF8F9;#F0E3E5;#371D22;#746466;#DE025C;#F65D66;#00C2C4;#FFFFFF;14.7;4.9
+COIF-04;Grège & Pistache;Mode, beauté & lifestyle;Coiffure & barbier;Premium;sombre;Analogue;#17130A;#251F15;#F1EEE8;#B4ADA0;#C1A08E;#785B58;#C1BB5C;#17130A;16.0;7.7
+COIF-05;Chocolat & Bleu canard;Mode, beauté & lifestyle;Coiffure & barbier;Minimaliste;clair;Monochrome + accent;#F3F6F8;#EDE3E2;#291F1F;#746564;#443939;#878180;#0082B0;#FFFFFF;14.8;11.1
+COIF-06;Hibiscus & Bleu horizon;Mode, beauté & lifestyle;Coiffure & barbier;Audacieuse;clair;Complémentaire adjacente;#FFF7F7;#E0EFE9;#2C1414;#746564;#C5464E;#00A17B;#009FCF;#FFFFFF;16.3;4.8
+COIF-07;Café & Vert sauge;Mode, beauté & lifestyle;Coiffure & barbier;Premium;clair;Analogue;#FDF9F6;#F0E8DF;#2D1E0A;#70675D;#593802;#3F1F10;#ADAC6E;#FFFFFF;15.4;10.5
+COIF-08;Orange brûlé & Bleu horizon III;Mode, beauté & lifestyle;Coiffure & barbier;Audacieuse;sombre;Complémentaire adjacente;#191305;#261F0F;#F4EEE2;#B4ADA0;#E64D00;#00C2CB;#00A7EC;#191305;16.0;4.8
+COIF-09;Glycine & Vert jade;Mode, beauté & lifestyle;Coiffure & barbier;Nature;sombre;Tons de terre;#171105;#292213;#F3EEE3;#B4ADA0;#AF84C3;#C9A36B;#749D69;#171105;16.2;6.2
+COIF-10;Bronze & Orchidée;Mode, beauté & lifestyle;Coiffure & barbier;Audacieuse;clair;Triadique;#F7F3ED;#E9DFD2;#2C1E08;#70685C;#956400;#00514D;#C86CCF;#FFFFFF;14.7;5.1
+BIJX-01;Bleu marine & Abricot II;Mode, beauté & lifestyle;Bijouterie & accessoires;Premium;clair;Monochrome + accent;#FDF9EF;#E6E3F4;#1A1629;#696774;#2F264C;#66607D;#E9AC6B;#FFFFFF;16.8;14.0
+BIJX-02;Prune nuit & Vert prairie;Mode, beauté & lifestyle;Bijouterie & accessoires;Minimaliste;clair;Monochrome + accent;#F6F5F7;#EBE5F1;#29222E;#6C6672;#201628;#3E3943;#00B86F;#FFFFFF;14.2;17.4
+BIJX-03;Bleu indigo & Pistache;Mode, beauté & lifestyle;Bijouterie & accessoires;Premium;clair;Monochrome + accent;#F3F3FA;#E4E5F1;#232338;#676874;#3D3974;#5E5F8E;#83C8A1;#FFFFFF;13.9;10.3
+BIJX-04;Mauve & Vert gazon;Mode, beauté & lifestyle;Bijouterie & accessoires;Minimaliste;sombre;Monochrome + accent;#18140D;#252118;#F0EEEA;#B4ADA0;#8D899C;#A7A4B4;#7DB22F;#18140D;15.8;5.4
+BIJX-05;Vert sapin & Turquoise;Mode, beauté & lifestyle;Bijouterie & accessoires;Premium;clair;Analogue;#FCF9F4;#EBE6DC;#03221A;#5E6D68;#003025;#4C7750;#61A6B0;#FFFFFF;16.0;14.5
+BIJX-06;Vert sapin & Vieux rose;Mode, beauté & lifestyle;Bijouterie & accessoires;Minimaliste;clair;Monochrome + accent;#F3F9F6;#DFF0E7;#131F18;#5F6D65;#2F3F36;#58645D;#CD6974;#FFFFFF;15.9;11.1
+BIJX-07;Bleu marine & Rose bonbon;Mode, beauté & lifestyle;Bijouterie & accessoires;Premium;clair;Analogue;#FFF6EC;#E1EDFC;#1B192E;#686774;#2E265D;#5077A6;#E08CC0;#FFFFFF;16.0;13.5
+BIJX-08;Sarcelle & Menthe;Mode, beauté & lifestyle;Bijouterie & accessoires;Douce;clair;Analogue;#F3FEFF;#DCEFF9;#012428;#5C6C6F;#00808C;#5699B8;#ACE1C3;#FFFFFF;15.9;4.7
+BIJX-09;Bleu pétrole & Corail;Mode, beauté & lifestyle;Bijouterie & accessoires;Audacieuse;clair;Complémentaire adjacente;#ECFCFA;#F4DEE9;#042724;#5C6D6B;#006D66;#C15496;#FF8575;#FFFFFF;15.0;6.2
+BIJX-10;Violine & Turquoise II;Mode, beauté & lifestyle;Bijouterie & accessoires;Audacieuse;clair;Triadique;#EDF6F5;#D8EAE9;#2B1E32;#6D6671;#7D11A8;#B47000;#00B0AC;#FFFFFF;14.3;8.3
+ONGL-01;Bois de rose & Pistache;Mode, beauté & lifestyle;Onglerie & maquillage;Douce;clair;Monochrome + accent;#FCF0F5;#EEDDE4;#29131D;#73646A;#9F5678;#52263B;#A1D290;#FFFFFF;15.7;5.2
+ONGL-02;Grenat & Vert menthe vif;Mode, beauté & lifestyle;Onglerie & maquillage;Audacieuse;clair;Complémentaire;#E9F8F3;#F4DDDD;#382028;#736469;#A01258;#530013;#00D1B0;#FFFFFF;13.7;7.7
+ONGL-03;Acajou & Vieux rose;Mode, beauté & lifestyle;Onglerie & maquillage;Premium;clair;Analogue;#FFF7FA;#FEE8F0;#331D11;#73665F;#702E00;#826138;#CD7C9D;#FFFFFF;15.1;10.1
+ONGL-04;Bronze & Karité;Mode, beauté & lifestyle;Onglerie & maquillage;Douce;clair;Analogue;#FFFCED;#FBE4E4;#362213;#72665E;#986843;#623B3C;#DED29E;#FFFFFF;14.6;4.8
+ONGL-05;Magenta & Vert pomme;Mode, beauté & lifestyle;Onglerie & maquillage;Audacieuse;clair;Complémentaire;#F5F9F5;#E7EFE7;#281423;#71656D;#B5199C;#6F0087;#5BCE6E;#FFFFFF;16.3;5.9
+ONGL-06;Aubergine & Pistache II;Mode, beauté & lifestyle;Onglerie & maquillage;Premium;clair;Monochrome + accent;#FFF9FC;#F6EAF1;#24101D;#72656C;#4D0C3B;#654A5C;#BABD71;#FFFFFF;17.3;14.7
+ONGL-07;Bleu ardoise & Vert amande;Mode, beauté & lifestyle;Onglerie & maquillage;Douce;clair;Complémentaire adjacente;#F3FFF1;#E1F3DE;#1F1B2F;#696774;#665C8A;#463203;#B6DDB0;#FFFFFF;16.2;6.1
+ONGL-08;Bleu horizon & Jaune soleil;Mode, beauté & lifestyle;Onglerie & maquillage;Tech;sombre;Complémentaire adjacente;#180D03;#281B0D;#F8ECE0;#B6ACA1;#0096C4;#B04C60;#ECB800;#180D03;16.5;5.6
+ONGL-09;Café & Vert moringa;Mode, beauté & lifestyle;Onglerie & maquillage;Sobre;clair;Monochrome + accent;#FCFAFD;#EDE7EE;#271F2A;#6E6570;#473B4B;#2E2530;#5D943B;#FFFFFF;15.4;10.5
+ONGL-10;Charbon & Bronze;Mode, beauté & lifestyle;Onglerie & maquillage;Minimaliste;clair;Monochrome + accent;#F5F4FA;#E7E6F0;#201F27;#696774;#222127;#646368;#887000;#FFFFFF;14.9;16.0
+DECO-01;Bleu acier & Caramel;Mode, beauté & lifestyle;Décoration & ameublement;Nature;clair;Complémentaire;#FFFAF1;#E3EFFF;#021927;#5E6B73;#3A799D;#304B6D;#B78160;#FFFFFF;17.2;4.8
+DECO-02;Bordeaux nuit & Vert gazon;Mode, beauté & lifestyle;Décoration & ameublement;Minimaliste;clair;Monochrome + accent;#F5F7F5;#DFE6DF;#301E20;#746465;#2F1417;#6C5859;#4BBC59;#FFFFFF;14.6;17.0
+DECO-03;Bleu horizon & Saumon;Mode, beauté & lifestyle;Décoration & ameublement;Chaleureuse;sombre;Complémentaire;#061E26;#122B34;#E1F2F9;#A1B1B7;#0098BE;#007482;#E6977C;#061E26;15.0;5.1
+DECO-04;Caramel & Vert sauge;Mode, beauté & lifestyle;Décoration & ameublement;Nature;sombre;Tons de terre;#170801;#271609;#FAEBE2;#B9ABA2;#BA7B4E;#CD997C;#89B065;#170801;16.8;5.6
+DECO-05;Anthracite & Ocre;Mode, beauté & lifestyle;Décoration & ameublement;Minimaliste;clair;Monochrome + accent;#F9FCFD;#E7F3FA;#0D1F28;#5E6B73;#163748;#495E6A;#C39012;#FFFFFF;16.4;12.5
+DECO-06;Vert prairie & Rose orchidée;Mode, beauté & lifestyle;Décoration & ameublement;Chaleureuse;sombre;Complémentaire;#1E180C;#2E2718;#F3EEE4;#B4ADA0;#389F4B;#58AA83;#D480D9;#1E180C;15.2;5.2
+DECO-07;Lagon & Vieux rose;Mode, beauté & lifestyle;Décoration & ameublement;Nature;sombre;Tons de terre;#110A00;#1F1705;#F5EEE0;#B4ADA0;#42C1DC;#AB682F;#CD8C86;#110A00;17.0;9.3
+DECO-08;Rose orchidée & Turquoise;Mode, beauté & lifestyle;Décoration & ameublement;Solaire;sombre;Complémentaire;#001A12;#0D2C23;#E2F3ED;#A2B2AC;#FF73CD;#D663BE;#00B590;#001A12;15.8;7.4
+DECO-09;Lagon & Pistache;Mode, beauté & lifestyle;Décoration & ameublement;Nature;sombre;Tons de terre;#091C24;#182D36;#E2F1F9;#A2B1B8;#5CBCE4;#C88D5F;#A1C06C;#091C24;15.1;8.1
+DECO-10;Cacao & Pervenche;Mode, beauté & lifestyle;Décoration & ameublement;Minimaliste;clair;Monochrome + accent;#FCFBF9;#ECE9DF;#2C2718;#6D695C;#332B11;#726F62;#2389C4;#FFFFFF;14.4;14.1
+ARCH-01;Chocolat & Turquoise;Bâtiment, industrie & mobilité;Architecture & design d'intérieur;Minimaliste;clair;Monochrome + accent;#FBF9F5;#EFEBE4;#2B1F12;#71675D;#46301A;#6D6256;#00A3A6;#FFFFFF;15.3;12.4
+ARCH-02;Bleu pétrole & Bleu ciel;Bâtiment, industrie & mobilité;Architecture & design d'intérieur;Premium;clair;Analogue;#E6F8FC;#D2ECE2;#002127;#5C6C6F;#00515C;#4D8170;#83BDF5;#FFFFFF;15.4;9.0
+ARCH-03;Bleu pétrole & Saumon;Bâtiment, industrie & mobilité;Architecture & design d'intérieur;Nature;clair;Tons de terre;#FFF5F4;#EFE3CE;#05292B;#5C6D6E;#00595D;#886C33;#EC9694;#FFFFFF;14.4;8.1
+ARCH-04;Gris galet & Rose orchidée;Bâtiment, industrie & mobilité;Architecture & design d'intérieur;Minimaliste;sombre;Monochrome + accent;#0F0C05;#1C180F;#F0EEEB;#B4ADA0;#9A9A8F;#5F5F5A;#DE74DC;#0F0C05;16.9;6.9
+ARCH-05;Chocolat & Bleu ciel;Bâtiment, industrie & mobilité;Architecture & design d'intérieur;Premium;clair;Complémentaire;#FEF2ED;#F6E1D9;#351E14;#736660;#5D2E17;#AA7361;#63CCF7;#FFFFFF;14.2;11.2
+ARCH-06;Vert olive & Saumon;Bâtiment, industrie & mobilité;Architecture & design d'intérieur;Nature;clair;Tons de terre;#FFF8F1;#F1E7D9;#201D05;#6B6A5D;#625B13;#A9895B;#E19479;#FFFFFF;16.1;6.9
+ARCH-07;Café & Bleu horizon;Bâtiment, industrie & mobilité;Architecture & design d'intérieur;Minimaliste;clair;Monochrome + accent;#F3F7F9;#F0EBDF;#292417;#6E695C;#453C26;#2D281D;#3E99D6;#FFFFFF;14.3;10.9
+ARCH-08;Bleu horizon & Cyan électrique;Bâtiment, industrie & mobilité;Architecture & design d'intérieur;Solaire;sombre;Analogue;#040F1F;#0F1D2F;#E6EFFC;#A6AFBB;#5BA4FF;#5C6DCA;#00D8F5;#040F1F;16.6;7.5
+ARCH-09;Chocolat & Bleu horizon;Bâtiment, industrie & mobilité;Architecture & design d'intérieur;Premium;clair;Monochrome + accent;#FFFAEF;#FAE4DA;#2E180E;#736660;#602607;#3D2013;#64B5F0;#FFFFFF;16.1;11.8
+ARCH-10;Vert menthe vif & Turquoise;Bâtiment, industrie & mobilité;Architecture & design d'intérieur;Solaire;sombre;Analogue;#021C1B;#102D2D;#E0F3F2;#A0B2B1;#00C673;#3D711D;#00B2B1;#021C1B;15.4;7.9
+BTPC-01;Rouge carmin & Turquoise II;Bâtiment, industrie & mobilité;BTP & construction;Audacieuse;clair;Complémentaire;#FDF5EC;#F1E1CF;#331B17;#746563;#C8000D;#FF4B43;#00AFB8;#FFFFFF;14.8;6.1
+BTPC-02;Bleu indigo & Noisette;Bâtiment, industrie & mobilité;BTP & construction;Sobre;clair;Complémentaire;#F5F9FD;#E1ECF8;#112635;#5F6B74;#124C71;#072A4C;#A67450;#FFFFFF;14.7;9.1
+BTPC-03;Ambre & Rose orchidée;Bâtiment, industrie & mobilité;BTP & construction;Solaire;sombre;Triadique;#150B18;#231726;#F4EBF7;#B4AAB6;#E99500;#2CBBBC;#D888EC;#150B18;16.5;8.0
+BTPC-04;Vert gazon & Orchidée;Bâtiment, industrie & mobilité;BTP & construction;Audacieuse;sombre;Complémentaire adjacente;#101106;#202114;#EEEFE7;#AEAFA1;#919500;#537FEC;#CA4BBF;#101106;16.4;5.9
+BTPC-05;Vert forêt & Cuivre;Bâtiment, industrie & mobilité;BTP & construction;Sobre;clair;Analogue;#FFFAF6;#F7EDE5;#282810;#696A5D;#414200;#547C5A;#A46732;#FFFFFF;14.5;10.5
+BTPC-06;Brique & Rose bonbon;Bâtiment, industrie & mobilité;BTP & construction;Solaire;clair;Analogue;#FFF5F7;#FAE7D4;#2C150F;#746561;#C4441A;#6D4100;#FF9EBC;#FFFFFF;16.1;5.0
+BTPC-07;Bleu canard & Vert gazon;Bâtiment, industrie & mobilité;BTP & construction;Audacieuse;clair;Triadique;#F4FBEE;#E0E9D9;#0A202F;#5F6B74;#0074AE;#F4539A;#7FB438;#FFFFFF;15.8;5.1
+BTPC-08;Bleu horizon & Or;Bâtiment, industrie & mobilité;BTP & construction;Premium;sombre;Monochrome + accent;#050C18;#131C2A;#E7EFFB;#A6AFBB;#6793D2;#627597;#C0996D;#050C18;16.9;6.2
+BTPC-09;Bleu indigo & Glycine;Bâtiment, industrie & mobilité;BTP & construction;Premium;clair;Analogue;#FCF9F3;#E2EDF7;#131D30;#636975;#203D78;#456F8E;#B68CC3;#FFFFFF;16.0;10.5
+BTPC-10;Vert mousse & Lilas;Bâtiment, industrie & mobilité;BTP & construction;Douce;clair;Monochrome + accent;#F5F9F1;#E0E8D8;#1A230D;#666B5F;#5F7A38;#869177;#D9B3DE;#FFFFFF;15.3;4.9
+ARTI-01;Vieux rose & Lagon;Bâtiment, industrie & mobilité;Atelier & artisanat;Nature;sombre;Complémentaire;#25130B;#362119;#FBEBE4;#BAAAA4;#B2806D;#845C53;#3EC2D8;#25130B;15.4;5.3
+ARTI-02;Brique & Safran II;Bâtiment, industrie & mobilité;Atelier & artisanat;Chaleureuse;clair;Analogue;#FEF5E6;#F8E2EB;#3A211D;#746562;#AF3C31;#C7749B;#E0A500;#FFFFFF;13.7;6.0
+ARTI-03;Saumon & Kaki;Bâtiment, industrie & mobilité;Atelier & artisanat;Nature;sombre;Tons de terre;#0C1102;#171D09;#ECF1E2;#ABB0A2;#DF9566;#7F5A00;#87985E;#0C1102;16.6;7.9
+ARTI-04;Vert émeraude & Saumon;Bâtiment, industrie & mobilité;Atelier & artisanat;Chaleureuse;clair;Tons de terre;#EDFEF1;#E0F4E5;#071D0F;#616C64;#1D7D47;#3F2D00;#F09994;#FFFFFF;16.8;5.2
+ARTI-05;Saumon & Bleu ciel;Bâtiment, industrie & mobilité;Atelier & artisanat;Nature;sombre;Complémentaire;#041115;#102026;#E6F1F4;#A1B1B7;#D99078;#9B685D;#55CBED;#041115;16.7;7.5
+ARTI-06;Rouge carmin & Lagon;Bâtiment, industrie & mobilité;Atelier & artisanat;Chaleureuse;clair;Complémentaire;#FFF6ED;#FDE6CD;#291110;#746563;#97302E;#BA6C66;#38C7D4;#FFFFFF;16.6;7.6
+ARTI-07;Vieux rose & Kaki;Bâtiment, industrie & mobilité;Atelier & artisanat;Nature;sombre;Tons de terre;#180707;#281413;#FCEAE9;#BAA9A8;#CD807E;#AF8E5A;#88985F;#180707;16.9;6.5
+ARTI-08;Gris galet & Bleu canard;Bâtiment, industrie & mobilité;Atelier & artisanat;Minimaliste;sombre;Monochrome + accent;#060D12;#111921;#EBEFF3;#A4B0BA;#A59087;#847975;#007FC3;#060D12;16.9;6.5
+ARTI-09;Vert pomme & Rose orchidée;Bâtiment, industrie & mobilité;Atelier & artisanat;Solaire;sombre;Complémentaire;#1D0C19;#2C1928;#F8EAF4;#B6A9B3;#5ECD69;#5F8640;#FF98E9;#1D0C19;16.1;9.3
+ARTI-10;Améthyste & Vert lime;Bâtiment, industrie & mobilité;Atelier & artisanat;Tech;clair;Complémentaire;#FDF9FF;#F6EAFA;#2A1D30;#6E6671;#9B57B4;#9B84C9;#A7F381;#FFFFFF;15.3;4.8
+LOGI-01;Café & Bois de rose;Bâtiment, industrie & mobilité;Logistique & transport;Sobre;clair;Analogue;#F8F2F5;#E9E0D9;#23130F;#746562;#5E3F38;#7C6654;#A35182;#FFFFFF;16.2;9.4
+LOGI-02;Hibiscus & Bleu horizon II;Bâtiment, industrie & mobilité;Logistique & transport;Audacieuse;clair;Triadique;#FCF6F6;#F5E6E6;#2E1517;#746565;#CC3850;#354700;#45AEFF;#FFFFFF;15.9;4.9
+LOGI-03;Orange brûlé & Bleu glacier II;Bâtiment, industrie & mobilité;Logistique & transport;Tech;clair;Triadique;#FCF8EF;#DFEDE1;#382018;#746560;#CB4500;#00A545;#D0D9FF;#FFFFFF;14.3;4.8
+LOGI-04;Bleu pétrole & Caramel;Bâtiment, industrie & mobilité;Logistique & transport;Sobre;clair;Monochrome + accent;#F5FAFF;#E0EEFA;#17232E;#606A74;#384E62;#818C95;#BC7433;#FFFFFF;15.2;8.6
+LOGI-05;Bleu cobalt & Laiton;Bâtiment, industrie & mobilité;Logistique & transport;Audacieuse;clair;Complémentaire adjacente;#F9F9EB;#E8E7CE;#182537;#626A75;#0067DB;#DD7000;#A49B00;#FFFFFF;14.6;5.3
+LOGI-06;Bleu canard & Pêche II;Bâtiment, industrie & mobilité;Logistique & transport;Tech;clair;Complémentaire;#FFF5EF;#D1EAF1;#07212E;#5E6B73;#0077A4;#00424F;#FFD0B4;#FFFFFF;15.4;5.0
+LOGI-07;Bleu pétrole & Glycine;Bâtiment, industrie & mobilité;Logistique & transport;Sobre;clair;Analogue;#F8F6F2;#E4ECEF;#182735;#606A74;#2A4964;#497988;#8470B0;#FFFFFF;14.1;9.4
+LOGI-08;Corail & Cyan électrique;Bâtiment, industrie & mobilité;Logistique & transport;Tech;sombre;Complémentaire;#160B0A;#281B1A;#F4ECEB;#BAA9A7;#EC5850;#FD875C;#56EBFF;#160B0A;16.6;5.6
+LOGI-09;Mauve & Rose poudré;Bâtiment, industrie & mobilité;Logistique & transport;Solaire;sombre;Analogue;#1B0916;#2C1826;#F8EAF3;#B7A9B2;#C063A7;#B28EC8;#FFB9A9;#1B0916;16.5;5.1
+LOGI-10;Bleu canard & Vert moringa;Bâtiment, industrie & mobilité;Logistique & transport;Audacieuse;clair;Triadique;#F3F5EA;#EEDAE4;#07232E;#5E6B72;#006788;#4D0037;#899400;#FFFFFF;14.8;6.4
+AUTO-01;Bleu pétrole & Corail II;Bâtiment, industrie & mobilité;Automobile & garage;Audacieuse;clair;Complémentaire;#E9FAFC;#D7F1F3;#002024;#5C6D6E;#00666E;#009E9A;#FA7E86;#FFFFFF;15.9;6.7
+AUTO-02;Vert bouteille & Saumon;Bâtiment, industrie & mobilité;Automobile & garage;Premium;clair;Complémentaire;#E7FAF8;#CDEEEB;#001B1A;#5C6D6B;#004E4B;#00312C;#E9A4A9;#FFFFFF;16.6;9.6
+AUTO-03;Bleu canard & Citron;Bâtiment, industrie & mobilité;Automobile & garage;Tech;clair;Triadique;#EEFAFF;#F9E1ED;#082731;#5D6C72;#007A99;#5D0041;#F6D700;#FFFFFF;14.7;4.9
+AUTO-04;Vert jade & Abricot;Bâtiment, industrie & mobilité;Automobile & garage;Audacieuse;sombre;Triadique;#000F0D;#071C1A;#E3F2F0;#A1B2B0;#00A79A;#AE77D9;#FFB36B;#000F0D;17.0;6.5
+AUTO-05;Bleu marine & Lagon II;Bâtiment, industrie & mobilité;Automobile & garage;Premium;clair;Analogue;#EAFAFE;#E9E6FC;#111C2B;#626A75;#2C415F;#29253D;#51C6DF;#FFFFFF;16.0;10.4
+AUTO-06;Brique & Bleu glacier;Bâtiment, industrie & mobilité;Automobile & garage;Tech;clair;Complémentaire adjacente;#FCF4EC;#D3E7E4;#2A1210;#746563;#B3534C;#009E94;#B6DFFF;#FFFFFF;16.2;4.9
+AUTO-07;Sarcelle & Safran II;Bâtiment, industrie & mobilité;Automobile & garage;Audacieuse;clair;Triadique;#EFF6F5;#EAE1ED;#001B1B;#5C6D6C;#007C7C;#BA6BD5;#EB9E00;#FFFFFF;16.3;5.0
+AUTO-08;Mûre & Glycine;Bâtiment, industrie & mobilité;Automobile & garage;Sobre;clair;Analogue;#F6F5F9;#EEE3E4;#26141E;#72656C;#734B62;#A6868A;#958BCC;#FFFFFF;16.1;7.2
+AUTO-09;Bleu marine & Vert jade;Bâtiment, industrie & mobilité;Automobile & garage;Premium;clair;Monochrome + accent;#F8F6FF;#E9E4F6;#1C162A;#6A6773;#36215D;#6A5F83;#5EAE82;#FFFFFF;16.4;13.7
+AUTO-10;Prune & Vert émeraude;Bâtiment, industrie & mobilité;Automobile & garage;Sobre;clair;Monochrome + accent;#FFFBF3;#F3EEFF;#1A1526;#6A6773;#4E4467;#766F85;#008966;#FFFFFF;17.3;8.9
+ENER-01;Moutarde & Saumon;Bâtiment, industrie & mobilité;Énergie solaire & environnement;Solaire;sombre;Analogue;#181401;#252008;#F1EFE0;#B1AEA0;#C6AE00;#6C8B41;#FFA07A;#181401;15.9;8.3
+ENER-02;Vert forêt & Saumon;Bâtiment, industrie & mobilité;Énergie solaire & environnement;Nature;clair;Tons de terre;#F8F4EC;#F0EADD;#1A230D;#656B5F;#2E4600;#461A00;#FE9375;#FFFFFF;14.8;10.5
+ENER-03;Brique & Bleu lavande II;Bâtiment, industrie & mobilité;Énergie solaire & environnement;Tech;clair;Triadique;#F5F5FF;#E1E1F2;#392316;#73665F;#B65200;#00A27B;#B0ADFF;#FFFFFF;13.6;5.0
+ENER-04;Vert palmier & Rose orchidée II;Bâtiment, industrie & mobilité;Énergie solaire & environnement;Solaire;clair;Complémentaire;#FFF8F0;#D6F0E4;#051D10;#606D64;#007042;#003E2C;#FF85E3;#FFFFFF;16.8;6.2
+ENER-05;Bleu canard & Vert jade;Bâtiment, industrie & mobilité;Énergie solaire & environnement;Nature;clair;Tons de terre;#FFF9F3;#FBE7DD;#001D25;#5D6C71;#2D6E7F;#AD8977;#5D9A6C;#FFFFFF;16.7;5.8
+ENER-06;Sarcelle & Pêche;Bâtiment, industrie & mobilité;Énergie solaire & environnement;Tech;clair;Complémentaire adjacente;#FFFBF2;#F3E7D0;#0C2D35;#5C6C70;#007D93;#8A1938;#FFC49A;#FFFFFF;14.1;4.8
+ENER-07;Vert pomme & Jaune soleil;Bâtiment, industrie & mobilité;Énergie solaire & environnement;Solaire;sombre;Analogue;#1D1804;#2A250D;#F2EFE0;#B1AEA0;#74C76D;#008F6E;#E7C732;#1D1804;15.4;8.6
+ENER-08;Orchidée & Vert pomme;Bâtiment, industrie & mobilité;Énergie solaire & environnement;Audacieuse;sombre;Complémentaire;#09140A;#162216;#E8F1E8;#A6B2A6;#D364F7;#8F62BD;#68D071;#09140A;16.3;6.2
+ENER-09;Ocre & Lavande vive;Bâtiment, industrie & mobilité;Énergie solaire & environnement;Solaire;sombre;Triadique;#190F05;#2A1F12;#F6EDE3;#B6ACA1;#BE8800;#008580;#CC79DF;#190F05;16.3;6.0
+ENER-10;Bleu acier & Abricot;Bâtiment, industrie & mobilité;Énergie solaire & environnement;Douce;clair;Monochrome + accent;#FFF7EE;#E3EAF9;#141B2D;#646975;#54648C;#212D45;#DBC184;#FFFFFF;16.2;5.9
+AGRI-01;Vert gazon & Vert moringa;Bâtiment, industrie & mobilité;Agriculture & agro-business;Nature;sombre;Tons de terre;#0C0F05;#1C2013;#EDF0E7;#ABB0A2;#8CA353;#BE8B46;#789856;#0C0F05;16.8;6.9
+AGRI-02;Vert émeraude & Moutarde;Bâtiment, industrie & mobilité;Agriculture & agro-business;Solaire;clair;Analogue;#FFF8F1;#D9F3E5;#122412;#626C62;#00841C;#005539;#BCA600;#FFFFFF;15.5;4.9
+AGRI-03;Vert jade & Vert pomme;Bâtiment, industrie & mobilité;Agriculture & agro-business;Chaleureuse;sombre;Tons de terre;#031A11;#0E281D;#E3F3EB;#A3B2AA;#3FAF84;#DD905C;#61BC6F;#031A11;15.8;6.6
+AGRI-04;Bronze & Laiton;Bâtiment, industrie & mobilité;Agriculture & agro-business;Nature;clair;Analogue;#F9F6E7;#FADDD8;#27180E;#73665E;#886853;#49302C;#9F8E42;#FFFFFF;15.8;5.1
+AGRI-05;Vert émeraude & Turquoise;Bâtiment, industrie & mobilité;Agriculture & agro-business;Solaire;clair;Analogue;#F3FDFF;#DAF7FD;#001D15;#5E6D67;#008266;#24A55A;#00AEC4;#FFFFFF;17.1;4.8
+AGRI-06;Vert menthe vif & Vert gazon;Bâtiment, industrie & mobilité;Agriculture & agro-business;Chaleureuse;sombre;Analogue;#021C15;#102D24;#E2F3EC;#A2B2AC;#00C89E;#00736E;#96A633;#021C15;15.5;8.3
+AGRI-07;Vert palmier & Vert gazon;Bâtiment, industrie & mobilité;Agriculture & agro-business;Nature;clair;Tons de terre;#F3F9F2;#DDEADC;#142214;#626C62;#486548;#463627;#5AA557;#FFFFFF;15.5;6.5
+AGRI-08;Bleu denim & Turquoise;Bâtiment, industrie & mobilité;Agriculture & agro-business;Solaire;clair;Analogue;#ECFEFE;#DEE5FD;#182A3B;#606A74;#005B9E;#1F297E;#00BBC0;#FFFFFF;14.1;7.0
+AGRI-09;Grenat & Rose orchidée;Bâtiment, industrie & mobilité;Agriculture & agro-business;Solaire;clair;Analogue;#FFF9FF;#F5E2F4;#2A1218;#746467;#9D0D49;#CA6836;#FFAAFF;#FFFFFF;16.9;8.1
+AGRI-10;Or & Bleu horizon;Bâtiment, industrie & mobilité;Agriculture & agro-business;Sobre;sombre;Monochrome + accent;#140D06;#211911;#F2EEE9;#B6ACA1;#C1A367;#8A754E;#6EA3ED;#140D06;16.7;8.0
+HOTL-01;Vert nuit & Rose bonbon;Tourisme, culture & événementiel;Hôtel & résidence;Premium;clair;Complémentaire;#F2FAF6;#DBEDE4;#12271F;#5E6D66;#00291C;#51695E;#D486BB;#FFFFFF;14.8;15.7
+HOTL-02;Sarcelle & Bleu ciel;Tourisme, culture & événementiel;Hôtel & résidence;Douce;clair;Analogue;#FDF6EF;#F1E4D7;#011C19;#5D6D6B;#407973;#314836;#79C7F0;#FFFFFF;16.6;5.0
+HOTL-03;Bleu pétrole & Ocre;Tourisme, culture & événementiel;Hôtel & résidence;Chaleureuse;clair;Complémentaire adjacente;#EFFDFF;#FDE6EB;#001B1F;#5C6C6F;#005965;#510025;#D28B4B;#FFFFFF;17.1;8.0
+HOTL-04;Gris galet & Bleu lavande;Tourisme, culture & événementiel;Hôtel & résidence;Premium;sombre;Monochrome + accent;#111A12;#1E281F;#EAF0EB;#A6B2A7;#839A85;#A3B1A2;#B1B4FF;#111A12;15.4;5.9
+HOTL-05;Vert mousse & Vert amande;Tourisme, culture & événementiel;Hôtel & résidence;Douce;clair;Analogue;#F0FCF4;#DCF2EC;#162E20;#606D64;#3A7B56;#5A9A8B;#D5D295;#FFFFFF;13.8;5.1
+HOTL-06;Turquoise & Vert gazon;Tourisme, culture & événementiel;Hôtel & résidence;Chaleureuse;sombre;Tons de terre;#001412;#092725;#E0F3F1;#A0B2B1;#00B4AD;#AA8139;#5AA33B;#001412;16.5;7.3
+HOTL-07;Cacao & Pistache;Tourisme, culture & événementiel;Hôtel & résidence;Premium;clair;Analogue;#F6F6F0;#F6E5E5;#362312;#72675E;#452300;#A35657;#C2BF77;#FFFFFF;13.8;14.1
+HOTL-08;Turquoise & Bleu ciel;Tourisme, culture & événementiel;Hôtel & résidence;Premium;sombre;Analogue;#000F0A;#051B15;#E3F3ED;#A2B2AD;#50B39A;#366B44;#6ACCE0;#000F0A;17.1;7.7
+HOTL-09;Améthyste & Vert pomme II;Tourisme, culture & événementiel;Hôtel & résidence;Solaire;clair;Complémentaire;#EDF9E0;#F1D8EF;#2B1E32;#6D6671;#9E47C2;#71326E;#8CB452;#FFFFFF;14.4;5.1
+HOTL-10;Prune & Rose bonbon II;Tourisme, culture & événementiel;Hôtel & résidence;Premium;clair;Analogue;#FFF5FB;#F7E9F2;#2E1927;#71656D;#581E49;#8663A0;#E0898D;#FFFFFF;15.3;12.4
+VOYG-01;Rouge carmin & Safran;Tourisme, culture & événementiel;Agence de voyage & tourisme;Solaire;clair;Analogue;#FFF9F3;#F7E7D5;#371E1E;#746564;#A7002D;#59003A;#F7AD4A;#FFFFFF;14.7;7.8
+VOYG-02;Bleu canard & Mandarine;Tourisme, culture & événementiel;Agence de voyage & tourisme;Audacieuse;clair;Complémentaire adjacente;#FFF7F1;#F5E7DC;#03222B;#5D6C71;#006F87;#7C0040;#E48100;#FFFFFF;15.6;5.8
+VOYG-03;Vert palmier & Vert amande;Tourisme, culture & événementiel;Agence de voyage & tourisme;Douce;clair;Analogue;#FFF6EC;#D5F0F0;#061E13;#5F6D65;#396A53;#0D3B3C;#C5DA8B;#FFFFFF;16.3;6.2
+VOYG-04;Lagon & Bleu ciel;Tourisme, culture & événementiel;Agence de voyage & tourisme;Solaire;sombre;Analogue;#001314;#0B2525;#E0F3F3;#A0B2B2;#00CFD2;#00A189;#8ECAFF;#001314;16.6;9.8
+VOYG-05;Rouge vif & Bleu lavande;Tourisme, culture & événementiel;Agence de voyage & tourisme;Audacieuse;clair;Triadique;#FDFAF5;#EDE7DF;#311817;#746563;#E70829;#006A1B;#A3B6FF;#FFFFFF;15.8;4.7
+VOYG-06;Bois de rose & Menthe II;Tourisme, culture & événementiel;Agence de voyage & tourisme;Douce;clair;Monochrome + accent;#FFF4F4;#FBE2E2;#271214;#746465;#8C5C5F;#A18787;#A5DEA8;#FFFFFF;16.5;5.5
+VOYG-07;Orange fluo & Bleu ciel;Tourisme, culture & événementiel;Agence de voyage & tourisme;Solaire;sombre;Complémentaire;#231006;#321D12;#FBEBE3;#B9AAA3;#F86F13;#B43426;#5CCBFF;#231006;15.8;6.3
+VOYG-08;Bleu ciel & Pervenche;Tourisme, culture & événementiel;Agence de voyage & tourisme;Sobre;sombre;Analogue;#070C12;#131A21;#ECEFF2;#A4AFBA;#89B8E5;#42869F;#8485C1;#070C12;17.0;9.4
+VOYG-09;Charbon & Sarcelle;Tourisme, culture & événementiel;Agence de voyage & tourisme;Minimaliste;clair;Monochrome + accent;#FAF7F8;#EBE2E5;#302429;#73646A;#291A20;#46393E;#0089A4;#FFFFFF;14.0;16.6
+VOYG-10;Violet & Vert gazon;Tourisme, culture & événementiel;Agence de voyage & tourisme;Chaleureuse;clair;Tons de terre;#FBF9FF;#FFEBD3;#251E33;#6A6773;#6D519D;#B68848;#76AE5B;#FFFFFF;15.3;6.3
+EVNT-01;Vert nuit & Aqua;Tourisme, culture & événementiel;Événementiel & mariage;Premium;clair;Analogue;#ECFEFD;#E7EDD6;#0C2116;#606D65;#002916;#404725;#80CAC7;#FFFFFF;16.2;15.8
+EVNT-02;Mûre & Menthe;Tourisme, culture & événementiel;Événementiel & mariage;Douce;clair;Monochrome + accent;#F9F2FC;#F0E7F4;#2B1E30;#6E6671;#72537C;#927C97;#91DABF;#FFFFFF;14.4;6.5
+EVNT-03;Fuchsia & Vert jade II;Tourisme, culture & événementiel;Événementiel & mariage;Audacieuse;clair;Complémentaire adjacente;#F3FBFB;#DDEFEE;#251220;#71656D;#C03AA6;#59A200;#009B99;#FFFFFF;16.9;4.8
+EVNT-04;Lilas & Lavande;Tourisme, culture & événementiel;Événementiel & mariage;Premium;sombre;Analogue;#140B17;#221826;#F4EBF6;#B3AAB6;#C39BCF;#7D5364;#9BA3D7;#140B17;16.6;8.2
+EVNT-05;Bois de rose & Bleu glacier;Tourisme, culture & événementiel;Événementiel & mariage;Douce;clair;Analogue;#FAFBFF;#FFE5EE;#211122;#6F656F;#8F6393;#704255;#C3D2FF;#FFFFFF;17.4;4.8
+EVNT-06;Sarcelle & Orange fluo;Tourisme, culture & événementiel;Événementiel & mariage;Audacieuse;clair;Triadique;#E9FAF5;#E5E2FA;#001F19;#5D6D69;#007D6A;#4A259B;#DE721D;#FFFFFF;16.1;5.1
+EVNT-07;Prune & Vert sauge II;Tourisme, culture & événementiel;Événementiel & mariage;Premium;clair;Complémentaire;#F9F3F8;#F4E6F1;#301E2F;#70656F;#61335E;#41153A;#66AE7C;#FFFFFF;14.2;9.8
+EVNT-08;Vert palmier & Glycine;Tourisme, culture & événementiel;Événementiel & mariage;Nature;clair;Complémentaire;#FCFDEC;#EFEFD7;#26270F;#696A5D;#5C5D11;#3C3A00;#907CC1;#FFFFFF;14.8;6.9
+EVNT-09;Mûre & Vert pomme;Tourisme, culture & événementiel;Événementiel & mariage;Nature;clair;Tons de terre;#FFFBF7;#FBEFDF;#281722;#71656C;#6F4C63;#907959;#86B766;#FFFFFF;16.5;7.3
+EVNT-10;Vert sapin & Miel;Tourisme, culture & événementiel;Événementiel & mariage;Premium;clair;Analogue;#F8FCEE;#E5EDD5;#21260F;#676B5E;#303B00;#5F8759;#D7B463;#FFFFFF;14.9;12.0
+MUSI-01;Framboise & Lagon;Tourisme, culture & événementiel;Musique, label & artistes;Audacieuse;clair;Complémentaire adjacente;#FEF2F3;#DCEFE5;#391F22;#746466;#C50048;#009E70;#00C6F7;#FFFFFF;13.8;6.1
+MUSI-02;Brique & Cyan électrique II;Tourisme, culture & événementiel;Musique, label & artistes;Tech;clair;Complémentaire;#EAFAFD;#F9E5DD;#2E1612;#746562;#C54230;#80361A;#2DEAFF;#FFFFFF;15.8;5.0
+MUSI-03;Bleu nuit & Lilas;Tourisme, culture & événementiel;Musique, label & artistes;Premium;clair;Analogue;#F6F2FC;#DDE1F5;#241E2C;#6C6672;#291E35;#616477;#D99BC2;#FFFFFF;14.7;15.8
+MUSI-04;Lagon & Safran;Tourisme, culture & événementiel;Musique, label & artistes;Audacieuse;sombre;Triadique;#081313;#172525;#EAF0F0;#A0B2B2;#00CCD0;#9754A1;#F7AE00;#081313;16.4;9.5
+MUSI-05;Rouge vif & Cyan électrique;Tourisme, culture & événementiel;Musique, label & artistes;Tech;clair;Complémentaire;#F1FDFF;#D5EDF2;#351C1A;#746563;#D53538;#EE6620;#00D2ED;#FFFFFF;15.2;4.8
+MUSI-06;Pétrole nuit & Bleu horizon;Tourisme, culture & événementiel;Musique, label & artistes;Premium;clair;Analogue;#F1F7FE;#DFE8F2;#032828;#5C6D6D;#002526;#13523A;#6A9FDC;#FFFFFF;14.6;16.2
+MUSI-07;Bleu canard & Moutarde II;Tourisme, culture & événementiel;Musique, label & artistes;Audacieuse;clair;Triadique;#EAFAFF;#F8E5F0;#012129;#5C6C70;#006679;#B25F96;#ADA700;#FFFFFF;15.7;6.6
+MUSI-08;Bleu lavande & Jaune soleil;Tourisme, culture & événementiel;Musique, label & artistes;Tech;sombre;Complémentaire;#151625;#222334;#ECEDFC;#ABADBB;#A9ACFF;#7F85D5;#D5C100;#151625;15.4;8.5
+MUSI-09;Bleu marine & Bleu horizon II;Tourisme, culture & événementiel;Musique, label & artistes;Sobre;clair;Analogue;#F2F4FA;#E3E8F6;#20283C;#646975;#283760;#75698B;#289EC7;#FFFFFF;13.4;11.6
+MUSI-10;Bois de rose & Aqua II;Tourisme, culture & événementiel;Musique, label & artistes;Douce;clair;Complémentaire adjacente;#FFF3F4;#F4E0E1;#270F12;#746465;#9B5E63;#1A502F;#82DFFF;#FFFFFF;16.7;5.0
+PHOT-01;Cacao & Turquoise;Tourisme, culture & événementiel;Photo, vidéo & création;Minimaliste;clair;Monochrome + accent;#F9F6F5;#F8EAE3;#2F2017;#73665F;#341A0C;#50423B;#00B89C;#FFFFFF;14.6;16.2
+PHOT-02;Café & Miel;Tourisme, culture & événementiel;Photo, vidéo & création;Premium;clair;Analogue;#FFFBF3;#FAF0DD;#27140A;#73665F;#603822;#9C6A73;#D1AC5C;#FFFFFF;17.1;10.1
+PHOT-03;Sarcelle & Mandarine;Tourisme, culture & événementiel;Photo, vidéo & création;Audacieuse;clair;Complémentaire;#FFFAF8;#DEF6FE;#001F26;#5C6C70;#007B90;#009EC0;#FD7E37;#FFFFFF;16.6;5.0
+PHOT-04;Grège & Bleu horizon;Tourisme, culture & événementiel;Photo, vidéo & création;Minimaliste;sombre;Monochrome + accent;#221717;#342727;#F3EDED;#BAA9A9;#BDB3B3;#989291;#00A9ED;#221717;15.1;8.5
+PHOT-05;Chocolat & Saumon II;Tourisme, culture & événementiel;Photo, vidéo & création;Premium;clair;Analogue;#FFF9F6;#FAEDE0;#372015;#73665F;#502308;#6B4B22;#E5A4AB;#FFFFFF;14.6;13.2
+PHOT-06;Cannelle & Bleu ciel;Tourisme, culture & événementiel;Photo, vidéo & création;Audacieuse;clair;Complémentaire;#F7FCFF;#EFE5DB;#33220F;#71675D;#7F4C00;#4F2F00;#72C5FF;#FFFFFF;14.8;7.2
+PHOT-07;Pétrole nuit & Brique;Tourisme, culture & événementiel;Photo, vidéo & création;Minimaliste;clair;Monochrome + accent;#F2F6F7;#E4EDEF;#172629;#5C6C70;#0D2126;#3C4B4F;#B45739;#FFFFFF;14.3;16.6
+PHOT-08;Bleu canard & Bleu lavande;Tourisme, culture & événementiel;Photo, vidéo & création;Solaire;clair;Analogue;#EFFBFF;#D4F2F0;#03212B;#5D6C71;#00657E;#003A38;#AAB9FF;#FFFFFF;15.9;6.6
+PHOT-09;Brique & Turquoise vive;Tourisme, culture & événementiel;Photo, vidéo & création;Tech;clair;Complémentaire;#E9F8F7;#D2EDEB;#2B1313;#746564;#AE5155;#B67C8D;#00D8CF;#FFFFFF;16.0;5.1
+PHOT-10;Café & Bleu acier;Tourisme, culture & événementiel;Photo, vidéo & création;Sobre;clair;Complémentaire;#FDF6F0;#F3E3D5;#2F251B;#72675D;#5A4A3C;#342A1F;#3B7B9E;#FFFFFF;14.0;8.5
+SPRT-01;Bleu roi & Safran;Tourisme, culture & événementiel;Club & association sportive;Audacieuse;clair;Complémentaire;#FCF4EC;#F5E7D9;#142335;#616A74;#00579F;#0086E7;#FFA81B;#FFFFFF;14.6;7.3
+SPRT-02;Vert gazon & Rose bonbon;Tourisme, culture & événementiel;Club & association sportive;Solaire;sombre;Triadique;#1A1407;#2A2314;#F3EEE3;#B4ADA0;#67B400;#6990E8;#FF8DAD;#1A1407;15.8;7.1
+SPRT-03;Acajou & Bleu lavande;Tourisme, culture & événementiel;Club & association sportive;Audacieuse;clair;Triadique;#FEF8F1;#F9ECDD;#2F1811;#746561;#952C00;#44A15A;#C0BEFF;#FFFFFF;15.8;8.0
+SPRT-04;Corail & Cyan électrique II;Tourisme, culture & événementiel;Club & association sportive;Solaire;sombre;Complémentaire;#241212;#331E1F;#FCE9EA;#BAA9A9;#E16570;#A14C46;#00E6F6;#241212;15.4;5.4
+SPRT-05;Bleu cobalt & Vert gazon;Tourisme, culture & événementiel;Club & association sportive;Audacieuse;clair;Triadique;#F0F7FF;#F4E2E3;#132335;#616A74;#0D72C8;#702C39;#7F9D00;#FFFFFF;14.7;4.9
+SPRT-06;Vert prairie & Jaune soleil;Tourisme, culture & événementiel;Club & association sportive;Solaire;sombre;Analogue;#001305;#082312;#E5F3E8;#A5B2A8;#00A155;#00BFBE;#DBD05A;#001305;16.7;5.7
+SPRT-07;Vert palmier & Rose bonbon;Tourisme, culture & événementiel;Club & association sportive;Audacieuse;clair;Complémentaire adjacente;#FCF5F8;#F4E6EC;#14210E;#646C60;#306700;#30115F;#FF91C9;#FFFFFF;15.6;6.8
+SPRT-08;Bleu lavande & Laiton;Tourisme, culture & événementiel;Club & association sportive;Sobre;sombre;Complémentaire;#090D16;#161B26;#EBEEF7;#A8AEBB;#90A9E3;#5C7397;#95801E;#090D16;16.8;8.3
+SPRT-09;Vert olive & Bleu lavande II;Tourisme, culture & événementiel;Club & association sportive;Tech;clair;Complémentaire;#F5F6FF;#E8EACF;#1B1A03;#6A6A5D;#767200;#3B3D00;#AAB0FF;#FFFFFF;16.3;5.0
+SPRT-10;Mauve & Cyan électrique;Tourisme, culture & événementiel;Club & association sportive;Solaire;sombre;Triadique;#001419;#02262D;#E0F2F7;#A0B1B6;#B66AB1;#B7A565;#3EE0FF;#001419;16.3;5.1
+ARTS-01;Anthracite & Moutarde;Tourisme, culture & événementiel;Galerie, musée & arts;Minimaliste;clair;Monochrome + accent;#F5F4F2;#E0E5EA;#171F26;#606A74;#333E47;#7B848B;#C49B00;#FFFFFF;15.2;10.9
+ARTS-02;Bleu marine & Lavande II;Tourisme, culture & événementiel;Galerie, musée & arts;Premium;clair;Analogue;#F7F9FF;#E8EEFC;#12192D;#646975;#172452;#324E67;#D79FE6;#FFFFFF;16.6;14.9
+ARTS-03;Framboise & Vert jade;Tourisme, culture & événementiel;Galerie, musée & arts;Audacieuse;clair;Complémentaire;#FFF6F8;#F9E0E4;#391F25;#746467;#C34168;#DD6B7C;#009F85;#FFFFFF;14.2;4.9
+ARTS-04;Bleu lavande & Moutarde;Tourisme, culture & événementiel;Galerie, musée & arts;Minimaliste;sombre;Monochrome + accent;#19160F;#28241B;#F0EEEB;#B3AEA0;#AAB7C6;#646B73;#CA9E00;#19160F;15.6;8.9
+ARTS-05;Bleu nuit & Lagon;Tourisme, culture & événementiel;Galerie, musée & arts;Premium;clair;Analogue;#F0FDFD;#EAEBFC;#051827;#606A74;#002640;#525289;#44CFD1;#FFFFFF;17.3;15.5
+ARTS-06;Bronze & Orchidée II;Tourisme, culture & événementiel;Galerie, musée & arts;Audacieuse;clair;Triadique;#FFF9F3;#E0F4FA;#201702;#6D695C;#8C6D00;#009FBD;#CF6EC7;#FFFFFF;17.0;4.9
+ARTS-07;Anthracite & Moutarde II;Tourisme, culture & événementiel;Galerie, musée & arts;Minimaliste;clair;Monochrome + accent;#F7FAFF;#E4EBF3;#161F2B;#626A75;#2F3E53;#212936;#AEAA17;#FFFFFF;15.9;10.9
+ARTS-08;Bleu horizon & Miel;Tourisme, culture & événementiel;Galerie, musée & arts;Premium;sombre;Complémentaire;#161A23;#222732;#EBEFF5;#A7AEBB;#90A4CD;#7589A8;#DAA966;#161A23;15.1;6.9
+ARTS-09;Violine & Vert menthe vif;Tourisme, culture & événementiel;Galerie, musée & arts;Audacieuse;clair;Complémentaire;#FEF5EB;#F2E5D6;#35202D;#71656C;#981377;#C46CD3;#41E193;#FFFFFF;14.0;7.8
+ARTS-10;Noisette & Vieux rose;Tourisme, culture & événementiel;Galerie, musée & arts;Nature;sombre;Analogue;#1F0D0B;#311C1A;#FCEAE8;#BAA9A7;#A18461;#63643F;#BA7069;#1F0D0B;16.1;5.3
+ECOM-01;Violine & Turquoise vive II;Commerce, services & société;E-commerce & boutique en ligne;Audacieuse;clair;Complémentaire adjacente;#FEF2FD;#F6E5F5;#251424;#70656F;#832982;#1E2F00;#00EBD4;#FFFFFF;16.1;8.1
+ECOM-02;Vert émeraude & Turquoise II;Commerce, services & société;E-commerce & boutique en ligne;Chaleureuse;clair;Analogue;#F0F9F1;#E3E9D9;#0F2313;#616C63;#15803A;#2A3800;#00A5A6;#FFFFFF;15.4;5.0
+ECOM-03;Améthyste & Rose poudré;Commerce, services & société;E-commerce & boutique en ligne;Solaire;clair;Analogue;#FFF9F9;#FFE1E3;#2F1F31;#6F6570;#AA4AB9;#413996;#FFAEB6;#FFFFFF;14.8;4.8
+ECOM-04;Corail & Bleu horizon II;Commerce, services & société;E-commerce & boutique en ligne;Audacieuse;sombre;Complémentaire adjacente;#261413;#362221;#FCEAE8;#BAA9A8;#FF5657;#009882;#009FD1;#261413;15.2;5.6
+ECOM-05;Bois de rose & Terracotta;Commerce, services & société;E-commerce & boutique en ligne;Chaleureuse;clair;Tons de terre;#FBF2F7;#F1E4D6;#25111D;#72656C;#A35587;#643D00;#CC6755;#FFFFFF;16.3;5.0
+ECOM-06;Rose bonbon & Mandarine;Commerce, services & société;E-commerce & boutique en ligne;Solaire;sombre;Analogue;#1B0607;#2A1113;#FCE9E9;#BAA9A9;#FD888D;#C48CB4;#E37800;#1B0607;16.7;8.4
+ECOM-07;Violine & Vert jade;Commerce, services & société;E-commerce & boutique en ligne;Audacieuse;clair;Complémentaire adjacente;#EEFCF7;#DAEDE6;#231629;#6D6671;#8A1FB3;#342900;#009E7F;#FFFFFF;16.3;7.2
+ECOM-08;Lagon & Pistache II;Commerce, services & société;E-commerce & boutique en ligne;Premium;sombre;Analogue;#150D05;#241B11;#F4EDE6;#B6ACA1;#6CB5BB;#486377;#8FC8AA;#150D05;16.6;8.2
+ECOM-09;Aubergine & Vert prairie;Commerce, services & société;E-commerce & boutique en ligne;Minimaliste;clair;Monochrome + accent;#F8F6F9;#EFE9F3;#29202E;#6D6671;#2F2238;#6E6873;#00BA65;#FFFFFF;14.6;14.9
+ECOM-10;Améthyste & Turquoise;Commerce, services & société;E-commerce & boutique en ligne;Solaire;clair;Triadique;#FBF6FF;#F9E8D7;#1D1124;#6D6671;#9855BD;#C28030;#00B0BA;#FFFFFF;17.0;4.8
+SUPR-01;Vert émeraude & Orchidée;Commerce, services & société;Supermarché & distribution;Audacieuse;clair;Complémentaire;#FEF3FF;#F0DDF2;#0E2416;#606C64;#007F44;#2E9F7F;#C25BD0;#FFFFFF;15.2;5.1
+SUPR-02;Bleu canard & Lagon;Commerce, services & société;Supermarché & distribution;Solaire;clair;Analogue;#EDF7FF;#DDECF9;#152939;#606A74;#0075B6;#7885E6;#00C9CC;#FFFFFF;13.7;5.0
+SUPR-03;Kaki & Caramel;Commerce, services & société;Supermarché & distribution;Sobre;sombre;Analogue;#1A1409;#2D271A;#F2EEE6;#B4ADA0;#918D72;#A1A994;#B4712F;#1A1409;15.8;5.5
+SUPR-04;Vert gazon & Lavande;Commerce, services & société;Supermarché & distribution;Audacieuse;sombre;Complémentaire;#13170D;#23291C;#ECF0E8;#AAB1A3;#6C9800;#4B8238;#D3AFFF;#13170D;15.7;5.3
+SUPR-05;Vert pomme & Rose orchidée II;Commerce, services & société;Supermarché & distribution;Solaire;sombre;Complémentaire;#071201;#17230C;#E9F2E4;#A9B1A4;#92CB63;#79B073;#D682F6;#071201;16.7;10.0
+SUPR-06;Tabac & Vert moringa II;Commerce, services & société;Supermarché & distribution;Sobre;clair;Analogue;#FEFBF5;#F9EDE7;#2F2712;#6D695C;#6B5B2F;#A08474;#809B5A;#FFFFFF;14.3;6.6
+SUPR-07;Vert palmier & Saumon;Commerce, services & société;Supermarché & distribution;Audacieuse;clair;Triadique;#FFF5F5;#E7ECF9;#112211;#626C62;#016F15;#6C83D2;#FFA3A7;#FFFFFF;15.6;6.4
+SUPR-08;Vert pomme & Jaune soleil II;Commerce, services & société;Supermarché & distribution;Solaire;sombre;Analogue;#0B0F00;#1B200A;#ECF1E2;#ACB0A2;#A6C22C;#5DB882;#F0C057;#0B0F00;16.9;9.6
+SUPR-09;Cannelle & Bleu lavande;Commerce, services & société;Supermarché & distribution;Douce;clair;Complémentaire adjacente;#F3F2FD;#D5E6ED;#221202;#71675D;#7F551E;#083948;#CDC8FF;#FFFFFF;16.4;6.5
+SUPR-10;Améthyste & Vert néon;Commerce, services & société;Supermarché & distribution;Tech;clair;Complémentaire;#F1F5EF;#E3EDE1;#211021;#6F656F;#AF40B0;#6E2458;#8FF969;#FFFFFF;16.4;5.0
+SERV-01;Sarcelle & Menthe II;Commerce, services & société;Nettoyage & services à domicile;Douce;clair;Analogue;#F2FBF5;#DAEEF6;#012626;#5C6D6D;#007D7E;#004455;#88DAAA;#FFFFFF;15.2;5.0
+SERV-02;Gris galet & Pervenche;Commerce, services & société;Nettoyage & services à domicile;Sobre;sombre;Analogue;#060D11;#121C21;#EBEFF1;#A2B0B9;#889FAC;#4B6267;#7A73BB;#060D11;16.9;7.1
+SERV-03;Vert palmier & Jaune soleil;Commerce, services & société;Nettoyage & services à domicile;Solaire;clair;Analogue;#EDFAEC;#D4EDE0;#0F200E;#626C62;#007309;#003926;#E7CF2F;#FFFFFF;15.8;6.1
+SERV-04;Bleu canard & Karité;Commerce, services & société;Nettoyage & services à domicile;Douce;clair;Complémentaire adjacente;#FBF8E9;#FAE3DB;#0E2132;#606A74;#266AA0;#55200E;#E2D7A9;#FFFFFF;15.4;5.8
+SERV-05;Bleu pétrole & Améthyste;Commerce, services & société;Nettoyage & services à domicile;Sobre;clair;Monochrome + accent;#FBF7FB;#EDE0ED;#001C1C;#5C6D6D;#126B6C;#669998;#9B579D;#FFFFFF;16.7;6.3
+SERV-06;Vert olive & Vert pomme;Commerce, services & société;Nettoyage & services à domicile;Solaire;clair;Analogue;#FFF9EA;#FEE6D8;#302710;#6D695C;#7A5F00;#E37100;#80D45F;#FFFFFF;14.0;6.1
+SERV-07;Vert olive & Pistache;Commerce, services & société;Nettoyage & services à domicile;Douce;clair;Analogue;#F8F6E6;#E9E6CB;#1D1A06;#6B6A5C;#706A3F;#3E2B02;#A4D291;#FFFFFF;16.1;5.5
+SERV-08;Orchidée & Vert pomme II;Commerce, services & société;Nettoyage & services à domicile;Tech;sombre;Complémentaire;#160E01;#251C09;#F5EEE0;#B4ADA0;#B66EBD;#D195C8;#82D94C;#160E01;16.6;5.4
+SERV-09;Vert bouteille & Saumon II;Commerce, services & société;Nettoyage & services à domicile;Premium;clair;Monochrome + accent;#FFFBF3;#F6F0E3;#05272E;#5C6C70;#00444F;#326A75;#F39FA3;#FFFFFF;15.2;10.8
+SERV-10;Bleu marine & Lavande III;Commerce, services & société;Nettoyage & services à domicile;Premium;clair;Analogue;#F2F8FF;#DCE5F1;#121D2B;#616A75;#2D425D;#506977;#B5A9F9;#FFFFFF;15.9;10.2
+ONGA-01;Lagon & Hibiscus;Commerce, services & société;ONG & association;Chaleureuse;sombre;Complémentaire;#001719;#062528;#E0F3F4;#A0B2B3;#00BDC9;#009BB0;#D76276;#001719;16.1;8.0
+ONGA-02;Sarcelle & Terracotta;Commerce, services & société;ONG & association;Nature;clair;Tons de terre;#EEFBFC;#F3E2D4;#002327;#5C6D6E;#19777F;#51351B;#CE6D53;#FFFFFF;15.6;5.3
+ONGA-03;Bronze & Jaune soleil;Commerce, services & société;ONG & association;Solaire;clair;Analogue;#FFF6ED;#F8E6E3;#271605;#71675D;#A26200;#F35C4D;#DBCA00;#FFFFFF;16.3;4.9
+ONGA-04;Acajou & Bleu horizon II;Commerce, services & société;ONG & association;Chaleureuse;clair;Complémentaire adjacente;#F4FAFF;#D9EBF9;#321B13;#746560;#842C00;#009F92;#289CE0;#FFFFFF;15.3;9.0
+ONGA-05;Grenat & Terracotta;Commerce, services & société;ONG & association;Nature;clair;Tons de terre;#FFF7F3;#F6E1D8;#2F1718;#746465;#84303A;#4B1F00;#CF764D;#FFFFFF;15.8;8.5
+ONGA-06;Vert jade & Vert pomme II;Commerce, services & société;ONG & association;Solaire;sombre;Analogue;#1C0F02;#2F200E;#F8ECE0;#B6ACA1;#42AC6D;#006F64;#B5CB00;#1C0F02;16.2;6.6
+ONGA-07;Vert palmier & Vert prairie;Commerce, services & société;ONG & association;Chaleureuse;clair;Tons de terre;#EAFAEF;#D6EEDE;#122A1C;#606D64;#00643A;#967B4C;#4EA341;#FFFFFF;14.1;7.3
+ONGA-08;Vert bouteille & Vert émeraude;Commerce, services & société;ONG & association;Sobre;clair;Analogue;#FFFBF4;#F5EDDC;#082224;#5C6D6E;#13484C;#597B91;#20945F;#FFFFFF;16.1;10.2
+ONGA-09;Vert forêt & Lavande;Commerce, services & société;ONG & association;Premium;clair;Complémentaire;#F9F4FF;#D8EADC;#101A0D;#636C61;#384C31;#69816F;#CBA3F4;#FFFFFF;16.5;9.3
+ONGA-10;Anthracite & Vieux rose;Commerce, services & société;ONG & association;Premium;clair;Complémentaire;#F2FBFC;#D9EFEF;#0A2E31;#5C6C6E;#003439;#1B8081;#CF858B;#FFFFFF;13.8;13.5
+RELI-01;Chocolat & Ocre;Commerce, services & société;Église & communauté;Premium;clair;Analogue;#FAF7EF;#EEE6D4;#251211;#746563;#4D2926;#8A7179;#D0874A;#FFFFFF;16.7;12.6
+RELI-02;Bleu horizon & Lavande;Commerce, services & société;Église & communauté;Chaleureuse;sombre;Analogue;#071021;#152033;#E7EFFC;#A7AEBB;#7CA8F6;#266986;#C59AE2;#071021;16.4;8.0
+RELI-03;Bleu acier & Lavande II;Commerce, services & société;Église & communauté;Douce;clair;Analogue;#F0F5FF;#DFE7F6;#1C263A;#636975;#4A65A2;#4C96B8;#D1A4E6;#FFFFFF;13.8;5.7
+RELI-04;Vieux rose & Mauve;Commerce, services & société;Église & communauté;Premium;sombre;Analogue;#140A14;#231823;#F4EBF4;#B5AAB5;#B67C84;#936758;#B78CB6;#140A14;16.6;5.7
+RELI-05;Bleu acier & Lagon;Commerce, services & société;Église & communauté;Chaleureuse;clair;Analogue;#EAF8FE;#D6E7EF;#192538;#626975;#406EB7;#3C3B7F;#10C2F7;#FFFFFF;14.2;5.1
+RELI-06;Bleu acier & Karité;Commerce, services & société;Église & communauté;Douce;clair;Monochrome + accent;#F8F6FF;#EDEAFF;#1A152A;#696774;#76699F;#454157;#D9D189;#FFFFFF;16.6;4.9
+RELI-07;Prune & Pistache;Commerce, services & société;Église & communauté;Premium;clair;Monochrome + accent;#F1F5ED;#E6EBE0;#231827;#6E6671;#45304D;#897891;#ADC68F;#FFFFFF;15.4;11.8
+RELI-08;Rose bonbon & Bleu glacier;Commerce, services & société;Église & communauté;Tech;sombre;Complémentaire adjacente;#071419;#17262D;#E7F0F5;#A1B1B8;#FF85A2;#228965;#ACE5FF;#071419;16.2;8.1
+RELI-09;Magenta & Corail;Commerce, services & société;Église & communauté;Solaire;clair;Analogue;#FFF2F0;#F5E4E2;#2F1C2C;#70656E;#AC44A0;#B074D7;#F85F5B;#FFFFFF;14.5;5.1
+RELI-10;Améthyste & Bleu horizon;Commerce, services & société;Église & communauté;Solaire;clair;Analogue;#F7FAFF;#FFE3F4;#25192C;#6D6671;#9846C0;#CF6EAF;#72A0F1;#FFFFFF;16.0;5.3
+MEDI-01;Brun nuit & Vert émeraude;Commerce, services & société;Média, presse & podcast;Minimaliste;clair;Monochrome + accent;#FCFAF5;#F8E7E6;#312423;#746564;#271716;#5A4C4C;#008F47;#FFFFFF;14.3;17.2
+MEDI-02;Fuchsia & Lagon II;Commerce, services & société;Média, presse & podcast;Audacieuse;clair;Complémentaire adjacente;#EFFDFF;#E1EFE2;#2E161F;#736469;#D6027D;#00A545;#00C1D0;#FFFFFF;16.1;5.0
+MEDI-03;Mûre & Glycine II;Commerce, services & société;Média, presse & podcast;Sobre;clair;Analogue;#FFF9FB;#F9E6E6;#27171E;#73646A;#6C4B5A;#472829;#AD78C4;#FFFFFF;16.5;7.5
+MEDI-04;Bleu lavande & Orange brûlé;Commerce, services & société;Média, presse & podcast;Minimaliste;sombre;Monochrome + accent;#141A1F;#1F272D;#ECEFF0;#A3B0B9;#A3B8C8;#84939D;#C54800;#141A1F;15.2;8.6
+MEDI-05;Magenta & Lagon II;Commerce, services & société;Média, presse & podcast;Audacieuse;clair;Complémentaire adjacente;#FFF5F7;#F3DDE3;#291219;#736468;#A62C5D;#093B00;#00BDC6;#FFFFFF;16.5;6.7
+MEDI-06;Lilas & Vieux rose;Commerce, services & société;Média, presse & podcast;Sobre;sombre;Analogue;#20161C;#2F232B;#F4ECF0;#B8A9B1;#BFA1B2;#6C6175;#DB8385;#20161C;15.2;7.5
+MEDI-07;Bleu marine & Orange fluo;Commerce, services & société;Média, presse & podcast;Minimaliste;clair;Monochrome + accent;#FBF5F3;#DFE7EE;#0C1A25;#5F6B74;#152F42;#63727E;#E77136;#FFFFFF;16.3;13.8
+MEDI-08;Bleu canard & Bleu glacier;Commerce, services & société;Média, presse & podcast;Douce;clair;Analogue;#FCF5E6;#D0E7EA;#001924;#5D6B72;#00789C;#2F9BA8;#CECFFF;#FFFFFF;16.6;5.0
+MEDI-09;Améthyste & Bleu horizon II;Commerce, services & société;Média, presse & podcast;Nature;clair;Analogue;#F8F7FF;#F4DEF3;#1C162B;#696774;#7462A8;#614160;#66A5D5;#FFFFFF;16.5;5.2
+MEDI-10;Bleu acier & Abricot II;Commerce, services & société;Média, presse & podcast;Douce;clair;Monochrome + accent;#FFFAEF;#EFE6D3;#172538;#616A75;#4C74A6;#7F91A6;#D1B682;#FFFFFF;14.9;4.8
+PUBL-01;Vert sauge & Bois de rose;Commerce, services & société;Administration & collectivité;Sobre;sombre;Monochrome + accent;#161C13;#22291F;#ECF0EA;#A8B1A5;#91B282;#5C6A53;#AB5490;#161C13;15.1;7.4
+PUBL-02;Vert menthe vif & Saumon;Commerce, services & société;Administration & collectivité;Chaleureuse;sombre;Tons de terre;#1B0C0A;#2C1A18;#F9EBE9;#BAA9A7;#58C091;#B78A67;#FF887F;#1B0C0A;16.4;8.5
+PUBL-03;Gris ardoise & Vert olive;Commerce, services & société;Administration & collectivité;Sobre;clair;Analogue;#F6FBF6;#DAEAE8;#212C22;#626C62;#506152;#7C928F;#85780D;#FFFFFF;13.8;6.6
+PUBL-04;Rouge carmin & Glycine;Commerce, services & société;Administration & collectivité;Chaleureuse;clair;Analogue;#FEF7FF;#F5E9F7;#2E161A;#746466;#AB314F;#E06D5F;#BE7DCB;#FFFFFF;16.0;6.4
+PUBL-05;Vert sapin & Bois de rose;Commerce, services & société;Administration & collectivité;Sobre;clair;Monochrome + accent;#FCF2F3;#DAE7DE;#152B1C;#616C64;#0C4324;#62886F;#A55665;#FFFFFF;13.7;11.4
+PUBL-06;Bleu roi & Vert sauge;Commerce, services & société;Administration & collectivité;Chaleureuse;clair;Complémentaire adjacente;#F7FCEA;#E9EFDA;#1B263A;#626975;#2956A6;#B36F3C;#91A356;#FFFFFF;14.5;7.1
+PUBL-07;Café & Cuivre;Commerce, services & société;Administration & collectivité;Sobre;clair;Analogue;#F9F7F0;#F1EDE0;#282417;#6D695C;#544D3A;#808476;#B55923;#FFFFFF;14.5;8.4
+PUBL-08;Vert palmier & Mandarine II;Commerce, services & société;Administration & collectivité;Solaire;clair;Analogue;#F6F8EB;#E4E7D6;#1F2109;#686A5D;#575D00;#003F1A;#F29000;#FFFFFF;15.3;7.1
+PUBL-09;Vert forêt & Lagon;Commerce, services & société;Administration & collectivité;Premium;clair;Analogue;#EFF8F7;#E6ECDB;#1B281D;#616C63;#354B38;#262C19;#5BCEC8;#FFFFFF;14.2;9.5
+PUBL-10;Vert palmier & Aqua;Commerce, services & société;Administration & collectivité;Douce;clair;Analogue;#FEF8F1;#F1E5D8;#131B07;#666B5F;#55683B;#473F1A;#88E8DA;#FFFFFF;16.8;6.1
