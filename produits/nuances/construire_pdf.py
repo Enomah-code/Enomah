@@ -136,7 +136,7 @@ def mock(p, tpl=None):
     btns = f'<div class="bt"><span class="b1">{e(c1)}{AR}</span><span class="b2">{e(c2)}</span></div>'
     if tpl == 0:
         body = (f'<section class="hero"><div><h1>{t}</h1><p>{e(s)}</p>{btns}</div><div class="art">{art(p)}</div></section>'
-                f'<div class="word">{e(m)}</div><section class="band"><span class="k">01 — {e(c2)}</span>'
+                f'<section class="band"><span class="k">01 — {e(c2)}</span>'
                 f'<span class="n"><b>12</b><i>ans d’expérience</i></span><span class="n"><b>480+</b><i>clients</i></span>'
                 f'<span class="n"><b>4,9/5</b><i>note moyenne</i></span></section>')
     elif tpl == 1:
@@ -148,7 +148,7 @@ def mock(p, tpl=None):
         body = (f'<section class="edito"><span class="kk">{e(m)} · {e(p["secteur"])}</span><h1>{t.replace("<br>", " ")}</h1>'
                 f'<p>{e(s)}</p>{btns}</section><section class="cards">{cards}</section>')
     else:
-        words = '<i class="sep"></i>'.join(e(w) for w in [c2, p["secteur"], c1, m] * 3)
+        words = '<i class="sep"></i>'.join(f"<span>{e(w)}</span>" for w in (c2, p["secteur"], c1))
         body = (f'<section class="hero"><div><h1>{t}</h1><p>{e(s)}</p>{btns}</div><div class="obj"><div class="dev">'
                 f'<span>{e(m)}</span><b>{e(c1)}</b><div class="row"><i></i><i></i><i></i></div><span class="pill">{e(c2)}{AR}</span></div>'
                 f'<i class="dot1"></i><i class="dot2"></i></div></section><section class="marq">{words}</section>')
@@ -156,274 +156,443 @@ def mock(p, tpl=None):
 
 
 # ------------------------------------------------------------------ fiche palette
+LOS = '<svg class="los" viewBox="0 0 10 10"><path d="M5 0 10 5 5 10 0 5z" fill="currentColor"/></svg>'
 ROLES5 = [("fond", "Fond", None), ("secondaire", "Section", "sur_secondaire"), ("texte", "Texte", None),
           ("primaire", "Bouton", "sur_primaire"), ("accent", "Accent", "sur_accent")]
 
 
 def chip_ink(h):
-    return "#FFFDF8" if contrast("#FFFDF8", h) > contrast("#15120F", h) else "#15120F"
+    return "#FFFFFF" if contrast("#FFFFFF", h) > contrast("#151A23", h) else "#151A23"
 
 
-def card(p):
+def virg(x):
+    return f"{x}".replace(".", ",")
+
+
+def mk(n):
+    return f'<i class="mk">{n}</i>'
+
+
+def card(p, marks=False):
+    """Fiche d’une palette. marks=True ajoute les repères numérotés de la page « Comment lire une fiche »."""
     c, pr, t = p["couleurs"], p["proportions"], p["typo"]
     d = DUOS[t["duo"]]
+    M = mk if marks else (lambda n: "")
     sw = ""
     for key, lab, on in ROLES5:
         h = c[key]
-        sub = f'<small>texte dessus {p[on]}</small>' if on else ""
+        sub = f'<small>écrire dessus en {p[on]}</small>' if on else ""
         sw += (f'<div class="sw"><div class="chip" style="background:{h};color:{chip_ink(h)}">{pr[key]} %</div>'
                f'<b>{lab}</b><i>{e(p["noms"][key])}</i><code>{h}</code>{sub}</div>')
     k = p["contrastes"]
-    hors = ' · <span class="hs">Hors des sentiers</span>' if p["audacieuse"] else ""
+    hors = f' · <span class="hs">{LOS} Hors des sentiers</span>' if p["audacieuse"] else ""
     same = d["texte"][1] == d["titre"][1]
     return f'''<article class="pal">
-  <div class="top"><div class="mw">{mock(p)}</div>
-    <div class="side"><div class="pid">{p["id"]} · {p["sol_nom"]} · {p["ambiance"]}{hors}</div>
-      <h3>{e(p["nom"])}</h3><p class="eff">{e(p["effet"])}</p>
-      <div class="duo"><span>Polices</span><b style="font-family:'{d["titre"][0]}';font-weight:{d["titre"][2]}">{t["titre"]}</b>
-        <em style="font-family:'{d["texte"][0]}'">{"même famille pour le texte" if same else "+ " + t["texte"] + " pour le texte"}</em></div>
-      <p class="rec">{e(p["recette"])}</p></div></div>
-  <div class="sws">{sw}<div class="sw extra"><b>Surface</b><code>{c["surface"]}</code><b>Texte doux</b><code>{c["texte_doux"]}</code></div></div>
-  <div class="meta"><span>Contrastes : texte {k["texte_fond"]}:1 · section {k["section"]}:1 · bouton {k["bouton"]}:1 · texte doux {k["texte_doux"]}:1</span>
-    <span>{p["harmonie_nom"]}</span></div>
+  <div class="top"><div class="mw">{M(1)}{mock(p)}</div>
+    <div class="side"><div class="pid">{M(2)}<b>{p["id"]}</b> · {p["sol_nom"]} · {p["ambiance"]}{hors}</div>
+      <h3>{e(p["nom"])}</h3><p class="eff">{M(3)}{e(p["effet"])}</p>
+      <div class="duo">{M(4)}<span>Les polices de cette palette</span><b style="font-family:'{d["titre"][0]}';font-weight:{d["titre"][2]}">{t["titre"]}</b>
+        <em style="font-family:'{d["texte"][0]}'">{"titres et texte dans la même police" if same else "titres · texte en " + t["texte"]}</em></div>
+      <p class="rec">{M(6)}<b>Comment l’appliquer · </b>{e(p["recette"])}</p></div></div>
+  <div class="swl">{M(5)}Les couleurs et leur part de l’écran</div>
+  <div class="sws">{sw}<div class="sw extra"><b>Surface (cartes)</b><code>{c["surface"]}</code><b>Texte doux</b><code>{c["texte_doux"]}</code></div></div>
+  <div class="meta"><span>Lisibilité vérifiée · texte {virg(k["texte_fond"])}:1 · section {virg(k["section"])}:1 · bouton {virg(k["bouton"])}:1 · texte doux {virg(k["texte_doux"])}:1</span>
+    <span>Harmonie : {p["harmonie_nom"].lower()}</span></div>
 </article>'''
 
 
-# ------------------------------------------------------------------ pages
-def page(cls, inner, head_l="", head_r=""):
-    hd = f'<header class="ph"><span>{head_l}</span><span>{head_r}</span></header>' if head_l or head_r else ""
-    return f'<section class="page {cls}">{hd}{inner}</section>'
+# ------------------------------------------------------------------ registre des pages
+PAGES, REF = [], {}
+DIA = ('<svg class="dia" viewBox="0 0 20 16"><path d="M4 1h12l4 5-10 9L0 6z" fill="#0064D2"/>'
+       '<path d="M0 6h20M7 1 5.5 6 10 15M13 1l1.5 5L10 15" stroke="#9FD0FF" stroke-width=".9" fill="none"/></svg>')
 
 
-COVER_IDS = (("REST-03", 1), ("BTPC-02", 0), ("FINT-01", 3))
+def add(cls, inner, part="", key=None, header=True):
+    n = len(PAGES) + 1
+    if key:
+        REF[key] = n
+    hd = (f'<header class="ph"><span class="br">{DIA}NUANCES</span><span class="pt">{part}</span><span class="pn">{n}</span></header>'
+          if header else "")
+    PAGES.append(f'<section class="page {cls}">{hd}{inner}</section>')
+
+
+def pg(key):
+    return f"@@{key}@@"
+
+
+byid = {p["id"]: p for p in PALS}
+LOGO = '<img class="logo" src="../marque/logo-600.jpg" alt="Emk Blue Diamond">'
+PARTS = [
+    ("1", "Comprendre une palette", "part1"),
+    ("2", "Choisir ses polices", "part2"),
+    ("3", "Utiliser vos couleurs et vos polices", "part3"),
+    ("4", "La bibliothèque : 620 palettes", "part4"),
+]
 
 
 def cover():
-    global COVER
-    COVER = [(next(p for p in PALS if p["id"] == i), t) for i, t in COVER_IDS]
-    tiles = "".join(f'<i style="background:{p["couleurs"]["fond"]}"></i>' for p in PALS)
-    return page("cover", f'''<div class="mosaic">{tiles}</div>
-  <div class="cv"><div class="kick">Couleurs + polices pour le web, les applis et les marques</div>
-  <h1>NUANCES</h1>
-  <p>{N} palettes sur de vrais fonds de couleur, chacune livrée avec son duo de polices. Pour que votre site
-  ne ressemble plus à tous les sites générés par l’IA.</p>
-  <div class="nums"><span><b>{N}</b>palettes</span><span><b>{N_SECT}</b>secteurs</span><span><b>{len(DUOS)}</b>duos de polices</span><span><b>4</b>types de fond</span></div>
-  <div class="cvm">{"".join(f'<div class="mw">{mock(q, t)}</div>' for q, t in COVER)}</div>
-  <div class="foot">HEX · RGB · HSL · CMJN · CSS · Tailwind · liens Google Fonts — contrastes vérifiés (WCAG) — usage commercial inclus</div></div>''')
+    tiles = "".join(f'<i style="background:{p["couleurs"]["fond"]}"></i>' for p in PALS[::2][:279])
+    mocks = "".join(f'<div class="mw">{mock(byid[i], t)}</div>' for i, t in (("REST-03", 1), ("BTPC-02", 0), ("FINT-01", 3)))
+    add("cover", f'''<div class="cvtop">{LOGO}<div><b>Emk Blue Diamond</b><span>présente</span></div></div>
+  <div class="cv"><h1>NUANCES</h1>
+  <p class="cvs">{N} palettes de couleurs et {len(DUOS)} duos de polices pour créer un site, une application ou une marque qui ne ressemble à aucune autre.</p>
+  <div class="nums"><span><b>{N}</b>palettes</span><span><b>{N_SECT}</b>métiers</span><span><b>{len(DUOS)}</b>duos de polices</span><span><b>100 %</b>lisibilité vérifiée</span></div>
+  <div class="cvm">{mocks}</div></div>
+  <div class="mosaic">{tiles}</div>''', header=False)
 
 
-def ex(code, sol):
-    ps = [p for p in PALS if p["code_secteur"] == code and p["sol"] == sol]
-    return ps[0] if ps else next(p for p in PALS if p["sol"] == sol)
+def bienvenue():
+    etapes = [
+        ("Trouvez votre métier", f"Ouvrez l’index des secteurs (page {pg('index')}) : 62 métiers, du restaurant à la fintech."),
+        ("Choisissez une palette", "Chaque métier a 10 palettes, chacune montrée sur un vrai site. Gardez celle qui vous ressemble."),
+        ("Copiez les codes", f"Couleurs et polices sont prêtes à coller dans Canva, votre site ou votre IA (page {pg('outils')})."),
+    ]
+    st = "".join(f'<div class="step"><b>{i}</b><h4>{a}</h4><p>{b}</p></div>' for i, (a, b) in enumerate(etapes, 1))
+    add("text", f'''<div class="kick">Bienvenue</div><h2>Ce guide en une minute</h2>
+  <p class="lead">NUANCES vous aide à choisir les <b>couleurs</b> et les <b>polices</b> de votre site, de votre application ou de votre
+  marque, en quelques minutes, sans être graphiste.</p>
+  <div class="why2"><div><h4>Le problème</h4><p>Les sites créés avec l’intelligence artificielle se ressemblent tous : fond blanc ou
+  noir, bouton violet, dégradé bleu-rose, police Inter. Vos clients le remarquent tout de suite.</p></div>
+  <div><h4>La solution</h4><p>Ici, le fond lui-même est une couleur (orange chantier, vert pistache, rouge piment…), et chaque palette
+  vient avec ses polices, choisies pour votre métier. Résultat : une marque qui a sa propre allure.</p></div></div>
+  <h3 class="h3b">Comment l’utiliser, en 3 étapes</h3><div class="steps3">{st}</div>
+  <h3 class="h3b">Ce que contient votre pack</h3>
+  <table class="pack">
+  <tr><td><b>Ce guide PDF</b></td><td>Le mode d’emploi, les polices et les {N} palettes, chacune sur une maquette de site.</td></tr>
+  <tr><td><b>palettes.csv</b></td><td>Toutes les palettes dans un tableau Excel ou Google Sheets, à filtrer par métier, fond ou police.</td></tr>
+  <tr><td><b>codes-detailles.csv</b></td><td>Chaque couleur en HEX, RGB, HSL et CMJN : pour Canva, Figma, Photoshop ou l’imprimeur.</td></tr>
+  <tr><td><b>palettes.css</b><br><b>tailwind-palettes.js</b></td><td>Couleurs et polices prêtes à coller dans le code de votre site.</td></tr>
+  <tr><td><b>palettes.json</b></td><td>Pour les développeurs et les outils no-code.</td></tr></table>''', "Bienvenue", "bienvenue")
 
 
-def guide():
-    a = ex("REST", "champ")
-    byid = {p["id"]: p for p in PALS}
-    sols = [byid[i] for i in ("BTPC-02", "SPAA-07", "FINT-01", "SAAS-04")]
-    sol_blocks = "".join(f'''<div class="solx"><div class="mw">{mock(q, [0, 1, 3, 2][i])}</div>
-      <div><b>{q["sol_nom"]}</b><p>{e(q["sol_desc"])}</p><small>{sum(1 for x in PALS if x["sol"] == q["sol"])} palettes · exemple {q["id"]}</small></div></div>'''
-                         for i, q in enumerate(sols))
+def plan():
+    desc = {
+        "part1": ("Ce que veulent dire les couleurs d’une fiche, leur rôle sur un site, les 4 types de fond et comment bien choisir.",
+                  [("Comment lire une fiche", "anatomie"), ("Les 7 couleurs et leur rôle", "roles"), ("Les 4 types de fond", "fonds"),
+                   ("Bien choisir", "choisir")]),
+        "part2": ("Les 6 règles d’une typographie professionnelle et les 32 duos de polices, présentés un par un.",
+                  [("Les 6 règles d’une bonne typographie", "duos"), ("Les 32 duos en un coup d’œil", "duos-liste"), ("Les fiches des 32 duos", "duo:" + next(iter(DUOS)))]),
+        "part3": ("Comment utiliser une palette dans Canva, avec une IA, ou dans le code de votre site.",
+                  [("Canva, Figma et l’IA", "outils"), ("Dans le code de votre site", "code"), ("Aller plus loin et licence", "plus")]),
+        "part4": ("Les 620 palettes, rangées en 9 familles et 62 métiers. Commencez par l’index pour trouver votre métier.",
+                  [(f, f"fam:{i}") for i, f in enumerate(by_family, 1)][:4] + [("…et 5 autres familles, listées en ouverture de partie", "part4")]),
+    }
+    rows = ""
+    for num, title, key in PARTS:
+        txt, items = desc[key]
+        li = "".join(f'<li><span>{a}</span><i></i><b>{pg(k) if k else ""}</b></li>' for a, k in items)
+        rows += (f'<div class="prt"><div class="pnum">{num}</div><div><div class="prh"><h3>{title}</h3><b>page {pg(key)}</b></div>'
+                 f'<p>{txt}</p><ul class="toc2">{li}</ul></div></div>')
+    add("text", f'''<div class="kick">Sommaire</div><h2>Le plan du guide</h2>
+  <p class="lead">Le guide est organisé en 4 parties. Vous êtes pressé ? Allez directement à <b>l’index des métiers, page {pg("index")}</b>,
+  et revenez au mode d’emploi plus tard.</p><div class="parts">{rows}</div>''', "Sommaire", "plan")
+
+
+def index_secteurs():
+    toc = "".join(f"<div class='toc-f'><h4>{e(f)}</h4>" + "".join(
+        f"<div class='toc-s'><span>{e(s)}</span><span class='dots'></span><span>{pg('sect:' + ps[0]['code_secteur'])}</span></div>"
+        for s, ps in secs.items()) + "</div>" for f, secs in by_family.items())
+    add("text", f'''<div class="kick">Trouver votre métier</div><h2>Index des {N_SECT} métiers</h2>
+  <p class="lead">Repérez votre activité et allez à la page indiquée : vous y trouverez ses 10 palettes et les 3 duos de polices conseillés.
+  Si votre métier n’y est pas, prenez le plus proche (même clientèle, même ambiance).</p><div class="toc">{toc}</div>''', "Index des métiers", "index")
+
+
+def part_page(num, title, key, intro, items):
+    off = int(num) * 37
+    tiles = "".join(f'<i style="background:{p["couleurs"]["fond"]}"></i>' for p in PALS[off::7][:60])
+    li = "".join(f'<li><span>{a}</span><i></i><b>{pg(k)}</b></li>' for a, k in items)
+    add("part", f'''<div class="pbig">Partie {num}</div><h2>{title}</h2><p class="pin">{intro}</p>
+  <div class="pdis">Dans cette partie, vous allez découvrir :</div><ul class="toc2 dark">{li}</ul>
+  <div class="dt">{tiles}</div><div class="pfoot">{DIA}NUANCES · Emk Blue Diamond</div>''', f"Partie {num}", key, header=False)
+
+
+ROLES_TXT = [
+    ("fond", "Fond", "La couleur qui couvre presque tout l’écran (environ la moitié). Dans NUANCES, c’est une vraie couleur : c’est elle qui donne l’identité."),
+    ("secondaire", "Section", "Le deuxième grand bloc de couleur : bandeaux, sections, pied de page. Elle alterne avec le fond."),
+    ("texte", "Texte", "Les titres et les paragraphes. Jamais un noir ni un blanc purs : une teinte accordée au fond."),
+    ("primaire", "Bouton", "Les boutons d’action (« Commander », « Réserver »). Une seule couleur pour tous les boutons."),
+    ("accent", "Accent", "Une petite touche : badge, prix, notification. Une ou deux fois par écran, pas plus."),
+    ("surface", "Surface", "Le fond des cartes et des champs de formulaire : un léger décalage du fond, pour séparer sans trait."),
+    ("texte_doux", "Texte doux", "Les légendes, dates et textes secondaires. Toujours lisible."),
+]
+
+
+def partie1():
+    a = byid["REST-02"]
+    leg = [("Le site en exemple", "La palette appliquée sur une page d’accueil, avec ses polices : vous voyez le résultat avant de choisir."),
+           ("Le code et le type de fond", f"REST-02 = Restaurant, palette n° 2. Ce code sert à la retrouver dans tous les fichiers. {LOS} signale une palette plus audacieuse."),
+           ("Le nom et l’effet", "Le nom des deux couleurs principales et l’impression qu’elles donnent à vos visiteurs."),
+           ("Les polices", "La police des titres (en grand) et celle du texte. Elles sont gratuites sur Google Fonts."),
+           ("Les couleurs", "Les 5 couleurs principales, leur part de l’écran (%), leur code HEX et la couleur à utiliser pour écrire dessus."),
+           ("Comment l’appliquer", "Où mettre chaque couleur sur votre site, puis les contrastes vérifiés (plus le chiffre est haut, plus c’est lisible).")]
+    lg = "".join(f'<div class="lg">{mk(i)}<div><b>{x}</b><p>{y}</p></div></div>' for i, (x, y) in enumerate(leg, 1))
+    add("text anat", f'''<div class="kick">Partie 1 · Comprendre une palette</div><h2>Comment lire une fiche</h2>
+  <p class="lead">Les {N} palettes sont toutes présentées de la même façon. Une fois cette page comprise, vous savez lire toute la bibliothèque.</p>
+  {card(a, marks=True)}<div class="lgs">{lg}</div>''', "Partie 1 · Comprendre une palette", "anatomie")
+
     ca = a["couleurs"]
-    roles = "".join(f'<tr><td><i style="background:{ca[k]}"></i></td><td><b>{lab}</b></td><td>{txt}</td></tr>' for k, lab, txt in [
-        ("fond", "Fond", "La couleur dominante (45 à 55 % de l’écran). Dans NUANCES, c’est elle qui porte l’identité : elle est vraiment colorée."),
-        ("secondaire", "Section", "Le deuxième grand aplat : bandeaux, sections alternées, pied de page. Il se distingue du fond par sa clarté."),
-        ("texte", "Texte", "Titres et paragraphes. Jamais un noir ni un blanc purs : une teinte accordée au fond."),
-        ("primaire", "Bouton", "L’action principale. Une seule couleur pour tous les boutons d’appel à l’action."),
-        ("accent", "Accent", "La touche (5 %) : badge, prix, notification. Une ou deux fois par écran, pas plus."),
-        ("surface", "Surface", "Cartes et champs de formulaire : un léger décalage du fond, pour séparer sans trait ni ombre."),
-        ("texte_doux", "Texte doux", "Légendes, dates, textes secondaires. Toujours lisible (4,5:1 minimum)."),
-    ])
-    props = "".join(f'<i style="flex:{a["proportions"][k]};background:{ca[k]};color:{chip_ink(ca[k])}">{a["proportions"][k]} %</i>'
-                    for k in ("fond", "secondaire", "texte", "primaire", "accent"))
-    cl = "".join(f'<span style="background:{h}">{h}</span>' for h in ["#6366F1", "#8B5CF6", "#3B82F6", "#EC4899", "#64748B", "#0F172A"])
-    return "".join([
-        page("text", f'''<div class="kick">Bienvenue</div><h2>Pourquoi NUANCES ?</h2>
-  <p class="lead">Demandez un site à une intelligence artificielle : vous obtiendrez en quelques secondes une page sur fond
-  presque blanc (ou presque noir), avec un bouton violet, un dégradé bleu-rose et la police Inter. <b>Tous ces sites se
-  ressemblent</b>, et vos clients le voient.</p>
-  <p>NUANCES fait l’inverse. Ici, le fond lui-même est une couleur : orange chantier, vert pistache, rouge piment, vert nuit.
-  Chaque palette est montrée sur un faux site réaliste et livrée avec <b>son duo de polices</b>, choisi pour le métier et
-  vérifié pour le français. Vous choisissez, vous copiez, et votre marque a enfin sa propre allure.</p>
-  <div class="cols3"><div class="box"><b>{N}</b>palettes, toutes différentes : {N} fonds uniques, aucune couleur « par défaut ».</div>
-  <div class="box"><b>{len(DUOS)}</b>duos de polices gratuites (Google Fonts), un par palette, avec le lien prêt à copier.</div>
-  <div class="box"><b>100 %</b>des palettes vérifiées : texte, sections et boutons conformes à la norme d’accessibilité WCAG.</div></div>
-  <h3>Ce que contient votre pack</h3><ul class="check">
-  <li><b>Ce guide PDF</b> : les {N} palettes sur maquettes, le chapitre typographie et le mode d’emploi.</li>
-  <li><b>palettes.csv</b> : le tableau complet à filtrer dans Excel ou Google Sheets (secteur, type de fond, police…).</li>
-  <li><b>codes-detailles.csv</b> : chaque couleur en HEX, RGB, HSL et CMJN, pour Canva, Photoshop ou l’imprimeur.</li>
-  <li><b>palettes.css</b> et <b>tailwind-palettes.js</b> : couleurs et polices à coller dans votre code.</li>
-  <li><b>palettes.json</b> : pour les développeurs et les outils no-code.</li></ul>''', "NUANCES · Guide", "01"),
-        page("text", f'''<div class="kick">Mode d’emploi</div><h2>Comment lire une palette</h2>
-  <p>Chaque palette donne <b>7 couleurs avec un rôle précis</b> et, pour chaque aplat, la couleur à utiliser pour écrire dessus
-  (« texte dessus »). C’est ce qui sépare « 5 jolies couleurs » d’une palette qu’on peut vraiment appliquer à un site.</p>
+    roles = "".join(f'<tr><td><i style="background:{ca[k]}"></i></td><td><b>{lab}</b><code>{ca[k]}</code></td><td>{txt}</td></tr>' for k, lab, txt in ROLES_TXT)
+    props = "".join(f'<i style="flex:{a["proportions"][k]};background:{ca[k]};color:{chip_ink(ca[k])}"><b>{lab}</b>{a["proportions"][k]} %</i>'
+                    for k, lab in (("fond", "Fond"), ("secondaire", "Section"), ("texte", "Texte"), ("primaire", "Bouton"), ("accent", "Accent")))
+    add("text", f'''<div class="kick">Partie 1 · Comprendre une palette</div><h2>Les 7 couleurs et leur rôle</h2>
+  <p class="lead">Une palette n’est pas « 5 jolies couleurs » : chaque couleur a <b>un rôle précis</b> sur votre site. Exemple avec la palette {a["id"]}.</p>
   <table class="roles">{roles}</table>
-  <div class="kick">Exemple de fiche · {a["id"]} — telle que vous la trouverez dans la bibliothèque</div>
-  {card(a)}
-  <p class="muted small">Les pourcentages sur les pastilles indiquent la part d’écran conseillée. « Texte dessus » : la couleur à utiliser pour écrire sur cet aplat.</p>''', "NUANCES · Guide", "02"),
-        page("text", f'''<div class="kick">La grande différence</div><h2>Les 4 types de fond</h2>
-  <p>Un site généré a presque toujours un fond blanc ou noir. NUANCES en propose quatre, choisis selon l’ambiance du secteur :
-  {sum(1 for x in PALS if x["sol"] != "papier")} palettes sur {N} ont un fond franchement coloré.</p><div class="sols">{sol_blocks}</div>''', "NUANCES · Guide", "03"),
-        page("text", f'''<div class="kick">Les règles d’or</div><h2>Les proportions</h2>
+  <h3 class="h3b">Combien de place pour chaque couleur ?</h3>
   <div class="bar6">{props}</div>
-  <p>Fond environ 50 %, section 20 à 30 %, puis texte et bouton, et seulement 5 % d’accent. Respectez ces parts et n’importe quelle
-  palette paraîtra professionnelle. Un accent qui apparaît partout ne signale plus rien.</p>
-  <h2>Le contraste, simplement</h2>
-  <p>Le contraste mesure la différence de luminosité entre un texte et son fond (de 1:1, illisible, à 21:1). La norme
-  d’accessibilité WCAG demande <b>4,5:1</b> pour le texte courant. Dans NUANCES : texte sur fond coloré <b>5,5:1 minimum</b>,
-  sur fond teinté, profond ou papier <b>9:1 minimum</b>, texte sur section, bouton et accent <b>4,5:1 minimum</b>.</p>
-  <h2>Pourquoi les sites IA se ressemblent</h2>
+  <p>La règle est simple : <b>beaucoup de fond, un peu de section, très peu d’accent</b>. Respectez ces parts et votre site paraîtra
+  professionnel. Un accent qui apparaît partout ne se remarque plus.</p>
+  <div class="note"><b>« Écrire dessus en… »</b> Sur chaque fiche, sous la section, le bouton et l’accent, vous trouvez la couleur à
+  utiliser pour le texte posé sur cette couleur. C’est déjà vérifié : il reste lisible.</div>''', "Partie 1 · Comprendre une palette", "roles")
+
+    sols = [byid[i] for i in ("BTPC-02", "SPAA-07", "FINT-01", "SAAS-04")]
+    quand = {"champ": "Pour : énergie, commerce, jeunesse, alimentation.", "teinte": "Pour : bien-être, santé, éducation, services.",
+             "profond": "Pour : finance, luxe, soirée, technologie.", "papier": "Pour : droit, conseil, édition, institutions."}
+    sol_blocks = "".join(f'''<div class="solx"><div class="mw">{mock(q, [0, 1, 3, 2][i])}</div>
+      <div><b>{q["sol_nom"]}</b><p>{e(q["sol_desc"])}</p><p class="quand">{quand[q["sol"]]}</p>
+      <small>{sum(1 for x in PALS if x["sol"] == q["sol"])} palettes · exemple {q["id"]}</small></div></div>''' for i, q in enumerate(sols))
+    add("text", f'''<div class="kick">Partie 1 · Comprendre une palette</div><h2>Les 4 types de fond</h2>
+  <p class="lead">Un site généré par une IA a presque toujours un fond blanc ou noir. NUANCES propose 4 types de fond, choisis
+  selon l’ambiance de chaque métier : {sum(1 for x in PALS if x["sol"] != "papier")} palettes sur {N} ont un fond vraiment coloré.</p>
+  <div class="sols">{sol_blocks}</div>''', "Partie 1 · Comprendre une palette", "fonds")
+
+    cl = "".join(f'<span style="background:{h}">{h}</span>' for h in ["#6366F1", "#8B5CF6", "#3B82F6", "#EC4899", "#64748B", "#0F172A"])
+    q4 = [("Quel est mon métier ?", f"L’index (page {pg('index')}) vous mène directement à vos 10 palettes."),
+          ("Quelle émotion je veux donner ?", "Énergie : fond coloré. Douceur : fond teinté. Prestige : fond profond. Sérieux : papier + aplat."),
+          ("Quelle voix pour ma marque ?", "Regardez les polices : elles donnent le ton autant que les couleurs."),
+          ("Que font mes concurrents ?", f"S’ils sont tous bleus, démarquez-vous avec une palette {LOS} Hors des sentiers.")]
+    cxs = [("#B9BEC7", "#FFFFFF", "Illisible"), ("#757575", "#FFFFFF", "Le minimum demandé (WCAG)"),
+           (a["couleurs"]["texte"], a["couleurs"]["fond"], f"Confortable · {a['id']}")]
+    cx = "".join(f'<div style="background:{bg};color:{fg}"><b>Aa</b><span>{virg(round(contrast(fg, bg), 1))}:1</span><small>{lab}</small></div>'
+                 for fg, bg, lab in cxs)
+    qq = "".join(f'<div class="q"><b>{i}</b><div><h4>{a}</h4><p>{b}</p></div></div>' for i, (a, b) in enumerate(q4, 1))
+    add("text", f'''<div class="kick">Partie 1 · Comprendre une palette</div><h2>Bien choisir sa palette</h2>
+  <h3 class="h3b">4 questions à se poser</h3><div class="q4">{qq}</div>
+  <h3 class="h3b">Le contraste, en clair</h3>
+  <p>Le contraste mesure la différence de clarté entre un texte et son fond : de 1:1 (illisible) à 21:1 (noir sur blanc). La norme
+  internationale d’accessibilité (WCAG) demande au moins <b>4,5:1</b> pour un texte normal. Toutes les palettes NUANCES la respectent,
+  et le texte principal va bien au-delà : <b>5,5:1 minimum</b> sur fond coloré, <b>9:1 minimum</b> sur les autres fonds.</p>
+  <div class="cx">{cx}</div>
+  <h3 class="h3b">Les couleurs « site IA » que nous avons écartées</h3>
   <div class="cliche">{cl}</div>
-  <p>Ces teintes sont les couleurs par défaut des bibliothèques de code qu’utilisent les générateurs. Ajoutez la police Inter,
-  un fond quasi blanc et un titre en dégradé : vous avez le « site IA ». NUANCES écarte ces couleurs et leurs voisines, les fonds
-  lavande, le duo bleu marine + doré, le bouton terracotta sur fond crème, et les polices réflexes (Inter, Poppins,
-  Montserrat, Playfair).</p>
-  <h2>Choisir en 4 questions</h2><ol class="steps">
-  <li><b>Mon secteur ?</b> Le sommaire vous mène aux 10 palettes de votre métier.</li>
-  <li><b>Quelle émotion ?</b> Énergie : fond coloré. Douceur : fond teinté. Prestige : fond profond. Sobriété : papier + aplat.</li>
-  <li><b>Quelle voix ?</b> Regardez le duo de polices : il donne le ton autant que les couleurs.</li>
-  <li><b>Et mes concurrents ?</b> S’ils sont tous bleus, prenez une palette « Hors des sentiers ».</li></ol>''', "NUANCES · Guide", "04"),
-    ])
-
-
-def typo_rules():
-    items = "".join(f'<div class="rg"><span>{i + 1:02d}</span><b>{a}</b><p>{b}</p></div>' for i, (a, b) in enumerate(REGLES))
-    duos = "".join(f'<div class="dmini"><div style="font-family:\'{d["titre"][0]}\';font-weight:{d["titre"][2]}">{d["titre"][1]}</div>'
-                   f'<small style="font-family:\'{d["texte"][0]}\'">{"même famille" if d["texte"][1] == d["titre"][1] else "+ " + d["texte"][1]}</small>'
-                   f'<em>{k.title()}</em></div>' for k, d in DUOS.items())
-    return page("text rules", f'''<div class="kick">Chapitre typographie</div>
-  <h2 class="big">Une couleur sans la bonne police,<br>c’est un costume avec des tongs.</h2>
-  <p class="lead">Chaque palette NUANCES est livrée avec un duo de polices choisi pour son métier, gratuit sur Google Fonts et
-  vérifié caractère par caractère pour le français. Voici les six règles qui évitent l’effet « site fait par une IA ».</p>
-  <div class="rgs">{items}</div><div class="kick">Les {len(DUOS)} duos</div><div class="dms">{duos}</div>''', "NUANCES · Typographie", "05")
+  <p>Ce sont les couleurs par défaut des outils qu’utilisent les générateurs de sites. Ajoutez la police Inter, un fond presque
+  blanc et un titre en dégradé : vous obtenez le fameux « site IA ». NUANCES écarte ces couleurs et leurs voisines, ainsi que les fonds
+  lavande, le duo bleu marine + doré, le bouton terracotta sur fond crème et les polices réflexes (Inter, Poppins, Montserrat, Playfair).</p>''',
+        "Partie 1 · Comprendre une palette", "choisir")
 
 
 def duo_page(k, d, i):
     users = [p for p in PALS if p["typo"]["duo"] == k]
     p = users[0]
     trio, vus = [], set()
-    for q in users[1:]:  # trois autres palettes, de préférence sur des fonds et des secteurs différents
+    for q in users[1:]:
         if (q["sol"], q["code_secteur"]) not in vus and q["sol"] not in {x["sol"] for x in trio}:
             trio.append(q); vus.add((q["sol"], q["code_secteur"]))
     for q in users[1:]:
         if len(trio) < 3 and q not in trio:
             trio.append(q)
-    trio = trio[:3]
     minis = "".join(f'<div class="mini"><div class="mw">{mock(q, j % 4 if j != 1 else 2)}</div><small>{q["id"]} · {q["sol_nom"]}</small></div>'
-                    for j, q in enumerate(trio))
+                    for j, q in enumerate(trio[:3]))
     c = p["couleurs"]
     (ts, tn, tw, tr), (xs, xn, xw) = d["titre"], d["texte"]
     T, X = f"font-family:'{ts}';font-weight:{tw}", f"font-family:'{xs}';font-weight:{xw}"
     secteurs = sorted({q["secteur"] for q in users})
     m, t, s, c1, c2 = copy(p)
     t1 = t.replace("<br>", " ")
-    num = (f'<p class="num">Montants en {d["chiffres"][1]} : <b style="font-family:\'{d["chiffres"][0]}\';font-weight:{d["chiffres"][2]}">'
-           f'248 500 F · 12 750,00 €</b></p>') if "chiffres" in d else ""
-    duo_txt = f"{tn}, une seule famille" if tn == xn else f"{tn} + {xn}"
-    return page("text tp", f'''
+    num = (f'<p class="num">Pour les montants : <b style="font-family:\'{d["chiffres"][0]}\';font-weight:{d["chiffres"][2]}">'
+           f'248 500 F · 12 750,00 €</b> ({d["chiffres"][1]})</p>') if "chiffres" in d else ""
+    duo_txt = f"{tn}, une seule police" if tn == xn else f"{tn} + {xn}"
+    add("text tp", f'''<div class="duoh"><span class="dn2">Duo {i:02d}</span><h2>{duo_txt}</h2></div>
   <div class="spec" style="background:{c["fond"]};color:{c["texte"]}"><div class="aa" style="{T};letter-spacing:{tr}em">Aa</div>
-    <div class="smeta"><small>Duo {i:02d} · {k.title()} · titres</small><div class="fn" style="{T}">{tn}</div><p>{d["caractere"]}</p>
+    <div class="smeta"><small>Police des titres</small><div class="fn" style="{T}">{tn}</div><p>{d["caractere"]}</p>
     <div class="gl" style="{T}">ABCDÉÈÀÇŒ<br>abcdeéèàçœ 0123456789</div></div></div>
-  <div class="spec2"><div><small>{"Texte · même famille" if tn == xn else "Texte"}</small><div class="fn2" style="{X}">{xn}</div>
+  <div class="spec2"><div><small>{"Police du texte · la même" if tn == xn else "Police du texte"}</small><div class="fn2" style="{X}">{xn}</div>
     <p class="sample" style="{X}">{e(s)} « Des lettres bien choisies se lisent avant même d’être lues. » 0123456789 € FCFA</p>{num}</div>
-    <div class="action" style="background:{c["secondaire"]};color:{p["sur_secondaire"]}"><small style="{X}">Le duo en action · {p["id"]}</small>
+    <div class="action" style="background:{c["secondaire"]};color:{p["sur_secondaire"]}"><small style="{X}">Les deux ensemble · {p["id"]}</small>
       <div class="h" style="{T};letter-spacing:{tr}em">{t1}</div><p style="{X}">{e(s)}</p>
       <span class="pill" style="{X};background:{c["primaire"]};color:{p["sur_primaire"]}">{e(c1)}{AR}</span></div></div>
-  <div class="why"><div><div class="kick">Pourquoi ce duo · {duo_txt}</div><p>{d["pourquoi"]}</p>
-      <p class="reg"><b>Réglages conseillés ·</b> {d["reglages"]}</p><div class="avoid"><b>À éviter ·</b> {d["eviter"]}</div></div>
-    <div><div class="kick">Utilisé dans {len(users)} palettes</div><p class="users">{" · ".join(e(x) for x in secteurs)}</p>
-      <pre>&lt;link href="{e(lien_google(d))}" rel="stylesheet"&gt;
-h1, h2 {{ font-family: "{tn}"; font-weight: {tw}; letter-spacing: {tr}em; }}
-body {{ font-family: "{xn}"; line-height: 1.5; }}</pre></div></div>
-  <div class="trio"><div class="kick">Le même duo sur trois autres palettes</div><div class="minis">{minis}</div></div>
-  <div class="scale"><div class="kick">L’échelle : peu de tailles, bien espacées</div>
-    <div class="sc"><em>Affiche · 96 px</em><span style="{T};font-size:28pt;letter-spacing:{tr}em">{e(m)}</span></div>
-    <div class="sc"><em>Titre · 48 px</em><span style="{T};font-size:16pt;letter-spacing:{tr}em">{t1}</span></div>
-    <div class="sc"><em>Texte · 17 px</em><span style="{X};font-size:9.5pt">{e(s)}</span></div>
-    <div class="sc"><em>Légende · 13 px</em><span style="{X};font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase">{e(c2)} · {e(p["secteur"])}</span></div></div>
-''', "NUANCES · Typographie", f"Duo {i:02d} / {len(DUOS)}")
+  <div class="why"><div><h4>Pourquoi ce duo ?</h4><p>{d["pourquoi"]}</p>
+      <p class="reg"><b>Réglages conseillés :</b> {d["reglages"]}</p><div class="avoid"><b>À éviter :</b> {d["eviter"]}</div></div>
+    <div><h4>Pour quels métiers ?</h4><p class="users">{" · ".join(e(x) for x in secteurs)} ({len(users)} palettes)</p>
+      <h4>Où le trouver ?</h4><p class="users">Gratuit sur <b>fonts.google.com</b> : cherchez « {tn} »{"" if tn == xn else f" puis « {xn} »"}.
+      Le lien prêt à coller est dans <b>palettes.csv</b>.</p></div></div>
+  <div class="trio"><h4>Le même duo sur trois autres palettes</h4><div class="minis">{minis}</div></div>
+  <div class="scale"><h4>Les tailles à utiliser</h4>
+    <div class="sc"><em>Très grand titre</em><span style="{T};font-size:26pt;letter-spacing:{tr}em">{e(m)}</span></div>
+    <div class="sc"><em>Titre</em><span style="{T};font-size:15pt;letter-spacing:{tr}em">{t1}</span></div>
+    <div class="sc"><em>Texte</em><span style="{X};font-size:9.5pt">{e(s)}</span></div></div>''',
+        f"Partie 2 · Duo {i:02d} / {len(DUOS)}", f"duo:{k}")
 
 
-def usage():
-    b = ex("CAFE", "teinte")
+def partie2():
+    items = "".join(f'<div class="rg"><span>{i + 1}</span><div><b>{a}</b><p>{b}</p></div></div>' for i, (a, b) in enumerate(REGLES))
+    duos = "".join(f'<div class="dmini"><div style="font-family:\'{d["titre"][0]}\';font-weight:{d["titre"][2]}">{d["titre"][1]}</div>'
+                   f'<small style="font-family:\'{d["texte"][0]}\'">{"même police pour le texte" if d["texte"][1] == d["titre"][1] else "+ " + d["texte"][1]}</small>'
+                   f'<em>page {pg("duo:" + k)}</em></div>' for k, d in DUOS.items())
+    add("text rules", f'''<div class="kick">Partie 2 · Choisir ses polices</div><h2>Les 6 règles d’une typographie réussie</h2>
+  <p class="lead">Une couleur sans la bonne police, c’est un costume avec des tongs. Chaque palette NUANCES est livrée avec un duo de
+  polices choisi pour son métier, gratuit et vérifié pour le français.</p>
+  <div class="rgs">{items}</div>
+  <h3 class="h3b">Comment lire une fiche de duo</h3>
+  <ul class="check"><li><b>En haut</b> : la police des titres en très grand, sur les couleurs d’une palette qui l’utilise.</li>
+  <li><b>Au milieu</b> : la police du texte, puis les deux ensemble dans un encadré, comme sur un vrai site.</li>
+  <li><b>Pourquoi ce duo ?</b> Son caractère, les réglages conseillés et l’erreur à éviter.</li>
+  <li><b>En bas</b> : le duo sur trois autres palettes, puis les tailles à utiliser.</li></ul>
+  <div class="note"><b>Les polices sont gratuites</b>, même pour un usage commercial, et toutes disponibles sur fonts.google.com.
+  Beaucoup sont déjà dans Canva et Figma.</div>''',
+        "Partie 2 · Choisir ses polices", "duos")
+    add("text", f'''<div class="kick">Partie 2 · Choisir ses polices</div><h2>Les {len(DUOS)} duos en un coup d’œil</h2>
+  <p class="lead">Chaque case montre la police des titres et celle du texte. Allez à la page indiquée pour voir le duo en détail.</p>
+  <div class="dms">{duos}</div>''', "Partie 2 · Choisir ses polices", "duos-liste")
+    for i, (k, d) in enumerate(DUOS.items(), 1):
+        duo_page(k, d, i)
+
+
+def partie3():
+    b = byid.get("CAFE-04") or PALS[0]
     cb, t, i = b["couleurs"], b["typo"], b["id"].lower()
-    return "".join([
-        page("text", f'''<div class="kick">Utiliser les codes</div><h2>Du guide à votre site</h2>
-  <div class="code-t">Site web (HTML + CSS)</div>
-  <pre>&lt;link href="{e(t["google"])}" rel="stylesheet"&gt;
-&lt;link rel="stylesheet" href="palettes.css"&gt;
-&lt;body class="palette-{i}"&gt;
-h1, h2 {{ font-family: var(--police-titres); }}
-body {{ font-family: var(--police-texte); background: var(--fond); color: var(--texte); }}
+    add("text", f'''<div class="kick">Partie 3 · Utiliser vos couleurs et vos polices</div><h2>Dans Canva, Figma ou avec une IA</h2>
+  <h3 class="h3b">Dans Canva, Figma ou Photoshop</h3>
+  <ol class="steps">
+  <li>Notez le code de votre palette (par exemple <b>{b["id"]}</b>).</li>
+  <li>Ouvrez <b>codes-detailles.csv</b> (ou ce guide) et copiez ses codes HEX : {cb["fond"]}, {cb["secondaire"]}, {cb["texte"]}, {cb["primaire"]}, {cb["accent"]}.</li>
+  <li>Dans Canva : <b>Kit de marque › Couleurs</b>, collez chaque code. Dans Figma : créez un style de couleur par code.</li>
+  <li>Ajoutez les deux polices ({t["titre"]} pour les titres, {t["texte"]} pour le texte). Elles sont souvent déjà dans Canva et Figma ;
+  sinon, téléchargez-les gratuitement sur fonts.google.com.</li></ol>
+  <h3 class="h3b">Avec une IA (ChatGPT, Claude, Lovable, Bolt…)</h3>
+  <p>Copiez ce message en remplaçant les codes par ceux de votre palette :</p>
+  <div class="prompt">Crée mon site avec UNIQUEMENT ces couleurs et ces polices, sans dégradé, sans violet, sans la police Inter.
+  Fond de page {cb["fond"]} (texte {cb["texte"]}, texte secondaire {cb["texte_doux"]}). Sections alternées {cb["secondaire"]}
+  (texte {b["sur_secondaire"]}). Boutons {cb["primaire"]} (texte {b["sur_primaire"]}). Cartes {cb["surface"]}. Accent {cb["accent"]},
+  sur 5 % de la page au maximum. Titres en {t["titre"]}, texte en {t["texte"]}. Aucun mot en italique, en couleur ou souligné au milieu d’un titre.</div>
+  <div class="note"><b>Astuce :</b> envoyez aussi à l’IA une capture de la fiche de votre palette. Elle comprendra mieux où placer chaque couleur.</div>''',
+        "Partie 3 · Utiliser vos couleurs et vos polices", "outils")
+
+    url = e(t["google"])
+    add("text", f'''<div class="kick">Partie 3 · Utiliser vos couleurs et vos polices</div><h2>Dans le code de votre site</h2>
+  <p class="lead">Cette page s’adresse à vous ou à votre développeur. Les fichiers <b>palettes.css</b> et <b>tailwind-palettes.js</b>
+  contiennent déjà les {N} palettes, avec leurs polices.</p>
+  <h3 class="h3b">Site en HTML et CSS</h3>
+  <p>1. Dans la balise &lt;head&gt;, ajoutez les polices (le lien de chaque palette est dans palettes.csv) et le fichier de couleurs :</p>
+  <pre>&lt;link rel="stylesheet" href="<span class="url">{url}</span>"&gt;
+&lt;link rel="stylesheet" href="palettes.css"&gt;</pre>
+  <p>2. Choisissez la palette sur la balise &lt;body&gt;, puis utilisez les variables :</p>
+  <pre>&lt;body class="palette-{i}"&gt;
+
+body     {{ background: var(--fond); color: var(--texte); font-family: var(--police-texte); }}
+h1, h2   {{ font-family: var(--police-titres); }}
 .section {{ background: var(--secondaire); color: var(--sur-secondaire); }}
-.bouton {{ background: var(--primaire); color: var(--sur-primaire); }}</pre>
-  <div class="code-t">Tailwind CSS</div>
-  <pre>const {{ palettes, polices }} = require('./tailwind-palettes.js');
-theme: {{ extend: {{ colors: {{ marque: palettes['{i}'] }},
-  fontFamily: {{ titres: polices['{i}'].titres, texte: polices['{i}'].texte }} }} }}
-&lt;section class="bg-marque-fond text-marque-texte font-texte"&gt;&lt;h1 class="font-titres"&gt;…</pre>
-  <div class="code-t">Avec une IA (ChatGPT, Claude, Lovable, Bolt…) : copiez ce message</div>
-  <pre class="wrap">Crée mon site avec UNIQUEMENT ces couleurs et ces polices, sans dégradé, sans violet, sans la police Inter :
-fond de page {cb["fond"]} (texte {cb["texte"]}, texte secondaire {cb["texte_doux"]}), sections alternées {cb["secondaire"]} (texte {b["sur_secondaire"]}),
-boutons {cb["primaire"]} (texte {b["sur_primaire"]}), cartes {cb["surface"]}, accent {cb["accent"]} sur 5 % de la page maximum.
-Titres en {t["titre"]} (graisse {t["titre_graisse"]}, lettres légèrement resserrées), texte en {t["texte"]}.
-Aucun mot en italique, en couleur ou souligné au milieu d’un titre.</pre>
-  <div class="code-t">Canva, Figma, Photoshop</div>
-  <p>Ouvrez <b>codes-detailles.csv</b> et ajoutez les codes HEX de votre palette à votre kit de marque. Les {len(DUOS)} duos sont des
-  polices Google : la plupart sont déjà proposées dans Canva et Figma. Sinon, téléchargez-les gratuitement sur fonts.google.com et
-  importez-les (Canva Pro), ou prenez un autre duo conseillé pour votre secteur.</p>''', "NUANCES · Utilisation", "06"),
-        page("text", '''<div class="kick">Aller plus loin</div><h2>Rendre votre palette 100 % unique</h2>
-  <p>Peur qu’un autre acheteur choisisse la même ? Trois retouches de trois minutes qui gardent l’harmonie :</p><ol class="steps">
+.bouton  {{ background: var(--primaire); color: var(--sur-primaire); }}</pre>
+  <h3 class="h3b">Avec Tailwind CSS</h3>
+  <pre>// tailwind.config.js
+const {{ palettes, polices }} = require('./tailwind-palettes.js');
+module.exports = {{ theme: {{ extend: {{
+  colors: {{ marque: palettes['{i}'] }},
+  fontFamily: {{ titres: polices['{i}'].titres, texte: polices['{i}'].texte }},
+}} }} }};
+
+&lt;section class="bg-marque-fond text-marque-texte font-texte"&gt;</pre>
+  <h3 class="h3b">WordPress, Wix, Shopify, Webflow…</h3>
+  <p>Pas besoin de code : ouvrez les réglages du thème (souvent <b>Apparence › Personnaliser › Couleurs</b>) et collez les codes HEX
+  dans le même ordre de rôles : fond, section, texte, bouton, accent. Pour les polices, choisissez-les dans la liste Google Fonts du thème.</p>''',
+        "Partie 3 · Utiliser vos couleurs et vos polices", "code")
+
+    add("text", '''<div class="kick">Partie 3 · Utiliser vos couleurs et vos polices</div><h2>Aller plus loin</h2>
+  <h3 class="h3b">Rendre votre palette 100 % unique</h3>
+  <p>Peur qu’un autre acheteur choisisse la même palette ? Trois retouches de trois minutes, qui gardent l’harmonie :</p><ol class="steps">
   <li><b>Décalez la teinte.</b> En mode HSL, décalez la teinte (H) de 5 à 10° sur le fond, la section et l’accent.</li>
-  <li><b>Changez de duo.</b> Chaque secteur a trois duos conseillés : gardez les couleurs, prenez un autre duo. L’allure change complètement.</li>
-  <li><b>Inversez fond et section.</b> La section devient le fond et inversement : reprenez simplement la couleur « texte dessus ».</li></ol>
-  <h2>Et avec vos photos ?</h2>
-  <p>Les maquettes de ce guide utilisent des illustrations simples pour montrer la palette sans distraction. Sur votre vrai site,
-  vos photos prendront leur place. Deux règles : <b>ne teintez pas vos photos avec la couleur de la marque</b> (gardez-les
-  naturelles, ou appliquez le même traitement à toutes, par exemple un duotone fond + texte), et posez-les sur l’aplat
-  « section » plutôt que directement sur le fond coloré : la page reste calme.</p>
-  <h2>À vous de jouer</h2><ul class="check">
-  <li>Hésitez entre deux palettes ? Testez-les sur la seule page d’accueil et demandez l’avis de trois clients.</li>
+  <li><b>Changez de polices.</b> Chaque métier a trois duos conseillés : gardez les couleurs, prenez un autre duo.</li>
+  <li><b>Inversez fond et section.</b> La section devient le fond, et inversement : reprenez la couleur « écrire dessus ».</li></ol>
+  <h3 class="h3b">Et vos photos ?</h3>
+  <p>Les maquettes de ce guide utilisent des illustrations simples pour montrer la palette sans distraction. Sur votre site, vos
+  photos prendront leur place. Deux conseils : <b>gardez vos photos naturelles</b> (ou appliquez le même filtre à toutes), et posez-les
+  plutôt sur la couleur de section que directement sur le fond : la page reste calme.</p>
+  <h3 class="h3b">Les bons réflexes</h3><ul class="check">
+  <li>Vous hésitez entre deux palettes ? Testez-les sur votre seule page d’accueil et demandez l’avis de trois clients.</li>
   <li>Gardez la même palette et les mêmes polices partout : site, réseaux sociaux, flyers, cartes de visite.</li>
   <li>Pour l’impression, utilisez les valeurs CMJN et demandez un bon à tirer : les couleurs varient d’une machine à l’autre.</li></ul>
-  <p class="muted small">Licence : utilisation illimitée pour vos projets et ceux de vos clients (sites, applications, logos, supports).
-  Les polices sont sous licence libre (SIL Open Font License) : gratuites, y compris pour un usage commercial.
-  La revente ou le partage du guide et des fichiers, en tout ou en partie, est interdit.</p>''', "NUANCES · Utilisation", "07"),
-    ])
+  <h3 class="h3b">Licence</h3>
+  <p>Utilisation illimitée pour vos projets et ceux de vos clients : sites, applications, logos, supports imprimés. Les polices sont
+  sous licence libre (SIL Open Font License) : gratuites, même pour un usage commercial. La revente ou le partage du guide et des
+  fichiers, en tout ou en partie, est interdit.</p>''', "Partie 3 · Utiliser vos couleurs et vos polices", "plus")
 
 
-def sommaire():
-    toc = "".join(f"<div class='toc-f'><h4>{e(f)}</h4>" + "".join(
-        f"<div class='toc-s'><span>{e(s)}</span><span class='dots'></span><span>{ps[0]['id'][:4]}</span></div>"
-        for s, ps in secs.items()) + "</div>" for f, secs in by_family.items())
-    return page("text", f'''<div class="kick">Sommaire</div><h2>{N_SECT} secteurs, {len(by_family)} familles</h2>
-  <p class="muted">Chaque secteur propose 10 palettes : 7 dans les ambiances typiques du métier, 3 « hors des sentiers ».
-  Retrouvez une palette par son code (ex. REST-03) dans ce guide ou dans palettes.csv.</p><div class="toc">{toc}</div>''', "NUANCES", "Sommaire")
-
-
-def body():
-    out = []
+def partie4():
     for fi, (fam, secs) in enumerate(by_family.items(), 1):
         tiles = "".join(f'<i style="background:{p["couleurs"]["fond"]}"></i>' for s in secs.values() for p in s)
-        names = "".join(f"<li>{e(s)}</li>" for s in secs)
-        out.append(f'<section class="page divider"><div class="dn">{fi:02d}</div><h2>{e(fam)}</h2><ul>{names}</ul><div class="dt">{tiles}</div></section>')
+        names = "".join(f'<li><span>{e(s)}</span><i></i><b>{pg("sect:" + ps[0]["code_secteur"])}</b></li>' for s, ps in secs.items())
+        add("divider", f'''<div class="dk">Partie 4 · Famille {fi} sur {len(by_family)}</div><h2>{e(fam)}</h2>
+  <div class="pdis">Les métiers de cette famille :</div><ul class="toc2 dark">{names}</ul><div class="dt">{tiles}</div>''',
+            "", f"fam:{fi}", header=False)
         for sect, ps in secs.items():
             code = ps[0]["code_secteur"]
             duos = " · ".join(f'<b style="font-family:\'{DUOS[k]["titre"][0]}\';font-weight:{DUOS[k]["titre"][2]}">{DUOS[k]["titre"][1]}</b>'
-                              for k in DUOS_SECT[code])
-            for k in range(0, len(ps), 2):
-                head = (f'<header class="sh"><h2>{e(sect)}</h2><p>Idéal pour : {e(ps[0]["ideal"])}<br>'
-                        f'Polices conseillées : {duos}</p></header>' if k == 0 else "")
-                hd = f'<header class="ph"><span>{e(fam)} · {e(sect)}</span><span>{ps[k]["id"]} – {ps[min(k + 1, len(ps) - 1)]["id"]}</span></header>'
-                out.append(f'<section class="page pals">{hd}{head}{"".join(card(p) for p in ps[k:k + 2])}</section>')
-    return "\n".join(out)
+                              f' <span>(p. {pg("duo:" + k)})</span>' for k in DUOS_SECT[code])
+            for j in range(0, len(ps), 2):
+                head = (f'<div class="sh"><div><div class="kick">{e(fam)}</div><h2>{e(sect)}</h2></div>'
+                        f'<div class="shr"><p><b>Idéal pour :</b> {e(ps[0]["ideal"])}</p><p><b>Polices conseillées :</b> {duos}</p></div></div>'
+                        if j == 0 else "")
+                add("pals", head + "".join(card(p) for p in ps[j:j + 2]),
+                    f"Partie 4 · {e(sect)} · {ps[j]['id']} à {ps[min(j + 1, len(ps) - 1)]['id']}",
+                    f"sect:{code}" if j == 0 else None)
 
 
-CSS = FACES + "\n" + (ROOT / "style.css").read_text(encoding="utf-8")
+def quatrieme():
+    add("back", f'''{LOGO.replace('class="logo"', 'class="logo big"')}
+  <h2>Merci d’avoir choisi NUANCES</h2>
+  <p>Une collection Emk Blue Diamond. Retrouvez nos autres guides et outils sur <b>emkbluediamond.mychariow.shop</b></p>''',
+        header=False)
+
+
+def build():
+    cover()
+    bienvenue()
+    plan()
+    index_secteurs()
+    part_page("1", "Comprendre une palette", "part1",
+              "Avant de choisir, quelques pages pour savoir lire une fiche et comprendre ce que fait chaque couleur sur un site.",
+              [("Comment lire une fiche", "anatomie"), ("Les 7 couleurs et leur rôle", "roles"), ("Les 4 types de fond", "fonds"),
+               ("Bien choisir sa palette", "choisir")])
+    partie1()
+    part_page("2", "Choisir ses polices", "part2",
+              "Les polices donnent la voix de votre marque. Ici : les règles à suivre et les 32 duos, un par page, avec le métier qui leur va.",
+              [("Les 6 règles d’une bonne typographie", "duos"), ("Les 32 duos en un coup d’œil", "duos-liste"), ("Les 32 fiches de duos, une par page", "duo:" + next(iter(DUOS)))])
+    partie2()
+    part_page("3", "Utiliser vos couleurs et vos polices", "part3",
+              "Votre palette est choisie : voici comment l’appliquer, que vous travailliez dans Canva, avec une IA ou dans le code.",
+              [("Dans Canva, Figma ou avec une IA", "outils"), ("Dans le code de votre site", "code"), ("Aller plus loin et licence", "plus")])
+    partie3()
+    part_page("4", "La bibliothèque : 620 palettes", "part4",
+              f"Les {N} palettes sont rangées en {len(by_family)} familles et {N_SECT} métiers, avec 10 palettes par métier. "
+              "Chaque palette a un code : REST-03 = Restaurant, palette n° 3.",
+              [(f, f"fam:{i}") for i, f in enumerate(by_family, 1)])
+    partie4()
+    quatrieme()
+    html = "\n".join(PAGES)
+    html = re.sub(r"@@(.+?)@@", lambda m: str(REF[m[1]]), html)
+    return fr_typo(html)
+
+
+def fr_typo(html):
+    """Espaces insécables du français (avant : ; ? ! % », après «), hors balises et hors blocs de code."""
+    parts = re.split(r"(<pre.*?</pre>|<style.*?</style>|<[^>]+>)", html, flags=re.S)
+    for i, t in enumerate(parts):
+        if i % 2 == 0 and t:
+            t = t.replace("'", "’")
+            t = re.sub(r" ([:;?!%»])", "\u00a0\\1", t)
+            t = re.sub(r"« ", "«\u00a0", t)
+            t = re.sub(r"(\d) (\d{3})\b", "\\1\u00a0\\2", t)
+            parts[i] = t
+    return "".join(parts)
+
+
+guide_faces = "\n".join(
+    f'@font-face{{font-family:"{m[1]}";src:url("../polices-guide/{f.name}");font-weight:{m[2]};font-style:{m[3]}}}'
+    for f in sorted((ROOT / "polices-guide").glob("*.woff2")) if (m := re.match(r"(.+)-latin-(\d+)-(normal|italic)\.woff2", f.name)))
+CSS = FACES + "\n" + guide_faces + "\n" + (ROOT / "style.css").read_text(encoding="utf-8")
 
 if __name__ == "__main__":
-    duos = "".join(duo_page(k, d, i + 1) for i, (k, d) in enumerate(DUOS.items()))
+    body = build()
     doc = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>NUANCES — {N} palettes et {len(DUOS)} duos de polices</title>'
-           f'<style>{CSS}</style></head><body>{cover()}{guide()}{typo_rules()}{duos}{usage()}{sommaire()}{body()}</body></html>')
+           f'<style>{CSS}</style></head><body>{body}</body></html>')
     (OUT / "nuances.html").write_text(doc, encoding="utf-8")
-    print("HTML écrit :", OUT / "nuances.html", "—", doc.count('<section class="page'), "pages")
+    print("HTML écrit :", OUT / "nuances.html", "—", len(PAGES), "pages")

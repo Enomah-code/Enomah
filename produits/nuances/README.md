@@ -5,7 +5,7 @@ Produit numérique : 620 palettes de couleurs pour le web, les applications et l
 ## Livrables (`livrables/`)
 
 - `NUANCES-pack-acheteur.zip` : **le fichier à vendre** (PDF + fichiers de codes + LISEZ-MOI)
-- `NUANCES-palettes-de-couleurs.pdf` : le guide (360 pages A4 : guide, chapitre typographie, 620 fiches)
+- `NUANCES-palettes-de-couleurs.pdf` : le guide (369 pages A4, habillage Emk Blue Diamond : mode d’emploi, plan, index des métiers, puis 4 parties : comprendre une palette, polices, utilisation, 620 fiches)
 - `data/` : palettes en CSV, JSON, CSS, Tailwind, codes détaillés (HEX/RGB/HSL/CMJN)
 - `visuels/couverture.png`, `visuels/apercu.png` : visuels de vente 1200×1200
 - `FICHE-PRODUIT-CHARIOW.md` (à la racine du dossier) : textes de vente, FAQ, SEO, plan de lancement

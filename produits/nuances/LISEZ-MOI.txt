@@ -5,14 +5,16 @@ Merci pour votre achat !
 
 CONTENU DU PACK
 ---------------
-1. NUANCES-palettes-de-couleurs.pdf (360 pages)
-   - Le guide : pourquoi les sites générés par l'IA se ressemblent, comment lire une
-     palette, les 4 types de fond (coloré, teinté, profond, papier + aplat), proportions
-     et contrastes.
-   - Le chapitre typographie : 6 règles, puis 32 duos de polices présentés un par un
-     (pourquoi ce duo, réglages, à éviter, lien Google Fonts prêt à copier).
-   - Les 620 palettes classées en 62 secteurs, chacune appliquée sur une maquette de
-     site avec ses couleurs ET ses polices.
+1. NUANCES-palettes-de-couleurs.pdf (369 pages), en 4 parties :
+   - Pages 2 à 4 : le guide en une minute, le plan et l'index des 62 métiers.
+   - Partie 1 (page 5) : comprendre une palette (comment lire une fiche, le rôle des
+     7 couleurs, les 4 types de fond, bien choisir, le contraste).
+   - Partie 2 (page 10) : choisir ses polices (6 règles, puis 32 duos de polices
+     présentés un par un : pourquoi ce duo, réglages, à éviter).
+   - Partie 3 (page 45) : utiliser vos couleurs et vos polices (Canva, Figma, IA,
+     code CSS et Tailwind, WordPress, Wix, Shopify).
+   - Partie 4 (page 49) : la bibliothèque, 620 palettes classées en 9 familles et
+     62 métiers, chacune appliquée sur une maquette de site avec ses polices.
 
 2. fichiers-codes/palettes.csv
    Toutes les palettes dans un tableau (Excel, Google Sheets). Filtrez par secteur,
@@ -27,19 +29,19 @@ CONTENU DU PACK
    var(--police-titres), var(--police-texte)...
 
 5. fichiers-codes/tailwind-palettes.js
-   Couleurs et polices pour les projets Tailwind CSS (exemple page 39 du guide).
+   Couleurs et polices pour les projets Tailwind CSS (exemple page 47 du guide).
 
 6. fichiers-codes/palettes.json
    Pour les développeurs et les outils no-code.
 
 PAR OÙ COMMENCER ?
 ------------------
-Ouvrez le PDF, allez au sommaire (page 41), choisissez votre secteur et parcourez
-ses 10 palettes. Chaque palette a un code (ex. REST-01) qui permet de la retrouver
+Ouvrez le PDF, allez à l'index des métiers (page 4), choisissez votre métier et
+parcourez ses 10 palettes. Chaque palette a un code (ex. REST-01) qui permet de la retrouver
 dans tous les fichiers. En tête de chaque secteur : les 3 duos de polices conseillés.
 
 Astuce : pour créer votre site avec une IA (ChatGPT, Claude, Lovable, Bolt...),
-copiez le message prêt à l'emploi de la page 39 en remplaçant les codes.
+copiez le message prêt à l'emploi de la page 46 en remplaçant les codes.
 
 LICENCE
 -------

@@ -38,7 +38,7 @@ Dans ce pack, vous trouverez **620 palettes complètes** pensées pour le numér
 **62 secteurs couverts**, dont : start-up, fintech et mobile money, banque et microfinance, comptabilité, cabinet d'avocats, immobilier, clinique, pharmacie, salle de sport, école, formation en ligne, restaurant, fast-food et maquis, pâtisserie, traiteur, mode africaine et wax, cosmétiques, coiffure et barbier, architecture, BTP, atelier et artisanat, transport et logistique, agriculture, énergie solaire, hôtel, événementiel et mariage, musique, église, ONG, e-commerce…
 
 **Ce que contient le pack :**
-- 📘 Le guide PDF de 360 pages, avec un chapitre typographie (32 duos de polices expliqués un par un)
+- 📘 Le guide PDF de 369 pages, avec un chapitre typographie (32 duos de polices expliqués un par un)
 - 📊 Le tableau Excel / Google Sheets de toutes les palettes
 - 🎨 Les codes détaillés pour Canva, Figma, Photoshop et votre imprimeur
 - 💻 Les fichiers CSS et Tailwind pour les développeurs
