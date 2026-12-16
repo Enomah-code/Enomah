@@ -1,0 +1,129 @@
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "space-grotesk", sans-serif; color: #1D1B18; background: #fff; }
+.page { width: 210mm; height: 297mm; padding: 11mm 13mm; background: #F6F3EC; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; gap: 5mm; }
+header { display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: #8A7F6E; }
+
+/* ---------- le faux site (dessiné à 1200×800 px puis réduit) */
+.site { zoom: 0.5667; width: 1200px; height: 800px; position: relative; overflow: hidden; background: var(--bg); color: var(--ink);
+  border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(30,20,10,.45); flex: 0 0 auto; }
+.grain { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; opacity: .16; pointer-events: none; z-index: 5; }
+nav { display: flex; align-items: center; gap: 30px; padding: 28px 48px 10px; font-size: 15px; }
+.logo { font-family: var(--f); font-weight: var(--fw); font-size: 26px; letter-spacing: -.01em; }
+.links { flex: 1; display: flex; gap: 28px; justify-content: center; opacity: .8; }
+.navbtn { border: 1.5px solid currentColor; padding: 9px 18px; border-radius: 40px; font-weight: 500; }
+.hero { display: grid; grid-template-columns: 1.12fr 1fr; gap: 30px; padding: 26px 48px 0; height: 430px; align-items: center; }
+.hero h1 { font-family: var(--f); font-weight: var(--fw); font-size: 76px; line-height: .98; letter-spacing: -.025em; }
+.hero h1 i { font-style: italic; }
+.hero p { font-size: 19px; line-height: 1.45; margin: 22px 0 28px; max-width: 470px; opacity: .88; }
+.btns { display: flex; gap: 22px; align-items: center; font-size: 17px; font-weight: 700; }
+.b1 { background: var(--btn); color: var(--btnt); padding: 17px 28px; border-radius: 40px; }
+.b2 { border-bottom: 2px solid currentColor; padding-bottom: 3px; }
+.art svg { width: 100%; height: 400px; display: block; }
+.word { position: absolute; left: 36px; right: 0; top: 505px; height: 165px; overflow: hidden; font-family: var(--f); font-weight: var(--fw);
+  font-size: 215px; line-height: .86; letter-spacing: -.04em; white-space: nowrap; color: var(--ink); }
+.next { position: absolute; left: 0; right: 0; bottom: 0; height: 130px; background: var(--alt); color: var(--altink); padding: 26px 48px;
+  display: flex; align-items: center; justify-content: space-between; z-index: 2; }
+.next .k { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.n3 { display: flex; gap: 60px; }
+.n3 div { display: flex; flex-direction: column; }
+.n3 b { font-family: var(--f); font-weight: var(--fw); font-size: 40px; line-height: 1; }
+.n3 span { font-size: 14px; opacity: .8; margin-top: 4px; }
+
+/* ---------- informations */
+.bar { display: flex; height: 6mm; border-radius: 1.5mm; overflow: hidden; }
+.bar i { display: block; }
+.info { display: grid; grid-template-columns: 1fr 1.08fr; gap: 7mm; flex: 1; }
+.kick { font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: #9A6B3C; font-weight: 700; }
+.info h2 { font-family: "fraunces"; font-weight: 400; font-size: 27pt; letter-spacing: -.02em; margin: 1mm 0 3mm; }
+.info p { font-size: 9pt; line-height: 1.55; margin-bottom: 2.5mm; color: #2D2A26; }
+.info .rec { background: #ECE5D7; padding: 3mm 3.5mm; border-radius: 2mm; }
+.info .ct { font-size: 7.5pt; color: #7A7062; }
+.sws { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; align-content: start; }
+.sw .chip { height: 34mm; border-radius: 2.5mm; display: flex; align-items: flex-end; padding: 2mm; box-shadow: inset 0 0 0 .3mm rgba(0,0,0,.08); margin-bottom: 2mm; }
+.sw .chip span { font-size: 9pt; font-weight: 700; }
+.sw b { display: block; font-size: 8pt; line-height: 1.2; }
+.sw code { display: block; font-family: "space-grotesk"; font-weight: 700; font-size: 9pt; margin: .8mm 0; letter-spacing: .02em; }
+.sw small { display: block; font-size: 6.8pt; color: #7A7062; line-height: 1.3; }
+
+/* ---------- même palette, autres contextes */
+.grain { background-size: 200px 200px; mix-blend-mode: normal; opacity: .22; }
+.ctx { display: grid; grid-template-columns: .62fr 1fr 1.35fr; gap: 6mm; align-items: end; padding-top: 4mm; border-top: .3mm solid #DCD3C3; }
+.ctx figure { display: flex; flex-direction: column; gap: 2.5mm; }
+.ctx figcaption { font-size: 7pt; line-height: 1.4; color: #5E564B; }
+.phone { height: 58mm; border-radius: 5mm; padding: 4mm 3.5mm; display: flex; flex-direction: column; gap: 2.5mm; box-shadow: 0 0 0 1.2mm #1D1B18; margin: 1.2mm; }
+.phone .pl { font-size: 8pt; }
+.phone .pt { font-size: 15pt; line-height: 1; letter-spacing: -.02em; flex: 1; }
+.phone .pb { font-size: 6.5pt; font-weight: 700; padding: 2mm; border-radius: 10mm; text-align: center; }
+.post { height: 58mm; aspect-ratio: 1; border-radius: 2mm; padding: 5mm; display: flex; flex-direction: column; justify-content: space-between; }
+.post div { font-size: 25pt; line-height: .95; letter-spacing: -.03em; }
+.post small { font-size: 7pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.card { height: 40mm; border-radius: 2mm; padding: 5mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+.card div { font-size: 17pt; letter-spacing: -.02em; }
+.card small { font-size: 7pt; opacity: .85; }
+.card i { position: absolute; right: 5mm; top: 5mm; width: 7mm; height: 7mm; border-radius: 50%; }
+.bar { flex: 0 0 6mm; }
+.info { flex: 0 0 auto; }
+.ctx { margin-top: auto; gap: 5mm; padding-top: 3.5mm; }
+.phone, .post { height: 47mm; }
+.phone { padding: 3.5mm 3mm; } .phone .pt { font-size: 12.5pt; }
+.post div { font-size: 21pt; }
+.card { height: 33mm; }
+.sw .chip { height: 28mm; }
+
+/* ---------- le site utilise la police de texte de sa palette */
+.site { font-family: var(--t), sans-serif; }
+
+/* ---------- page typographie */
+.tp { gap: 4.5mm; }
+.spec { position: relative; overflow: hidden; border-radius: 3mm; height: 78mm; display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; padding: 0 9mm; flex: 0 0 auto; }
+.spec .aa { font-size: 150pt; line-height: .8; letter-spacing: -.04em; position: relative; z-index: 6; }
+.spec .meta { position: relative; z-index: 6; }
+.spec small, .spec2 small, .action small { font-size: 7pt; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; opacity: .75; }
+.spec .fn { font-size: 26pt; line-height: 1; margin: 1.5mm 0 1mm; letter-spacing: -.02em; }
+.spec p { font-size: 9pt; opacity: .85; margin-bottom: 4mm; }
+.spec .gl { font-size: 15pt; line-height: 1.25; letter-spacing: .01em; }
+.spec2 { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6mm; flex: 0 0 auto; }
+.spec2 .fn2 { font-size: 20pt; margin: 1mm 0 2.5mm; color: #1D1B18; }
+.spec2 small { color: #8A7F6E; opacity: 1; }
+.sample { font-size: 10.5pt; line-height: 1.55; color: #2D2A26; }
+.action { border-radius: 3mm; padding: 6mm; }
+.action .h { font-size: 22pt; line-height: 1; letter-spacing: -.02em; margin: 2.5mm 0 3mm; }
+.action p { font-size: 8.5pt; line-height: 1.55; opacity: .92; }
+.why { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; border-top: .3mm solid #DCD3C3; padding-top: 4.5mm; }
+.why p { font-size: 8.8pt; line-height: 1.55; color: #2D2A26; margin: 1.5mm 0 2.5mm; }
+.why .reg { background: #ECE5D7; padding: 2.5mm 3mm; border-radius: 2mm; font-size: 8pt; }
+.avoid { background: #F3DCD3; color: #5A1E10; padding: 2.5mm 3mm; border-radius: 2mm; font-size: 8pt; line-height: 1.5; }
+.alt { padding: 2mm 0 2.5mm; border-bottom: .3mm solid #E3DACB; }
+.alt b { font-family: "fraunces"; font-weight: 400; font-size: 12.5pt; }
+.alt b span { color: #9A6B3C; }
+.alt p { margin: .8mm 0 0; font-size: 8pt; }
+.why pre { margin-top: 3mm; background: #1D1B18; color: #EDE6D8; font-family: "ibm-plex-mono"; font-size: 6.3pt; line-height: 1.55; padding: 3mm; border-radius: 2mm; white-space: pre-wrap; word-break: break-all; }
+
+/* ---------- page des règles */
+.rules { gap: 6mm; }
+.rules h1 { font-family: "fraunces"; font-weight: 400; font-size: 31pt; line-height: 1.02; letter-spacing: -.025em; margin-top: 6mm; }
+.rules .lead { font-size: 11pt; line-height: 1.5; max-width: 150mm; color: #2D2A26; }
+.rgs { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; }
+.rg span { font-family: "ibm-plex-mono"; font-size: 8pt; color: #9A6B3C; }
+.rg b { display: block; font-size: 11pt; margin: 1mm 0; }
+.rg p { font-size: 8.8pt; line-height: 1.5; color: #4A443B; }
+.dms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm; }
+.dmini { background: #ECE5D7; border-radius: 2mm; padding: 3.5mm 3mm; height: 30mm; display: flex; flex-direction: column; justify-content: space-between; }
+.dmini div { font-size: 14pt; line-height: 1; letter-spacing: -.01em; overflow: hidden; }
+.dmini small { font-size: 6.5pt; color: #4A443B; }
+.dmini em { font-style: normal; font-size: 6pt; letter-spacing: .1em; text-transform: uppercase; color: #9A6B3C; }
+.scale { margin-top: auto; border-top: .3mm solid #DCD3C3; padding-top: 3.5mm; }
+.sc { display: grid; grid-template-columns: 30mm 1fr; align-items: baseline; padding: 1.6mm 0; border-bottom: .3mm solid #E9E1D3; white-space: nowrap; overflow: hidden; }
+.sc em { font-style: normal; font-family: "ibm-plex-mono"; font-size: 7pt; color: #9A6B3C; }
+.sc span { color: #1D1B18; overflow: hidden; text-overflow: ellipsis; }
+.phone, .post { height: 40mm; }
+.card { height: 29mm; }
+.sw .chip { height: 24mm; }
+.info h2 { font-size: 24pt; }
+.info p { font-size: 8.6pt; }
+.ctx figcaption { font-size: 6.6pt; }
+.spec { grid-template-columns: 1fr 1fr; gap: 6mm; }
+.spec .aa { font-size: 118pt; overflow: hidden; }
+.action .h { line-height: 1.08; }

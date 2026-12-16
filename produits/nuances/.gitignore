@@ -2,3 +2,6 @@ livrables/nuances.html
 livrables/apercus/
 livrables/visuels/*.html
 __pycache__/
+apercu-v2/apercu.html
+apercu-v2/p*.png
+apercu-v2/__pycache__/
