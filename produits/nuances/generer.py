@@ -1,4 +1,11 @@
-"""Génère la bibliothèque de palettes (JSON, CSV, CSS, Tailwind, ASE-like) .
+"""NUANCES v2 — génère la bibliothèque de palettes (JSON, CSV, CSS, Tailwind, codes détaillés).
+
+Principes v2 (fini le « fond presque blanc / presque noir » des sites générés) :
+  * 4 types de fond : champ (grand aplat de couleur), teinté (clair mais franchement coloré),
+    profond (sombre ET coloré, jamais noir), papier (clair neutre + un grand aplat de section).
+  * 5 rôles lisibles : fond, section (aplat secondaire), texte, bouton, accent (+ surface, texte doux).
+  * Chaque palette reçoit un duo de polices choisi pour son secteur (polices.py).
+  * Filtres anti-clichés : violet saturé, bleu marine + doré, crème + terracotta, couleurs Tailwind par défaut.
 
 Usage : python3 generer.py   -> écrit livrables/data/*
 """
@@ -6,12 +13,14 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import math
 import random
 from pathlib import Path
 
-from colorlib import (srgb_to_oklab, color_name, contrast, delta_e, hex_to_cmyk, hex_to_hsl, hex_to_oklch,
-                      hex_to_rgb, oklch_to_hex, wcag_label)
+from colorlib import (color_name, contrast, delta_e, hex_to_cmyk, hex_to_hsl, hex_to_oklch, hex_to_rgb, oklch_to_hex,
+                      srgb_to_oklab)
+from polices import DUOS, SECTEURS as DUOS_SECTEUR, lien_google
 from secteurs import AMBIANCES, FAMILLES, PALETTES_PAR_SECTEUR
 
 OUT = Path(__file__).parent / "livrables"
@@ -26,224 +35,325 @@ HARMONIES = {
     "terre": ("Tons de terre", "des teintes minérales et végétales, pour un rendu chaleureux et authentique"),
 }
 
-# Le « look IA » : indigo/violet saturé + dégradé bleu-rose, gris ardoise Tailwind.
-CLICHES = ["#6366F1", "#8B5CF6", "#7C3AED", "#4F46E5", "#A855F7", "#3B82F6", "#EC4899"]
+SOLS = {
+    "champ": ("Fond coloré", "La couleur occupe tout l'écran : la marque se reconnaît en une seconde, avant même de lire."),
+    "teinte": ("Fond teinté", "Un fond clair mais franchement coloré : doux à lire, et pourtant impossible à confondre avec un modèle blanc."),
+    "profond": ("Fond profond", "Un fond sombre qui garde sa couleur (jamais du noir) : élégant, feutré, il fait briller le bouton."),
+    "papier": ("Papier + aplat", "Un fond papier très clair, compensé par un grand aplat de couleur en section : sobre et affirmé à la fois."),
+}
+# Probabilités des types de fond selon l'ambiance
+SOL_PAR_AMBIANCE = {
+    "Audacieuse": {"champ": .55, "teinte": .2, "profond": .2, "papier": .05},
+    "Solaire": {"champ": .55, "teinte": .3, "profond": .1, "papier": .05},
+    "Chaleureuse": {"champ": .35, "teinte": .35, "profond": .2, "papier": .1},
+    "Nature": {"champ": .3, "teinte": .4, "profond": .2, "papier": .1},
+    "Douce": {"champ": .25, "teinte": .6, "profond": .05, "papier": .1},
+    "Sobre": {"champ": .15, "teinte": .3, "profond": .3, "papier": .25},
+    "Minimaliste": {"champ": .2, "teinte": .2, "profond": .3, "papier": .3},
+    "Premium": {"champ": .15, "teinte": .25, "profond": .5, "papier": .1},
+    "Tech": {"champ": .3, "teinte": .2, "profond": .45, "papier": .05},
+}
+# Intensité de couleur selon l'ambiance
+CHROMA = {"Douce": .62, "Sobre": .72, "Minimaliste": .8, "Premium": .82, "Nature": .82, "Chaleureuse": 1.0,
+          "Audacieuse": 1.12, "Solaire": 1.1, "Tech": 1.0}
+PARTS = {"champ": (55, 20, 13, 7, 5), "teinte": (50, 25, 13, 7, 5), "profond": (55, 20, 12, 8, 5), "papier": (45, 30, 14, 6, 5)}
+
+CLICHES = ["#6366F1", "#8B5CF6", "#7C3AED", "#4F46E5", "#A855F7", "#3B82F6", "#EC4899", "#10B981", "#F59E0B", "#0EA5E9",
+           "#14B8A6", "#F43F5E", "#64748B", "#1E293B", "#0F172A"]
+DUO_ORDRE = [0, 1, 2, 0, 1, 0, 2, 1, 0, 2]  # 4 × duo principal, 3 × chacun des deux autres
 
 
-def rnd(r: random.Random, lo_hi):
-    return r.uniform(*lo_hi)
+def U(r, a, b):
+    return r.uniform(a, b)
 
 
 def wrap(h):
     return h % 360
 
 
-def ensure_contrast(fg_lch, bg_hex, target, direction):
-    """Assombrit (direction=-1) ou éclaircit (+1) jusqu'au contraste cible."""
-    L, C, H = fg_lch
-    for _ in range(80):
-        hx = oklch_to_hex(L, C, H)
-        if contrast(hx, bg_hex) >= target:
-            return hx, (L, C, H)
-        L = max(0.0, min(1.0, L + 0.01 * direction))
-    return oklch_to_hex(L, C, H), (L, C, H)
+def lch(L, C, H):
+    return oklch_to_hex(max(0, min(1, L)), max(0, C), wrap(H))
 
 
-def build(r: random.Random, mood_key: str, hue: float, harm: str, force_dark: bool | None = None):
-    m = AMBIANCES[mood_key]
-    dark = (r.random() < m["dark"]) if force_dark is None else force_dark
+def push(L, C, H, against, target, d):
+    """Éclaircit (d=+1) ou assombrit (d=-1) jusqu'au contraste visé contre `against`."""
+    for _ in range(100):
+        hx = lch(L, C, H)
+        if contrast(hx, against) >= target:
+            return hx
+        L += 0.01 * d
+        if not 0 <= L <= 1:
+            break
+    return lch(L, C, H)
 
-    # Teintes selon l'harmonie
+
+def best_on(color, options, target=4.5):
+    """Couleur de texte la plus lisible sur `color` : d'abord parmi les couleurs de la palette, sinon blanc cassé / quasi-noir."""
+    good = [o for o in options if contrast(o, color) >= target]
+    if good:
+        return max(good, key=lambda o: contrast(o, color))
+    return max(["#FFFDF8", "#15120F"], key=lambda o: contrast(o, color))
+
+
+def hues(r, hue, harm):
     j = lambda: r.uniform(-12, 12)
     if harm == "mono":
-        h2, h3 = hue + j() * 0.3, hue + r.choice([1, -1]) * r.uniform(120, 200)
+        h2, h3 = hue + j() * 0.4, hue + r.choice([1, -1]) * r.uniform(120, 200)
     elif harm == "analogue":
         s = r.choice([1, -1])
-        h2, h3 = hue + s * (30 + j()), hue - s * (45 + j())
+        h2, h3 = hue + s * (32 + j()), hue - s * (50 + j())
     elif harm == "complementaire":
-        h2, h3 = hue + r.uniform(-20, 20), hue + 180 + j()
+        h2, h3 = hue + 180 + j(), hue + r.uniform(-30, 30) + 60
     elif harm == "split":
         h2, h3 = hue + 150 + j(), hue + 210 + j()
     elif harm == "triadique":
         h2, h3 = hue + 120 + j(), hue + 240 + j()
     else:  # terre
         h2, h3 = r.uniform(45, 85), r.choice([r.uniform(20, 45), r.uniform(120, 160)])
-    h2, h3 = wrap(h2), wrap(h3)
+    return wrap(h2), wrap(h3)
 
-    pL, pC = rnd(r, m["pL"]), rnd(r, m["pC"])
-    if harm == "terre":
-        pC = min(pC, 0.12)
 
-    # Fond, surface, texte
-    tint_h = r.choice([hue, hue, h3, r.choice([70, 85])])  # fonds légèrement teintés, souvent chauds
-    bgC = rnd(r, m["bgC"])
-    if dark:
-        bgL = r.uniform(0.15, 0.22)
-        bg = oklch_to_hex(bgL, bgC + 0.01, tint_h)
-        surface = oklch_to_hex(bgL + r.uniform(0.05, 0.08), bgC + 0.012, tint_h)
-        ink, _ = ensure_contrast((0.95, min(0.02, bgC), tint_h), bg, 12, +1)
-        muted, _ = ensure_contrast((0.75, 0.02, tint_h), bg, 4.6, +1)
-        pL = max(pL, r.uniform(0.62, 0.78))
-        primary, pl = ensure_contrast((pL, pC, hue), bg, 4.5, +1)
-    else:
-        bgL = r.uniform(0.965, 0.99)
-        bg = oklch_to_hex(bgL, bgC, tint_h)
-        surface = oklch_to_hex(bgL - r.uniform(0.03, 0.06), bgC + r.uniform(0.004, 0.015), r.choice([tint_h, h2]))
-        ink, _ = ensure_contrast((r.uniform(0.2, 0.28), min(0.04, pC * 0.4 + 0.01), hue), bg, 12, -1)
-        muted, _ = ensure_contrast((0.52, 0.02, hue), bg, 4.6, -1)
-        primary, pl = ensure_contrast((pL, pC, hue), bg, 4.5, -1)
+def build(r, mood, hue, harm, sol):
+    k = CHROMA[mood]
+    h2, h3 = hues(r, hue, harm)
+    warm = r.uniform(65, 95)
+    cream = lch(U(r, .955, .975), U(r, .015, .03), r.choice([warm, hue]))
+    dark_ink = lambda h: lch(U(r, .17, .25), U(r, .025, .06), h)
 
-    # Secondaire : teinte h2, clarté différente du primaire pour bien se distinguer
-    sC = pC * r.uniform(0.6, 1.0) if harm != "mono" else pC * r.uniform(0.4, 0.8)
-    if dark:
-        sL = r.uniform(0.55, 0.75)
-        secondary, _ = ensure_contrast((sL, sC, h2), bg, 3, +1)
-    else:
-        sL = pl[0] + r.choice([-1, 1]) * r.uniform(0.12, 0.22)
-        sL = min(max(sL, 0.28), 0.72)
-        secondary, _ = ensure_contrast((sL, sC, h2), bg, 3, -1)
-    if delta_e(secondary, primary) < 0.08:
-        alt_L = min(0.9, pl[0] + 0.25) if pl[0] < 0.55 else pl[0] - 0.25
-        secondary, _ = ensure_contrast((alt_L, sC, h2), bg, 3, +1 if dark else -1)
+    if sol == "champ":
+        bgL = U(r, .62, .86) if mood != "Douce" else U(r, .80, .90)
+        bg = lch(bgL, U(r, .11, .19) * k, hue)
+        ink = dark_ink(r.choice([hue, h2, hue]))
+        light = contrast(cream, bg) > contrast(ink, bg)
+        if light:
+            ink = cream
+        ink = push(*hex_to_oklch(ink), bg, 6, +1 if light else -1)
+        if r.random() < .5:
+            sec = lch(U(r, .24, .34), U(r, .06, .11) * k, h2)
+        else:
+            sec = lch(U(r, .90, .95), U(r, .02, .05), r.choice([h2, warm]))
+        btn = r.choice([ink, ink, sec]) if r.random() < .7 else lch(U(r, .28, .4), U(r, .1, .16) * k, h3)
+    elif sol == "teinte":
+        bg = lch(U(r, .885, .95), U(r, .035, .075) * min(k, 1), r.choice([hue, hue, warm, h2]))
+        ink = push(*hex_to_oklch(dark_ink(r.choice([hue, h2]))), bg, 10, -1)
+        sec = lch(U(r, .5, .76), U(r, .12, .19) * k, hue)
+        btn = lch(U(r, .3, .44), U(r, .1, .16) * k, r.choice([hue, h2])) if r.random() < .6 else ink
+    elif sol == "profond":
+        bgL = U(r, .22, .32) if not 35 <= wrap(hue) <= 100 else U(r, .28, .35)  # un brun trop sombre ressemble à du noir
+        bg = lch(bgL, U(r, .06, .1) * max(k, .85), hue)
+        ink = push(*hex_to_oklch(cream), bg, 10, +1)
+        if r.random() < .5:
+            sec = lch(U(r, .87, .93), U(r, .03, .06), r.choice([h2, warm]))
+        else:
+            sec = lch(U(r, .7, .84), U(r, .12, .18) * k, h2)
+        btn = lch(U(r, .74, .88), U(r, .12, .18) * k, r.choice([h3, h2]))
+    else:  # papier
+        bg = lch(U(r, .965, .985), U(r, .006, .018), warm)
+        ink = push(*hex_to_oklch(dark_ink(hue)), bg, 12, -1)
+        sec = lch(U(r, .45, .72), U(r, .13, .2) * k, hue)
+        btn = r.choice([ink, lch(U(r, .3, .42), U(r, .1, .16) * k, h2)])
 
-    # Accent : la touche qui attire l'œil (10 %)
-    aL, aC = rnd(r, m["aL"]), rnd(r, m["aC"])
-    accent = oklch_to_hex(aL, aC, h3)
+    acc = lch(U(r, .62, .86), U(r, .14, .2) * max(k, .8), h3)
+    Lb, Cb, Hb = hex_to_oklch(bg)
+    dark = Lb < .5
+    surface = lch(Lb + (.05 if dark else -.035), Cb * 1.05, Hb)
+    on_sec = best_on(sec, [ink, bg, cream])
+    on_btn = best_on(btn, [bg, cream, ink])
+    on_acc = best_on(acc, [ink, bg])
+    L1, C1, H1 = hex_to_oklch(ink)
+    muted = push(L1 + (Lb - L1) * .35, C1, H1, bg, 4.6, -1 if Lb > L1 else +1)
 
-    def on(color):
-        opts = [("#FFFFFF", contrast("#FFFFFF", color)), (ink if not dark else bg, contrast(ink if not dark else bg, color)),
-                (bg, contrast(bg, color))]
-        return max(opts, key=lambda o: o[1])
-
-    on_primary, c_btn = on(primary)
-    on_accent, c_acc = on(accent)
-
-    colors = {"fond": bg, "surface": surface, "texte": ink, "texte_doux": muted,
-              "primaire": primary, "secondaire": secondary, "accent": accent}
+    colors = {"fond": bg, "surface": surface, "texte": ink, "texte_doux": muted, "primaire": btn, "secondaire": sec, "accent": acc}
     checks = {
         "texte_fond": round(contrast(ink, bg), 1),
-        "texte_surface": round(contrast(ink, surface), 1),
-        "primaire_fond": round(contrast(primary, bg), 1),
-        "bouton": round(c_btn, 1),
-        "accent": round(c_acc, 1),
+        "texte_doux": round(contrast(muted, bg), 1),
+        "section": round(contrast(on_sec, sec), 1),
+        "bouton": round(contrast(on_btn, btn), 1),
+        "bouton_fond": round(contrast(btn, bg), 1),
+        "accent": round(contrast(on_acc, acc), 1),
     }
-    return dict(theme="sombre" if dark else "clair", couleurs=colors, sur_primaire=on_primary,
-                sur_accent=on_accent, contrastes=checks, harmonie=harm, ambiance=mood_key)
+    return dict(sol=sol, theme="sombre" if dark else "clair", couleurs=colors, sur_primaire=on_btn, sur_secondaire=on_sec,
+                sur_accent=on_acc, contrastes=checks, harmonie=harm, ambiance=mood)
+
+
+def valid(p):
+    c, k = p["couleurs"], p["contrastes"]
+    if k["texte_fond"] < (5.5 if p["sol"] == "champ" else 9) or k["texte_doux"] < 4.5 or k["section"] < 4.5 \
+            or k["bouton"] < 4.5 or k["accent"] < 4.5 or k["bouton_fond"] < 2.2:
+        return False
+    if delta_e(c["secondaire"], c["fond"]) < .14 or abs(hex_to_oklch(c["secondaire"])[0] - hex_to_oklch(c["fond"])[0]) < .1:
+        return False  # deux aplats voisins doivent se distinguer en clarté
+    if delta_e(c["accent"], c["fond"]) < .12 or delta_e(c["accent"], c["secondaire"]) < .08:
+        return False
+    d = delta_e(c["primaire"], c["secondaire"])
+    if .001 < d < .1:  # bouton = section, c’est voulu ; bouton « presque » section, c’est une erreur
+        return False
+    return True
+
+
+VIOLET_OK = {"MUSI", "BARL", "ONGL", "ARTS", "EVNT", "GAME", "RELI"}
+
+
+def is_cliche(p, code=""):
+    c = p["couleurs"]
+    for key in ("fond", "secondaire"):  # lavande / lilas en grand aplat : le fond « SaaS IA »
+        L, C, H = hex_to_oklch(c[key])
+        if 255 <= H <= 322 and C > .05 and not (code in VIOLET_OK and C <= .12 and L < .45):
+            return True
+    for key in ("fond", "secondaire", "primaire", "accent"):
+        L, C, H = hex_to_oklch(c[key])
+        if 262 <= H <= 315 and C > .11:  # violet / indigo saturé
+            return True
+        if min(delta_e(c[key], x) for x in CLICHES) < .07:
+            return True
+    Lf, Cf, Hf = hex_to_oklch(c["fond"])
+    for key in ("accent", "primaire", "secondaire"):  # bleu marine + doré
+        L, C, H = hex_to_oklch(c[key])
+        if Lf < .35 and 225 <= Hf <= 275 and 65 <= H <= 100 and C > .08:
+            return True
+    Lb, Cb, Hb = hex_to_oklch(c["primaire"])
+    if Lf > .9 and Cf < .05 and 25 <= Hb <= 52 and .09 < Cb < .18 and .48 < Lb < .7:  # crème + bouton terracotta
+        return True
+    return False
 
 
 def signature(p):
     if "_sig" not in p:
         c = p["couleurs"]
-        p["_sig"] = [srgb_to_oklab(hex_to_rgb(c[k])) for k in ("primaire", "secondaire", "accent", "fond")]
+        p["_sig"] = [srgb_to_oklab(hex_to_rgb(c[k])) for k in ("fond", "secondaire", "primaire", "accent")]
     return p["_sig"]
 
 
 def distance(p, q):
     a, b = signature(p), signature(q)
     d = math.dist
-    d_main = d(a[0], b[0])
-    if d_main > 0.5:  # déjà très différent : inutile d'aller plus loin
+    if d(a[0], b[0]) > .45:
         return 1.0
-    d_pair = min(d(a[1], b[1]) + d(a[2], b[2]), d(a[1], b[2]) + d(a[2], b[1])) / 2
-    return 0.5 * d_main + 0.4 * d_pair + 0.1 * d(a[3], b[3])
+    return .38 * d(a[0], b[0]) + .27 * d(a[1], b[1]) + .2 * d(a[2], b[2]) + .15 * d(a[3], b[3])
 
 
-def is_cliche(p):
-    c = p["couleurs"]
-    for k in ("primaire", "accent"):
-        L, C, H = hex_to_oklch(c[k])
-        if 262 <= H <= 312 and C > 0.12:
-            return True
-        if min(delta_e(c[k], x) for x in CLICHES) < 0.08:
-            return True
-    if delta_e(c["primaire"], "#64748B") < 0.05:  # gris ardoise par défaut
-        return True
-    return False
-
-
-EFFETS = [
-    "{p} pose l'identité, {s} structure les sections et {a} attire l'œil sur l'action principale.",
-    "Sur un fond {f}, {p} inspire confiance ; une touche de {a} suffit à rendre les boutons irrésistibles.",
-    "Associez {p} et {s} pour les titres et les blocs ; réservez {a} aux prix, badges et appels à l'action.",
-    "{p} sur {f} donne une lecture confortable ; {a} crée le point focal sans casser l'harmonie.",
-    "Le duo {p} + {a} fonctionne en contraste maîtrisé, adouci par {s} sur les éléments secondaires.",
-    "{f} ouvre l'espace, {p} ancre la marque et {a} apporte la petite étincelle qui fait la différence.",
-]
-EFFETS_SOMBRE = [
-    "Sur un fond {f} profond, {p} ressort avec élégance et {a} capte immédiatement le regard.",
-    "Ce thème sombre met {p} en lumière ; {s} structure les blocs et {a} signale les actions clés.",
-    "{f} crée une ambiance feutrée : {p} pour la marque, {a} en petites touches lumineuses.",
-    "Idéal pour un mode nuit : {p} et {s} restent lisibles, {a} brille sur les boutons et badges.",
-]
+EFFETS = {
+    "champ": ["Le {f} en plein écran fait toute l'identité ; le {t} donne la force du texte et le {s} structure les sections.",
+              "Un grand aplat {f} : la marque est reconnaissable de loin. Le {s} calme le jeu sur les sections de lecture.",
+              "Le {f} occupe l'espace comme une affiche ; le {a} n'apparaît qu'en petites touches pour attirer l'œil."],
+    "teinte": ["Un fond {f}, doux mais coloré, porte un texte {t} très lisible ; le {s} s'invite en grands aplats de section.",
+               "Le {f} remplace le blanc froid des modèles : la page respire, et le {s} donne du rythme.",
+               "Fond {f} pour la lecture, aplats {s} pour les moments forts, {a} pour le détail qui fait sourire."],
+    "profond": ["Le {f} profond crée une ambiance feutrée ; le {p} du bouton ressort comme une lumière.",
+                "Un fond {f} qui reste coloré, jamais noir : élégant, avec un {s} qui éclaire les sections.",
+                "Le {f} pose une atmosphère de soirée ; le texte {t} reste confortable et le {a} signe les détails."],
+    "papier": ["Un fond papier {f} très calme, et un grand aplat {s} qui fait toute la personnalité de la page.",
+               "La sobriété du {f} laisse toute la place à l'aplat {s} : affirmé sans être bruyant.",
+               "Fond {f} pour lire, {s} pour marquer : un équilibre classique mais jamais fade."],
+}
+RECETTES = {
+    "champ": "Le {f} en fond du haut de page, puis alternez avec des sections {s}. Bouton {p}, et le {a} une seule fois par écran.",
+    "teinte": "Gardez le {f} comme fond général, une section sur deux en {s}. Le bouton {p} doit être le seul élément de sa couleur.",
+    "profond": "Fond {f} partout, sections {s} pour les témoignages ou les prix. Le bouton {p} est la seule zone claire et vive.",
+    "papier": "Fond {f} pour le texte, un grand bandeau {s} en haut ou au milieu de page. Bouton {p}, accent {a} sur les badges.",
+}
 CONSEILS = {
-    "Sobre": "Restez sur 60 % de fond, 30 % de {p}/{s}, 10 % de {a} : la sobriété vient de la retenue.",
-    "Premium": "Laissez respirer : beaucoup d'espace, une typographie fine, et {a} seulement sur les détails (filets, icônes, prix).",
-    "Chaleureuse": "Utilisez {s} en aplats derrière les témoignages et photos : l'ensemble paraît plus humain.",
-    "Audacieuse": "Osez un grand aplat de {p} en haut de page ; gardez {a} pour un seul bouton par écran.",
-    "Douce": "Arrondissez les angles (cartes et boutons) et préférez {s} en fond de sections pour un effet rassurant.",
-    "Nature": "Mariez ces teintes à des photos de matières (bois, tissu, feuillage) : la palette prend toute sa force.",
-    "Tech": "Utilisez {a} pour les graphiques, les liens et les états actifs, jamais en grand aplat.",
-    "Solaire": "Alternez des sections {s} et {f} pour rythmer la page ; {a} fait chanter les promotions.",
-    "Minimaliste": "Tout en {p} et {f}, une seule couleur vive ({a}) : elle devient la signature de la marque.",
+    "Sobre": "La sobriété vient de la retenue : un seul aplat {s} par page suffit.",
+    "Premium": "Laissez beaucoup d'espace et de grands titres en graisse normale : le luxe, c'est la place.",
+    "Chaleureuse": "Placez le {s} derrière les témoignages et les photos de personnes : la page devient plus humaine.",
+    "Audacieuse": "Osez le titre géant en haut de page et un seul bouton {p} par écran.",
+    "Douce": "Arrondissez les angles des cartes et des boutons, aérez : la douceur est aussi une question d'espace.",
+    "Nature": "Mariez ces couleurs à des photos de matières (bois, tissu, feuillage) : la palette prend toute sa force.",
+    "Tech": "Utilisez le {a} pour les graphiques, liens et états actifs, jamais en grand aplat.",
+    "Solaire": "Alternez des sections {s} et {f} pour rythmer la page ; le {a} fait chanter les promotions.",
+    "Minimaliste": "Une seule couleur vive suffit : le {a} devient la signature de la marque.",
 }
 
 
-def describe(p, sector_ideal):
+V = "aeiouyàâéèêëîïôöûüœæAEIOUYÀÂÉÈÊÎÔÛŒ"
+
+
+def fr(t):
+    """Élisions françaises (le orange -> l’orange, du ocre -> de l’ocre) et apostrophes typographiques."""
+    t = re.sub(rf"\b([Ll])e ([{V}])", r"\1’\2", t)
+    t = re.sub(rf"\b([Dd])u ([{V}])", r"\1e l’\2", t)
+    t = re.sub(rf"\b([Ll])a ([{V}])", r"\1’\2", t)
+    return t.replace("'", "’")
+
+
+def describe(p, ideal):
     c = p["couleurs"]
     n = {k: color_name(v) for k, v in c.items()}
-    ctx = dict(p=n["primaire"].lower(), s=n["secondaire"].lower(), a=n["accent"].lower(), f=n["fond"].lower())
-    pool = EFFETS_SOMBRE if p["theme"] == "sombre" else EFFETS
-    eff = random.Random(c["primaire"]).choice(pool).format(**ctx)
+    ctx = dict(f=n["fond"].lower(), s=n["secondaire"].lower(), p=n["primaire"].lower(), a=n["accent"].lower(),
+               t=n["texte"].lower())
+    rr = random.Random(c["fond"] + c["accent"])
     p["noms"] = n
-    p["effet"] = eff[0].upper() + eff[1:]
-    p["conseil"] = CONSEILS[p["ambiance"]].format(**ctx)
+    eff = rr.choice(EFFETS[p["sol"]]).format(**ctx)
+    p["effet"] = fr(eff[0].upper() + eff[1:])
+    p["recette"] = fr(RECETTES[p["sol"]].format(**ctx))
+    p["conseil"] = fr(CONSEILS[p["ambiance"]].format(**ctx))
+    p["sol_nom"], p["sol_desc"] = SOLS[p["sol"]][0], fr(SOLS[p["sol"]][1])
     p["harmonie_nom"], p["harmonie_desc"] = HARMONIES[p["harmonie"]]
-    p["ideal"] = sector_ideal
+    p["proportions"] = dict(zip(("fond", "secondaire", "texte", "primaire", "accent"), PARTS[p["sol"]]))
+    p["ideal"] = ideal
+
+
+def pick_sol(r, mood):
+    pr = SOL_PAR_AMBIANCE[mood]
+    x, acc = r.random(), 0
+    for s, v in pr.items():
+        acc += v
+        if x <= acc:
+            return s
+    return "teinte"
 
 
 def generate():
     r = random.Random(SEED)
-    all_palettes = []
-    used_names = set()
-    used_primaries = set()
-    for fam_idx, (fam, sectors) in enumerate(FAMILLES, 1):
+    allp, used_names, used_fonds = [], set(), set()
+    for fam, sectors in FAMILLES:
         for code, nom, anchors, moods, ideal in sectors:
-            made = []
+            made, sols_sect = [], []
             for i in range(PALETTES_PAR_SECTEUR):
-                mood = moods[i % len(moods)] if i < 7 else r.choice(list(AMBIANCES))  # 3 palettes « hors des sentiers »
+                mood = moods[i % len(moods)] if i < 7 else r.choice(list(AMBIANCES))
                 best, best_d = None, -1
-                for attempt in range(60):
-                    if i < 7 or attempt % 3 == 0:
-                        hue = r.choice(anchors) + r.uniform(-18, 18)
-                    else:
-                        hue = r.uniform(0, 360)
+                for attempt in range(400):
+                    hue = (r.choice(anchors) + r.uniform(-16, 16)) if (i < 7 or attempt % 3 == 0) else r.uniform(0, 360)
                     harm = r.choice(AMBIANCES[mood]["harm"] + (["terre"] if mood in ("Nature", "Chaleureuse") else []))
-                    force = (i % 4 == 3) if AMBIANCES[mood]["dark"] > 0.2 else None
-                    cand = build(r, mood, hue, harm, force)
-                    if is_cliche(cand) or cand["couleurs"]["primaire"] in used_primaries:
+                    sol = pick_sol(r, mood)
+                    if sols_sect.count(sol) >= 4:  # variété des fonds dans chaque secteur
                         continue
-                    d = min((distance(cand, q) for q in all_palettes + made), default=1)
+                    cand = build(r, mood, hue, harm, sol)
+                    if not valid(cand) or is_cliche(cand, code) or cand["couleurs"]["fond"] in used_fonds:
+                        continue
+                    d = min((distance(cand, q) for q in allp + made), default=1)
                     if d > best_d:
                         best, best_d = cand, d
-                    if d > 0.11:
+                    if d > .1:
                         break
                 p = best
-                used_primaries.add(p["couleurs"]["primaire"])
+                assert p is not None, (code, i)
+                sols_sect.append(p["sol"])
+                used_fonds.add(p["couleurs"]["fond"])
                 p["id"] = f"{code}-{i + 1:02d}"
-                p["famille"], p["secteur"] = fam, nom
+                p["famille"], p["secteur"], p["code_secteur"] = fam, nom, code
                 p["audacieuse"] = i >= 7
                 describe(p, ideal)
-                base = f"{p['noms']['primaire']} & {p['noms']['accent']}"
+                duo_id = DUOS_SECTEUR[code][DUO_ORDRE[i]]
+                d = DUOS[duo_id]
+                p["typo"] = dict(duo=duo_id, titre=d["titre"][1], titre_graisse=d["titre"][2], texte=d["texte"][1],
+                                 texte_graisse=d["texte"][2], chiffres=d.get("chiffres", (None, None))[1], google=lien_google(d))
+                base = f"{p['noms']['fond']} & {p['noms']['secondaire']}"
                 name, k = base, 2
                 while name in used_names:
-                    name = f"{base} {['II', 'III', 'IV', 'V', 'VI', 'VII'][min(k - 2, 5)]}"
+                    name = f"{base} {['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][min(k - 2, 6)]}"
                     k += 1
                 used_names.add(name)
                 p["nom"] = name
                 p["distance_min"] = round(best_d, 3)
                 made.append(p)
-            all_palettes.extend(made)
-    return all_palettes
+            allp.extend(made)
+    return allp
+
+
+ROLES = ["fond", "surface", "texte", "texte_doux", "primaire", "secondaire", "accent"]
+ROLE_NOM = {"fond": "fond", "surface": "surface", "texte": "texte", "texte_doux": "texte doux", "primaire": "bouton",
+            "secondaire": "section", "accent": "accent"}
 
 
 def export(palettes):
@@ -253,56 +363,64 @@ def export(palettes):
         p.pop("_sig", None)
     (data / "palettes.json").write_text(json.dumps(palettes, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    roles = ["fond", "surface", "texte", "texte_doux", "primaire", "secondaire", "accent"]
     with open(data / "palettes.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
-        w.writerow(["ID", "Nom", "Famille", "Secteur", "Ambiance", "Thème", "Harmonie"] + [r.capitalize() for r in roles]
-                   + ["Texte sur bouton", "Contraste texte/fond", "Contraste bouton"])
+        w.writerow(["ID", "Nom", "Famille", "Secteur", "Ambiance", "Type de fond", "Fond", "Section", "Texte", "Bouton",
+                    "Accent", "Surface", "Texte doux", "Texte sur bouton", "Texte sur section", "Police titres",
+                    "Police texte", "Lien Google Fonts", "Contraste texte/fond", "Contraste bouton"])
         for p in palettes:
-            c = p["couleurs"]
-            w.writerow([p["id"], p["nom"], p["famille"], p["secteur"], p["ambiance"], p["theme"], p["harmonie_nom"]]
-                       + [c[r] for r in roles] + [p["sur_primaire"], p["contrastes"]["texte_fond"], p["contrastes"]["bouton"]])
+            c, t = p["couleurs"], p["typo"]
+            w.writerow([p["id"], p["nom"], p["famille"], p["secteur"], p["ambiance"], p["sol_nom"], c["fond"], c["secondaire"],
+                        c["texte"], c["primaire"], c["accent"], c["surface"], c["texte_doux"], p["sur_primaire"],
+                        p["sur_secondaire"], t["titre"], t["texte"], t["google"], p["contrastes"]["texte_fond"],
+                        p["contrastes"]["bouton"]])
 
-    css = ["/* NUANCES — variables CSS. Ajoutez la classe .palette-XXXX-00 sur <body> (ou copiez le bloc dans :root). */\n"]
+    css = ["/* NUANCES — variables CSS. Ajoutez la classe .palette-xxxx-00 sur <body> (ou copiez le bloc dans :root).",
+           "   Chaque bloc indique aussi son duo de polices et le lien Google Fonts à mettre dans <head>. */\n"]
     for p in palettes:
-        c = p["couleurs"]
-        css.append(f"/* {p['id']} · {p['nom']} · {p['secteur']} · {p['ambiance']} */")
+        c, t = p["couleurs"], p["typo"]
+        css.append(f"/* {p['id']} · {p['nom']} · {p['secteur']} · {p['sol_nom']}\n   Polices : {t['titre']} (titres) + {t['texte']} (texte)"
+                   f"\n   <link href=\"{t['google']}\" rel=\"stylesheet\"> */")
         css.append(f".palette-{p['id'].lower()} {{")
-        for r_ in roles:
+        for r_ in ROLES:
             css.append(f"  --{r_.replace('_', '-')}: {c[r_]};")
-        css.append(f"  --sur-primaire: {p['sur_primaire']};\n  --sur-accent: {p['sur_accent']};\n}}\n")
+        css.append(f"  --sur-primaire: {p['sur_primaire']};\n  --sur-secondaire: {p['sur_secondaire']};\n  --sur-accent: {p['sur_accent']};")
+        css.append(f"  --police-titres: \"{t['titre']}\";\n  --police-texte: \"{t['texte']}\";\n}}\n")
     (data / "palettes.css").write_text("\n".join(css), encoding="utf-8")
 
-    tw = {p["id"].lower(): {**{k.replace("_", "-"): v for k, v in p["couleurs"].items()},
-                            "sur-primaire": p["sur_primaire"]} for p in palettes}
+    tw = {p["id"].lower(): {**{k.replace("_", "-"): v for k, v in p["couleurs"].items()}, "sur-primaire": p["sur_primaire"],
+                            "sur-secondaire": p["sur_secondaire"]} for p in palettes}
+    fonts = {p["id"].lower(): {"titres": [p["typo"]["titre"]], "texte": [p["typo"]["texte"]]} for p in palettes}
     (data / "tailwind-palettes.js").write_text(
-        "// NUANCES — à fusionner dans theme.extend.colors de tailwind.config.js\n"
-        "// Exemple : colors: { marque: palettes['saas-03'] }  ->  bg-marque-primaire, text-marque-texte\n"
-        "module.exports = " + json.dumps(tw, indent=1) + ";\n", encoding="utf-8")
+        "// NUANCES — à fusionner dans tailwind.config.js\n"
+        "// colors: { marque: palettes['saas-03'] }  ->  bg-marque-fond, bg-marque-primaire, text-marque-texte\n"
+        "// fontFamily: { titres: polices['saas-03'].titres, texte: polices['saas-03'].texte }\n"
+        "const palettes = " + json.dumps(tw, indent=1) + ";\nconst polices = " + json.dumps(fonts, ensure_ascii=False)
+        + ";\nmodule.exports = { palettes, polices };\n", encoding="utf-8")
 
-    # Fichier détaillé par couleur (HEX, RGB, HSL, CMJN) pour Canva / Photoshop / imprimeur
     with open(data / "codes-detailles.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
         w.writerow(["ID", "Nom palette", "Rôle", "Nom couleur", "HEX", "RGB", "HSL", "CMJN"])
         for p in palettes:
-            for r_ in roles:
+            for r_ in ROLES:
                 h = p["couleurs"][r_]
-                w.writerow([p["id"], p["nom"], r_, p["noms"][r_], h, "rgb(%d, %d, %d)" % hex_to_rgb(h),
+                w.writerow([p["id"], p["nom"], ROLE_NOM[r_], p["noms"][r_], h, "rgb(%d, %d, %d)" % hex_to_rgb(h),
                             "hsl(%d, %d%%, %d%%)" % hex_to_hsl(h), "%d/%d/%d/%d" % hex_to_cmyk(h)])
 
 
 def stats(palettes):
     from collections import Counter
     print("palettes :", len(palettes))
+    print("fonds :", Counter(p["sol"] for p in palettes))
     print("thèmes :", Counter(p["theme"] for p in palettes))
-    print("ambiances :", Counter(p["ambiance"] for p in palettes))
+    print("duos :", len(Counter(p["typo"]["duo"] for p in palettes)), Counter(p["typo"]["duo"] for p in palettes).most_common(4))
     ds = sorted(p["distance_min"] for p in palettes)
     print("distance min (pire 5) :", ds[:5], " médiane :", ds[len(ds) // 2])
-    bad = [p["id"] for p in palettes if p["contrastes"]["texte_fond"] < 7 or p["contrastes"]["bouton"] < 4.5
-           or p["contrastes"]["primaire_fond"] < 3]
+    bad = [p["id"] for p in palettes if not valid(p)]
     print("palettes sous les seuils :", len(bad), bad[:10])
-    hexes = [p["couleurs"]["primaire"] for p in palettes]
-    print("primaires uniques :", len(set(hexes)))
+    print("clichés :", sum(is_cliche(p, p["code_secteur"]) for p in palettes))
+    print("fonds uniques :", len({p["couleurs"]["fond"] for p in palettes}),
+          " fonds quasi blancs/noirs :", sum(1 for p in palettes if hex_to_oklch(p["couleurs"]["fond"])[1] < .02))
 
 
 if __name__ == "__main__":

@@ -6,7 +6,6 @@ python3 generer.py
 python3 construire_pdf.py
 node rendu.js
 python3 visuels.py >/dev/null
-sed -i 's#"\.\./polices/#"../../polices/#g' livrables/visuels/*.html
 node visuels.js
 tmp=$(mktemp -d)
 mkdir -p "$tmp/NUANCES/fichiers-codes"

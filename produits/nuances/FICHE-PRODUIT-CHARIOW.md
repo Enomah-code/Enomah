@@ -13,31 +13,32 @@
 
 ## Titre
 
-**NUANCES : 620 palettes de couleurs pour créer un site, une app ou une marque qui ne ressemble à personne**
+**NUANCES : 620 palettes de couleurs + 32 duos de polices pour un site, une app ou une marque qui ne ressemble à personne**
 
 ## Description courte (≈ 160 caractères)
 
-620 palettes de couleurs prêtes à copier, classées par secteur (restaurant, banque, mode, école…). Fini les sites « faits par l'IA » qui se ressemblent tous.
+620 palettes sur de vrais fonds de couleur, chacune avec ses polices, classées par métier. Fini les sites « faits par l'IA » qui se ressemblent tous.
 
 ## Description longue
 
-Vous avez remarqué ? Tous les sites créés avec l'intelligence artificielle se ressemblent : même dégradé violet-bleu, mêmes boutons indigo, même gris. On les reconnaît de loin.
+Vous avez remarqué ? Tous les sites créés avec l'intelligence artificielle se ressemblent : fond blanc ou noir, dégradé violet-bleu, boutons indigo, police Inter. On les reconnaît de loin.
 
-**NUANCES vous donne les couleurs pour vous démarquer.**
+**NUANCES vous donne les couleurs ET les polices pour vous démarquer.** Ici, le fond lui-même est une couleur : orange chantier, vert pistache, rouge piment, vert nuit…
 
 Dans ce pack, vous trouverez **620 palettes complètes** pensées pour le numérique : sites web, applications, logos, réseaux sociaux. Chaque palette est rangée par **secteur d'activité** (62 métiers) et par **ambiance** (sobre, premium, chaleureuse, audacieuse, douce, nature, tech, solaire, minimaliste).
 
 **Pour chaque palette, vous avez :**
 - 7 couleurs avec leur rôle précis : fond, surface, texte, texte doux, couleur principale, secondaire, accent
 - les codes **HEX, RGB, HSL et CMJN**, prêts à copier
-- un aperçu de la palette appliquée sur une maquette de site
+- un aperçu de la palette appliquée sur une maquette de site réaliste
+- **son duo de polices** (gratuites, Google Fonts), choisi pour le métier et vérifié pour le français, avec le lien prêt à copier
 - l'effet obtenu et un conseil d'utilisation
 - un **contraste vérifié** pour que vos textes restent lisibles (norme internationale WCAG)
 
 **62 secteurs couverts**, dont : start-up, fintech et mobile money, banque et microfinance, comptabilité, cabinet d'avocats, immobilier, clinique, pharmacie, salle de sport, école, formation en ligne, restaurant, fast-food et maquis, pâtisserie, traiteur, mode africaine et wax, cosmétiques, coiffure et barbier, architecture, BTP, atelier et artisanat, transport et logistique, agriculture, énergie solaire, hôtel, événementiel et mariage, musique, église, ONG, e-commerce…
 
 **Ce que contient le pack :**
-- 📘 Le guide PDF de 264 pages
+- 📘 Le guide PDF de 360 pages, avec un chapitre typographie (32 duos de polices expliqués un par un)
 - 📊 Le tableau Excel / Google Sheets de toutes les palettes
 - 🎨 Les codes détaillés pour Canva, Figma, Photoshop et votre imprimeur
 - 💻 Les fichiers CSS et Tailwind pour les développeurs
@@ -50,7 +51,7 @@ Téléchargement immédiat après paiement.
 ## FAQ
 
 **Je ne suis pas graphiste, est-ce que je vais m'en sortir ?**
-Oui. Le guide commence par un mode d'emploi simple : vous choisissez votre secteur, vous prenez une palette, vous copiez les codes. La règle des 60-30-10 vous dit quelle couleur mettre où.
+Oui. Le guide commence par un mode d'emploi simple : vous choisissez votre secteur, vous prenez une palette, vous copiez les codes. Les pourcentages indiqués sur chaque fiche vous disent quelle couleur mettre où.
 
 **Est-ce que ça marche avec Canva ?**
 Oui. Copiez les codes HEX dans votre « Kit de marque » Canva. C'est expliqué dans le guide.
@@ -69,8 +70,8 @@ Vous recevez un fichier ZIP à télécharger juste après le paiement. Il contie
 
 ## Référencement (SEO)
 
-- **Titre SEO** : Palettes de couleurs pour site web et marque : 620 palettes | NUANCES
-- **Méta-description** : 620 palettes de couleurs prêtes à l'emploi pour sites web, applications et logos, classées par secteur. Codes HEX, RGB, CMJN. Téléchargement immédiat.
+- **Titre SEO** : Palettes de couleurs et polices pour site web : 620 palettes | NUANCES
+- **Méta-description** : 620 palettes de couleurs et 32 duos de polices pour sites web, applications et logos, classés par secteur. Codes HEX, RGB, CMJN. Téléchargement immédiat.
 - **Mots-clés** : palette de couleurs, couleurs site web, charte graphique, identité visuelle, couleurs logo, branding, code couleur HEX, palette Canva
 
 ---

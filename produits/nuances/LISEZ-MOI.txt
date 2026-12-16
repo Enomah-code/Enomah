@@ -1,42 +1,50 @@
-NUANCES — 620 palettes de couleurs pour sites web, applications et marques
-==========================================================================
+NUANCES — 620 palettes de couleurs + 32 duos de polices pour sites web, applications et marques
+=============================================================================================
 
 Merci pour votre achat !
 
 CONTENU DU PACK
 ---------------
-1. NUANCES-palettes-de-couleurs.pdf
-   Le guide complet : mode d'emploi, règle 60-30-10, contrastes, puis les 620 palettes
-   classées par secteur (62 secteurs), chacune appliquée sur une maquette de site.
+1. NUANCES-palettes-de-couleurs.pdf (360 pages)
+   - Le guide : pourquoi les sites générés par l'IA se ressemblent, comment lire une
+     palette, les 4 types de fond (coloré, teinté, profond, papier + aplat), proportions
+     et contrastes.
+   - Le chapitre typographie : 6 règles, puis 32 duos de polices présentés un par un
+     (pourquoi ce duo, réglages, à éviter, lien Google Fonts prêt à copier).
+   - Les 620 palettes classées en 62 secteurs, chacune appliquée sur une maquette de
+     site avec ses couleurs ET ses polices.
 
 2. fichiers-codes/palettes.csv
    Toutes les palettes dans un tableau (Excel, Google Sheets). Filtrez par secteur,
-   ambiance ou thème (clair / sombre).
+   type de fond, ambiance ou police.
 
 3. fichiers-codes/codes-detailles.csv
    Chaque couleur en HEX, RGB, HSL et CMJN (pour Canva, Photoshop, Figma ou l'imprimeur).
 
 4. fichiers-codes/palettes.css
    Variables CSS prêtes à l'emploi : ajoutez class="palette-rest-01" (par exemple)
-   sur la balise <body>, puis utilisez var(--primaire), var(--fond), var(--accent)...
+   sur la balise <body>, puis utilisez var(--fond), var(--secondaire), var(--primaire),
+   var(--police-titres), var(--police-texte)...
 
 5. fichiers-codes/tailwind-palettes.js
-   Pour les projets Tailwind CSS (voir l'exemple page 5 du guide).
+   Couleurs et polices pour les projets Tailwind CSS (exemple page 39 du guide).
 
 6. fichiers-codes/palettes.json
    Pour les développeurs et les outils no-code.
 
 PAR OÙ COMMENCER ?
 ------------------
-Ouvrez le PDF, allez au sommaire (page 6), choisissez votre secteur et parcourez
+Ouvrez le PDF, allez au sommaire (page 41), choisissez votre secteur et parcourez
 ses 10 palettes. Chaque palette a un code (ex. REST-01) qui permet de la retrouver
-dans tous les fichiers.
+dans tous les fichiers. En tête de chaque secteur : les 3 duos de polices conseillés.
 
 Astuce : pour créer votre site avec une IA (ChatGPT, Claude, Lovable, Bolt...),
-copiez le message prêt à l'emploi de la page 5 en remplaçant les codes couleur.
+copiez le message prêt à l'emploi de la page 39 en remplaçant les codes.
 
 LICENCE
 -------
 Usage illimité pour vos projets et ceux de vos clients (sites, applications, logos,
 supports imprimés). La revente ou le partage du guide et des fichiers, en tout ou
 en partie, est interdit.
+Les polices conseillées sont des polices Google Fonts sous licence libre
+(SIL Open Font License) : gratuites, y compris pour un usage commercial.
