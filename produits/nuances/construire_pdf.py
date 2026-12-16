@@ -221,7 +221,7 @@ def pg(key):
 
 
 byid = {p["id"]: p for p in PALS}
-LOGO = '<img class="logo" src="../marque/logo-600.jpg" alt="Emk Blue Diamond">'
+LOGO = '<img class="logo" src="../marque/logo-600.png" alt="Emk Blue Diamond">'
 PARTS = [
     ("1", "Comprendre une palette", "part1"),
     ("2", "Choisir ses polices", "part2"),

@@ -29,7 +29,7 @@ code, pre { font-family: "ibm-plex-mono", monospace; font-weight: 500; }
 .cover, .part, .divider, .back { background: var(--night); color: #fff; }
 .cover { padding: 12mm 14mm 0; gap: 0; }
 .cvtop { display: flex; align-items: center; gap: 4mm; font-family: "oswald"; }
-.cvtop .logo { width: 20mm; height: 20mm; border-radius: 3mm; }
+.cvtop .logo { width: 20mm; height: auto; display: block; }
 .cvtop b { display: block; font-size: 13pt; letter-spacing: .14em; text-transform: uppercase; color: #E9C46A; font-weight: 600; }
 .cvtop span { font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase; color: #9FB3D6; }
 .cv { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6mm; padding-top: 16mm; }
@@ -44,7 +44,7 @@ code, pre { font-family: "ibm-plex-mono", monospace; font-weight: 500; }
 .mosaic { display: grid; grid-template-columns: repeat(31, 1fr); margin: auto -14mm 0; height: 62mm; }
 .mosaic i { display: block; }
 .back { align-items: center; justify-content: center; text-align: center; gap: 7mm; }
-.back .logo.big { width: 70mm; height: 70mm; border-radius: 5mm; }
+.back .logo.big { width: 66mm; height: auto; display: block; }
 .back h2 { color: #fff; font-size: 24pt; }
 .back p { color: #C9D5EA; font-size: 11pt; max-width: 130mm; }
 

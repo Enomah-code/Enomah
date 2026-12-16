@@ -15,7 +15,7 @@ body {{ margin:0; }}
 .grid {{ display:grid; grid-template-columns:repeat(25,1fr); grid-auto-rows:48px; }} .grid i {{ display:block; }}
 .t {{ padding:56px 70px 0; }}
 .k {{ font-family:'oswald'; letter-spacing:.22em; text-transform:uppercase; font-size:22px; color:#E9C46A; font-weight:500; display:flex; align-items:center; gap:16px; }}
-.k img {{ width:58px; height:58px; border-radius:10px; }}
+.k img {{ width:62px; height:auto; }}
 h1 {{ font-family:"oswald"; font-weight:700; font-size:200px; letter-spacing:.02em; line-height:.95; margin:22px 0 20px; }}
 h1::after {{ content:""; display:block; width:110px; height:6px; background:#B78618; margin-top:18px; }}
 .s {{ font-family:'open-sans'; font-size:31px; line-height:1.35; color:#D8E2F2; max-width:1000px; }}
@@ -23,7 +23,7 @@ h1::after {{ content:""; display:block; width:110px; height:6px; background:#B78
 .mocks .site {{ zoom:.3; border-radius:30px; }}
 </style></head><body><div class="sq" id="v">
 <div class="grid">{tiles}</div>
-<div class="t"><div class="k"><img src="../../marque/logo-600.jpg">Emk Blue Diamond · {N} palettes · {len(DUOS)} duos de polices</div><h1>NUANCES</h1>
+<div class="t"><div class="k"><img src="../../marque/logo-600.png">Emk Blue Diamond · {N} palettes · {len(DUOS)} duos de polices</div><h1>NUANCES</h1>
 <div class="s">De vrais fonds de couleur et des polices choisies pour votre métier. Fini le look « site fait par l’IA ».</div></div>
 <div class="mocks">{mock(byid["REST-03"], 1)}{mock(byid["BTPC-02"], 0)}{mock(byid["FINT-01"], 3)}</div>
 </div></body></html>"""
