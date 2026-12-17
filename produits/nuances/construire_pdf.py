@@ -4,6 +4,7 @@ Pages : couverture, guide, typographie (règles + 32 duos), utilisation, sommair
 puis 9 familles / 62 secteurs / 620 palettes (2 par page).
 Usage : python3 construire_pdf.py && node rendu.js
 """
+import colorsys
 import json
 import re
 import unicodedata
@@ -143,7 +144,12 @@ def voile(p):
     dk = min((c["texte"], c["fond"], c["secondaire"]), key=lum)
     lt = max((c["fond"], c["texte"], c["surface"]), key=lum)
     hb, hbt = (c["primaire"], p["sur_primaire"]) if contrast(c["primaire"], dk) >= 2.4 else (c["accent"], p["sur_accent"])
-    return f"--dk:{dk};--dka:{dk}E0;--dkb:{dk}70;--dkc:{dk}10;--lt:{lt};--hb:{hb};--hbt:{hbt};"
+    # Le voile reprend la teinte foncée de la palette, mais ramenée vers un anthracite presque neutre :
+    # un brun ou un vert saturé posé sur une photo la salit comme un filtre.
+    r, g, b = (int(dk[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    h, l, sat = colorsys.rgb_to_hls(r, g, b)
+    vl = "#" + "".join(f"{round(v * 255):02X}" for v in colorsys.hls_to_rgb(h, min(max(l, .07), .09), min(sat, .3)))
+    return f"--dk:{vl};--dka:{vl}E0;--dkb:{vl}70;--dkc:{vl}10;--lt:{lt};--hb:{hb};--hbt:{hbt};"
 
 
 def art(p, w=460, h=420):
