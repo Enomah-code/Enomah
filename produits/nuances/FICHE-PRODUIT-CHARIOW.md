@@ -8,14 +8,14 @@ Maquette visuelle de la page (téléphone), des visuels et des réglages : planc
 |---|---|
 | Type | Produit numérique (téléchargement) |
 | Fichier à livrer | `livrables/NUANCES-palettes-de-couleurs.pdf` (28 Mo, 373 pages) : le PDF seul |
-| Prix | **5 500 FCFA** |
+| Prix | **4 999 FCFA** (prix barré : 15 000 FCFA) |
 | Boutique | Emk Blue Diamond |
 | Images (dans cet ordre) | `livrables/visuels/vignette.png`, `fiche.png`, `prompt.png`, `metiers.png` (1200 × 1200) |
 | Bannière du produit | `livrables/visuels/banniere-produit.png` (1404 × 520, affichée en 702 × 260) : avant / après |
 | Images dans la description | `avant-apres-fintech.png`, `avant-apres-coaching.png`, `avant-apres-mode.png`, `avant-apres-restaurant.png` (1080 × 1620 ; 2 après en photo plein fond, 2 en duo de couleurs) : fintech sous l'accroche, coaching sous « EN 3 ÉTAPES », mode sous « C'EST POUR VOUS SI… », restaurant sous « CE QUE VOUS RECEVEZ » |
 | Sites « avant » seuls | `site-avant-fintech.png`, `site-avant-coaching.png`, `site-avant-mode.png`, `site-avant-restaurant.png` (1200 × 760, 4 styles « IA » différents) |
 | Bannière de la boutique | `livrables/visuels/banniere.png` (1404 × 520) |
-| Mise en ligne | 1er janvier 2027 |
+| Mise en ligne | dès que la page est finie (publiée par Claude Duet) |
 
 ## Réglages de la boutique (app.chariow.com › Paramètres › Boutique › Apparence & Thème)
 
@@ -64,7 +64,7 @@ Choisissez votre métier, prenez la palette qui vous ressemble, copiez-la. C'est
 **CE QUE VOUS RECEVEZ**
 Un seul guide PDF de 373 pages, à télécharger tout de suite après le paiement. Il s'ouvre sur téléphone comme sur ordinateur. Pas d'abonnement, pas de logiciel à installer.
 
-**5 500 FCFA, une seule fois.** Utilisation illimitée, pour vous et pour vos clients.
+**4 999 FCFA, une seule fois.** Utilisation illimitée, pour vous et pour vos clients.
 
 ## Message après achat
 

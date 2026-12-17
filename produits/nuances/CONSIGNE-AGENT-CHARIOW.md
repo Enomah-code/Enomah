@@ -3,7 +3,8 @@
 Tu travailles dans le navigateur de l'utilisateur, déjà connecté à https://app.chariow.com (boutique « Emk Blue Diamond »).
 Objectif : que la page produit NUANCES ressemble à la maquette https://claude.ai/artifact/Q5tXik9PWRho6eR8LPJLS9 (planche « Page produit · téléphone »).
 Les textes (description, message après achat, référencement) sont DÉJÀ en place : ne les réécris pas, ne fais que la mise en forme demandée.
-Ne publie PAS le produit : il reste en brouillon jusqu'au 1er janvier 2027. Ne touche ni au prix (5 500 FCFA) ni aux autres produits.
+Prix : **4 999 FCFA**, avec un prix barré (prix d'origine) de **15 000 FCFA**. Ne touche pas aux autres produits.
+Publication : le produit est **publié à la fin (étape 5)**, une fois la description, les images, la bannière et la FAQ en place et vérifiées. Pas avant.
 Fais une capture d'écran après chaque étape et arrête-toi pour demander si quelque chose ne correspond pas à cette consigne.
 
 Fichiers nécessaires (envoyés dans la conversation Claude, à télécharger d'abord dans le dossier Téléchargements) :
@@ -23,7 +24,8 @@ Paramètres › Boutique › Apparence & Thème :
 - Bannière de la boutique : téléverser `banniere.png`
 Enregistrer.
 
-## 2. Produit NUANCES (brouillon « NUANCES : Bibliothèque de palettes de couleurs pour sites web »)
+## 2. Produit NUANCES (« NUANCES : Bibliothèque de palettes de couleurs pour sites web », encore en brouillon)
+0. **Prix** : prix de vente `4 999` FCFA ; prix barré / prix d'origine `15 000` FCFA. Si c'est déjà fait, vérifier seulement.
 1. **Fichier** : téléverser `NUANCES-palettes-de-couleurs.pdf`. C'est le seul fichier du produit (supprimer tout ZIP éventuel).
 2. **Images**, dans cet ordre : `vignette.png` (image principale), `fiche.png`, `prompt.png`, `metiers.png`.
    **Bannière du produit** (si le champ existe) : téléverser `banniere-produit.png`.
@@ -37,10 +39,10 @@ Enregistrer.
    - la phrase « NUANCES lui donne les couleurs et les polices d'une vraie marque, en quelques minutes, sans graphiste. »
    - les 4 intertitres : CE QUE VOUS OBTENEZ · EN 3 ÉTAPES · C'EST POUR VOUS SI… · CE QUE VOUS RECEVEZ
    - dans les lignes ✓ : « 620 palettes de couleurs », « déjà posée sur une maquette de site », « Ses deux polices assorties », « codes HEX prêts à copier », « Un prompt prêt à copier », « lisibilité vérifiée »
-   - « 5 500 FCFA, une seule fois. »
-   Ne change aucun mot.
+   - « 4 999 FCFA, une seule fois. »
+   Seul changement de texte : remplacer « 5 500 FCFA » par « 4 999 FCFA » partout dans la description. Ne change aucun autre mot.
 4. **Produit en vedette** : activer pour NUANCES (épingler).
-Enregistrer sans publier.
+Enregistrer (sans publier pour l'instant).
 
 ## 3. FAQ du produit
 1. Remplacer la question « C'est pour les vêtements ou la décoration ? » par :
@@ -53,4 +55,13 @@ Enregistrer sans publier.
 4. Activer (publier) chaque question.
 
 ## 4. Vérification
-Ouvrir l'aperçu de la page produit sur un écran de téléphone (ou fenêtre étroite) et comparer à la maquette. Rapporter à l'utilisateur ce qui est fait, ce qui diffère, et rappeler que le produit est toujours en brouillon.
+Ouvrir l'aperçu de la page produit sur un écran de téléphone (ou fenêtre étroite) et comparer à la maquette. Contrôler :
+- prix affiché 4 999 FCFA, avec 15 000 FCFA barré ;
+- plus aucun « 5 500 » dans la page ;
+- image principale, 3 autres images, bannière du produit, 4 avant / après à leur place dans la description ;
+- fichier PDF bien attaché ; FAQ active.
+Si un point manque ou bloque, s'arrêter, ne pas publier, et le dire à l'utilisateur.
+
+## 5. Publication
+Si tout est conforme : **publier le produit NUANCES** (le rendre visible dans la boutique), puis ouvrir la page publique de la boutique et vérifier que NUANCES y apparaît, épinglé, au prix de 4 999 FCFA.
+Rapporter à l'utilisateur : ce qui est fait, le lien public du produit, et ce qui diffère éventuellement de la maquette. Lui rappeler de faire un achat test.
