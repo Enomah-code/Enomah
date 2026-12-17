@@ -25,11 +25,11 @@ h1::after {{ content:""; display:block; width:110px; height:6px; background:#B78
 <div class="grid">{tiles}</div>
 <div class="t"><div class="k"><img src="../../marque/logo-600.png">Emk Blue Diamond · {N} palettes · {len(DUOS)} duos de polices</div><h1>NUANCES</h1>
 <div class="s">De vrais fonds de couleur et des polices choisies pour votre métier. Fini le look « site fait par l’IA ».</div></div>
-<div class="mocks">{mock(byid["REST-03"], 1)}{mock(byid["BTPC-02"], 0)}{mock(byid["FINT-01"], 3)}</div>
+<div class="mocks">{mock(byid["REST-01"], 1)}{mock(byid["BTPC-03"], 0)}{mock(byid["FINT-03"], 3)}</div>
 </div></body></html>"""
 (OUT / "couverture.html").write_text(cover, encoding="utf-8")
 
-ids = ["WAXA-01", "SAAS-03", "AGWB-02", "NUTR-02", "FAST-01", "IMMO-01"]
+ids = ["WAXA-07", "SAAS-02", "AGWB-02", "NUTR-02", "FAST-03", "IMMO-04"]
 cards = "".join(f"<div class='mini'>{mock(byid[i])}<div class='mrow'>" + "".join(
     f"<i style='background:{byid[i]['couleurs'][k]}'></i>" for k in ("fond", "secondaire", "texte", "primaire", "accent"))
     + f"</div><div class='mid'>{i} · {byid[i]['nom']} <span>· {byid[i]['typo']['titre']}</span></div></div>" for i in ids if i in byid)
@@ -40,12 +40,12 @@ h2 {{ font-family:'oswald'; font-weight:600; font-size:50px; margin:0 0 10px; }}
 .sub {{ font-size:24px; color:#0064D2; margin-bottom:36px; }}
 .g {{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px 24px; }}
 .mini .site {{ zoom:.2833; border-radius:34px; }}
-.mrow {{ display:flex; height:26px; margin-top:8px; }} .mrow i {{ flex:1; display:block; }}
+.mrow {{ display:flex; height:26px; margin-top:8px; }} .mrow i {{ flex:1; display:block; box-shadow: inset 0 0 0 1px rgba(21,26,35,.14); }}
 .mid {{ font-size:17px; margin-top:6px; font-weight:600; }} .mid span {{ font-weight:400; color:#5A6372; }}
 .foot {{ display:flex; justify-content:space-between; margin-top:44px; padding-top:28px; border-top:3px solid #0064D2; font-size:20px; color:#5A6372; text-transform:uppercase; letter-spacing:.1em; }}
 .foot b {{ display:block; font-family:'oswald'; font-weight:600; font-size:56px; color:#151A23; letter-spacing:0; }}
 </style></head><body><div class="sq" id="v"><h2>Chaque palette, sur un vrai site, avec ses polices</h2>
-<div class="sub">Fonds colorés · 7 couleurs avec leur rôle · contrastes vérifiés · lien Google Fonts prêt à copier</div>
+<div class="sub">Fonds blancs, colorés ou sombres · 7 couleurs avec leur rôle · contrastes vérifiés · lien Google Fonts prêt à copier</div>
 <div class="g">{cards}</div>
 <div class="foot"><span><b>{N}</b>palettes</span><span><b>{N_SECT}</b>métiers</span><span><b>{len(DUOS)}</b>duos de polices</span><span><b>4</b>types de fond</span></div></div></body></html>"""
 (OUT / "apercu.html").write_text(apercu, encoding="utf-8")

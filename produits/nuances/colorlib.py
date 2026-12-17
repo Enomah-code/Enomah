@@ -189,5 +189,7 @@ _NAMED_LAB = {k: srgb_to_oklab(hex_to_rgb(v)) for k, v in NAMED.items()}
 
 
 def color_name(h: str) -> str:
+    if h.upper() in ("#FFFFFF", "#FFF"):
+        return "Blanc"
     lab = srgb_to_oklab(hex_to_rgb(h))
     return min(_NAMED_LAB, key=lambda k: math.dist(lab, _NAMED_LAB[k]))

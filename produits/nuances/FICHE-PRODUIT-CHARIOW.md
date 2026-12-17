@@ -17,13 +17,13 @@
 
 ## Description courte (≈ 160 caractères)
 
-620 palettes sur de vrais fonds de couleur, chacune avec ses polices, classées par métier. Fini les sites « faits par l'IA » qui se ressemblent tous.
+620 palettes classées par métier, sur fond blanc, coloré ou sombre, chacune avec ses polices. Fini les sites « faits par l'IA » qui se ressemblent tous.
 
 ## Description longue
 
-Vous avez remarqué ? Tous les sites créés avec l'intelligence artificielle se ressemblent : fond blanc ou noir, dégradé violet-bleu, boutons indigo, police Inter. On les reconnaît de loin.
+Vous avez remarqué ? Tous les sites créés avec l'intelligence artificielle se ressemblent : même mise en page, dégradé violet-bleu, boutons indigo, police Inter. On les reconnaît de loin.
 
-**NUANCES vous donne les couleurs ET les polices pour vous démarquer.** Ici, le fond lui-même est une couleur : orange chantier, vert pistache, rouge piment, vert nuit…
+**NUANCES vous donne les couleurs ET les polices pour vous démarquer.** Pour chaque métier, 10 palettes : 4 sur fond blanc avec de vrais aplats de couleur, 4 sur fond coloré (orange chantier, vert pistache, rouge piment…) et 2 sur fond sombre.
 
 Dans ce pack, vous trouverez **620 palettes complètes** pensées pour le numérique : sites web, applications, logos, réseaux sociaux. Chaque palette est rangée par **secteur d'activité** (62 métiers) et par **ambiance** (sobre, premium, chaleureuse, audacieuse, douce, nature, tech, solaire, minimaliste).
 

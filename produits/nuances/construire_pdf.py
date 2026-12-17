@@ -232,7 +232,7 @@ PARTS = [
 
 def cover():
     tiles = "".join(f'<i style="background:{p["couleurs"]["fond"]}"></i>' for p in PALS[::2][:279])
-    mocks = "".join(f'<div class="mw">{mock(byid[i], t)}</div>' for i, t in (("REST-03", 1), ("BTPC-02", 0), ("FINT-01", 3)))
+    mocks = "".join(f'<div class="mw">{mock(byid[i], t)}</div>' for i, t in (("REST-01", 1), ("BTPC-03", 0), ("FINT-03", 3)))
     add("cover", f'''<div class="cvtop">{LOGO}<div><b>Emk Blue Diamond</b><span>présente</span></div></div>
   <div class="cv"><h1>NUANCES</h1>
   <p class="cvs">{N} palettes de couleurs et {len(DUOS)} duos de polices pour créer un site, une application ou une marque qui ne ressemble à aucune autre.</p>
@@ -251,10 +251,10 @@ def bienvenue():
     add("text", f'''<div class="kick">Bienvenue</div><h2>Ce guide en une minute</h2>
   <p class="lead">NUANCES vous aide à choisir les <b>couleurs</b> et les <b>polices</b> de votre site, de votre application ou de votre
   marque, en quelques minutes, sans être graphiste.</p>
-  <div class="why2"><div><h4>Le problème</h4><p>Les sites créés avec l’intelligence artificielle se ressemblent tous : fond blanc ou
-  noir, bouton violet, dégradé bleu-rose, police Inter. Vos clients le remarquent tout de suite.</p></div>
-  <div><h4>La solution</h4><p>Ici, le fond lui-même est une couleur (orange chantier, vert pistache, rouge piment…), et chaque palette
-  vient avec ses polices, choisies pour votre métier. Résultat : une marque qui a sa propre allure.</p></div></div>
+  <div class="why2"><div><h4>Le problème</h4><p>Les sites créés avec l’intelligence artificielle se ressemblent tous : même mise en page,
+  bouton violet, dégradé bleu-rose, police Inter. Ce n’est pas le blanc le problème, c’est l’absence de vrais choix.</p></div>
+  <div><h4>La solution</h4><p>Pour chaque métier : 4 palettes sur fond blanc avec de vrais aplats de couleur, 4 sur fond coloré
+  et 2 sur fond sombre, chacune avec ses polices. Résultat : une marque qui a sa propre allure.</p></div></div>
   <h3 class="h3b">Comment l’utiliser, en 3 étapes</h3><div class="steps3">{st}</div>
   <h3 class="h3b">Ce que contient votre pack</h3>
   <table class="pack">
@@ -344,20 +344,21 @@ def partie1():
   <div class="note"><b>« Écrire dessus en… »</b> Sur chaque fiche, sous la section, le bouton et l’accent, vous trouvez la couleur à
   utiliser pour le texte posé sur cette couleur. C’est déjà vérifié : il reste lisible.</div>''', "Partie 1 · Comprendre une palette", "roles")
 
-    sols = [byid[i] for i in ("BTPC-02", "SPAA-07", "FINT-01", "SAAS-04")]
+    sols = [byid[i] for i in ("BTPC-03", "SPAA-04", "FINT-03", "JURI-04")]
     quand = {"champ": "Pour : énergie, commerce, jeunesse, alimentation.", "teinte": "Pour : bien-être, santé, éducation, services.",
-             "profond": "Pour : finance, luxe, soirée, technologie.", "papier": "Pour : droit, conseil, édition, institutions."}
+             "profond": "Pour : finance, luxe, soirée, technologie.", "blanc": "Pour : tous les métiers, en particulier droit, santé, conseil, boutique en ligne."}
     sol_blocks = "".join(f'''<div class="solx"><div class="mw">{mock(q, [0, 1, 3, 2][i])}</div>
       <div><b>{q["sol_nom"]}</b><p>{e(q["sol_desc"])}</p><p class="quand">{quand[q["sol"]]}</p>
       <small>{sum(1 for x in PALS if x["sol"] == q["sol"])} palettes · exemple {q["id"]}</small></div></div>''' for i, q in enumerate(sols))
     add("text", f'''<div class="kick">Partie 1 · Comprendre une palette</div><h2>Les 4 types de fond</h2>
-  <p class="lead">Un site généré par une IA a presque toujours un fond blanc ou noir. NUANCES propose 4 types de fond, choisis
-  selon l’ambiance de chaque métier : {sum(1 for x in PALS if x["sol"] != "papier")} palettes sur {N} ont un fond vraiment coloré.</p>
+  <p class="lead">Le blanc reste le fond le plus utilisé du web, et c’est très bien, à condition d’y mettre des couleurs franches.
+  Chaque métier a les 4 types de fond : {sum(1 for x in PALS if x["sol"] == "blanc")} palettes sur fond blanc,
+  {sum(1 for x in PALS if x["sol"] in ("champ", "teinte"))} sur fond coloré et {sum(1 for x in PALS if x["sol"] == "profond")} sur fond sombre.</p>
   <div class="sols">{sol_blocks}</div>''', "Partie 1 · Comprendre une palette", "fonds")
 
     cl = "".join(f'<span style="background:{h}">{h}</span>' for h in ["#6366F1", "#8B5CF6", "#3B82F6", "#EC4899", "#64748B", "#0F172A"])
     q4 = [("Quel est mon métier ?", f"L’index (page {pg('index')}) vous mène directement à vos 10 palettes."),
-          ("Quelle émotion je veux donner ?", "Énergie : fond coloré. Douceur : fond teinté. Prestige : fond profond. Sérieux : papier + aplat."),
+          ("Quelle émotion je veux donner ?", "Énergie : fond coloré. Douceur : fond teinté. Prestige : fond profond. Clarté et sérieux : fond blanc."),
           ("Quelle voix pour ma marque ?", "Regardez les polices : elles donnent le ton autant que les couleurs."),
           ("Que font mes concurrents ?", f"S’ils sont tous bleus, démarquez-vous avec une palette {LOS} Hors des sentiers.")]
     cxs = [("#B9BEC7", "#FFFFFF", "Illisible"), ("#757575", "#FFFFFF", "Le minimum demandé (WCAG)"),
@@ -374,8 +375,8 @@ def partie1():
   <div class="cx">{cx}</div>
   <h3 class="h3b">Les couleurs « site IA » que nous avons écartées</h3>
   <div class="cliche">{cl}</div>
-  <p>Ce sont les couleurs par défaut des outils qu’utilisent les générateurs de sites. Ajoutez la police Inter, un fond presque
-  blanc et un titre en dégradé : vous obtenez le fameux « site IA ». NUANCES écarte ces couleurs et leurs voisines, ainsi que les fonds
+  <p>Ce sont les couleurs par défaut des outils qu’utilisent les générateurs de sites. Ajoutez la police Inter, la même mise en page
+  que tout le monde et un titre en dégradé : vous obtenez le fameux « site IA ». NUANCES écarte ces couleurs et leurs voisines, ainsi que les fonds
   lavande, le duo bleu marine + doré, le bouton terracotta sur fond crème et les polices réflexes (Inter, Poppins, Montserrat, Playfair).</p>''',
         "Partie 1 · Comprendre une palette", "choisir")
 

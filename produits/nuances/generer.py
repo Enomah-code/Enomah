@@ -1,8 +1,9 @@
 """NUANCES v2 — génère la bibliothèque de palettes (JSON, CSV, CSS, Tailwind, codes détaillés).
 
-Principes v2 (fini le « fond presque blanc / presque noir » des sites générés) :
-  * 4 types de fond : champ (grand aplat de couleur), teinté (clair mais franchement coloré),
-    profond (sombre ET coloré, jamais noir), papier (clair neutre + un grand aplat de section).
+Principes v3 : la répartition réelle du web, sans le look « site IA ».
+  * 4 types de fond, dans chaque métier : blanc ×4 (#FFFFFF, la couleur vit dans de grands aplats),
+    teinté ×2 (clair mais franchement coloré), champ ×2 (grand aplat de couleur), profond ×2 (sombre ET coloré).
+  * Ce qui fait le « site IA », ce n’est pas le blanc : c’est le même modèle partout (violet, dégradé, Inter).
   * 5 rôles lisibles : fond, section (aplat secondaire), texte, bouton, accent (+ surface, texte doux).
   * Chaque palette reçoit un duo de polices choisi pour son secteur (polices.py).
   * Filtres anti-clichés : violet saturé, bleu marine + doré, crème + terracotta, couleurs Tailwind par défaut.
@@ -37,9 +38,9 @@ HARMONIES = {
 
 SOLS = {
     "champ": ("Fond coloré", "La couleur occupe tout l'écran : la marque se reconnaît en une seconde, avant même de lire."),
-    "teinte": ("Fond teinté", "Un fond clair mais franchement coloré : doux à lire, et pourtant impossible à confondre avec un modèle blanc."),
+    "teinte": ("Fond teinté", "Un fond clair mais franchement coloré : doux à lire, une alternative chaleureuse au blanc."),
     "profond": ("Fond profond", "Un fond sombre qui garde sa couleur (jamais du noir) : élégant, feutré, il fait briller le bouton."),
-    "papier": ("Papier + aplat", "Un fond papier très clair, compensé par un grand aplat de couleur en section : sobre et affirmé à la fois."),
+    "blanc": ("Fond blanc", "Le fond le plus lisible et le plus utilisé du web. Il n'est jamais fade ici : la couleur prend toute sa place dans de grands aplats de section, le bouton et les détails."),
 }
 # Probabilités des types de fond selon l'ambiance
 SOL_PAR_AMBIANCE = {
@@ -56,7 +57,10 @@ SOL_PAR_AMBIANCE = {
 # Intensité de couleur selon l'ambiance
 CHROMA = {"Douce": .62, "Sobre": .72, "Minimaliste": .8, "Premium": .82, "Nature": .82, "Chaleureuse": 1.0,
           "Audacieuse": 1.12, "Solaire": 1.1, "Tech": 1.0}
-PARTS = {"champ": (55, 20, 13, 7, 5), "teinte": (50, 25, 13, 7, 5), "profond": (55, 20, 12, 8, 5), "papier": (45, 30, 14, 6, 5)}
+PARTS = {"champ": (55, 20, 13, 7, 5), "teinte": (50, 25, 13, 7, 5), "profond": (55, 20, 12, 8, 5), "blanc": (50, 28, 12, 6, 4)}
+# Répartition des fonds dans chaque métier (10 palettes) : 40 % blanc, 40 % coloré (teinté + plein), 20 % sombre
+PLAN_FONDS = ["blanc"] * 4 + ["teinte"] * 2 + ["champ"] * 2 + ["profond"] * 2
+BLANC = "#FFFFFF"
 
 CLICHES = ["#6366F1", "#8B5CF6", "#7C3AED", "#4F46E5", "#A855F7", "#3B82F6", "#EC4899", "#10B981", "#F59E0B", "#0EA5E9",
            "#14B8A6", "#F43F5E", "#64748B", "#1E293B", "#0F172A"]
@@ -147,16 +151,20 @@ def build(r, mood, hue, harm, sol):
         else:
             sec = lch(U(r, .7, .84), U(r, .12, .18) * k, h2)
         btn = lch(U(r, .74, .88), U(r, .12, .18) * k, r.choice([h3, h2]))
-    else:  # papier
-        bg = lch(U(r, .965, .985), U(r, .006, .018), warm)
+    else:  # blanc : fond #FFFFFF, la couleur vit dans les aplats de section, le bouton et l'accent
+        bg = BLANC
         ink = push(*hex_to_oklch(dark_ink(hue)), bg, 12, -1)
-        sec = lch(U(r, .45, .72), U(r, .13, .2) * k, hue)
-        btn = r.choice([ink, lch(U(r, .3, .42), U(r, .1, .16) * k, h2)])
+        if r.random() < .7:
+            sec = lch(U(r, .42, .74), U(r, .13, .2) * max(k, .8), hue)
+        else:  # aplat profond, très chic sur du blanc
+            sec = lch(U(r, .26, .36), U(r, .07, .12) * max(k, .85), hue)
+        btn = r.choice([ink, lch(U(r, .3, .45), U(r, .11, .17) * max(k, .8), r.choice([hue, h2])),
+                        lch(U(r, .3, .45), U(r, .11, .17) * max(k, .8), r.choice([hue, h2]))])
 
     acc = lch(U(r, .62, .86), U(r, .14, .2) * max(k, .8), h3)
     Lb, Cb, Hb = hex_to_oklch(bg)
     dark = Lb < .5
-    surface = lch(Lb + (.05 if dark else -.035), Cb * 1.05, Hb)
+    surface = lch(Lb + (.05 if dark else -.035), Cb * 1.05, Hb) if bg != BLANC else lch(U(r, .965, .975), U(r, .008, .016), hue)
     on_sec = best_on(sec, [ink, bg, cream])
     on_btn = best_on(btn, [bg, cream, ink])
     on_acc = best_on(acc, [ink, bg])
@@ -237,20 +245,20 @@ EFFETS = {
               "Un grand aplat {f} : la marque est reconnaissable de loin. Le {s} calme le jeu sur les sections de lecture.",
               "Le {f} occupe l'espace comme une affiche ; le {a} n'apparaît qu'en petites touches pour attirer l'œil."],
     "teinte": ["Un fond {f}, doux mais coloré, porte un texte {t} très lisible ; le {s} s'invite en grands aplats de section.",
-               "Le {f} remplace le blanc froid des modèles : la page respire, et le {s} donne du rythme.",
+               "Le {f} donne à la page une douceur colorée : elle respire, et le {s} donne du rythme.",
                "Fond {f} pour la lecture, aplats {s} pour les moments forts, {a} pour le détail qui fait sourire."],
     "profond": ["Le {f} profond crée une ambiance feutrée ; le {p} du bouton ressort comme une lumière.",
                 "Un fond {f} qui reste coloré, jamais noir : élégant, avec un {s} qui éclaire les sections.",
                 "Le {f} pose une atmosphère de soirée ; le texte {t} reste confortable et le {a} signe les détails."],
-    "papier": ["Un fond papier {f} très calme, et un grand aplat {s} qui fait toute la personnalité de la page.",
-               "La sobriété du {f} laisse toute la place à l'aplat {s} : affirmé sans être bruyant.",
-               "Fond {f} pour lire, {s} pour marquer : un équilibre classique mais jamais fade."],
+    "blanc": ["Un fond blanc net pour lire, et un grand aplat {s} qui fait toute la personnalité de la page.",
+              "Le blanc laisse toute la place au {s} : affirmé sans être bruyant, avec un bouton {p} qu'on ne rate pas.",
+              "Blanc pour lire, {s} pour marquer, {a} pour le détail : un équilibre classique, jamais fade."],
 }
 RECETTES = {
     "champ": "Le {f} en fond du haut de page, puis alternez avec des sections {s}. Bouton {p}, et le {a} une seule fois par écran.",
     "teinte": "Gardez le {f} comme fond général, une section sur deux en {s}. Le bouton {p} doit être le seul élément de sa couleur.",
     "profond": "Fond {f} partout, sections {s} pour les témoignages ou les prix. Le bouton {p} est la seule zone claire et vive.",
-    "papier": "Fond {f} pour le texte, un grand bandeau {s} en haut ou au milieu de page. Bouton {p}, accent {a} sur les badges.",
+    "blanc": "Fond blanc pour le texte, un grand bandeau {s} en haut ou au milieu de page (et en pied de page). Bouton {p}, accent {a} sur les badges.",
 }
 CONSEILS = {
     "Sobre": "La sobriété vient de la retenue : un seul aplat {s} par page suffit.",
@@ -309,17 +317,17 @@ def generate():
     for fam, sectors in FAMILLES:
         for code, nom, anchors, moods, ideal in sectors:
             made, sols_sect = [], []
+            plan = PLAN_FONDS[:]
+            r.shuffle(plan)
             for i in range(PALETTES_PAR_SECTEUR):
                 mood = moods[i % len(moods)] if i < 7 else r.choice(list(AMBIANCES))
                 best, best_d = None, -1
                 for attempt in range(400):
                     hue = (r.choice(anchors) + r.uniform(-16, 16)) if (i < 7 or attempt % 3 == 0) else r.uniform(0, 360)
                     harm = r.choice(AMBIANCES[mood]["harm"] + (["terre"] if mood in ("Nature", "Chaleureuse") else []))
-                    sol = pick_sol(r, mood)
-                    if sols_sect.count(sol) >= 4:  # variété des fonds dans chaque secteur
-                        continue
+                    sol = plan[i]
                     cand = build(r, mood, hue, harm, sol)
-                    if not valid(cand) or is_cliche(cand, code) or cand["couleurs"]["fond"] in used_fonds:
+                    if not valid(cand) or is_cliche(cand, code) or (cand["couleurs"]["fond"] in used_fonds and sol != "blanc"):
                         continue
                     d = min((distance(cand, q) for q in allp + made), default=1)
                     if d > best_d:
@@ -338,7 +346,8 @@ def generate():
                 d = DUOS[duo_id]
                 p["typo"] = dict(duo=duo_id, titre=d["titre"][1], titre_graisse=d["titre"][2], texte=d["texte"][1],
                                  texte_graisse=d["texte"][2], chiffres=d.get("chiffres", (None, None))[1], google=lien_google(d))
-                base = f"{p['noms']['fond']} & {p['noms']['secondaire']}"
+                base = (f"{p['noms']['secondaire']} & {p['noms']['accent']}" if p["sol"] == "blanc"
+                        else f"{p['noms']['fond']} & {p['noms']['secondaire']}")
                 name, k = base, 2
                 while name in used_names:
                     name = f"{base} {['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][min(k - 2, 6)]}"
