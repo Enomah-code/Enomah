@@ -331,6 +331,21 @@ def mk(n):
     return f'<i class="mk">{n}</i>'
 
 
+def prompt_ia(p):
+    """Message prêt à coller dans un outil d’IA (Claude Code, Codex, Lovable…) : la palette exacte, rôle par rôle."""
+    c, t, pr = p["couleurs"], p["typo"], p["proportions"]
+    h = lambda x: f'<span class="hx">{x}</span>'
+    if t["titre"] == t["texte"]:
+        po = f'Police Google Fonts : {t["titre"]} (titres {t["titre_graisse"]}, texte {t["texte_graisse"]}).'
+    else:
+        po = f'Polices Google Fonts : titres {t["titre"]} {t["titre_graisse"]}, texte {t["texte"]} {t["texte_graisse"]}.'
+    return (f'Applique à mon site la palette NUANCES {p["id"]}, sans autre couleur ni dégradé. '
+            f'Fond {h(c["fond"])}, texte {h(c["texte"])}, texte secondaire {h(c["texte_doux"])}. '
+            f'Sections alternées {h(c["secondaire"])} (texte {h(p["sur_secondaire"])}). '
+            f'Cartes {h(c["surface"])}. Boutons {h(c["primaire"])} (texte {h(p["sur_primaire"])}). '
+            f'Accent {h(c["accent"])} en petites touches ({pr["accent"]} % de l’écran). {po}')
+
+
 def card(p, marks=False):
     """Fiche d’une palette. marks=True ajoute les repères numérotés de la page « Comment lire une fiche »."""
     c, pr, t = p["couleurs"], p["proportions"], p["typo"]
@@ -339,9 +354,10 @@ def card(p, marks=False):
     sw = ""
     for key, lab, on in ROLES5:
         h = c[key]
-        sub = f'<small>écrire dessus en {p[on]}</small>' if on else ""
-        sw += (f'<div class="sw"><div class="chip" style="background:{h};color:{chip_ink(h)}">{pr[key]} %</div>'
-               f'<b>{lab}</b><i>{e(p["noms"][key])}</i><code>{h}</code>{sub}</div>')
+        ink = p[on] if on else chip_ink(h)
+        sub = f'<small>texte {p[on]}</small>' if on else ""
+        sw += (f'<div class="sw"><div class="chip" style="background:{h};color:{ink}"><span>{pr[key]} %</span>{sub}</div>'
+               f'<b>{lab}</b><i>{e(p["noms"][key])}</i><code>{h}</code></div>')
     k = p["contrastes"]
     hors = f' · <span class="hs">{LOS} Hors des sentiers</span>' if p["audacieuse"] else ""
     same = d["texte"][1] == d["titre"][1]
@@ -352,10 +368,10 @@ def card(p, marks=False):
       <div class="duo">{M(4)}<span>Les polices de cette palette</span><b style="font-family:'{d["titre"][0]}';font-weight:{d["titre"][2]}">{t["titre"]}</b>
         <em style="font-family:'{d["texte"][0]}'">{"titres et texte dans la même police" if same else "titres · texte en " + t["texte"]}</em></div>
       <p class="rec">{M(6)}<b>Comment l’appliquer · </b>{e(p["recette"])}</p></div></div>
-  <div class="swl">{M(5)}Les couleurs et leur part de l’écran</div>
+  <div class="swl">{M(5)}<span>Les couleurs et leur part de l’écran</span><span class="ck">Lisibilité vérifiée · texte {virg(k["texte_fond"])}:1 · section {virg(k["section"])}:1 · bouton {virg(k["bouton"])}:1 · texte doux {virg(k["texte_doux"])}:1 · harmonie {p["harmonie_nom"].lower()}</span></div>
   <div class="sws">{sw}<div class="sw extra"><b>Surface (cartes)</b><code>{c["surface"]}</code><b>Texte doux</b><code>{c["texte_doux"]}</code></div></div>
-  <div class="meta"><span>Lisibilité vérifiée · texte {virg(k["texte_fond"])}:1 · section {virg(k["section"])}:1 · bouton {virg(k["bouton"])}:1 · texte doux {virg(k["texte_doux"])}:1</span>
-    <span>Harmonie : {p["harmonie_nom"].lower()}</span></div>
+  <div class="ia"><div class="ial">{M(7)}<b>Prompt à copier</b><span>pour Claude Code, Codex, Lovable, ChatGPT…</span></div>
+    <p class="iap">{prompt_ia(p)}</p></div>
 </article>'''
 
 
@@ -404,7 +420,7 @@ def bienvenue():
     etapes = [
         ("Trouvez votre métier", f"Ouvrez l’index des secteurs (page {pg('index')}) : 62 métiers, du restaurant à la fintech."),
         ("Choisissez une palette", "Chaque métier a 10 palettes, chacune montrée sur un vrai site. Gardez celle qui vous ressemble."),
-        ("Copiez les codes", f"Couleurs et polices sont prêtes à coller dans Canva, votre site ou votre IA (page {pg('outils')})."),
+        ("Copiez les codes", f"Copiez les codes HEX dans Canva ou Figma, ou le prompt de la fiche dans votre outil d’IA (page {pg('outils')})."),
     ]
     st = "".join(f'<div class="step"><b>{i}</b><h4>{a}</h4><p>{b}</p></div>' for i, (a, b) in enumerate(etapes, 1))
     add("text", f'''<div class="kick">Bienvenue</div><h2>Ce guide en une minute</h2>
@@ -415,13 +431,12 @@ def bienvenue():
   <div><h4>La solution</h4><p>Pour chaque métier : 4 palettes sur fond blanc avec de vrais aplats de couleur, 4 sur fond coloré
   et 2 sur fond sombre, chacune avec ses polices. Résultat : une marque qui a sa propre allure.</p></div></div>
   <h3 class="h3b">Comment l’utiliser, en 3 étapes</h3><div class="steps3">{st}</div>
-  <h3 class="h3b">Ce que contient votre pack</h3>
+  <h3 class="h3b">Ce que contient ce guide</h3>
   <table class="pack">
-  <tr><td><b>Ce guide PDF</b></td><td>Le mode d’emploi, les polices et les {N} palettes, chacune sur une maquette de site.</td></tr>
-  <tr><td><b>palettes.csv</b></td><td>Toutes les palettes dans un tableau Excel ou Google Sheets, à filtrer par métier, fond ou police.</td></tr>
-  <tr><td><b>codes-detailles.csv</b></td><td>Chaque couleur en HEX, RGB, HSL et CMJN : pour Canva, Figma, Photoshop ou l’imprimeur.</td></tr>
-  <tr><td><b>palettes.css</b><br><b>tailwind-palettes.js</b></td><td>Couleurs et polices prêtes à coller dans le code de votre site.</td></tr>
-  <tr><td><b>palettes.json</b></td><td>Pour les développeurs et les outils no-code.</td></tr></table>''', "Bienvenue", "bienvenue")
+  <tr><td><b>Le mode d’emploi</b></td><td>Comprendre une palette, choisir ses polices, puis les utiliser dans Canva, Figma, votre site ou avec une IA.</td></tr>
+  <tr><td><b>{len(DUOS)} duos de polices</b></td><td>Chacun montré en grand, avec ses réglages et les métiers qui lui vont. Toutes gratuites sur Google Fonts.</td></tr>
+  <tr><td><b>{N} palettes</b></td><td>10 par métier, chacune sur une maquette de site, avec ses codes HEX prêts à copier dans Canva, Figma ou Photoshop.</td></tr>
+  <tr><td><b>{N} prompts prêts à copier</b></td><td>Un message par palette, à coller dans Claude Code, Codex, Lovable ou ChatGPT : l’IA applique la palette exacte.</td></tr></table>''', "Bienvenue", "bienvenue")
 
 
 def plan():
@@ -479,11 +494,12 @@ ROLES_TXT = [
 def partie1():
     a = byid["REST-02"]
     leg = [("Le site en exemple", "La palette appliquée sur une page d’accueil, avec ses polices : vous voyez le résultat avant de choisir."),
-           ("Le code et le type de fond", f"REST-02 = Restaurant, palette n° 2. Ce code sert à la retrouver dans tous les fichiers. {LOS} signale une palette plus audacieuse."),
+           ("Le code et le type de fond", f"REST-02 = Restaurant, palette n° 2. Ce code sert à la retrouver dans l’index et à la nommer dans le prompt. {LOS} signale une palette plus audacieuse."),
            ("Le nom et l’effet", "Le nom des deux couleurs principales et l’impression qu’elles donnent à vos visiteurs."),
            ("Les polices", "La police des titres (en grand) et celle du texte. Elles sont gratuites sur Google Fonts."),
-           ("Les couleurs", "Les 5 couleurs principales, leur part de l’écran (%), leur code HEX et la couleur à utiliser pour écrire dessus."),
-           ("Comment l’appliquer", "Où mettre chaque couleur sur votre site, puis les contrastes vérifiés (plus le chiffre est haut, plus c’est lisible).")]
+           ("Les couleurs", "Les 5 couleurs principales, leur part de l’écran (%) et leur code HEX. Dans la pastille : la couleur pour écrire dessus. À droite : les contrastes vérifiés (plus le chiffre est haut, plus c’est lisible)."),
+           ("Comment l’appliquer", "Où mettre chaque couleur sur votre site : le fond, les sections, le bouton, l’accent."),
+           ("Le prompt prêt à copier", "Le message à coller dans Claude Code, Codex, Lovable ou ChatGPT : l’IA applique la palette exacte, couleur par couleur.")]
     lg = "".join(f'<div class="lg">{mk(i)}<div><b>{x}</b><p>{y}</p></div></div>' for i, (x, y) in enumerate(leg, 1))
     add("text anat", f'''<div class="kick">Partie 1 · Comprendre une palette</div><h2>Comment lire une fiche</h2>
   <p class="lead">Les {N} palettes sont toutes présentées de la même façon. Une fois cette page comprise, vous savez lire toute la bibliothèque.</p>
@@ -573,8 +589,7 @@ def duo_page(k, d, i):
   <div class="why"><div><h4>Pourquoi ce duo ?</h4><p>{d["pourquoi"]}</p>
       <p class="reg"><b>Réglages conseillés :</b> {d["reglages"]}</p><div class="avoid"><b>À éviter :</b> {d["eviter"]}</div></div>
     <div><h4>Pour quels métiers ?</h4><p class="users">{" · ".join(e(x) for x in secteurs)} ({len(users)} palettes)</p>
-      <h4>Où le trouver ?</h4><p class="users">Gratuit sur <b>fonts.google.com</b> : cherchez « {tn} »{"" if tn == xn else f" puis « {xn} »"}.
-      Le lien prêt à coller est dans <b>palettes.csv</b>.</p></div></div>
+      <h4>Où le trouver ?</h4><p class="users">Gratuit sur <b>fonts.google.com</b> : cherchez « {tn} »{"" if tn == xn else f" puis « {xn} »"}.</p></div></div>
   <div class="trio"><h4>Le même duo sur trois autres palettes</h4><div class="minis">{minis}</div></div>
   <div class="scale"><h4>Les tailles à utiliser</h4>
     <div class="sc"><em>Très grand titre</em><span style="{T};font-size:26pt;letter-spacing:{tr}em">{e(m)}</span></div>
@@ -614,29 +629,33 @@ def partie3():
   <h3 class="h3b">Dans Canva, Figma ou Photoshop</h3>
   <ol class="steps">
   <li>Notez le code de votre palette (par exemple <b>{b["id"]}</b>).</li>
-  <li>Ouvrez <b>codes-detailles.csv</b> (ou ce guide) et copiez ses codes HEX : {cb["fond"]}, {cb["secondaire"]}, {cb["texte"]}, {cb["primaire"]}, {cb["accent"]}.</li>
+  <li>Sur sa fiche, copiez ses codes HEX : {cb["fond"]}, {cb["secondaire"]}, {cb["texte"]}, {cb["primaire"]}, {cb["accent"]}.</li>
   <li>Dans Canva : <b>Kit de marque › Couleurs</b>, collez chaque code. Dans Figma : créez un style de couleur par code.</li>
   <li>Ajoutez les deux polices ({t["titre"]} pour les titres, {t["texte"]} pour le texte). Elles sont souvent déjà dans Canva et Figma ;
   sinon, téléchargez-les gratuitement sur fonts.google.com.</li></ol>
-  <h3 class="h3b">Avec une IA (ChatGPT, Claude, Lovable, Bolt…)</h3>
-  <p>Copiez ce message en remplaçant les codes par ceux de votre palette :</p>
-  <div class="prompt">Crée mon site avec UNIQUEMENT ces couleurs et ces polices, sans dégradé, sans violet, sans la police Inter.
-  Fond de page {cb["fond"]} (texte {cb["texte"]}, texte secondaire {cb["texte_doux"]}). Sections alternées {cb["secondaire"]}
-  (texte {b["sur_secondaire"]}). Boutons {cb["primaire"]} (texte {b["sur_primaire"]}). Cartes {cb["surface"]}. Accent {cb["accent"]},
-  sur 5 % de la page au maximum. Titres en {t["titre"]}, texte en {t["texte"]}. Aucun mot en italique, en couleur ou souligné au milieu d’un titre.</div>
-  <div class="note"><b>Astuce :</b> envoyez aussi à l’IA une capture de la fiche de votre palette. Elle comprendra mieux où placer chaque couleur.</div>''',
+  <h3 class="h3b">Avec une IA (Claude Code, Codex, Lovable, Bolt, ChatGPT…)</h3>
+  <p>Chaque fiche a son <b>prompt prêt à copier</b> : le cadre sous les couleurs. Copiez son texte et collez-le dans votre outil.
+  Par exemple, pour {b["id"]} :</p>
+  <div class="prompt">{prompt_ia(b)}</div>
+  <ol class="steps">
+  <li><b>Sur ordinateur :</b> sélectionnez le texte du cadre à la souris, du premier au dernier mot, puis Ctrl + C (Cmd + C sur Mac).</li>
+  <li><b>Sur téléphone :</b> appuyez longuement sur le premier mot, étirez la sélection jusqu’au dernier, puis touchez « Copier ».</li>
+  <li>Collez dans votre outil, puis décrivez votre site à la suite : votre métier, vos pages, vos textes.</li></ol>
+  <div class="note"><b>Pour un résultat encore moins « fait par une IA »,</b> ajoutez à la fin : « Pas de police Inter, aucun mot en italique,
+  en couleur ou souligné au milieu d’un titre. » Vous pouvez aussi joindre une capture de la fiche : l’IA verra où placer chaque couleur.</div>''',
         "Partie 3 · Utiliser vos couleurs et vos polices", "outils")
 
     url = e(t["google"])
     add("text", f'''<div class="kick">Partie 3 · Utiliser vos couleurs et vos polices</div><h2>Dans le code de votre site</h2>
-  <p class="lead">Cette page s’adresse à vous ou à votre développeur. Les fichiers <b>palettes.css</b> et <b>tailwind-palettes.js</b>
-  contiennent déjà les {N} palettes, avec leurs polices.</p>
+  <p class="lead">Cette page s’adresse à vous ou à votre développeur. Le plus simple reste le prompt de la fiche : votre outil d’IA
+  écrit ce code pour vous. Pour le faire à la main, recopiez les codes de la fiche ; exemple avec {b["id"]} :</p>
   <h3 class="h3b">Site en HTML et CSS</h3>
-  <p>1. Dans la balise &lt;head&gt;, ajoutez les polices (le lien de chaque palette est dans palettes.csv) et le fichier de couleurs :</p>
-  <pre>&lt;link rel="stylesheet" href="<span class="url">{url}</span>"&gt;
-&lt;link rel="stylesheet" href="palettes.css"&gt;</pre>
-  <p>2. Choisissez la palette sur la balise &lt;body&gt;, puis utilisez les variables :</p>
-  <pre>&lt;body class="palette-{i}"&gt;
+  <p>1. Dans la balise &lt;head&gt;, ajoutez les polices depuis Google Fonts :</p>
+  <pre>&lt;link rel="stylesheet" href="<span class="url">{url}</span>"&gt;</pre>
+  <p>2. Déclarez les couleurs de la palette, puis utilisez-les :</p>
+  <pre>:root {{ --fond: {cb["fond"]}; --surface: {cb["surface"]}; --texte: {cb["texte"]}; --texte-doux: {cb["texte_doux"]};
+  --secondaire: {cb["secondaire"]}; --sur-secondaire: {b["sur_secondaire"]}; --primaire: {cb["primaire"]}; --sur-primaire: {b["sur_primaire"]};
+  --accent: {cb["accent"]}; --police-titres: "{t["titre"]}"; --police-texte: "{t["texte"]}"; }}
 
 body     {{ background: var(--fond); color: var(--texte); font-family: var(--police-texte); }}
 h1, h2   {{ font-family: var(--police-titres); }}
@@ -644,10 +663,10 @@ h1, h2   {{ font-family: var(--police-titres); }}
 .bouton  {{ background: var(--primaire); color: var(--sur-primaire); }}</pre>
   <h3 class="h3b">Avec Tailwind CSS</h3>
   <pre>// tailwind.config.js
-const {{ palettes, polices }} = require('./tailwind-palettes.js');
 module.exports = {{ theme: {{ extend: {{
-  colors: {{ marque: palettes['{i}'] }},
-  fontFamily: {{ titres: polices['{i}'].titres, texte: polices['{i}'].texte }},
+  colors: {{ marque: {{ fond: '{cb["fond"]}', surface: '{cb["surface"]}', texte: '{cb["texte"]}', secondaire: '{cb["secondaire"]}',
+    primaire: '{cb["primaire"]}', accent: '{cb["accent"]}' }} }},
+  fontFamily: {{ titres: ['{t["titre"]}'], texte: ['{t["texte"]}'] }},
 }} }} }};
 
 &lt;section class="bg-marque-fond text-marque-texte font-texte"&gt;</pre>
@@ -661,7 +680,7 @@ module.exports = {{ theme: {{ extend: {{
   <p>Peur qu’un autre acheteur choisisse la même palette ? Trois retouches de trois minutes, qui gardent l’harmonie :</p><ol class="steps">
   <li><b>Décalez la teinte.</b> En mode HSL, décalez la teinte (H) de 5 à 10° sur le fond, la section et l’accent.</li>
   <li><b>Changez de polices.</b> Chaque métier a trois duos conseillés : gardez les couleurs, prenez un autre duo.</li>
-  <li><b>Inversez fond et section.</b> La section devient le fond, et inversement : reprenez la couleur « écrire dessus ».</li></ol>
+  <li><b>Inversez fond et section.</b> La section devient le fond, et inversement : reprenez la couleur de texte indiquée dans la pastille.</li></ol>
   <h3 class="h3b">Et vos photos ?</h3>
   <p>Les maquettes de ce guide utilisent des illustrations simples pour montrer la palette sans distraction. Sur votre site, vos
   photos prendront leur place. Deux conseils : <b>gardez vos photos naturelles</b> (ou appliquez le même filtre à toutes), et posez-les
@@ -669,11 +688,11 @@ module.exports = {{ theme: {{ extend: {{
   <h3 class="h3b">Les bons réflexes</h3><ul class="check">
   <li>Vous hésitez entre deux palettes ? Testez-les sur votre seule page d’accueil et demandez l’avis de trois clients.</li>
   <li>Gardez la même palette et les mêmes polices partout : site, réseaux sociaux, flyers, cartes de visite.</li>
-  <li>Pour l’impression, utilisez les valeurs CMJN et demandez un bon à tirer : les couleurs varient d’une machine à l’autre.</li></ul>
+  <li>Pour l’impression, donnez les codes HEX à votre imprimeur (il les convertit en CMJN) et demandez un bon à tirer : les couleurs varient d’une machine à l’autre.</li></ul>
   <h3 class="h3b">Licence</h3>
   <p>Utilisation illimitée pour vos projets et ceux de vos clients : sites, applications, logos, supports imprimés. Les polices sont
-  sous licence libre (SIL Open Font License) : gratuites, même pour un usage commercial. La revente ou le partage du guide et des
-  fichiers, en tout ou en partie, est interdit.</p>''', "Partie 3 · Utiliser vos couleurs et vos polices", "plus")
+  sous licence libre (SIL Open Font License) : gratuites, même pour un usage commercial. La revente ou le partage du guide,
+  en tout ou en partie, est interdit.</p>''', "Partie 3 · Utiliser vos couleurs et vos polices", "plus")
 
 
 def partie4():
