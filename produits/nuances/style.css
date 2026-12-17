@@ -315,3 +315,12 @@ pre .url { word-break: break-all; color: #9FD0FF; }
 
 /* v4 : un site sur fond blanc doit garder son bord visible sur la page blanche */
 .site { box-shadow: inset 0 0 0 1px rgba(21,26,35,.16); }
+
+/* photos de métier dans les maquettes */
+.site .photo { width: 100%; height: 100%; background-size: cover; background-repeat: no-repeat; border-radius: 8px; }
+.t1 .r .photo { height: 660px; }
+table.cred { width: 100%; border-collapse: collapse; font-size: 6.6pt; line-height: 1.25; margin-top: 3mm; }
+table.cred th { text-align: left; font-family: "oswald"; font-weight: 500; font-size: 7.4pt; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); border-bottom: 1px solid var(--rule); padding: 1mm 1.5mm; }
+table.cred td { border-bottom: 1px solid #EEF1F5; padding: .55mm 1.5mm; vertical-align: top; }
+table.cred td:nth-child(2) { max-width: 70mm; overflow-wrap: anywhere; }
+.credn { font-size: 7.4pt; color: var(--mut); margin-top: 3mm; }

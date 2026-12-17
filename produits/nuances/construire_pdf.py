@@ -56,6 +56,21 @@ MOTIF_FAM = {"Tech & numérique": "courbe", "Finance, droit & conseil": "courbe"
              "Tourisme, culture & événementiel": "soleil", "Commerce, services & société": "pastilles"}
 
 
+# ------------------------------------------------------------------ photos (Wikimedia Commons, licences libres)
+PHOTO_DIR = Path(__file__).parent / "photos"
+PHOTO_URL = "../photos/"  # chemin vu depuis livrables/ (visuels.py le remplace)
+CREDITS = json.loads((PHOTO_DIR / "credits.json").read_text(encoding="utf-8")) if (PHOTO_DIR / "credits.json").exists() else {}
+
+
+def photo(p):
+    """La photo du métier si elle existe, posée dans le bloc de couleur de la palette."""
+    k = p["code_secteur"]
+    if k not in CREDITS:
+        return None
+    pos = CREDITS[k].get("cadrage", "50% 50%")
+    return f'<div class="photo" style="background-image:url({PHOTO_URL}{k}.jpg);background-position:{pos}"></div>'
+
+
 def art(p, w=460, h=420):
     c = p["couleurs"]
     S, B, A, I, F = c["secondaire"], c["primaire"], c["accent"], c["texte"], c["fond"]
@@ -135,13 +150,13 @@ def mock(p, tpl=None):
     tpl = int(p["id"][-2:]) % 4 if tpl is None else tpl
     btns = f'<div class="bt"><span class="b1">{e(c1)}{AR}</span><span class="b2">{e(c2)}</span></div>'
     if tpl == 0:
-        body = (f'<section class="hero"><div><h1>{t}</h1><p>{e(s)}</p>{btns}</div><div class="art">{art(p)}</div></section>'
+        body = (f'<section class="hero"><div><h1>{t}</h1><p>{e(s)}</p>{btns}</div><div class="art">{photo(p) or art(p)}</div></section>'
                 f'<section class="band"><span class="k">01 — {e(c2)}</span>'
                 f'<span class="n"><b>12</b><i>ans d’expérience</i></span><span class="n"><b>480+</b><i>clients</i></span>'
                 f'<span class="n"><b>4,9/5</b><i>note moyenne</i></span></section>')
     elif tpl == 1:
         body = (f'<section class="split"><div class="l"><span class="kk">{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p>{btns}</div>'
-                f'<div class="r">{art(p, 520, 660)}<div class="float"><b>4,9</b><span>sur 5 · 312 avis</span></div></div></section>')
+                f'<div class="r">{photo(p) or art(p, 520, 660)}<div class="float"><b>4,9</b><span>sur 5 · 312 avis</span></div></div></section>')
     elif tpl == 2:
         cards = "".join(f'<div class="cd"><i class="sh{j}"></i><b>{lab}</b><span>{txt}</span></div>' for j, (lab, txt) in enumerate(
             [("Sur mesure", "Une réponse pensée pour vous."), ("Rapide", "Un premier retour en 48 h."), ("Proche", "Une équipe qui répond.")]))
@@ -537,6 +552,19 @@ def partie4():
                     f"sect:{code}" if j == 0 else None)
 
 
+def credits_photos():
+    if not CREDITS:
+        return
+    lignes = "".join(f'<tr><td><b>{k}</b></td><td>{e(v["titre"])}</td><td>{e(v["auteur"] or "Auteur inconnu")}</td><td>{e(v["lic"])}</td></tr>'
+                     for k, v in sorted(CREDITS.items()))
+    add("text", f'''<div class="kick">Crédits</div><h2>Crédits photos</h2>
+  <p class="lead">Les photos des maquettes viennent de Wikimedia Commons, sous licence libre. Elles illustrent les maquettes :
+  utilisez vos propres photos pour votre site.</p>
+  <table class="cred"><tr><th>Métier</th><th>Photo</th><th>Auteur</th><th>Licence</th></tr>{lignes}</table>
+  <p class="credn">Photos recadrées. Fichiers d’origine et textes des licences : commons.wikimedia.org (chercher le titre de la photo).
+  CC BY et CC BY-SA : creativecommons.org/licenses.</p>''', "Crédits photos", "credits")
+
+
 def quatrieme():
     add("back", f'''{LOGO.replace('class="logo"', 'class="logo big"')}
   <h2>Merci d’avoir choisi NUANCES</h2>
@@ -567,6 +595,7 @@ def build():
               "Chaque palette a un code : REST-03 = Restaurant, palette n° 3.",
               [(f, f"fam:{i}") for i, f in enumerate(by_family, 1)])
     partie4()
+    credits_photos()
     quatrieme()
     html = "\n".join(PAGES)
     html = re.sub(r"@@(.+?)@@", lambda m: str(REF[m[1]]), html)

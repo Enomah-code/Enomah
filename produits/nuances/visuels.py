@@ -1,7 +1,9 @@
 """Visuels de vente v2 (couverture carrée, aperçu du contenu) -> livrables/visuels/*.html, rendus par visuels.js."""
 from pathlib import Path
 
+import construire_pdf
 from construire_pdf import CSS, DUOS, PALS, N, N_SECT, mock
+construire_pdf.PHOTO_URL = "../../photos/"
 
 OUT = Path(__file__).parent / "livrables" / "visuels"
 OUT.mkdir(parents=True, exist_ok=True)
