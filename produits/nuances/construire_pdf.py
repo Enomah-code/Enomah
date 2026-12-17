@@ -393,6 +393,7 @@ def cover():
     mocks = "".join(f'<div class="mw">{mock(byid[i], t)}</div>' for i, t in (("REST-01", 1), ("BTPC-03", 0), ("FINT-03", 3)))
     add("cover", f'''<div class="cvtop">{LOGO}<div><b>Emk Blue Diamond</b><span>présente</span></div></div>
   <div class="cv"><h1>NUANCES</h1>
+  <p class="cvt">Bibliothèque de palettes de couleurs pour sites web</p>
   <p class="cvs">{N} palettes de couleurs et {len(DUOS)} duos de polices pour créer un site, une application ou une marque qui ne ressemble à aucune autre.</p>
   <div class="nums"><span><b>{N}</b>palettes</span><span><b>{N_SECT}</b>métiers</span><span><b>{len(DUOS)}</b>duos de polices</span><span><b>100 %</b>lisibilité vérifiée</span></div>
   <div class="cvm">{mocks}</div></div>
@@ -780,7 +781,7 @@ CSS = FACES + "\n" + guide_faces + "\n" + (ROOT / "style.css").read_text(encodin
 
 if __name__ == "__main__":
     body = build()
-    doc = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>NUANCES — {N} palettes et {len(DUOS)} duos de polices</title>'
+    doc = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>NUANCES — Bibliothèque de palettes de couleurs pour sites web</title>'
            f'<style>{CSS}</style></head><body>{body}</body></html>')
     (OUT / "nuances.html").write_text(doc, encoding="utf-8")
     print("HTML écrit :", OUT / "nuances.html", "—", len(PAGES), "pages")

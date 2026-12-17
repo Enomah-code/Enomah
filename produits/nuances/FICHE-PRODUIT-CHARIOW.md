@@ -5,7 +5,7 @@
 | Champ | Valeur |
 |---|---|
 | Type | Produit numérique (téléchargement) |
-| Fichier à livrer | `livrables/NUANCES-pack-acheteur.zip` (4,9 Mo) |
+| Fichier à livrer | `livrables/NUANCES-pack-acheteur.zip` (26 Mo) |
 | Prix | **5 500 FCFA** |
 | Boutique | Boutique actuelle |
 | Visuels | `livrables/visuels/couverture.png` (principal), `livrables/visuels/apercu.png` |
@@ -13,7 +13,7 @@
 
 ## Titre
 
-**NUANCES : 620 palettes de couleurs + 32 duos de polices pour un site, une app ou une marque qui ne ressemble à personne**
+**NUANCES : Bibliothèque de palettes de couleurs pour sites web**
 
 ## Description courte (≈ 160 caractères)
 
@@ -23,7 +23,7 @@
 
 Vous avez remarqué ? Tous les sites créés avec l'intelligence artificielle se ressemblent : même mise en page, dégradé violet-bleu, boutons indigo, police Inter. On les reconnaît de loin.
 
-**NUANCES vous donne les couleurs ET les polices pour vous démarquer.** Pour chaque métier, 10 palettes : 4 sur fond blanc avec de vrais aplats de couleur, 4 sur fond coloré (orange chantier, vert pistache, rouge piment…) et 2 sur fond sombre.
+**NUANCES vous donne les couleurs ET les polices pour vous démarquer.** Pour chaque métier, 10 palettes : 4 sur fond blanc avec de vrais aplats de couleur, 4 sur fond coloré (teinté ou franc : orange chantier, vert pistache, rouge piment…) et 2 sur fond profond.
 
 Dans ce pack, vous trouverez **620 palettes complètes** pensées pour le numérique : sites web, applications, logos, réseaux sociaux. Chaque palette est rangée par **secteur d'activité** (62 métiers) et par **ambiance** (sobre, premium, chaleureuse, audacieuse, douce, nature, tech, solaire, minimaliste).
 
@@ -38,7 +38,7 @@ Dans ce pack, vous trouverez **620 palettes complètes** pensées pour le numér
 **62 secteurs couverts**, dont : start-up, fintech et mobile money, banque et microfinance, comptabilité, cabinet d'avocats, immobilier, clinique, pharmacie, salle de sport, école, formation en ligne, restaurant, fast-food et maquis, pâtisserie, traiteur, mode africaine et wax, cosmétiques, coiffure et barbier, architecture, BTP, atelier et artisanat, transport et logistique, agriculture, énergie solaire, hôtel, événementiel et mariage, musique, église, ONG, e-commerce…
 
 **Ce que contient le pack :**
-- 📘 Le guide PDF de 369 pages, avec un chapitre typographie (32 duos de polices expliqués un par un)
+- 📘 Le guide PDF de 373 pages, avec un chapitre typographie (32 duos de polices expliqués un par un)
 - 📊 Le tableau Excel / Google Sheets de toutes les palettes
 - 🎨 Les codes détaillés pour Canva, Figma, Photoshop et votre imprimeur
 - 💻 Les fichiers CSS et Tailwind pour les développeurs

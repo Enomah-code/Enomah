@@ -1,11 +1,12 @@
-NUANCES — 620 palettes de couleurs + 32 duos de polices pour sites web, applications et marques
-=============================================================================================
+NUANCES — Bibliothèque de palettes de couleurs pour sites web
+=============================================================
+620 palettes de couleurs et 32 duos de polices, pour sites web, applications et marques.
 
 Merci pour votre achat !
 
 CONTENU DU PACK
 ---------------
-1. NUANCES-palettes-de-couleurs.pdf (369 pages), en 4 parties :
+1. NUANCES-palettes-de-couleurs.pdf (373 pages), en 4 parties :
    - Pages 2 à 4 : le guide en une minute, le plan et l'index des 62 métiers.
    - Partie 1 (page 5) : comprendre une palette (comment lire une fiche, le rôle des
      7 couleurs, les 4 types de fond, bien choisir, le contraste).

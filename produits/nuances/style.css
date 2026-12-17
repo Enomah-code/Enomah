@@ -35,6 +35,7 @@ code, pre { font-family: "ibm-plex-mono", monospace; font-weight: 500; }
 .cv { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6mm; padding-top: 16mm; }
 .cv h1 { font-family: "oswald"; font-weight: 700; font-size: 78pt; line-height: .95; letter-spacing: .02em; }
 .cv h1::after { content: ""; display: block; width: 26mm; height: 3px; background: var(--gold); margin-top: 6mm; }
+.cvt { font-family: "oswald"; font-weight: 500; font-size: 21pt; line-height: 1.15; color: #FFFFFF; margin-top: -2mm; }
 .cvs { font-size: 13.5pt; line-height: 1.45; max-width: 160mm; color: #D8E2F2; }
 .nums { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2A3A63; border-bottom: 1px solid #2A3A63; }
 .nums span { padding: 4mm 0; display: flex; flex-direction: column; font-size: 8.5pt; color: #9FB3D6; text-transform: uppercase; letter-spacing: .12em; }
