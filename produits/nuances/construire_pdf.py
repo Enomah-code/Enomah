@@ -6,6 +6,7 @@ Usage : python3 construire_pdf.py && node rendu.js
 """
 import json
 import re
+import unicodedata
 from collections import OrderedDict
 from html import escape as e
 from pathlib import Path
@@ -588,8 +589,12 @@ def credits_photos():
     def metier(k):
         code, _, num = k.partition("-")
         return noms.get(code, code) + (f" ({num})" if num else "")
-    rows = sorted(CREDITS.items(), key=lambda kv: (metier(kv[0]), kv[0]))
-    PAR = 30
+    def sans_accent(t):
+        return unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower()
+    rows = sorted(CREDITS.items(), key=lambda kv: (sans_accent(metier(kv[0])), kv[0]))
+    MAX = 30  # lignes au plus par page, réparties à parts égales
+    nb = -(-len(rows) // MAX)
+    PAR = -(-len(rows) // nb)
     tranches = [rows[i:i + PAR] for i in range(0, len(rows), PAR)]
     for i, tr in enumerate(tranches):
         lignes = "".join(f'<tr><td><b>{e(metier(k))}</b></td><td>{e(v["titre"])}</td><td>{e(v["auteur"] or "Auteur inconnu")}</td><td>{e(v["lic"])}</td></tr>'
