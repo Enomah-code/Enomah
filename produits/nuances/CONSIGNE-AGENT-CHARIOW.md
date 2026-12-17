@@ -9,7 +9,9 @@ Fais une capture d'écran après chaque étape et arrête-toi pour demander si q
 Fichiers nécessaires (envoyés dans la conversation Claude, à télécharger d'abord dans le dossier Téléchargements) :
 - NUANCES-palettes-de-couleurs.pdf (28 Mo)
 - vignette.png, fiche.png, prompt.png, metiers.png (1200 × 1200)
-- banniere.png (1404 × 520)
+- banniere.png (1404 × 520) : bannière de la boutique
+- banniere-produit.png (1404 × 520) : bannière du produit
+- avant-apres-fintech.png, avant-apres-coaching.png, avant-apres-mode.png, avant-apres-restaurant.png (1080 × 1620) : images de la description
 
 ## 1. Apparence de la boutique
 Paramètres › Boutique › Apparence & Thème :
@@ -24,6 +26,13 @@ Enregistrer.
 ## 2. Produit NUANCES (brouillon « NUANCES : Bibliothèque de palettes de couleurs pour sites web »)
 1. **Fichier** : téléverser `NUANCES-palettes-de-couleurs.pdf`. C'est le seul fichier du produit (supprimer tout ZIP éventuel).
 2. **Images**, dans cet ordre : `vignette.png` (image principale), `fiche.png`, `prompt.png`, `metiers.png`.
+   **Bannière du produit** (si le champ existe) : téléverser `banniere-produit.png`.
+   **Images dans la description**, avec le bouton image de l'éditeur, chacune sur sa propre ligne, à la place exacte de la maquette :
+   - `avant-apres-fintech.png` juste après la phrase « Choisissez votre métier, prenez la palette qui vous ressemble, copiez-la. C'est tout. »
+   - `avant-apres-coaching.png` juste après l'étape « 3. Copiez les codes dans Canva ou Figma, ou le prompt dans votre outil d'IA. »
+   - `avant-apres-mode.png` juste après la ligne « … site, réseaux sociaux, flyers. »
+   - `avant-apres-restaurant.png` juste après « … Pas d'abonnement, pas de logiciel à installer. »
+   Si l'éditeur n'accepte pas d'image, s'arrêter et le dire à l'utilisateur.
 3. **Description** : dans l'éditeur, mettre en **gras** uniquement :
    - la phrase « NUANCES lui donne les couleurs et les polices d'une vraie marque, en quelques minutes, sans graphiste. »
    - les 4 intertitres : CE QUE VOUS OBTENEZ · EN 3 ÉTAPES · C'EST POUR VOUS SI… · CE QUE VOUS RECEVEZ
