@@ -1,0 +1,47 @@
+# Consigne : finir la page produit NUANCES sur Chariow
+
+Tu travailles dans le navigateur de l'utilisateur, déjà connecté à https://app.chariow.com (boutique « Emk Blue Diamond »).
+Objectif : que la page produit NUANCES ressemble à la maquette https://claude.ai/artifact/Q5tXik9PWRho6eR8LPJLS9 (planche « Page produit · téléphone »).
+Les textes (description, message après achat, référencement) sont DÉJÀ en place : ne les réécris pas, ne fais que la mise en forme demandée.
+Ne publie PAS le produit : il reste en brouillon jusqu'au 1er janvier 2027. Ne touche ni au prix (5 500 FCFA) ni aux autres produits.
+Fais une capture d'écran après chaque étape et arrête-toi pour demander si quelque chose ne correspond pas à cette consigne.
+
+Fichiers nécessaires (envoyés dans la conversation Claude, à télécharger d'abord dans le dossier Téléchargements) :
+- NUANCES-palettes-de-couleurs.pdf (28 Mo)
+- vignette.png, fiche.png, prompt.png, metiers.png (1200 × 1200)
+- banniere.png (1404 × 520)
+
+## 1. Apparence de la boutique
+Paramètres › Boutique › Apparence & Thème :
+- Couleur de votre marque : `#0064D2` (au lieu de #D97706)
+- Couleur de contraste : `#FFFFFF` (inchangée)
+- Polices : Oswald / Open Sans (inchangées) ; coins : Arrondis (inchangés)
+- Animation du bouton d'achat : **Briller**
+- Disposition des produits : **Un par ligne**
+- Bannière de la boutique : téléverser `banniere.png`
+Enregistrer.
+
+## 2. Produit NUANCES (brouillon « NUANCES : Bibliothèque de palettes de couleurs pour sites web »)
+1. **Fichier** : téléverser `NUANCES-palettes-de-couleurs.pdf`. C'est le seul fichier du produit (supprimer tout ZIP éventuel).
+2. **Images**, dans cet ordre : `vignette.png` (image principale), `fiche.png`, `prompt.png`, `metiers.png`.
+3. **Description** : dans l'éditeur, mettre en **gras** uniquement :
+   - la phrase « NUANCES lui donne les couleurs et les polices d'une vraie marque, en quelques minutes, sans graphiste. »
+   - les 4 intertitres : CE QUE VOUS OBTENEZ · EN 3 ÉTAPES · C'EST POUR VOUS SI… · CE QUE VOUS RECEVEZ
+   - dans les lignes ✓ : « 620 palettes de couleurs », « déjà posée sur une maquette de site », « Ses deux polices assorties », « codes HEX prêts à copier », « Un prompt prêt à copier », « lisibilité vérifiée »
+   - « 5 500 FCFA, une seule fois. »
+   Ne change aucun mot.
+4. **Produit en vedette** : activer pour NUANCES (épingler).
+Enregistrer sans publier.
+
+## 3. FAQ du produit
+1. Remplacer la question « C'est pour les vêtements ou la décoration ? » par :
+   - Question : `Ça marche avec Claude Code, Lovable ou ChatGPT ?`
+   - Réponse : `Oui. Sous chaque palette, un prompt prêt à copier donne à l'IA les couleurs exactes et les polices. Collez-le, puis décrivez votre site.`
+2. Si Chariow accepte plus de 5 questions, ajouter en première position :
+   - Question : `Comment je reçois le guide ?`
+   - Réponse : `Un seul fichier PDF, à télécharger juste après le paiement. Il s'ouvre sur téléphone comme sur ordinateur.`
+3. Ordre souhaité : Comment je reçois le guide ? · Je ne suis pas graphiste… · Ça marche avec Claude Code… · Est-ce que ça marche avec Canva ? · Et si un autre acheteur… · Puis-je utiliser les palettes pour mes clients ?
+4. Activer (publier) chaque question.
+
+## 4. Vérification
+Ouvrir l'aperçu de la page produit sur un écran de téléphone (ou fenêtre étroite) et comparer à la maquette. Rapporter à l'utilisateur ce qui est fait, ce qui diffère, et rappeler que le produit est toujours en brouillon.
