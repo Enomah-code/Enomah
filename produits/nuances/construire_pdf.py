@@ -558,11 +558,10 @@ def credits_photos():
     lignes = "".join(f'<tr><td><b>{k}</b></td><td>{e(v["titre"])}</td><td>{e(v["auteur"] or "Auteur inconnu")}</td><td>{e(v["lic"])}</td></tr>'
                      for k, v in sorted(CREDITS.items()))
     add("text", f'''<div class="kick">Crédits</div><h2>Crédits photos</h2>
-  <p class="lead">Les photos des maquettes viennent de Wikimedia Commons, sous licence libre. Elles illustrent les maquettes :
-  utilisez vos propres photos pour votre site.</p>
+  <p class="lead">Les photos des maquettes viennent de {" et ".join(sorted({v.get("source", "Pexels") for v in CREDITS.values()}))},
+  sous licence libre. Elles illustrent les maquettes : pour votre site, utilisez vos propres photos.</p>
   <table class="cred"><tr><th>Métier</th><th>Photo</th><th>Auteur</th><th>Licence</th></tr>{lignes}</table>
-  <p class="credn">Photos recadrées. Fichiers d’origine et textes des licences : commons.wikimedia.org (chercher le titre de la photo).
-  CC BY et CC BY-SA : creativecommons.org/licenses.</p>''', "Crédits photos", "credits")
+  <p class="credn">Photos recadrées. Licence Pexels : pexels.com/fr-fr/licence. Licences Creative Commons : creativecommons.org/licenses.</p>''', "Crédits photos", "credits")
 
 
 def quatrieme():
