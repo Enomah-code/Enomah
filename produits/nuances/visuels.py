@@ -226,3 +226,13 @@ h1 { font-family:'oswald'; font-weight:700; font-size:96px; line-height:.92; mar
 <div class="col c2"><div class="lab ap">Après</div><div class="float">{mock(PB, 0)}</div></div>""")
 
 print("ok")
+
+# 8. Les sites « avant » seuls, un par secteur (le site banal, sans la palette) ----
+def avant_seul(nom, pid):
+    page(nom, 1200, 760, GEN_CSS, site_ia(byid[pid]))
+
+
+for nom, pid in [("site-avant-restaurant", "REST-02"), ("site-avant-btp", "BTPC-01"),
+                 ("site-avant-fintech", "FINT-03"), ("site-avant-mode", "WAXA-07")]:
+    avant_seul(nom, pid)
+print("avant seuls ok")
