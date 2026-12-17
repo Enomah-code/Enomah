@@ -143,43 +143,37 @@ agriculture, énergie solaire, transport, e-commerce… <b>4 fonds blancs, 4 col
 from construire_pdf import copy as textes, e as esc
 SPARK = '<svg viewBox="0 0 16 16" width="15" height="15"><path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z" fill="currentColor"/></svg>'
 GEN_CSS = """
-.gen { width:1200px; height:760px; position:relative; overflow:hidden; background:#FFFFFF; color:#0F172A; font-family:'dm-sans';
-  border-radius:14px; text-align:center; }
-.gen .blob { position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; }
-.gen .b1 { width:520px; height:420px; left:-80px; top:-120px; background:#C4B5FD; }
-.gen .b2 { width:560px; height:440px; right:-120px; top:40px; background:#93C5FD; }
-.gen nav { position:relative; display:flex; align-items:center; gap:30px; padding:30px 52px 0; height:86px; font-size:15px; text-align:left; }
-.gen .lg { display:flex; align-items:center; gap:10px; font-weight:600; font-size:22px; }
-.gen .lg i { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#6366F1,#A855F7); }
-.gen .lk { flex:1; display:flex; gap:28px; justify-content:center; color:#64748B; }
-.gen .nb { background:#6366F1; color:#fff; padding:10px 18px; border-radius:10px; font-weight:600; }
-.gen .hero { position:relative; padding:58px 150px 0; }
-.gen .pill { display:inline-flex; align-items:center; gap:8px; background:#EEF2FF; color:#4F46E5; font-size:15px; font-weight:600;
-  padding:8px 16px; border-radius:30px; border:1px solid #E0E7FF; }
-.gen h1 { font-weight:600; font-size:60px; line-height:1.08; letter-spacing:-.02em; margin:26px 0 0; }
-.gen h1 span { background:linear-gradient(90deg,#6366F1,#A855F7 55%,#3B82F6); -webkit-background-clip:text; color:transparent; }
-.gen p { font-size:19px; color:#64748B; margin:22px auto 0; max-width:700px; line-height:1.5; }
-.gen .bt { display:flex; gap:16px; justify-content:center; margin-top:34px; font-size:17px; font-weight:600; }
-.gen .p1 { background:linear-gradient(90deg,#6366F1,#8B5CF6); color:#fff; padding:16px 28px; border-radius:12px; box-shadow:0 10px 24px -8px rgba(99,102,241,.6); }
-.gen .p2 { background:#fff; border:1px solid #E2E8F0; padding:16px 28px; border-radius:12px; }
-.gen .cards { position:relative; display:flex; gap:22px; padding:48px 120px 0; }
-.gen .cd { flex:1; background:rgba(255,255,255,.8); border:1px solid #E2E8F0; border-radius:16px; padding:20px; text-align:left; font-size:15px; color:#64748B; }
-.gen .cd i { display:block; width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,#818CF8,#C084FC); margin-bottom:12px; }
-.gen .cd b { display:block; color:#0F172A; font-size:17px; margin-bottom:4px; }
+.gen { width:1200px; height:760px; position:relative; overflow:hidden; background:#fff; color:#1f2937; font-family:'dm-sans', sans-serif; border-radius:14px; }
+.gen nav { display:flex; align-items:center; gap:28px; padding:28px 48px; font-size:15px; }
+.gen .lg { font-weight:600; font-size:22px; color:#4f46e5; }
+.gen .lk { flex:1; display:flex; gap:26px; justify-content:center; color:#6b7280; }
+.gen .nb { background:#4f46e5; color:#fff; padding:10px 18px; border-radius:8px; font-weight:600; white-space:nowrap; }
+.gen .hero { text-align:center; padding:70px 120px 0; }
+.gen h1 { font-size:56px; line-height:1.1; margin:0; font-weight:600; font-family:'dm-sans', sans-serif; letter-spacing:0; }
+.gen h1 span { background:linear-gradient(90deg,#6366f1,#a855f7); -webkit-background-clip:text; color:transparent; }
+.gen p { font-size:18px; color:#6b7280; margin:20px auto 0; max-width:680px; line-height:1.6; }
+.gen .bt { display:flex; gap:14px; justify-content:center; margin-top:32px; font-weight:600; font-size:16px; }
+.gen .p1 { background:linear-gradient(90deg,#6366f1,#8b5cf6); color:#fff; padding:14px 26px; border-radius:10px; white-space:nowrap; }
+.gen .p2 { border:1px solid #d1d5db; padding:14px 26px; border-radius:10px; white-space:nowrap; }
+.gen .cards { display:flex; gap:22px; padding:56px 120px 0; }
+.gen .cd { flex:1; border:1px solid #e5e7eb; border-radius:14px; padding:22px; font-size:14px; color:#6b7280; line-height:1.5; }
+.gen .cd i { display:block; width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#818cf8,#c084fc); margin-bottom:14px; }
+.gen .cd b { display:block; font-size:18px; color:#1f2937; margin-bottom:6px; font-weight:600; }
 """
 
 
 def site_ia(p):
     m, t, s, c1, c2 = textes(p)
     l1, _, l2 = t.partition("<br>")
-    cards = "".join(f'<div class="cd"><i></i><b>{a}</b>{b}</div>' for a, b in
-                    [("Rapide", "Des résultats en un clic."), ("Fiable", "Une solution de confiance."), ("Moderne", "Pensé pour vous.")])
-    return (f'<div class="gen"><i class="blob b1"></i><i class="blob b2"></i>'
-            f'<nav><span class="lg"><i></i>{esc(m)}</span><span class="lk"><span>Accueil</span><span>Services</span><span>À propos</span>'
-            f'<span>Contact</span></span><span class="nb">{esc(c1)}</span></nav>'
-            f'<section class="hero"><span class="pill">{SPARK}Nouveau · {esc(p["secteur"])}</span>'
-            f'<h1>{l1} <span>{l2}</span></h1><p>{esc(s)}</p>'
-            f'<div class="bt"><span class="p1">{esc(c1)} →</span><span class="p2">{esc(c2)}</span></div></section>'
+    cards = "".join(f'<div class="cd"><i></i><b>{a}</b>{b}</div>' for a, b in [
+        ("Rapide", "Des résultats en quelques clics, à tout moment."),
+        ("Simple", "Une prise en main facile pour tous vos besoins."),
+        ("Fiable", "Une qualité constante et un accompagnement de confiance.")])
+    return (f'<div class="gen"><nav><span class="lg">{esc(m)}</span>'
+            f'<span class="lk"><span>Accueil</span><span>Services</span><span>À propos</span><span>Contact</span></span>'
+            f'<span class="nb">{esc(c1)}</span></nav>'
+            f'<section class="hero"><h1>{l1} <span>{l2}</span></h1><p>{esc(s)}</p>'
+            f'<div class="bt"><span class="p1">{esc(c1)}</span><span class="p2">{esc(c2)}</span></div></section>'
             f'<section class="cards">{cards}</section></div>')
 
 
@@ -221,9 +215,9 @@ h1 { font-family:'oswald'; font-weight:700; font-size:96px; line-height:.92; mar
 .sub em { font-style:normal; color:#0064D2; }
 .ln { font-size:19px; color:#5A6372; margin-top:16px; }
 .col { position:absolute; top:112px; } .col .lab { font-size:19px; margin-bottom:10px; } .col .lab span { font-size:15px; }
-.col .site, .col .gen { zoom:.34; border-radius:27px; }
+.col .site, .col .gen { zoom:.3; border-radius:24px; }
 .col .gen { box-shadow:0 1px 3px rgba(24,38,70,.12), 0 14px 34px -10px rgba(24,38,70,.28); }
-.c1 { left:628px; } .c2 { left:978px; z-index:2; } .c2 .lab { padding-left:14px; }
+.c1 { left:612px; } .c2 { left:1010px; z-index:2; } .c2 .lab { padding-left:14px; }
 .arw { position:absolute; left:1000px; top:228px; width:0; }
 """, f"""{strip(56, 3)}<div class="in"><div class="brand">{LOGO}Emk Blue Diamond</div><h1>NUANCES</h1>
 <div class="sub">Votre site n’a plus l’air<br><em>« fait par l’IA ».</em></div>
