@@ -69,9 +69,62 @@ def variantes(code):
     return sorted(k for k in CREDITS if k == code or k.startswith(code + "-"))
 
 
+def desaccord_couleur(hexc, k):
+    """0 = la couleur s'accorde avec la photo, 1 = elle jure : teinte vive placée à 55–150° des teintes vives
+    dominantes de la photo (ni camaïeu, ni complémentaire franche)."""
+    r, g, b = (int(hexc[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    vif = s * (1 - abs(l - .5) * 1.6)
+    if vif < .25:
+        return 0
+    tot = sc = 0
+    for part, ph, pl, ps in FOYERS[k]["couleurs"]:
+        pv = ps * (1 - abs(pl - .5) * 1.6)
+        if pv < .2:
+            continue
+        d = abs((h * 360 - ph + 180) % 360 - 180)
+        sc += part * pv * (1 if 55 < d < 150 else .5 if (40 < d <= 55 or 150 <= d < 165) else 0)
+        tot += part * pv
+    return vif * sc / tot if tot else 0
+
+
+# Couleurs de la palette posées contre la photo, et leur poids, selon la maquette.
+VOISINES = {0: (("fond", .9), ("secondaire", .7)), 1: (("secondaire", 1), ("fond", .6)), 4: (("secondaire", .7),)}
+ACCORD_MAX = .45  # au-delà, la photo jure avec la palette : on montre l'illustration aux couleurs de la palette
+
+
+def desaccord(p, k, tpl):
+    return max(w * desaccord_couleur(p["couleurs"][r], k) for r, w in VOISINES[tpl])
+
+
+# Revue à l'œil de toutes les maquettes photo : là où la couleur posée contre la photo jure malgré le calcul
+# (rose orchidée contre des tons chauds, cyan ou vert acide contre une photo terreuse…), on impose une autre
+# photo du métier, ou None pour montrer l'illustration aux couleurs de la palette.
+CHOIX_PHOTO = {
+    "ARTS-08": None, "ARTS-09": None, "IMMO-01": None, "EVNT-05": None, "WAXA-01": None, "TELC-09": None,
+    "CONS-05": None, "JURI-05": None, "ARTI-01": None, "SUPR-01": None, "SUPR-09": None, "SPRT-01": None,
+    "SPRT-09": None, "HOTL-09": None, "LOGI-09": None,
+    "ONGA-09": "ONGA-4", "EVNT-09": "EVNT-3", "BTPC-09": "BTPC-2",
+}
+
+
 def photo_key(p):
+    """La photo du métier qui s'accorde le mieux avec les couleurs de la palette (à égalité, on alterne)."""
+    if p["id"] in CHOIX_PHOTO:
+        return CHOIX_PHOTO[p["id"]]
     v = variantes(p["code_secteur"])
-    return v[int(p["id"][-2:]) % len(v)] if v else None
+    if not v:
+        return None
+    n = int(p["id"][-2:])
+    tpl = 4 if n in (2, 6) else n % 4
+    if tpl not in VOISINES or not FOYERS:
+        return v[n % len(v)]
+    sc = {k: desaccord(p, k, tpl) for k in v}
+    best = min(sc.values())
+    if best > ACCORD_MAX:
+        return None
+    proches = [k for k in v if sc[k] <= best + .08]
+    return proches[n % len(proches)]
 
 
 FOYERS = json.loads((PHOTO_DIR / "foyers.json").read_text(encoding="utf-8")) if (PHOTO_DIR / "foyers.json").exists() else {}

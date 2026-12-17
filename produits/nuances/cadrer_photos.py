@@ -4,6 +4,7 @@
 Les corrections faites à l'œil sont dans MANUEL et remplacent le calcul.
 Usage : python3 cadrer_photos.py
 """
+import colorsys
 import json
 from pathlib import Path
 
@@ -51,7 +52,19 @@ def analyse(path):
     zone = [pct(xs, .08) / GX, pct(ys, .08) / GY, (pct(xs, .92) + 1) / GX, (pct(ys, .92) + 1) / GY]
     c = [(np.average(xs, weights=wt) + .5) / GX, (np.average(ys, weights=wt) + .5) / GY]
     return dict(W=W, H=H, zone=[round(v, 3) for v in zone], c=[round(float(v), 3) for v in c],
-                grille=np.round(g, 2).tolist())
+                grille=np.round(g, 2).tolist(), couleurs=dominantes(path))
+
+
+def dominantes(path, n=6):
+    """Les n couleurs dominantes de la photo : [part, teinte en degrés, luminosité, saturation]."""
+    im = Image.open(path).convert("RGB").resize((160, 110))
+    q = im.quantize(n, method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette()
+    out = []
+    for cnt, i in sorted(q.getcolors(), reverse=True):
+        h, l, s = colorsys.rgb_to_hls(*(v / 255 for v in pal[i * 3:i * 3 + 3]))
+        out.append([round(cnt / (160 * 110), 3), round(h * 360), round(l, 3), round(s, 3)])
+    return out
 
 
 if __name__ == "__main__":
