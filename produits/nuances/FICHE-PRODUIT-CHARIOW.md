@@ -12,7 +12,8 @@ Maquette visuelle de la page (téléphone), des visuels et des réglages : planc
 | Boutique | Emk Blue Diamond |
 | Images (dans cet ordre) | `livrables/visuels/vignette.png`, `fiche.png`, `prompt.png`, `metiers.png` (1200 × 1200) |
 | Bannière du produit | `livrables/visuels/banniere-produit.png` (1404 × 520, affichée en 702 × 260) : avant / après |
-| Images dans la description | `avant-apres-restaurant.png`, `avant-apres-btp.png`, `avant-apres-fintech.png` (1080 × 1620), sous « CE QUE VOUS OBTENEZ » |
+| Images dans la description | `avant-apres-fintech.png`, `avant-apres-coaching.png`, `avant-apres-mode.png`, `avant-apres-restaurant.png` (1080 × 1620 ; 2 après en photo plein fond, 2 en duo de couleurs), sous « CE QUE VOUS OBTENEZ » |
+| Sites « avant » seuls | `site-avant-fintech.png`, `site-avant-coaching.png`, `site-avant-mode.png`, `site-avant-restaurant.png` (1200 × 760, 4 styles « IA » différents) |
 | Bannière de la boutique | `livrables/visuels/banniere.png` (1404 × 520) |
 | Mise en ligne | 1er janvier 2027 |
 

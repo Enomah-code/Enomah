@@ -2,9 +2,9 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const LISTE = { vignette: [1200, 1200], banniere: [1404, 520], fiche: [1200, 1200], prompt: [1200, 1200], metiers: [1200, 1200],
-  'avant-apres-restaurant': [1080, 1620], 'avant-apres-btp': [1080, 1620], 'avant-apres-fintech': [1080, 1620],
   'banniere-produit': [1404, 520],
-  'site-avant-restaurant': [1200, 760], 'site-avant-btp': [1200, 760], 'site-avant-fintech': [1200, 760], 'site-avant-mode': [1200, 760] };
+  'avant-apres-fintech': [1080, 1620], 'avant-apres-coaching': [1080, 1620], 'avant-apres-mode': [1080, 1620], 'avant-apres-restaurant': [1080, 1620],
+  'site-avant-fintech': [1200, 760], 'site-avant-coaching': [1200, 760], 'site-avant-mode': [1200, 760], 'site-avant-restaurant': [1200, 760] };
 (async () => {
   const b = await chromium.launch();
   for (const [n, [w, h]] of Object.entries(LISTE)) {
