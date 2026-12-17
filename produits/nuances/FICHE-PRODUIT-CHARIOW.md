@@ -11,6 +11,8 @@ Maquette visuelle de la page (téléphone), des visuels et des réglages : planc
 | Prix | **5 500 FCFA** |
 | Boutique | Emk Blue Diamond |
 | Images (dans cet ordre) | `livrables/visuels/vignette.png`, `fiche.png`, `prompt.png`, `metiers.png` (1200 × 1200) |
+| Bannière du produit | `livrables/visuels/banniere-produit.png` (1404 × 520, affichée en 702 × 260) : avant / après |
+| Images dans la description | `avant-apres-restaurant.png`, `avant-apres-btp.png`, `avant-apres-fintech.png` (1080 × 1620), sous « CE QUE VOUS OBTENEZ » |
 | Bannière de la boutique | `livrables/visuels/banniere.png` (1404 × 520) |
 | Mise en ligne | 1er janvier 2027 |
 

@@ -138,4 +138,97 @@ page("metiers", 1200, 1200, """
 <div class="g">{cells}</div>
 <div class="more"><b>Et aussi :</b> avocat, comptable, clinique, pharmacie, école, église, ONG, hôtel, mariage, coiffure, pâtisserie,
 agriculture, énergie solaire, transport, e-commerce… <b>4 fonds blancs, 4 colorés et 2 profonds</b> par métier.</div>""")
+
+# 6. Avant / après : le site « généré par IA » face à la même page en NUANCES ----
+from construire_pdf import copy as textes, e as esc
+SPARK = '<svg viewBox="0 0 16 16" width="15" height="15"><path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z" fill="currentColor"/></svg>'
+GEN_CSS = """
+.gen { width:1200px; height:760px; position:relative; overflow:hidden; background:#FFFFFF; color:#0F172A; font-family:'dm-sans';
+  border-radius:14px; text-align:center; }
+.gen .blob { position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; }
+.gen .b1 { width:520px; height:420px; left:-80px; top:-120px; background:#C4B5FD; }
+.gen .b2 { width:560px; height:440px; right:-120px; top:40px; background:#93C5FD; }
+.gen nav { position:relative; display:flex; align-items:center; gap:30px; padding:30px 52px 0; height:86px; font-size:15px; text-align:left; }
+.gen .lg { display:flex; align-items:center; gap:10px; font-weight:600; font-size:22px; }
+.gen .lg i { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#6366F1,#A855F7); }
+.gen .lk { flex:1; display:flex; gap:28px; justify-content:center; color:#64748B; }
+.gen .nb { background:#6366F1; color:#fff; padding:10px 18px; border-radius:10px; font-weight:600; }
+.gen .hero { position:relative; padding:58px 150px 0; }
+.gen .pill { display:inline-flex; align-items:center; gap:8px; background:#EEF2FF; color:#4F46E5; font-size:15px; font-weight:600;
+  padding:8px 16px; border-radius:30px; border:1px solid #E0E7FF; }
+.gen h1 { font-weight:600; font-size:60px; line-height:1.08; letter-spacing:-.02em; margin:26px 0 0; }
+.gen h1 span { background:linear-gradient(90deg,#6366F1,#A855F7 55%,#3B82F6); -webkit-background-clip:text; color:transparent; }
+.gen p { font-size:19px; color:#64748B; margin:22px auto 0; max-width:700px; line-height:1.5; }
+.gen .bt { display:flex; gap:16px; justify-content:center; margin-top:34px; font-size:17px; font-weight:600; }
+.gen .p1 { background:linear-gradient(90deg,#6366F1,#8B5CF6); color:#fff; padding:16px 28px; border-radius:12px; box-shadow:0 10px 24px -8px rgba(99,102,241,.6); }
+.gen .p2 { background:#fff; border:1px solid #E2E8F0; padding:16px 28px; border-radius:12px; }
+.gen .cards { position:relative; display:flex; gap:22px; padding:48px 120px 0; }
+.gen .cd { flex:1; background:rgba(255,255,255,.8); border:1px solid #E2E8F0; border-radius:16px; padding:20px; text-align:left; font-size:15px; color:#64748B; }
+.gen .cd i { display:block; width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,#818CF8,#C084FC); margin-bottom:12px; }
+.gen .cd b { display:block; color:#0F172A; font-size:17px; margin-bottom:4px; }
+"""
+
+
+def site_ia(p):
+    m, t, s, c1, c2 = textes(p)
+    l1, _, l2 = t.partition("<br>")
+    cards = "".join(f'<div class="cd"><i></i><b>{a}</b>{b}</div>' for a, b in
+                    [("Rapide", "Des résultats en un clic."), ("Fiable", "Une solution de confiance."), ("Moderne", "Pensé pour vous.")])
+    return (f'<div class="gen"><i class="blob b1"></i><i class="blob b2"></i>'
+            f'<nav><span class="lg"><i></i>{esc(m)}</span><span class="lk"><span>Accueil</span><span>Services</span><span>À propos</span>'
+            f'<span>Contact</span></span><span class="nb">{esc(c1)}</span></nav>'
+            f'<section class="hero"><span class="pill">{SPARK}Nouveau · {esc(p["secteur"])}</span>'
+            f'<h1>{l1} <span>{l2}</span></h1><p>{esc(s)}</p>'
+            f'<div class="bt"><span class="p1">{esc(c1)} →</span><span class="p2">{esc(c2)}</span></div></section>'
+            f'<section class="cards">{cards}</section></div>')
+
+
+AA_CSS = GEN_CSS + """
+.lab { display:flex; align-items:baseline; gap:14px; font-family:'oswald'; font-weight:600; font-size:24px; letter-spacing:.14em; text-transform:uppercase; }
+.lab span { font-family:'open-sans'; font-weight:400; font-size:19px; letter-spacing:0; text-transform:none; color:#5A6372; }
+.lab.av { color:#8A93A3; } .lab.ap { color:#0064D2; }
+.av-m { filter:saturate(.9); }
+"""
+AVANT_TXT = "le site « fait par l’IA » : dégradé violet, boutons indigo, le même que tout le monde"
+
+
+def avant_apres(nom, pid, tpl=None):
+    p = byid[pid]
+    page(nom, 1080, 1620, AA_CSS + """
+.in { padding:46px 90px 0; }
+.blk { width:900px; margin:30px auto 0; } .blk .lab { margin-bottom:12px; }
+.blk .site, .blk .gen { zoom:.75; border-radius:19px; }
+.blk .gen .hero { padding-top:84px; }
+.blk .gen { box-shadow:0 1px 3px rgba(24,38,70,.12), 0 16px 40px -12px rgba(24,38,70,.25); }
+.ft { position:absolute; left:90px; right:90px; bottom:40px; display:flex; justify-content:space-between; font-size:19px; color:#5A6372;
+  border-top:2px solid #151A23; padding-top:14px; } .ft b { color:#151A23; font-family:'ibm-plex-mono'; font-weight:500; }
+""", f"""{strip(40, 7)}<div class="in"><div class="kick">{esc(p["secteur"])}</div><div class="h" style="font-size:54px">Même page, mêmes mots.<br>Seules les couleurs changent.</div></div>
+<div class="blk"><div class="lab av">Avant<span>{AVANT_TXT}</span></div><div class="av-m">{site_ia(p)}</div></div>
+<div class="blk"><div class="lab ap">Après<span>la palette NUANCES {p["id"]} et ses polices</span></div><div class="float">{mock(p, tpl)}</div></div>
+<div class="ft"><span>NUANCES · palette <b>{p["id"]}</b></span><span>{N} palettes · {N_SECT} métiers</span></div>""")
+
+
+avant_apres("avant-apres-restaurant", "REST-02", 1)
+avant_apres("avant-apres-btp", "BTPC-01", 0)
+avant_apres("avant-apres-fintech", "FINT-03", 3)
+
+# 7. Bannière du produit (702×260 affichée) : avant / après ---------------------
+PB = byid["WAXA-07"]
+page("banniere-produit", 1404, 520, AA_CSS + """
+.in { position:absolute; left:60px; top:92px; width:560px; }
+h1 { font-family:'oswald'; font-weight:700; font-size:96px; line-height:.92; margin:14px 0 0; }
+.sub { font-family:'oswald'; font-weight:500; font-size:30px; line-height:1.18; margin:16px 0 0; color:#151A23; }
+.sub em { font-style:normal; color:#0064D2; }
+.ln { font-size:19px; color:#5A6372; margin-top:16px; }
+.col { position:absolute; top:112px; } .col .lab { font-size:19px; margin-bottom:10px; } .col .lab span { font-size:15px; }
+.col .site, .col .gen { zoom:.34; border-radius:27px; }
+.col .gen { box-shadow:0 1px 3px rgba(24,38,70,.12), 0 14px 34px -10px rgba(24,38,70,.28); }
+.c1 { left:628px; } .c2 { left:978px; z-index:2; } .c2 .lab { padding-left:14px; }
+.arw { position:absolute; left:1000px; top:228px; width:0; }
+""", f"""{strip(56, 3)}<div class="in"><div class="brand">{LOGO}Emk Blue Diamond</div><h1>NUANCES</h1>
+<div class="sub">Votre site n’a plus l’air<br><em>« fait par l’IA ».</em></div>
+<div class="ln">{N} palettes · {N_SECT} métiers · prompts IA prêts à copier</div></div>
+<div class="col c1"><div class="lab av">Avant</div>{site_ia(PB)}</div>
+<div class="col c2"><div class="lab ap">Après</div><div class="float">{mock(PB, 0)}</div></div>""")
+
 print("ok")
