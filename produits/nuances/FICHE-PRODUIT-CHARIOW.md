@@ -83,7 +83,8 @@ Vous recevez un fichier ZIP à télécharger juste après le paiement. Il contie
 | 16 déc. | Cadrage (PDF, 5 500 FCFA, boutique actuelle) | ✅ Fait |
 | 16 déc. | Production des 620 palettes, du PDF, des fichiers de codes et des visuels | ✅ Fait |
 | 17–19 déc. | **Relire le PDF** en entier et noter ce qu'il faut changer (noms, textes, palettes à remplacer) | À faire |
-| 20 déc. | Créer le produit **en brouillon** sur Chariow : textes ci-dessus, visuels, fichier ZIP | À faire |
+| 17 déc. | Produit créé **en brouillon** sur Chariow (prd_zw1gx1cp) : nom, prix, description, message après paiement | ✅ Fait |
+| 20 déc. | Sur app.chariow.com : envoyer le ZIP, ajouter les visuels, vérifier la mise en forme de la description | À faire |
 | 21–23 déc. | Faire un achat test (paiement + téléchargement) avec un proche | À faire |
 | 22–30 déc. | Tourner et programmer 5 vidéos courtes Instagram / TikTok (idées ci-dessous) | À faire |
 | 27–31 déc. | Teasing : « Le 1er janvier, je sors quelque chose pour ceux qui créent des sites » + liste d'attente en DM | À faire |
