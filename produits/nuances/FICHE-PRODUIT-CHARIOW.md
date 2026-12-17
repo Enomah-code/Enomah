@@ -1,15 +1,30 @@
 # NUANCES : fiche produit Chariow et plan de lancement
 
+Maquette visuelle de la page (téléphone), des visuels et des réglages : planche « NUANCES — Page produit Chariow » sur claude.ai.
+
 ## Réglages du produit
 
 | Champ | Valeur |
 |---|---|
 | Type | Produit numérique (téléchargement) |
-| Fichier à livrer | `livrables/NUANCES-palettes-de-couleurs.pdf` (28 Mo, 373 pages) : le PDF seul, plus de ZIP |
+| Fichier à livrer | `livrables/NUANCES-palettes-de-couleurs.pdf` (28 Mo, 373 pages) : le PDF seul |
 | Prix | **5 500 FCFA** |
-| Boutique | Boutique actuelle |
-| Visuels | `livrables/visuels/couverture.png` (principal), `livrables/visuels/apercu.png` |
+| Boutique | Emk Blue Diamond |
+| Images (dans cet ordre) | `livrables/visuels/vignette.png`, `fiche.png`, `prompt.png`, `metiers.png` (1200 × 1200) |
+| Bannière de la boutique | `livrables/visuels/banniere.png` (1404 × 520) |
 | Mise en ligne | 1er janvier 2027 |
+
+## Réglages de la boutique (app.chariow.com › Paramètres › Boutique › Apparence & Thème)
+
+| Réglage | Aujourd'hui | À mettre |
+|---|---|---|
+| Couleur de votre marque | #D97706 (orange doré) | **#0064D2** (bleu du guide, texte blanc lisible 5,4:1) |
+| Couleur de contraste | #FFFFFF | #FFFFFF (ne pas changer) |
+| Polices | Oswald / Open Sans | ne pas changer |
+| Style des coins | Arrondis | ne pas changer |
+| Animation du bouton d'achat | Pulsation lumineuse | **Briller** |
+| Disposition des produits | Deux par ligne | **Un par ligne** |
+| Produits en vedette | Oui | Oui, épingler NUANCES |
 
 ## Titre
 
@@ -17,41 +32,51 @@
 
 ## Description courte (≈ 160 caractères)
 
-620 palettes classées par métier, sur fond blanc, coloré ou sombre, chacune avec ses polices. Fini les sites « faits par l'IA » qui se ressemblent tous.
+620 palettes de couleurs classées par métier, avec leurs polices, leurs codes HEX et un prompt prêt à copier pour votre outil d'IA.
 
-## Description longue
+## Description longue (orientée résultat)
 
-Vous avez remarqué ? Tous les sites créés avec l'intelligence artificielle se ressemblent : même mise en page, dégradé violet-bleu, boutons indigo, police Inter. On les reconnaît de loin.
+Votre site a l'air « fait par l'IA » ? **NUANCES lui donne les couleurs et les polices d'une vraie marque, en quelques minutes, sans graphiste.**
 
-**NUANCES vous donne les couleurs ET les polices pour vous démarquer.** Pour chaque métier, 10 palettes : 4 sur fond blanc avec de vrais aplats de couleur, 4 sur fond coloré (teinté ou franc : orange chantier, vert pistache, rouge piment…) et 2 sur fond profond.
+Choisissez votre métier, prenez la palette qui vous ressemble, copiez-la. C'est tout.
 
-Dans ce guide PDF, vous trouverez **620 palettes complètes** pensées pour le numérique : sites web, applications, logos, réseaux sociaux. Chaque palette est rangée par **secteur d'activité** (62 métiers) et par **ambiance** (sobre, premium, chaleureuse, audacieuse, douce, nature, tech, solaire, minimaliste).
+**CE QUE VOUS OBTENEZ**
+- ✓ **620 palettes de couleurs** : 10 pour chacun des 62 métiers (restaurant, BTP, avocat, fintech, mode wax, spa, église, école…)
+- ✓ Chaque palette **déjà posée sur une maquette de site** : vous voyez le résultat avant de choisir
+- ✓ **Ses deux polices assorties**, gratuites sur Google Fonts
+- ✓ Les **codes HEX prêts à copier**, avec la part de l'écran de chaque couleur
+- ✓ **Un prompt prêt à copier** pour Claude Code, Codex, Lovable ou ChatGPT : l'IA construit votre site avec la palette exacte
+- ✓ Une **lisibilité vérifiée** sur chaque palette (norme WCAG)
 
-**Pour chaque palette, vous avez :**
-- 7 couleurs avec leur rôle précis : fond, surface, texte, texte doux, couleur principale, secondaire, accent
-- les codes **HEX**, prêts à copier dans Canva, Figma ou Photoshop
-- **un prompt prêt à copier** pour Claude Code, Codex, Lovable ou ChatGPT : l'IA applique la palette exacte
-- un aperçu de la palette appliquée sur une maquette de site réaliste
-- **son duo de polices** (gratuites, Google Fonts), choisi pour le métier et vérifié pour le français
-- l'effet obtenu et un conseil d'utilisation
-- un **contraste vérifié** pour que vos textes restent lisibles (norme internationale WCAG)
+**EN 3 ÉTAPES**
+1. Ouvrez l'index et trouvez votre métier.
+2. Choisissez une palette parmi les 10.
+3. Copiez les codes dans Canva ou Figma, ou le prompt dans votre outil d'IA.
 
-**62 secteurs couverts**, dont : start-up, fintech et mobile money, banque et microfinance, comptabilité, cabinet d'avocats, immobilier, clinique, pharmacie, salle de sport, école, formation en ligne, restaurant, fast-food et maquis, pâtisserie, traiteur, mode africaine et wax, cosmétiques, coiffure et barbier, architecture, BTP, atelier et artisanat, transport et logistique, agriculture, énergie solaire, hôtel, événementiel et mariage, musique, église, ONG, e-commerce…
+**C'EST POUR VOUS SI…**
+- vous créez votre site avec une IA et vous voulez qu'il ait du caractère ;
+- vous êtes web designer ou graphiste et voulez des palettes prêtes à proposer à vos clients ;
+- vous lancez votre activité et voulez la même image partout : site, réseaux sociaux, flyers.
 
-**Ce que contient le guide PDF (373 pages) :**
-- 📘 Le mode d'emploi : lire une palette, l'appliquer dans Canva, Figma, votre site ou avec une IA
-- 🔤 32 duos de polices expliqués un par un
-- 🎨 620 palettes, chacune sur une maquette de site, avec ses codes HEX
-- 🤖 620 prompts prêts à copier pour Claude Code, Codex, Lovable ou ChatGPT
+**CE QUE VOUS RECEVEZ**
+Un seul guide PDF de 373 pages, à télécharger tout de suite après le paiement. Il s'ouvre sur téléphone comme sur ordinateur. Pas d'abonnement, pas de logiciel à installer.
 
-**Pour qui ?** Entrepreneurs, freelances, graphistes, développeurs web, community managers, créateurs de contenu : toute personne qui crée un site, une application ou une identité de marque.
+**5 500 FCFA, une seule fois.** Utilisation illimitée, pour vous et pour vos clients.
 
-Un seul fichier PDF, à télécharger juste après le paiement. Il s'ouvre sur téléphone comme sur ordinateur.
+## Message après achat
+
+Merci pour votre achat ! Téléchargez le PDF et allez à l'index des métiers (page 4) pour choisir votre palette. Sous chaque palette, le prompt prêt à copier est à coller dans votre outil d'IA.
 
 ## FAQ
 
+**Comment je reçois le guide ?**
+Un seul fichier PDF, à télécharger juste après le paiement. Il s'ouvre sur téléphone comme sur ordinateur.
+
 **Je ne suis pas graphiste, est-ce que je vais m'en sortir ?**
-Oui. Le guide commence par un mode d'emploi simple : vous choisissez votre secteur, vous prenez une palette, vous copiez les codes. Les pourcentages indiqués sur chaque fiche vous disent quelle couleur mettre où.
+Oui. Vous choisissez votre métier, vous prenez une palette, vous copiez les codes. Les pourcentages de chaque fiche disent quelle couleur mettre où.
+
+**Ça marche avec Claude Code, Lovable ou ChatGPT ?**
+Oui. Sous chaque palette, un prompt prêt à copier donne à l'IA les couleurs exactes et les polices. Collez-le, puis décrivez votre site.
 
 **Est-ce que ça marche avec Canva ?**
 Oui. Copiez les codes HEX dans votre « Kit de marque » Canva. C'est expliqué dans le guide.
@@ -60,13 +85,10 @@ Oui. Copiez les codes HEX dans votre « Kit de marque » Canva. C'est expliqué 
 Avec 620 palettes, c'est peu probable. Et le guide vous montre comment rendre votre palette unique en 3 minutes, sans casser l'harmonie.
 
 **Puis-je utiliser les palettes pour mes clients ?**
-Oui, sans limite : sites, applications, logos, supports imprimés. Seule la revente ou le partage du guide est interdit.
+Oui, sans limite : sites, applications, logos, supports imprimés. Seuls la revente et le partage du guide sont interdits.
 
 **C'est pour les vêtements ou la décoration ?**
 Non. NUANCES est pensé pour le numérique : sites web, applications, logos et identités de marque.
-
-**Comment je reçois le produit ?**
-Vous recevez un seul fichier PDF à télécharger juste après le paiement. Il s'ouvre sur téléphone comme sur ordinateur.
 
 ## Référencement (SEO)
 

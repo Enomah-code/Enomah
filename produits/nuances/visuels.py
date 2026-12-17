@@ -1,56 +1,141 @@
-"""Visuels de vente v2 (couverture carrée, aperçu du contenu) -> livrables/visuels/*.html, rendus par visuels.js."""
+"""Visuels de la boutique Chariow (v3, fond clair, bleu de la marque, sans doré).
+-> livrables/visuels/*.html, rendus en PNG par visuels.js.
+
+  vignette.png   1200×1200  image principale du produit
+  banniere.png   1404×520   bannière (702×260 affichée, en double résolution)
+  fiche.png      1200×1200  une vraie fiche du guide, annotée
+  prompt.png     1200×1200  le prompt prêt à copier
+  metiers.png    1200×1200  62 métiers, 10 palettes chacun
+"""
 from pathlib import Path
 
 import construire_pdf
-from construire_pdf import CSS, DUOS, PALS, N, N_SECT, mock
+from construire_pdf import CSS, DUOS, PALS, N, N_SECT, mock, card, prompt_ia
 construire_pdf.PHOTO_URL = "../../photos/"
 
 OUT = Path(__file__).parent / "livrables" / "visuels"
 OUT.mkdir(parents=True, exist_ok=True)
-CSSV = CSS.replace('url("../polices-web/', 'url("../../polices-web/').replace('url("../polices-guide/', 'url("../../polices-guide/')
+CSSV = (CSS.replace('url("../polices-web/', 'url("../../polices-web/')
+        .replace('url("../polices-guide/', 'url("../../polices-guide/')
+        .replace('url("../marque/', 'url("../../marque/'))
 byid = {p["id"]: p for p in PALS}
-tiles = "".join(f"<i style='background:{p['couleurs']['fond']}'></i>" for p in PALS[:200])
+INK, MUT, BLUE, BOX, RULE = "#151A23", "#5A6372", "#0064D2", "#F2F4F7", "#DDE2EA"
 
-cover = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSSV}
+BASE = f"""
 body {{ margin:0; }}
-.sq {{ width:1200px; height:1200px; background:#0B1530; color:#FFFFFF; position:relative; overflow:hidden; }}
-.grid {{ display:grid; grid-template-columns:repeat(25,1fr); grid-auto-rows:48px; }} .grid i {{ display:block; }}
-.t {{ padding:56px 70px 0; }}
-.k {{ font-family:'oswald'; letter-spacing:.22em; text-transform:uppercase; font-size:22px; color:#E9C46A; font-weight:500; display:flex; align-items:center; gap:16px; }}
-.k img {{ width:62px; height:auto; }}
-h1 {{ font-family:"oswald"; font-weight:700; font-size:170px; letter-spacing:.02em; line-height:.95; margin:18px 0 16px; }}
-h1::after {{ content:""; display:block; width:110px; height:6px; background:#B78618; margin-top:18px; }}
-.sub {{ font-family:'oswald'; font-weight:500; font-size:46px; line-height:1.1; color:#FFFFFF; margin:0 0 16px; }}
-.s {{ font-family:'open-sans'; font-size:31px; line-height:1.35; color:#D8E2F2; max-width:1000px; }}
-.mocks {{ position:absolute; left:70px; right:70px; bottom:64px; display:flex; gap:24px; }}
-.mocks .site {{ zoom:.3; border-radius:30px; }}
-</style></head><body><div class="sq" id="v">
-<div class="grid">{tiles}</div>
-<div class="t"><div class="k"><img src="../../marque/logo-600.png">Emk Blue Diamond · {N} palettes · {len(DUOS)} duos de polices</div><h1>NUANCES</h1>
+#v {{ position:relative; overflow:hidden; background:#FFFFFF; color:{INK}; font-family:'open-sans'; box-sizing:border-box; }}
+.strip {{ display:flex; height:14px; }} .strip i {{ flex:1; display:block; }}
+.brand {{ display:flex; align-items:center; gap:14px; font-family:'oswald'; font-weight:500; font-size:20px; letter-spacing:.2em;
+  text-transform:uppercase; color:{MUT}; }}
+.brand img {{ width:44px; height:auto; }}
+.kick {{ font-family:'oswald'; font-weight:500; font-size:22px; letter-spacing:.2em; text-transform:uppercase; color:{BLUE}; }}
+.h {{ font-family:'oswald'; font-weight:600; font-size:64px; line-height:1.04; letter-spacing:-.005em; margin:10px 0 0; }}
+.lead {{ font-size:27px; line-height:1.42; color:#2B3240; margin:18px 0 0; max-width:1000px; }}
+.float .site {{ box-shadow: 0 2px 4px rgba(24,38,70,.10), 0 22px 54px -10px rgba(24,38,70,.34); }}
+.nums {{ display:flex; gap:0; border-top:2px solid {INK}; }}
+.nums span {{ flex:1; padding:18px 0 0; font-size:17px; letter-spacing:.12em; text-transform:uppercase; color:{MUT}; }}
+.nums b {{ display:block; font-family:'oswald'; font-weight:600; font-size:52px; line-height:1.05; color:{INK}; letter-spacing:0; }}
+"""
+
+
+def strip(n=48, start=0, step=13):
+    return '<div class="strip">' + "".join(
+        f"<i style='background:{PALS[(start + k * step) % len(PALS)]['couleurs'][('fond', 'secondaire', 'primaire')[k % 3]]}'></i>"
+        for k in range(n)) + "</div>"
+
+
+def page(name, w, h, css, body):
+    (OUT / f"{name}.html").write_text(
+        f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>{CSSV}{BASE}{css}</style></head>'
+        f'<body><div id="v" style="width:{w}px;height:{h}px">{body}</div></body></html>', encoding="utf-8")
+
+
+LOGO = '<img src="../../marque/logo-600.png" alt="">'
+NUMS = (f'<div class="nums"><span><b>{N}</b>palettes</span><span><b>{N_SECT}</b>métiers</span>'
+        f'<span><b>{len(DUOS)}</b>duos de polices</span><span><b>{N}</b>prompts IA</span></div>')
+
+# 1. Vignette ---------------------------------------------------------------
+page("vignette", 1200, 1200, """
+.in { padding:52px 72px 0; }
+h1 { font-family:'oswald'; font-weight:700; font-size:188px; line-height:.9; letter-spacing:.01em; margin:34px 0 0; }
+.sub { font-family:'oswald'; font-weight:500; font-size:44px; line-height:1.12; margin:18px 0 0; color:#0064D2; }
+.st { position:absolute; left:72px; right:72px; top:600px; height:380px; }
+.st .float { position:absolute; }
+.st .site { zoom:.36; border-radius:22px; }
+.a { left:0; top:52px; } .b { left:270px; top:0; z-index:2; } .c { right:0; top:74px; z-index:3; }
+.ft { position:absolute; left:72px; right:72px; bottom:52px; }
+""", f"""{strip()}<div class="in"><div class="brand">{LOGO}Emk Blue Diamond</div>
+<h1>NUANCES</h1><div class="sub">Bibliothèque de palettes de couleurs<br>pour sites web</div>
+<p class="lead" style="font-size:28px;max-width:960px">Choisissez votre métier, copiez la palette : votre site a des couleurs et des polices de vraie marque.</p></div>
+<div class="st"><div class="float a">{mock(byid["BTPC-03"], 0)}</div><div class="float b">{mock(byid["REST-01"], 1)}</div>
+<div class="float c">{mock(byid["FINT-03"], 3)}</div></div>
+<div class="ft">{NUMS}</div>""")
+
+# 2. Bannière -----------------------------------------------------------------
+page("banniere", 1404, 520, """
+.in { position:absolute; left:64px; top:66px; width:640px; }
+h1 { font-family:'oswald'; font-weight:700; font-size:128px; line-height:.9; margin:22px 0 0; }
+.sub { font-family:'oswald'; font-weight:500; font-size:31px; line-height:1.15; margin:16px 0 0; color:#0064D2; white-space:nowrap; }
+.ln { font-size:20px; max-width:620px; color:#5A6372; margin-top:16px; letter-spacing:.04em; }
+.st .float { position:absolute; } .st .site { zoom:.33; border-radius:22px; }
+.a { left:742px; top:118px; } .b { left:980px; top:62px; z-index:2; }
+""", f"""{strip(56)}<div class="in"><div class="brand">{LOGO}Emk Blue Diamond</div><h1>NUANCES</h1>
 <div class="sub">Bibliothèque de palettes de couleurs pour sites web</div>
-<div class="s">De vrais fonds de couleur et des polices choisies pour votre métier. Fini le look « site fait par l’IA ».</div></div>
-<div class="mocks">{mock(byid["REST-01"], 1)}{mock(byid["BTPC-03"], 0)}{mock(byid["FINT-03"], 3)}</div>
-</div></body></html>"""
-(OUT / "couverture.html").write_text(cover, encoding="utf-8")
+<div class="ln">{N} palettes · {N_SECT} métiers · {len(DUOS)} duos de polices · prompts IA prêts à copier</div></div>
+<div class="st"><div class="float a">{mock(byid["SPAB-02"] if "SPAB-02" in byid else byid["REST-02"], 1)}</div>
+<div class="float b">{mock(byid["WAXA-07"], 0)}</div></div>""")
 
-ids = ["WAXA-07", "SAAS-02", "AGWB-02", "NUTR-02", "FAST-03", "IMMO-04"]
-cards = "".join(f"<div class='mini'>{mock(byid[i])}<div class='mrow'>" + "".join(
-    f"<i style='background:{byid[i]['couleurs'][k]}'></i>" for k in ("fond", "secondaire", "texte", "primaire", "accent"))
-    + f"</div><div class='mid'>{i} · {byid[i]['nom']} <span>· {byid[i]['typo']['titre']}</span></div></div>" for i in ids if i in byid)
-apercu = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSSV}
-body {{ margin:0; }}
-.sq {{ width:1200px; height:1200px; background:#FFFFFF; padding:64px 60px; color:#151A23; font-family:'open-sans'; }}
-h2 {{ font-family:'oswald'; font-weight:600; font-size:50px; margin:0 0 10px; }}
-.sub {{ font-size:24px; color:#0064D2; margin-bottom:36px; }}
-.g {{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px 24px; }}
-.mini .site {{ zoom:.2833; border-radius:34px; }}
-.mrow {{ display:flex; height:26px; margin-top:8px; }} .mrow i {{ flex:1; display:block; box-shadow: inset 0 0 0 1px rgba(21,26,35,.14); }}
-.mid {{ font-size:17px; margin-top:6px; font-weight:600; }} .mid span {{ font-weight:400; color:#5A6372; }}
-.foot {{ display:flex; justify-content:space-between; margin-top:44px; padding-top:28px; border-top:3px solid #0064D2; font-size:20px; color:#5A6372; text-transform:uppercase; letter-spacing:.1em; }}
-.foot b {{ display:block; font-family:'oswald'; font-weight:600; font-size:56px; color:#151A23; letter-spacing:0; }}
-</style></head><body><div class="sq" id="v"><h2>Chaque palette, sur un vrai site, avec ses polices</h2>
-<div class="sub">Fonds blancs, colorés ou sombres · 7 couleurs avec leur rôle · contrastes vérifiés · lien Google Fonts prêt à copier</div>
-<div class="g">{cards}</div>
-<div class="foot"><span><b>{N}</b>palettes</span><span><b>{N_SECT}</b>métiers</span><span><b>{len(DUOS)}</b>duos de polices</span><span><b>4</b>types de fond</span></div></div></body></html>"""
-(OUT / "apercu.html").write_text(apercu, encoding="utf-8")
+# 3. Une fiche annotée --------------------------------------------------------
+FP = byid["SAAS-01"]
+page("fiche", 1200, 1200, """
+.in { padding:56px 64px 0; }
+.fc { position:absolute; left:64px; top:292px; } .fc > div { width:688px; zoom:1.55; }
+.fc .pal { gap:2mm; }
+.tags { position:absolute; left:64px; right:64px; bottom:44px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.tags span { font-size:19px; padding:9px 16px; border:1.5px solid #DDE2EA; border-radius:999px; color:#2B3240; background:#fff; }
+.tags b { color:#0064D2; font-weight:700; }
+""", f"""<div class="in"><div class="kick">Dans le guide · une fiche par palette</div>
+<div class="h">Tout ce qu’il faut pour l’appliquer,<br>sur une seule fiche</div></div>
+<div class="fc"><div>{card(FP)}</div></div>
+<div class="tags"><span><b>1</b> la palette sur un vrai site</span><span><b>2</b> ses 2 polices Google Fonts</span>
+<span><b>3</b> les codes HEX et la part de l’écran</span><span><b>4</b> le prompt prêt à copier</span></div>""")
+
+# 4. Le prompt ---------------------------------------------------------------
+PP = byid["REST-04"]
+page("prompt", 1200, 1200, """
+.in { padding:56px 64px 0; }
+.box { margin:34px 64px 0; background:#F2F4F7; border-left:5px solid #0064D2; padding:26px 30px; }
+.box small { display:block; font-family:'oswald'; font-weight:600; font-size:20px; letter-spacing:.12em; text-transform:uppercase; color:#0064D2; margin-bottom:10px; }
+.box p { margin:0; font-size:22px; line-height:1.55; }
+.box .hx { font-family:'ibm-plex-mono'; font-weight:500; font-size:21px; }
+.tools { display:flex; gap:10px; margin:26px 64px 0; align-items:center; font-size:19px; color:#5A6372; }
+.tools span { border:1.5px solid #DDE2EA; border-radius:999px; padding:7px 15px; color:#151A23; font-weight:600; }
+.tools .lbl { border:0; padding:0; white-space:nowrap; flex-shrink:0; font-family:'oswald'; font-size:22px; letter-spacing:.12em; text-transform:uppercase; color:#5A6372; margin:0 6px; }
+.res { position:absolute; left:64px; top:660px; display:flex; gap:28px; align-items:flex-end; }
+.res .site { zoom:.58; border-radius:16px; }
+.res p { width:300px; margin:0 0 6px; font-size:20px; line-height:1.45; color:#2B3240; }
+.res p b { font-family:'oswald'; font-weight:600; font-size:28px; color:#151A23; display:block; margin-bottom:8px; }
+""", f"""<div class="in"><div class="kick">Pour Claude Code, Codex, Lovable, ChatGPT…</div>
+<div class="h">Copiez le prompt de la palette.<br>Votre IA applique les bonnes couleurs.</div></div>
+<div class="box"><small>Prompt à copier · {PP["id"]}</small><p>{prompt_ia(PP)}</p></div>
+<div class="tools"><span class="lbl">Collez-le dans</span><span>Claude Code</span><span>Codex</span><span>Lovable</span><span>Bolt</span><span>ChatGPT</span></div>
+<div class="res"><div class="float">{mock(PP, 1)}</div>
+<p><b>Le résultat visé</b>La palette {PP["id"]} telle qu’elle est montrée dans le guide. Une palette, un prompt, pour chacune des {N} palettes.</p></div>""")
+
+# 5. Les métiers -------------------------------------------------------------
+IDS = ["REST-02", "BTPC-01", "WAXA-07", "FINT-03", "IMMO-04", "COAC-01", "SAAS-02", "FAST-03", "NUTR-02"]
+cells = "".join(f"<div class='m'><div class='float'>{mock(byid[i])}</div><div class='n'>{byid[i]['secteur']}</div></div>"
+                for i in IDS if i in byid)
+page("metiers", 1200, 1200, """
+.in { padding:56px 64px 0; }
+.g { display:grid; grid-template-columns:repeat(3, 1fr); gap:30px 28px; margin:36px 64px 0; }
+.m .site { zoom:.2833; border-radius:30px; }
+.n { font-family:'oswald'; font-weight:500; font-size:21px; margin-top:10px; }
+.more { position:absolute; left:64px; right:64px; bottom:50px; font-size:20px; line-height:1.5; color:#5A6372; border-top:2px solid #151A23; padding-top:16px; }
+.more b { color:#151A23; }
+""", f"""<div class="in"><div class="kick">{N_SECT} métiers · 10 palettes chacun</div>
+<div class="h">Des palettes pensées pour votre métier</div></div>
+<div class="g">{cells}</div>
+<div class="more"><b>Et aussi :</b> avocat, comptable, clinique, pharmacie, école, église, ONG, hôtel, mariage, coiffure, pâtisserie,
+agriculture, énergie solaire, transport, e-commerce… <b>4 fonds blancs, 4 colorés et 2 profonds</b> par métier.</div>""")
 print("ok")

@@ -1,10 +1,10 @@
 /* NUANCES v3 — guide imprimé (A4), habillage Emk Blue Diamond.
    Pages blanches (les couleurs des palettes restent lisibles), titres Oswald, texte Open Sans,
-   bleu diamant #0064D2 pour les repères, or #B78618 en simple filet, pages « nuit » pour les ouvertures. */
+   bleu diamant #0064D2 pour les repères, bleu clair #3D8BFF en simple filet (plus de doré), pages « nuit » pour les ouvertures. */
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-:root { --ink: #151A23; --mut: #5A6372; --rule: #DDE2EA; --box: #F2F4F7; --blue: #0064D2; --deep: #002A85; --gold: #B78618; --night: #0B1530; }
+:root { --ink: #151A23; --mut: #5A6372; --rule: #DDE2EA; --box: #F2F4F7; --blue: #0064D2; --deep: #002A85; --gold: #3D8BFF; --night: #0B1530; }
 body { font-family: "open-sans", sans-serif; color: var(--ink); background: #fff; font-size: 9.4pt; line-height: 1.5; }
 .page { width: 210mm; height: 297mm; padding: 10mm 14mm 11mm; background: #fff; page-break-after: always; overflow: hidden;
   display: flex; flex-direction: column; gap: 4.4mm; position: relative; }
@@ -30,7 +30,7 @@ code, pre { font-family: "ibm-plex-mono", monospace; font-weight: 500; }
 .cover { padding: 12mm 14mm 0; gap: 0; }
 .cvtop { display: flex; align-items: center; gap: 4mm; font-family: "oswald"; }
 .cvtop .logo { width: 20mm; height: auto; display: block; }
-.cvtop b { display: block; font-size: 13pt; letter-spacing: .14em; text-transform: uppercase; color: #E9C46A; font-weight: 600; }
+.cvtop b { display: block; font-size: 13pt; letter-spacing: .14em; text-transform: uppercase; color: #9FD0FF; font-weight: 600; }
 .cvtop span { font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase; color: #9FB3D6; }
 .cv { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6mm; padding-top: 16mm; }
 .cv h1 { font-family: "oswald"; font-weight: 700; font-size: 78pt; line-height: .95; letter-spacing: .02em; }
@@ -84,7 +84,7 @@ code, pre { font-family: "ibm-plex-mono", monospace; font-weight: 500; }
 
 /* ---------- ouvertures de parties et de familles */
 .part, .divider { padding: 26mm 18mm 16mm; gap: 6mm; }
-.pbig, .dk { font-family: "oswald"; font-weight: 500; font-size: 13pt; letter-spacing: .22em; text-transform: uppercase; color: #E9C46A; }
+.pbig, .dk { font-family: "oswald"; font-weight: 500; font-size: 13pt; letter-spacing: .22em; text-transform: uppercase; color: #9FD0FF; }
 .part h2, .divider h2 { color: #fff; font-size: 44pt; line-height: 1.02; max-width: 170mm; }
 .part h2::after, .divider h2::after { content: ""; display: block; width: 26mm; height: 3px; background: var(--gold); margin-top: 7mm; }
 .pin { font-size: 13pt; line-height: 1.5; color: #D8E2F2; max-width: 160mm; }
@@ -382,3 +382,4 @@ table.cred td:nth-child(2) { max-width: 70mm; overflow-wrap: anywhere; }
 .ial b { letter-spacing: .06em; white-space: nowrap; }
 .iap { font-size: 6.8pt; } .iap .hx { font-size: 6.5pt; } .ia { padding: 1.5mm 3mm; }
 .chip small { font-size: 6.6pt; font-weight: 600; }
+.chip span { white-space: nowrap; }
