@@ -1,24 +1,10 @@
 {
- "ONGL": {
-  "titre": "Photo Pexels n° 3829491",
-  "auteur": "wesrocha36",
+ "AGWB": {
+  "titre": "Photo Pexels n° 326503",
+  "auteur": "Tranmautritam",
   "lic": "Licence Pexels",
   "source": "Pexels",
-  "cadrage": "50% 35%"
- },
- "COIF": {
-  "titre": "Photo Pexels n° 7697315",
-  "auteur": "RDNE Stock project",
-  "lic": "Licence Pexels",
-  "source": "Pexels",
-  "cadrage": "62% 40%"
- },
- "UNIV": {
-  "titre": "Photo Pexels n° 8199666",
-  "auteur": "Yan Krukau",
-  "lic": "Licence Pexels",
-  "source": "Pexels",
-  "cadrage": "55% 55%"
+  "cadrage": "50% 45%"
  },
  "ARCH": {
   "titre": "Photo Pexels n° 27059631",
@@ -27,11 +13,361 @@
   "source": "Pexels",
   "cadrage": "45% 50%"
  },
+ "ASSU": {
+  "titre": "Photo Pexels n° 36766696",
+  "auteur": "Silverkblack",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 40%"
+ },
+ "BANK": {
+  "titre": "Photo Pexels n° 6285127",
+  "auteur": "Gustavo Fring",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 40%"
+ },
+ "BARL": {
+  "titre": "Photo Pexels n° 36630828",
+  "auteur": "Mohamed",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "62% 55%"
+ },
+ "BIJX": {
+  "titre": "Photo Pexels n° 1799808",
+  "auteur": "Alaa Alatrash",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "40% 45%"
+ },
+ "BIOE": {
+  "titre": "Photo Pexels n° 40580908",
+  "auteur": "Sanusi Jabir",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 40%"
+ },
+ "CAFE": {
+  "titre": "Photo Pexels n° 2096840",
+  "auteur": "Melly",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "45% 50%"
+ },
+ "CAFE-2": {
+  "titre": "Photo Pexels n° 36794604",
+  "auteur": "Sóc Năng Động",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "35% 45%"
+ },
+ "CAFE-3": {
+  "titre": "Photo Pexels n° 8616015",
+  "auteur": "Gstudio",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 55%"
+ },
+ "CLIN": {
+  "titre": "Photo Pexels n° 4989167",
+  "auteur": "Ivan S",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "45% 40%"
+ },
+ "COAC": {
+  "titre": "Photo Pexels n° 3866364",
+  "auteur": "Olly",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "40% 45%"
+ },
+ "COIF": {
+  "titre": "Photo Pexels n° 7697315",
+  "auteur": "RDNE Stock project",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "62% 40%"
+ },
+ "COMP": {
+  "titre": "Photo Pexels n° 7821716",
+  "auteur": "RDNE Stock project",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 50%"
+ },
+ "CONS": {
+  "titre": "Photo Pexels n° 6285120",
+  "auteur": "Gustavo Fring",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "30% 40%"
+ },
+ "COSM": {
+  "titre": "Photo Pexels n° 6635915",
+  "auteur": "cottonbro studio",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "45% 40%"
+ },
+ "DATA": {
+  "titre": "Photo Pexels n° 5050305",
+  "auteur": "Brett Sayles",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 60%"
+ },
  "DECO": {
   "titre": "Photo Pexels n° 30580539",
   "auteur": "Karolina K",
   "lic": "Licence Pexels",
   "source": "Pexels",
   "cadrage": "50% 55%"
+ },
+ "DENT": {
+  "titre": "Photo Pexels n° 5355718",
+  "auteur": "Tima Miroshnichenko",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "35% 35%"
+ },
+ "ECOL": {
+  "titre": "Photo Pexels n° 11105450",
+  "auteur": "Safari Consoler",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 40%"
+ },
+ "ECOL-2": {
+  "titre": "Photo Pexels n° 39523813",
+  "auteur": "Constantin Amani",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 45%"
+ },
+ "FAST": {
+  "titre": "Photo Pexels n° 36886535",
+  "auteur": "Heidi Brittany Enriquez Esparragoza",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 55%"
+ },
+ "FAST-2": {
+  "titre": "Photo Pexels n° 17849432",
+  "auteur": "Karl Rayson",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 50%"
+ },
+ "FINT": {
+  "titre": "Photo Pexels n° 5647596",
+  "auteur": "Ono Kosuki",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 35%"
+ },
+ "FITN": {
+  "titre": "Photo Pexels n° 4720831",
+  "auteur": "Ketut Subiyanto",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "62% 35%"
+ },
+ "FORM": {
+  "titre": "Photo Pexels n° 9301841",
+  "auteur": "Mikhail Nilov",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "45% 40%"
+ },
+ "GAME": {
+  "titre": "Photo Pexels n° 7848995",
+  "auteur": "Ron Lach",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "45% 40%"
+ },
+ "IMMO": {
+  "titre": "Photo Pexels n° 7031596",
+  "auteur": "Artbovich",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 50%"
+ },
+ "INVS": {
+  "titre": "Photo Pexels n° 7691749",
+  "auteur": "Yan Krukau",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 40%"
+ },
+ "JURI": {
+  "titre": "Photo Pexels n° 6077861",
+  "auteur": "Ekaterina Bolovtsova",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 50%"
+ },
+ "MODE": {
+  "titre": "Photo Pexels n° 914667",
+  "auteur": "Godisable Jacob",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "45% 30%"
+ },
+ "NUTR": {
+  "titre": "Photo Pexels n° 26180135",
+  "auteur": "Noon",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 50%"
+ },
+ "ONGA": {
+  "titre": "Photo Pexels n° 20386717",
+  "auteur": "Rowlandzy",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 45%"
+ },
+ "ONGA-2": {
+  "titre": "Photo Pexels n° 39974121",
+  "auteur": "Kasekende Andrew",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 45%"
+ },
+ "ONGL": {
+  "titre": "Photo Pexels n° 3829491",
+  "auteur": "wesrocha36",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 35%"
+ },
+ "ONGL-2": {
+  "titre": "Photo Pexels n° 9649301",
+  "auteur": "Ari Roberts",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 45%"
+ },
+ "PATI": {
+  "titre": "Photo Pexels n° 6939751",
+  "auteur": "Odin Reyna",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 55%"
+ },
+ "PATI-2": {
+  "titre": "Photo Pexels n° 16543350",
+  "auteur": "Kuiyibo",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 55%"
+ },
+ "PHAR": {
+  "titre": "Photo Pexels n° 5726839",
+  "auteur": "Artem Podrez",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "45% 45%"
+ },
+ "PSYC": {
+  "titre": "Photo Pexels n° 5699456",
+  "auteur": "Alex Green",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "45% 50%"
+ },
+ "REST": {
+  "titre": "Photo Pexels n° 27588081",
+  "auteur": "Collab Media",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 50%"
+ },
+ "REST-2": {
+  "titre": "Photo Pexels n° 13971298",
+  "auteur": "Keesha's Kitchen",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 55%"
+ },
+ "SAAS": {
+  "titre": "Photo Pexels n° 8204311",
+  "auteur": "Kampus Production",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "30% 50%"
+ },
+ "SPAA": {
+  "titre": "Photo Pexels n° 19641805",
+  "auteur": "Jonathan Borba",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "60% 50%"
+ },
+ "SUPR": {
+  "titre": "Photo Pexels n° 41286191",
+  "auteur": "Beelal01",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 40%"
+ },
+ "TELC": {
+  "titre": "Photo Pexels n° 19166565",
+  "auteur": "Cookiecutter",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 50%"
+ },
+ "TRAI": {
+  "titre": "Photo Pexels n° 13915043",
+  "auteur": "Keesha's Kitchen",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 60%"
+ },
+ "TRAI-2": {
+  "titre": "Photo Pexels n° 19781592",
+  "auteur": "Lucas Andrade",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 50%"
+ },
+ "UNIV": {
+  "titre": "Photo Pexels n° 8199666",
+  "auteur": "Yan Krukau",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 55%"
+ },
+ "UNIV-2": {
+  "titre": "Photo Pexels n° 8199133",
+  "auteur": "Yan Krukau",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "35% 45%"
+ },
+ "UNIV-3": {
+  "titre": "Photo Pexels n° 19501079",
+  "auteur": "Safari Consoler",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "55% 60%"
+ },
+ "UNIV-4": {
+  "titre": "Photo Pexels n° 10604068",
+  "auteur": "OAC The Creator",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 45%"
+ },
+ "WAXA": {
+  "titre": "Photo Pexels n° 1390130",
+  "auteur": "Gatimu M.",
+  "lic": "Licence Pexels",
+  "source": "Pexels",
+  "cadrage": "50% 30%"
  }
 }

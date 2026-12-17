@@ -62,13 +62,33 @@ PHOTO_URL = "../photos/"  # chemin vu depuis livrables/ (visuels.py le remplace)
 CREDITS = json.loads((PHOTO_DIR / "credits.json").read_text(encoding="utf-8")) if (PHOTO_DIR / "credits.json").exists() else {}
 
 
+def variantes(code):
+    """Photos disponibles pour un métier : CODE, CODE-2, CODE-3…"""
+    return sorted(k for k in CREDITS if k == code or k.startswith(code + "-"))
+
+
+def photo_key(p):
+    v = variantes(p["code_secteur"])
+    return v[int(p["id"][-2:]) % len(v)] if v else None
+
+
 def photo(p):
     """La photo du métier si elle existe, posée dans le bloc de couleur de la palette."""
-    k = p["code_secteur"]
-    if k not in CREDITS:
+    k = photo_key(p)
+    if not k:
         return None
     pos = CREDITS[k].get("cadrage", "50% 50%")
     return f'<div class="photo" style="background-image:url({PHOTO_URL}{k}.jpg);background-position:{pos}"></div>'
+
+
+def voile(p):
+    """Couleurs de la maquette « photo plein cadre » : voile sombre, texte clair, bouton bien visible."""
+    c = p["couleurs"]
+    lum = lambda h: contrast("#000000", h)
+    dk = min((c["texte"], c["fond"], c["secondaire"]), key=lum)
+    lt = max((c["fond"], c["texte"], c["surface"]), key=lum)
+    hb, hbt = (c["primaire"], p["sur_primaire"]) if contrast(c["primaire"], dk) >= 2.4 else (c["accent"], p["sur_accent"])
+    return f"--dk:{dk};--dka:{dk}E0;--dkb:{dk}70;--dkc:{dk}10;--lt:{lt};--hb:{hb};--hbt:{hbt};"
 
 
 def art(p, w=460, h=420):
@@ -147,8 +167,17 @@ def nav(m, c1):
 
 def mock(p, tpl=None):
     m, t, s, c1, c2 = copy(p)
-    tpl = int(p["id"][-2:]) % 4 if tpl is None else tpl
+    n = int(p["id"][-2:])
+    if tpl is None:
+        tpl = 4 if (n in (2, 6) and photo_key(p)) else n % 4
     btns = f'<div class="bt"><span class="b1">{e(c1)}{AR}</span><span class="b2">{e(c2)}</span></div>'
+    if tpl == 4:
+        k = photo_key(p)
+        pos = CREDITS[k].get("cadrage", "50% 50%")
+        body = (f'<div class="bgph" style="background-image:url({PHOTO_URL}{k}.jpg);background-position:{pos}"></div><div class="veil"></div>'
+                f'<section class="over"><span class="kk"><i></i>{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p>{btns}</section>'
+                f'<section class="strip"><span><b>4,9/5</b> · 312 avis</span><span>Réponse en 24 h</span><span>{e(c2)}{AR}</span></section>')
+        return f'<div class="site t4" style="{pal_vars(p)}{voile(p)}">{nav(m, c1)}{body}</div>'
     if tpl == 0:
         body = (f'<section class="hero"><div><h1>{t}</h1><p>{e(s)}</p>{btns}</div><div class="art">{photo(p) or art(p)}</div></section>'
                 f'<section class="band"><span class="k">01 — {e(c2)}</span>'
@@ -555,13 +584,25 @@ def partie4():
 def credits_photos():
     if not CREDITS:
         return
-    lignes = "".join(f'<tr><td><b>{k}</b></td><td>{e(v["titre"])}</td><td>{e(v["auteur"] or "Auteur inconnu")}</td><td>{e(v["lic"])}</td></tr>'
-                     for k, v in sorted(CREDITS.items()))
-    add("text", f'''<div class="kick">Crédits</div><h2>Crédits photos</h2>
+    noms = {q["code_secteur"]: q["secteur"] for q in PALS}
+    def metier(k):
+        code, _, num = k.partition("-")
+        return noms.get(code, code) + (f" ({num})" if num else "")
+    rows = sorted(CREDITS.items(), key=lambda kv: (metier(kv[0]), kv[0]))
+    PAR = 30
+    tranches = [rows[i:i + PAR] for i in range(0, len(rows), PAR)]
+    for i, tr in enumerate(tranches):
+        lignes = "".join(f'<tr><td><b>{e(metier(k))}</b></td><td>{e(v["titre"])}</td><td>{e(v["auteur"] or "Auteur inconnu")}</td><td>{e(v["lic"])}</td></tr>'
+                         for k, v in tr)
+        tete = (f'''<div class="kick">Crédits</div><h2>Crédits photos</h2>
   <p class="lead">Les photos des maquettes viennent de {" et ".join(sorted({v.get("source", "Pexels") for v in CREDITS.values()}))},
-  sous licence libre. Elles illustrent les maquettes : pour votre site, utilisez vos propres photos.</p>
+  sous licence libre. Elles illustrent les maquettes : pour votre site, utilisez vos propres photos.</p>''' if i == 0
+                else '<div class="kick">Crédits</div><h2>Crédits photos (suite)</h2>')
+        pied = ('<p class="credn">Photos recadrées. Licence Pexels : pexels.com/fr-fr/licence.</p>'
+                if i == len(tranches) - 1 else "")
+        add("text", f'''{tete}
   <table class="cred"><tr><th>Métier</th><th>Photo</th><th>Auteur</th><th>Licence</th></tr>{lignes}</table>
-  <p class="credn">Photos recadrées. Licence Pexels : pexels.com/fr-fr/licence. Licences Creative Commons : creativecommons.org/licenses.</p>''', "Crédits photos", "credits")
+  {pied}''', "Crédits photos", "credits" if i == 0 else None)
 
 
 def quatrieme():

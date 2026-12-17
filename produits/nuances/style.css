@@ -324,3 +324,22 @@ table.cred th { text-align: left; font-family: "oswald"; font-weight: 500; font-
 table.cred td { border-bottom: 1px solid #EEF1F5; padding: .55mm 1.5mm; vertical-align: top; }
 table.cred td:nth-child(2) { max-width: 70mm; overflow-wrap: anywhere; }
 .credn { font-size: 7.4pt; color: var(--mut); margin-top: 3mm; }
+
+/* Maquette « photo plein cadre » : la photo occupe tout le site, le texte se pose dessus. */
+.t4 { background: var(--dk); color: var(--lt); }
+.t4 .bgph { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; }
+.t4 .veil { position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--dka) 0%, var(--dka) 46%, var(--dkb) 74%, var(--dkc) 100%),
+              linear-gradient(180deg, var(--dkb) 0%, transparent 22%); }
+.t4 nav, .t4 .over, .t4 .strip { position: relative; z-index: 2; }
+.t4 nav .lk { color: var(--lt); opacity: .82; }
+.t4 .over { padding: 92px 52px 0; max-width: 700px; }
+.t4 .over .kk { color: var(--lt); opacity: .9; display: flex; align-items: center; gap: 14px; }
+.t4 .over .kk i { display: block; width: 34px; height: 3px; background: var(--acc); }
+.t4 .over h1 { font-size: 66px; margin-top: 20px; color: var(--lt); }
+.t4 .over p { color: var(--lt); opacity: .9; text-shadow: 0 1px 14px var(--dk); }
+.t4 .b1 { background: var(--hb); color: var(--hbt); }
+.t4 .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: var(--sec); color: var(--sect);
+  display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; padding: 0 52px; font-size: 17px; font-weight: 600; }
+.t4 .strip b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 26px; }
+.t4 .strip span:last-child { justify-self: end; }
