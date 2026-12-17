@@ -73,13 +73,67 @@ def photo_key(p):
     return v[int(p["id"][-2:]) % len(v)] if v else None
 
 
-def photo(p):
-    """La photo du métier si elle existe, posée dans le bloc de couleur de la palette."""
+FOYERS = json.loads((PHOTO_DIR / "foyers.json").read_text(encoding="utf-8")) if (PHOTO_DIR / "foyers.json").exists() else {}
+
+
+def cadre(k, bw, bh, ax=.5, ay=.5, zmax=1.8, z=None):
+    """Taille et position de la photo pour que sa zone nette remplisse le cadre bw×bh, centrée en (ax, ay)."""
+    f = FOYERS[k]
+    W, H = f["W"], f["H"]
+    x0, y0, x1, y1 = f["zone"]
+    cx, cy = f["c"]
+    s0 = max(bw / W, bh / H)
+    if z is None:
+        z = min(max(1.0, min(.94 * bw / ((x1 - x0) * W * s0), .94 * bh / ((y1 - y0) * H * s0))), zmax)
+    iw, ih = W * s0 * z, H * s0 * z
+    ox = min(max(cx * iw - ax * bw, 0), iw - bw)
+    oy = min(max(cy * ih - ay * bh, 0), ih - bh)
+    return iw, ih, ox, oy
+
+
+def fond(k, *a, **kw):
+    iw, ih, ox, oy = cadre(k, *a, **kw)
+    return f"background-image:url({PHOTO_URL}{k}.jpg);background-size:{iw:.0f}px {ih:.0f}px;background-position:{-ox:.0f}px {-oy:.0f}px"
+
+
+CADRES = {0: (491, 400), 1: (480, 660)}  # taille du bloc photo dans les maquettes t0 et t1 (en px de maquette)
+
+
+def photo(p, tpl):
+    """La photo du métier si elle existe, cadrée sur sa zone nette, posée dans le bloc de couleur de la palette."""
     k = photo_key(p)
     if not k:
         return None
-    pos = CREDITS[k].get("cadrage", "50% 50%")
-    return f'<div class="photo" style="background-image:url({PHOTO_URL}{k}.jpg);background-position:{pos}"></div>'
+    bw, bh = CADRES[tpl]
+    return f'<div class="photo" style="{fond(k, bw, bh, ay=.45)}"></div>'
+
+
+PLEIN_MIN = .45  # en dessous, la moitié visible de la photo serait floue : pas de plein cadre
+
+
+def plein_cadre(k):
+    """Pour la maquette « photo plein cadre » : côté du texte et cadrage qui laissent le sujet net bien visible
+    dans la moitié libre. Renvoie (score, côté, style) ; score bas = la moitié visible serait floue."""
+    f = FOYERS[k]
+    if f.get("plein") is False:
+        return 0, None, None
+    g = f["grille"]
+    GY, GX = len(g), len(g[0])
+    best = (0, None, None)
+    x0, y0, x1, y1 = f["zone"]
+    s0 = max(1200 / f["W"], 760 / f["H"])
+    zmax = max(1.0, .98 * 760 / ((y1 - y0) * f["H"] * s0))  # ne jamais zoomer au point de couper le sujet
+    for cote in ("g", "d"):  # g : texte à gauche, photo libre à droite
+        for z in (z for z in (1, 1.15, 1.3, 1.45, 1.6) if z <= zmax):
+            iw, ih, ox, oy = cadre(k, 1200, 760, ax=.75 if cote == "g" else .25, ay=.5, z=z)
+            xs = range(620, 1200, 40) if cote == "g" else range(20, 580, 40)
+            vals = [g[min(GY - 1, int((oy + y) / ih * GY))][min(GX - 1, int((ox + x) / iw * GX))]
+                    for x in xs for y in range(110, 660, 40)]
+            sc = sum(vals) / len(vals)
+            if sc > best[0] + .02:
+                best = (sc, cote, f"background-image:url({PHOTO_URL}{k}.jpg);background-size:{iw:.0f}px {ih:.0f}px;"
+                                  f"background-position:{-ox:.0f}px {-oy:.0f}px")
+    return best
 
 
 def voile(p):
@@ -169,24 +223,24 @@ def nav(m, c1):
 def mock(p, tpl=None):
     m, t, s, c1, c2 = copy(p)
     n = int(p["id"][-2:])
+    pc = plein_cadre(photo_key(p)) if photo_key(p) else (0, None, None)
     if tpl is None:
-        tpl = 4 if (n in (2, 6) and photo_key(p)) else n % 4
+        tpl = 4 if (n in (2, 6) and pc[0] >= PLEIN_MIN) else n % 4
     btns = f'<div class="bt"><span class="b1">{e(c1)}{AR}</span><span class="b2">{e(c2)}</span></div>'
     if tpl == 4:
-        k = photo_key(p)
-        pos = CREDITS[k].get("cadrage", "50% 50%")
-        body = (f'<div class="bgph" style="background-image:url({PHOTO_URL}{k}.jpg);background-position:{pos}"></div><div class="veil"></div>'
+        _, cote, st = pc
+        body = (f'<div class="bgph" style="{st}"></div><div class="veil"></div>'
                 f'<section class="over"><span class="kk"><i></i>{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p>{btns}</section>'
                 f'<section class="strip"><span><b>4,9/5</b> · 312 avis</span><span>Réponse en 24 h</span><span>{e(c2)}{AR}</span></section>')
-        return f'<div class="site t4" style="{pal_vars(p)}{voile(p)}">{nav(m, c1)}{body}</div>'
+        return f'<div class="site t4 {cote}" style="{pal_vars(p)}{voile(p)}">{nav(m, c1)}{body}</div>'
     if tpl == 0:
-        body = (f'<section class="hero"><div><h1>{t}</h1><p>{e(s)}</p>{btns}</div><div class="art">{photo(p) or art(p)}</div></section>'
+        body = (f'<section class="hero"><div><h1>{t}</h1><p>{e(s)}</p>{btns}</div><div class="art">{photo(p, 0) or art(p)}</div></section>'
                 f'<section class="band"><span class="k">01 — {e(c2)}</span>'
                 f'<span class="n"><b>12</b><i>ans d’expérience</i></span><span class="n"><b>480+</b><i>clients</i></span>'
                 f'<span class="n"><b>4,9/5</b><i>note moyenne</i></span></section>')
     elif tpl == 1:
         body = (f'<section class="split"><div class="l"><span class="kk">{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p>{btns}</div>'
-                f'<div class="r">{photo(p) or art(p, 520, 660)}<div class="float"><b>4,9</b><span>sur 5 · 312 avis</span></div></div></section>')
+                f'<div class="r">{photo(p, 1) or art(p, 520, 660)}<div class="float"><b>4,9</b><span>sur 5 · 312 avis</span></div></div></section>')
     elif tpl == 2:
         cards = "".join(f'<div class="cd"><i class="sh{j}"></i><b>{lab}</b><span>{txt}</span></div>' for j, (lab, txt) in enumerate(
             [("Sur mesure", "Une réponse pensée pour vous."), ("Rapide", "Un premier retour en 48 h."), ("Proche", "Une équipe qui répond.")]))

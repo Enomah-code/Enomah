@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 generer.py
+python3 cadrer_photos.py
 python3 construire_pdf.py
 node rendu.js
 python3 visuels.py >/dev/null
