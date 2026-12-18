@@ -81,16 +81,37 @@ export default async function handler(req, res) {
   const errors = [];
   const tried = new Set();
   let quota = false;
-  const tryModel = async (model) => {
-    tried.add(model);
-    const r = await fetch(`${API}/models/${model}:generateContent`, {
+  // Le serveur coupe à 300 s : on garde de la marge pour toujours répondre.
+  const deadline = Date.now() + 270_000;
+  const call = (model, thinking) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), Math.max(5_000, deadline - Date.now()));
+    return fetch(`${API}/models/${model}:generateContent`, {
       method: 'POST',
+      signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ inline_data: { mime_type: file.mime, data: file.data } }, { text: PROMPT }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0.1,
+          // Réflexion limitée : assez pour bien lire, pas au point de dépasser le temps.
+          ...(thinking ? { thinkingConfig: { thinkingBudget: 3000 } } : {}),
+        },
       }),
-    });
+    }).finally(() => clearTimeout(timer));
+  };
+  const tryModel = async (model) => {
+    tried.add(model);
+    if (Date.now() > deadline - 20_000) return null;
+    let r;
+    try {
+      r = await call(model, true);
+      if (r.status === 400) r = await call(model, false);
+    } catch (e) {
+      errors.push(`${model} : ${e.name === 'AbortError' ? 'trop long' : e.message}`);
+      return null;
+    }
     if (r.status === 429) {
       quota = true;
       return null;
@@ -111,6 +132,7 @@ export default async function handler(req, res) {
   };
   try {
     for (const model of PREFERRED) {
+      if (Date.now() > deadline - 20_000) break;
       const out = await tryModel(model);
       if (out) return res.status(200).json(out);
     }
@@ -122,5 +144,6 @@ export default async function handler(req, res) {
     errors.push(e.message);
   }
   if (quota) return res.status(429).json({ error: 'Quota gratuit de l’IA atteint pour le moment. Réessayez plus tard.' });
+  if (Date.now() > deadline - 20_000) return res.status(504).json({ error: 'La partition est trop longue à lire d’un coup. Essayez avec une photo d’une seule page, bien cadrée.' });
   return res.status(502).json({ error: 'L’IA n’a pas pu lire la partition (' + errors.slice(-3).join(' ; ') + ').' });
 }
