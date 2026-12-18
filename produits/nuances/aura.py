@@ -42,6 +42,8 @@ def main():
     dessiner("aura.png", W, M, (L, T, R, B), 3.6, .42)
     # fiches en 5 zones : maquette de 98 mm, aura plus serrée pour ne pas déborder sur la colonne des couleurs
     dessiner("aura-fiche.png", 98, 6, (1.2, 1.2, 1.2, 2), 1.9, .34)
+    # une palette par page : maquette de 160 mm
+    dessiner("aura-page.png", 160, 8.5, (1.5, 1.5, 1.5, 2.5), 2.6, .34)
 
 
 if __name__ == "__main__":

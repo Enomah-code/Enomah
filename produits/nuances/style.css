@@ -526,3 +526,90 @@ table.cred td:nth-child(2) { max-width: 70mm; overflow-wrap: anywhere; }
 .v7 .top .mw .site { box-shadow: inset 0 0 0 1px rgba(21,26,35,.12); outline: none; }
 .v7 .top .mw::after { display: block; content: ""; position: absolute; left: -7.2mm; right: -7.2mm; top: -7.2mm; bottom: -8mm; z-index: -1;
   background: url("../marque/aura-fiche.png") 0 0 / 100% 100% no-repeat; }
+/* v8 : une palette par page, textes lisibles à l'écran sans zoomer (corps 9 à 11 pt) */
+.pals.one { gap: 0; justify-content: flex-start; }
+.pals.one .sh { margin-bottom: 4mm; }
+.v8 { display: flex; flex-direction: column; gap: 4mm; flex: 1; }
+.v8 .pt0 { gap: 3mm; }
+.v8 .pc { font-size: 13pt; padding: .7mm 3mm; }
+.v8 .pt0 h3 { font-size: 21pt; }
+.v8 .ptg { font-size: 8.4pt; gap: 2mm; }
+.v8 .ptg span { padding: .5mm 2.2mm; }
+.v8 .eff { font-size: 10.5pt; line-height: 1.4; margin-top: -1.5mm; }
+.zt { }
+.v8 .zt { font-size: 9.6pt; margin-bottom: 2mm; gap: 2mm; }
+.v8 .zt i { width: 5.4mm; height: 5.4mm; font-size: 8.6pt; }
+.v8 .zt .zs { font-size: 8.6pt; }
+.v8 .top { display: flex; flex-direction: column; gap: 4mm; }
+.v8 .z1 { align-self: center; }
+.v8 .top .mw .site { zoom: .5039; }
+.avec-tete .v8 .top .mw .site { zoom: .4409; }
+.v8 .top .mw::after { left: -10mm; right: -10mm; top: -10mm; bottom: -11mm; background-image: url("../marque/aura-page.png"); }
+.v8 .z1 .zt { margin-bottom: 3mm; }
+.v8 .bar { height: 3mm; margin-bottom: 2.4mm; }
+.v8 .crs { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-template-columns: 1fr 1fr; column-gap: 7mm; row-gap: 2mm; }
+.v8 .cr { grid-template-columns: 21mm 1fr; gap: 3mm; }
+.v8 .cs { height: 11mm; font-size: 10pt; padding: 0 1.8mm; border-radius: 1.4mm; }
+.v8 .cs em { font-size: 8.4pt; }
+.v8 .cr.pt .cs { height: 8mm; }
+.v8 .ct { line-height: 1.25; }
+.v8 .ct b { font-size: 11pt; }
+.v8 .ct code { font-size: 10pt; }
+.v8 .ct p { font-size: 8.8pt; white-space: normal; }
+.v8 .ct small { font-size: 8.4pt; }
+.v8 .bot { grid-template-columns: 62mm 1fr; gap: 5mm; }
+.v8 .z3, .v8 .z4 { padding: 3mm 4mm 3.2mm; border-radius: 1.6mm; }
+.v8 .pf span { font-size: 8.2pt; }
+.v8 .pf b { font-size: 15pt; }
+.v8 .pf b.tx { font-size: 12.5pt; }
+.v8 .pf { margin-bottom: 1.4mm; }
+.v8 .hw { gap: 1.2mm; }
+.v8 .hw li { font-size: 9.8pt; line-height: 1.4; gap: 2.4mm; }
+.v8 .hw li i { font-size: 10pt; flex-basis: 3.2mm; }
+.v8 .z5 { grid-template-columns: 40mm 1fr; padding: 3mm 4mm; gap: 4mm; }
+.v8 .zs5 { font-size: 8pt; padding-left: 7.4mm; }
+.v8 .iap { font-size: 9.2pt; line-height: 1.42; }
+.pals.one .sh h2 { font-size: 26pt; }
+.pals.one .shr p { font-size: 9.4pt; }
+.avec-tete .v8 .top .mw::after { left: -8.75mm; right: -8.75mm; top: -8.75mm; bottom: -9.6mm; }
+/* v8 : réglage de hauteur */
+.v8 .pc { white-space: nowrap; }
+.v8 .bar { width: 100%; align-self: stretch; }
+.v8 .top .mw .site { zoom: .4598; }
+.v8 .top .mw::after { left: -9.1mm; right: -9.1mm; top: -9.1mm; bottom: -10mm; }
+.avec-tete .v8 .top .mw .site { zoom: .3716; }
+.avec-tete .v8 .top .mw::after { left: -7.4mm; right: -7.4mm; top: -7.4mm; bottom: -8.1mm; }
+.v8 { gap: 3.4mm; }
+.v8 .top { gap: 3.4mm; }
+.v8 .cs { height: 9.5mm; }
+.v8 .cr.pt .cs { height: 7mm; }
+.v8 .crs { row-gap: 1.6mm; }
+.pals.one .sh { grid-template-columns: 1fr 112mm; margin-bottom: 3mm; padding-bottom: 2mm; }
+.pals.one .sh h2 { font-size: 24pt; }
+.pals.one .shr p { font-size: 8.8pt; line-height: 1.4; }
+.shr .nw { white-space: nowrap; }
+.v8 .iap code, .v8 .iap b { font-size: .94em; }
+.avec-tete .v8 .top .mw .site { zoom: .3528; }
+.avec-tete .v8 .top .mw::after { left: -7mm; right: -7mm; top: -7mm; bottom: -7.7mm; }
+/* page « Comment lire une fiche » : la fiche réduite à gauche, la légende des 5 zones à droite */
+.anx2 { display: grid; grid-template-columns: 112mm 1fr; gap: 6mm; margin-top: 1mm; }
+.anx2 .anc { zoom: .615; width: 182mm; }
+.anx2 .lgs { grid-template-columns: 1fr; gap: 3.4mm; align-content: start; margin: 0; }
+.anx2 .lg { display: flex; gap: 2mm; font-size: 8.6pt; line-height: 1.42; }
+.anx2 .lg b { font-size: 10.5pt; }
+.anat .anx { grid-template-columns: 1fr; margin-top: 4mm; }
+.anat .bes table { columns: 2; }
+.anat .bes { font-size: 8.8pt; }
+.anat .bes p { font-size: 8.4pt; }
+.anat .bes td { padding: .7mm 0; }
+.anat .anx { margin-top: 3mm; }
+.anat .bes { padding: 2.6mm 3.5mm; }
+.pack td:last-child { white-space: nowrap; text-align: right; }
+.v8 .iap .hx { font-size: 8.8pt; }
+.v8 .bar { box-shadow: none; border: 1px solid rgba(21,26,35,.22); }
+.v8 .pt0 { flex-wrap: wrap; row-gap: 1.6mm; }
+.v8 .ptg { flex-wrap: wrap; justify-content: flex-end; }
+.v8 .top .mw .site { zoom: .4346; }
+.v8 .top .mw::after { left: -8.6mm; right: -8.6mm; top: -8.6mm; bottom: -9.5mm; }
+.avec-tete .v8 .top .mw .site { zoom: .335; }
+.avec-tete .v8 .top .mw::after { left: -6.65mm; right: -6.65mm; top: -6.65mm; bottom: -7.3mm; }

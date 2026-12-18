@@ -109,7 +109,7 @@ page("fiche", 1200, 1200, """
 .tags b { color:#0064D2; font-weight:700; }
 """, f"""<div class="in"><div class="kick">Dans le guide · une fiche par palette</div>
 <div class="h">Tout ce qu’il faut pour l’appliquer,<br>sur une seule fiche</div></div>
-<div class="fc"><div>{re.sub(r'<span class="zs pfr">[^<]*</span>', "", card(FP))}</div></div>
+<div class="fc"><div>{re.sub(r'<span class="zs pfr">[^<]*</span>', "", card(FP, compact=True))}</div></div>
 <div class="tags"><span><b>1</b> le site</span><span><b>2</b> les couleurs et leurs codes</span><span><b>3</b> les polices</span>
 <span><b>4</b> comment faire</span><span><b>5</b> le prompt pour l’IA</span></div>""")
 

@@ -4,11 +4,7 @@ Produit numérique : 620 palettes de couleurs pour le web, les applications et l
 
 ## Livrables (`livrables/`)
 
-Le guide est livré en **4 livrets PDF** (A4, habillage Emk Blue Diamond), plus légers à ouvrir qu’un seul gros fichier :
-- `NUANCES-1-mode-emploi-et-polices.pdf` : mode d’emploi, plan, index des 62 métiers (livret + page), comprendre une palette, les 32 duos de polices, utilisation (Canva, IA, code), crédits photos
-- `NUANCES-2-palettes-tech-finance-sante.pdf` : familles 1 à 3 (21 métiers, 210 palettes)
-- `NUANCES-3-palettes-education-restauration-mode.pdf` : familles 4 à 6 (20 métiers, 200 palettes)
-- `NUANCES-4-palettes-batiment-tourisme-commerce.pdf` : familles 7 à 9 (21 métiers, 210 palettes)
+Le guide est livré en **un seul PDF** : `NUANCES-palettes-de-couleurs.pdf` (A4, 685 pages, environ 30 Mo). Il contient le mode d’emploi, l’index des 62 métiers, les 32 duos de polices, l’utilisation (Canva, IA, code), puis les 620 palettes, **une par page** pour que le texte reste lisible à l’écran sans zoomer.
 
 Chaque fiche palette a un en-tête (code, nom, type de fond) et 5 zones numérotées : 1 le site, 2 les couleurs (code HEX, part de l’écran, où les mettre, couleur pour écrire dessus), 3 les polices, 4 comment faire, 5 le prompt à copier. Les photos des maquettes passent par `photos-pdf/` (copies 720 px, générées au build) pour garder les PDF légers.
 - `data/` : palettes en CSV, JSON, CSS, Tailwind, codes détaillés (HEX/RGB/HSL/CMJN)
@@ -22,8 +18,8 @@ Chaque fiche palette a un en-tête (code, nom, type de fond) et 5 zones numérot
 
 # ou étape par étape :
 python3 generer.py        # palettes -> livrables/data/
-python3 construire_pdf.py # HTML des 4 livrets (livrables/nuances-1.html à nuances-4.html)
-node rendu.js             # les 4 PDF (Chromium via Playwright)
+python3 construire_pdf.py # HTML du guide (livrables/nuances.html)
+node rendu.js             # le PDF (Chromium via Playwright)
 python3 visuels.py && node visuels.js
 ```
 
