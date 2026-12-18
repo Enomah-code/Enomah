@@ -56,9 +56,22 @@ export function omrToScore(j: OmrJson): { score: Score; warnings: string[] } {
       const ms = raw[v];
       if (Array.isArray(ms) && ms.length) lists[v] = ms.map((m) => (Array.isArray(m) ? m.map(String) : [String(m)]));
     }
-    const sums = (v: VoiceId, i: number) =>
+    const rawSum = (v: VoiceId, i: number) =>
       (lists[v]?.[i] ?? []).reduce((s, tok) => s + (parseToken(tok)?.dur ?? 0), 0);
     const present = Object.keys(lists) as VoiceId[];
+    // L'IA compte parfois en croches (ou en noires) au lieu de doubles croches :
+    // on regarde la longueur habituelle des mesures et on remet à l'échelle.
+    const all = present.flatMap((v) => lists[v]!.slice(1).map((_, i) => rawSum(v, i + 1))).filter((x) => x > 0).sort((a, b) => a - b);
+    const median = all.length ? all[Math.floor(all.length / 2)] : M;
+    const scale = [0.25, 0.5, 2, 4].find((k) => median * k === M) ?? 1;
+    if (scale !== 1) {
+      for (const v of present) {
+        lists[v] = lists[v]!.map((m) =>
+          m.map((tok) => tok.replace(/:(\d+(?:\.\d+)?)/, (_, d) => ':' + String(Math.round(parseFloat(d) * scale)))),
+        );
+      }
+    }
+    const sums = rawSum;
     const firstLen = Math.max(0, ...present.map((v) => sums(v, 0)));
     const lead = firstLen > 0 && firstLen < M ? M - firstLen : 0;
     for (const v of present) {

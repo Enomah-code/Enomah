@@ -40,3 +40,14 @@ describe('format mesure par mesure', () => {
     expect(warnings.join(' ')).toMatch(/ajustées/);
   });
 });
+
+describe('unité de durée', () => {
+  it('corrige une partition écrite en croches au lieu de doubles croches', () => {
+    const { score, warnings } = omrToScore({
+      time: { beats: 6, beatType: 8 },
+      voices: { S: [['D4:1'], ['G4:3', 'A4:2', 'G4:1'], ['B4:3', 'A4:3']] },
+    });
+    expect(warnings).toEqual([]);
+    expect(score.voices.S.find((n) => n.pitch === 67)).toMatchObject({ start: 12, dur: 6 });
+  });
+});
