@@ -520,3 +520,9 @@ table.cred td:nth-child(2) { max-width: 70mm; overflow-wrap: anywhere; }
 .v7 .cr { grid-template-columns: 15.5mm 1fr; }
 .v7 .cs { padding: 0 1mm; }
 .zt .zs.pfr { margin-top: 0; color: var(--blue); font-weight: 600; font-size: 6.6pt; white-space: nowrap; }
+/* v7 : l'aura floue revient derrière la maquette (marque/aura-fiche.png, dessinée par aura.py pour 98 mm de large) */
+.v7 .top { gap: 7mm; }
+.v7 .top .mw { position: relative; isolation: isolate; }
+.v7 .top .mw .site { box-shadow: inset 0 0 0 1px rgba(21,26,35,.12); outline: none; }
+.v7 .top .mw::after { display: block; content: ""; position: absolute; left: -7.2mm; right: -7.2mm; top: -7.2mm; bottom: -8mm; z-index: -1;
+  background: url("../marque/aura-fiche.png") 0 0 / 100% 100% no-repeat; }

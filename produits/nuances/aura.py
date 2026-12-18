@@ -21,18 +21,27 @@ def couche(box, rayon, sigma, alpha, size):
     return m.filter(ImageFilter.GaussianBlur(sigma * PX))
 
 
-def main():
-    ox, oy = M + L, M + T  # coin haut gauche de la maquette dans l'image
-    size = (round((W + L + R + 2 * M) * PX), round((H + T + B + 2 * M) * PX))
-    aura = couche((M, M, M + L + W + R, M + T + H + B), 4, 3.6, .42, size)
-    # ombre de contact, serrée sous le bord bas (≈ box-shadow 0 6px 12px -4px à l'échelle de la maquette)
-    contact = couche((ox + .4, oy + .6, ox + W - .4, oy + H + .2), 1.6, .6, .30, size)
+def dessiner(nom, w, m, deb, sigma, alpha_aura):
+    """Aura d'une maquette de largeur w mm : m = marge du flou, deb = (gauche, haut, droite, bas) débord de l'aura."""
+    h = w * 760 / 1200
+    l, t, r, b = deb
+    ox, oy = m + l, m + t  # coin haut gauche de la maquette dans l'image
+    size = (round((w + l + r + 2 * m) * PX), round((h + t + b + 2 * m) * PX))
+    aura = couche((m, m, m + l + w + r, m + t + h + b), 3, sigma, alpha_aura, size)
+    # ombre de contact, serrée sous le bord bas
+    contact = couche((ox + .4, oy + .6, ox + w - .4, oy + h + .2), 1.4, .55, .30, size)
     alpha = ImageChops.screen(aura, contact)  # les deux ombres superposées
     img = Image.new("RGBA", size, COUL + (0,))
     img.putalpha(alpha)
-    out = Path(__file__).parent / "marque" / "aura.png"
+    out = Path(__file__).parent / "marque" / nom
     img.save(out, optimize=True)
     print(f"aura : {size[0]}×{size[1]} px → {out} ({out.stat().st_size // 1024} Ko)")
+
+
+def main():
+    dessiner("aura.png", W, M, (L, T, R, B), 3.6, .42)
+    # fiches en 5 zones : maquette de 98 mm, aura plus serrée pour ne pas déborder sur la colonne des couleurs
+    dessiner("aura-fiche.png", 98, 6, (1.2, 1.2, 1.2, 2), 1.9, .34)
 
 
 if __name__ == "__main__":
