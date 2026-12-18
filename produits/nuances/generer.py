@@ -403,6 +403,19 @@ RETOUCHES = {
     "ENFA-04": ("Solaire", "teinte", (25, 235, 145)),
     "ENFA-08": ("Douce", "champ", (165, 30, 245)),
     "WAXA-03": ("Chaleureuse", "champ", (50, 165, 22)),
+    # 2e relecture : olive boueux, laiton sale, vert prairie criard, vert menthe sur cacao, orchidée sur vert
+    "SAAS-10": ("Audacieuse", "profond", (155, 25, 60)),
+    "FINT-08": ("Tech", "profond", (165, 60, 210)),
+    "NUTR-05": ("Solaire", "teinte", (60, 145, 25)),
+    "ECOL-02": ("Solaire", "blanc", (250, 145, 40)),
+    "UNIV-09": ("Premium", "champ", (240, 20, 60)),
+    "MODE-08": ("Audacieuse", "teinte", (60, 25, 340)),
+    "MODE-09": ("Audacieuse", "profond", (25, 60, 200), 0),
+    "MODE-10": ("Audacieuse", "teinte", (30, 200, 60)),
+    "BIJX-07": ("Premium", "blanc", (20, 250, 160)),
+    "DECO-08": ("Minimaliste", "blanc", (45, 160, 25)),
+    "ARTI-09": ("Chaleureuse", "profond", (45, 75, 25)),
+    "ARTI-10": ("Chaleureuse", "profond", (50, 25, 80)),
 }
 
 

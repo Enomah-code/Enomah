@@ -248,7 +248,8 @@ pre .url { word-break: break-all; color: #9FD0FF; }
   grid-template-columns: 1.3fr 1fr 1fr 1fr; align-items: center; padding: 0 52px; gap: 24px; }
 .t0 .band .k { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
 .t0 .band .n { display: flex; flex-direction: column; }
-.t0 .band .n b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 44px; line-height: 1; }
+.t0 .band .n b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 44px; line-height: 1; white-space: nowrap; }
+.t0 .band .n b.lg { font-size: 34px; }
 .t0 .band .n i { font-style: normal; font-size: 14px; opacity: .85; margin-top: 6px; }
 
 /* t1 · split : texte à gauche, aplat section à droite */
@@ -262,7 +263,7 @@ pre .url { word-break: break-all; color: #9FD0FF; }
 .t1 .float { position: absolute; left: 64px; bottom: 74px; background: var(--sf); color: var(--ink); padding: 18px 24px; border-radius: 10px;
   display: flex; flex-direction: column; box-shadow: 0 18px 40px -20px rgba(0,0,0,.35); }
 .t1 .float b { font-family: var(--ft); font-weight: var(--fw); font-size: 40px; line-height: 1; letter-spacing: var(--tr); }
-.t1 .float span { font-size: 14px; color: var(--mut); margin-top: 4px; }
+.t1 .float span { font-size: 14px; color: var(--mut); opacity: .78; margin-top: 4px; }
 
 /* t2 · édito : grand titre + 3 cartes sur section */
 .t2 .edito { padding: 46px 52px 0; height: 420px; display: flex; flex-direction: column; }

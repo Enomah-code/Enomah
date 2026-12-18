@@ -17,7 +17,14 @@ K = None  # module construire_pdf
 
 
 def e(x):
-    return K.e(x)
+    """Échappe le texte et pose les espaces insécables du français (« … », 80 %, 12 h, dernier mot court)."""
+    s = K.e(x)
+    for a, b in (("« ", "«\u00a0"), (" »", "\u00a0»"), (" %", "\u00a0%"), (" :", "\u00a0:"), (" ?", "\u00a0?"), (" !", "\u00a0!")):
+        s = s.replace(a, b)
+    mots = s.rsplit(" ", 1)
+    if len(mots) == 2 and len(mots[1]) <= 3 and len(s) > 12:  # pas de « 225 » ou « F » seul en fin de ligne
+        s = mots[0] + "\u00a0" + mots[1]
+    return s
 
 
 # ------------------------------------------------------------------ mises en page par métier
@@ -419,14 +426,15 @@ APP_NAV = {"food": ("Le menu", "Livraison", "Promos", "Aide"), "commerce": ("Cat
 
 # tarifs : 2 avantages de chaque offre (en plus de son détail)
 PERKS = {
-    "tech": (("Sans engagement", "Paiement Mobile Money"), ("Assistance 7 j/7", "Mises à jour incluses"), ("Conseiller dédié", "Tout de l’offre {prev}")),
-    "fin": (("Sans engagement", "Souscription en ligne"), ("Conseiller attitré", "Suivi dans l’appli"), ("Conseiller attitré", "Tout de l’offre {prev}")),
-    "sante": (("Sans engagement", "Accès 7 j/7"), ("Bilan offert", "Suivi personnalisé"), ("Coach dédié", "Tout de l’offre {prev}")),
-    "edu": (("Support de cours inclus", "Paiement en 3 fois"), ("Petits groupes", "Certificat à la fin"), ("Suivi individuel", "Tout de l’offre {prev}")),
-    "loisir": (("Réservation en ligne", "Annulation gratuite"), ("Accès prioritaire", "Photos incluses"), ("Accompagnement dédié", "Tout de l’offre {prev}")),
-    "commerce": (("Devis gratuit", "Paiement à la fin"), ("Intervention sous 24 h", "Matériel fourni"), ("Garantie 6 mois", "Tout de l’offre {prev}")),
+    "tech": (("Sans engagement", "Paiement Mobile Money"), ("Assistance 7 j/7", "Mises à jour incluses"), ("Conseiller dédié", "Formation de l’équipe")),
+    "fin": (("Sans engagement", "Souscription en ligne"), ("Conseiller attitré", "Suivi dans l’appli"), ("Conseiller attitré", "Plafonds relevés")),
+    "sante": (("Sans engagement", "Accès 7 j/7"), ("Bilan offert", "Suivi personnalisé"), ("Coach dédié", "Programme sur mesure")),
+    "edu": (("Support de cours inclus", "Paiement en 3 fois"), ("Petits groupes", "Certificat à la fin"), ("Suivi individuel", "Accès aux ressources à vie")),
+    "loisir": (("Réservation en ligne", "Paiement Mobile Money"), ("Accès prioritaire", "Encadrement professionnel"), ("Accompagnement dédié", "Formule sur mesure")),
+    "commerce": (("Devis gratuit", "Paiement à la fin"), ("Intervention sous 24 h", "Matériel fourni"), ("Garantie 6 mois", "Suivi après intervention")),
 }
-PERKS_DEF = (("Sans engagement", "Paiement Mobile Money"), ("Conseil inclus", "Suivi personnalisé"), ("Interlocuteur dédié", "Tout de l’offre {prev}"))
+PERKS_DEF = (("Sans engagement", "Paiement Mobile Money"), ("Conseil inclus", "Suivi personnalisé"), ("Interlocuteur dédié", "Formule sur mesure"))
+GRATUIT = ("Sans engagement", "Sans carte bancaire")  # une offre gratuite n'a ni paiement en 3 fois ni support de cours
 
 RESA2 = {"FAST": (("truck", "Livraison"), ("pin", "Haie Vive"), ("clock", "Dans 30 min")),
          "CAFE": (("cup", "Sur place"), ("user", "2 personnes"), ("clock", "08:30")),
@@ -440,6 +448,7 @@ TEMOIN = {"ECOL": "maman d’élève", "ENFA": "maman de Léa", "UNIV": "étudia
 
 ACHAT = {"AUTO": ("cal", "Réserver un essai"), "ENER": ("doc", "Demander un devis"), "ARTI": ("cart", "Commander"),
          "AGRI": ("cart", "Commander"), "PHAR": ("cart", "Ajouter au panier")}
+PRODUIT_PHOTO = {"ARTI": "ARTI"}  # la photo qui montre l'article vendu (ARTI = les masques, pas l'atelier)
 PHOTO_PRODUIT = {"MODE", "WAXA", "BIJX", "COSM", "DECO", "ARTI", "AUTO", "BIOE", "ENER"}  # la photo du métier montre bien l'article
 
 
@@ -490,7 +499,7 @@ def carte(p, cp):
     m, t, s, c1, c2 = cp
     code = p["code_secteur"]
     it = ITEMS[code]
-    tabs = "".join(f'<span class="{"on" if j == 0 else ""}">{e(x)}</span>' for j, x in enumerate(TABS.get(code, ("Tout", "Populaire", "Nouveau"))))
+    tabs = "".join(f'<span class="{"on" if j == 0 else ""}">{e(x)}</span>' for j, x in enumerate(("Tout",) + TABS.get(code, ("Populaire", "Nouveau"))))
     lignes = "".join(f'<div class="li"><div class="l1"><b>{e(apos(n))}</b><i></i><span>{e(v)}</span></div><small>{e(d)}</small></div>'
                      for n, d, v in it)
     rs = RESA2.get(code) or RESA.get(code) or RESA["food" if code in ("REST",) else "soin"]
@@ -542,7 +551,7 @@ def tableau(p, cp):
     icons = ("grid", "chart", "user", "doc", "bell")
     sb = "".join(f'<span class="{"on" if j == 0 else ""}">{ic(icons[j])}{e(x)}</span>' for j, x in enumerate(menu))
     kp = "".join(f'<div class="kp cdd"><small>{e(a)}</small><b>{e(b)}</b><i>{e(c)}</i></div>' for a, b, c in kpis)
-    lignes = list(rows) + [(f"{ITEMS[code][3][0]}", "Hier · 17:40", ITEMS[code][3][2] if len(ITEMS[code][3][2]) < 14 else "Nouveau")]
+    lignes = list(rows) + [(f"{ITEMS[code][3][0]}", "Hier · 17:40", "Nouveau")]
     rw = "".join(f'<div class="rw"><span class="dot">{ic(IC_ITEMS[code][j % 4])}</span><div><b>{e(apos(a))}</b><small>{e(b)}</small></div><em>{e(c)}</em></div>'
                  for j, (a, b, c) in enumerate(lignes))
     leg = (f'<span class="lg"><i style="background:var(--abtn)"></i>Réalisé</span>'
@@ -561,7 +570,7 @@ def rdv(p, cp):
     opts = "".join(f'<div class="op{" on" if j == 0 else ""}"><i></i><div><b>{e(apos(n))}</b><small>{e(d)}</small></div><span>{e(v)}</span></div>'
                    for j, (n, d, v) in enumerate(it[:3]))
     jours = "".join(f"<span>{x}</span>" for x in "LMMJVSD")
-    cells = '<span class="x"></span>' * 3  # janvier 2027 commence un vendredi
+    cells = '<span class="x"></span>' * 4  # janvier 2027 commence un vendredi (L, M, M, J vides)
     for d in range(1, 32):
         wd = (d + 3) % 7  # 0 = lundi
         cl = "off" if d < 5 or wd == 6 else "on" if d == 9 else ""
@@ -630,7 +639,8 @@ def tarifs(p, cp):
     for j, (n, d, v) in enumerate(it):
         a, b = prix(v)
         prev = apos(it[j - 1][0]) if j else ""
-        feats = "".join(f"<span>{ic('check')}{e(x.format(prev=prev))}</span>" for x in (d,) + perks[j])
+        pk = GRATUIT if any(w in v.lower() for w in ("offert", "gratuit")) else perks[j]
+        feats = "".join(f"<span>{ic('check')}{e(x.format(prev=prev))}</span>" for x in (d,) + pk)
         top = '<em class="pop">Le plus choisi</em>' if j == 1 else ""
         btn = f'<span class="{"ab1" if j == 1 else "ab2"} full">{e(c1)}</span>'
         cards += (f'<div class="tc{" mid" if j == 1 else " cdd"}">{top}<b class="nm">{e(apos(n))}</b>'
@@ -642,19 +652,40 @@ def tarifs(p, cp):
     return "q-tarifs", nav_std(m, c2, ("Accueil", "Offres", "Questions", "Contact")) + body
 
 
+# événement : ce qu'on demande au visiteur dépend de l'événement (un mariage n'a pas de billets, une église est ouverte à tous)
+EVT_TYPE = {"BARL": "billet", "GAME": "billet", "MUSI": "billet", "SPRT": "billet", "TRAI": "billet",
+            "ARTS": "libre", "ECOL": "libre", "ENFA": "libre", "FITN": "libre", "RELI": "libre", "UNIV": "libre",
+            "EVNT": "invitation", "REST": "resa", "VOYG": "resa", "MEDI": "direct", "FORM": "enligne"}
+EVT_MODE = {  # menu (4e entrée), bouton, phrase, encadré (titre, sous-titre ; {d} = date limite)
+    "billet": ("Billets", "Acheter un billet", "Billets en vente en ligne et à l’entrée.", ("Places limitées", "Prévente jusqu’au {d}")),
+    "inscription": ("Inscription", "Je m’inscris", "Inscription gratuite, places limitées.", ("Places limitées", "Inscription conseillée avant le {d}")),
+    "enligne": ("Inscription", "Je m’inscris", "En ligne : le lien vous est envoyé après l’inscription.", ("Places limitées", "Inscription conseillée avant le {d}")),
+    "libre": ("Accès", "Je viens", "Entrée libre, ouvert à tous.", ("Entrée libre", "Ouvert à tous, sans inscription")),
+    "invitation": ("Réponse", "Confirmer ma présence", "Merci de nous confirmer votre présence.", ("Réponse souhaitée", "Avant le {d}, par message ou ici")),
+    "resa": ("Réserver", "Réserver", "Sur réservation uniquement.", ("Places limitées", "Réservation conseillée avant le {d}")),
+    "direct": ("Replay", "Suivre le direct", "En direct sur notre site et nos réseaux.", ("Gratuit", "Posez vos questions pendant le direct")),
+}
+EVT_CTA = {"RELI": "Nous rejoindre", "ENFA": "Je participe", "ECOL": "Visiter l’école", "UNIV": "Voir le programme", "LANG": "Je m’inscris"}
+
+
 def evenement(p, cp):
     m, t, s, c1, c2 = cp
-    titre, (jj, mm), lieu, prog = EVT[p["code_secteur"]]
+    code = p["code_secteur"]
+    titre, (jj, mm), lieu, prog = EVT[code]
+    nav4, cta, phrase, (b1, b2) = EVT_MODE[EVT_TYPE.get(code, "inscription")]
+    cta = EVT_CTA.get(code, cta)
+    lim = f"{int(jj) - 3 if int(jj) > 3 else 1} {mm.lower()}"
     cd = "".join(f'<div><b>{a}</b><small>{b}</small></div>' for a, b in (("12", "jours"), ("08", "heures"), ("45", "minutes"), ("20", "secondes")))
     pr = "".join(f'<div class="pg"><b>{e(h)}</b><span>{e(apos(x))}</span></div>' for h, x in prog)
-    desc = f"Rendez-vous le {jj} {mm.lower()} à {lieu}. Le programme est ci-contre ; l’entrée se fait sur inscription."
+    desc = f"Rendez-vous le {int(jj)} {mm.lower()} — {lieu}. {phrase}"
+    nav = ("Accueil", "Programme", "Intervenant" if EVT_TYPE.get(code) in ("enligne", "direct") else "Lieu", nav4)
     body = (f'<section class="ev"><div class="colg"><div class="hd"><div class="dte"><b>{jj}</b><small>{mm}</small></div>'
             f'<div><span class="kk">{e(m)} présente</span><span class="lieu">{ic("pin")}{e(lieu)}</span></div></div>'
             f'<h1>{e(apos(titre))}</h1><p>{e(desc)}</p><div class="cdn">{cd}</div>'
-            f'<div class="bt"><span class="b1">{e(c1)}{K.AR}</span><span class="b2">Ajouter à mon agenda</span></div></div>'
+            f'<div class="bt"><span class="b1">{e(cta)}{K.AR}</span><span class="b2">Ajouter à mon agenda</span></div></div>'
             f'<div class="cold al"><b class="tt">Programme</b><div class="pgs">{pr}</div>'
-            f'<div class="pl">{ic("user")}<span><b>Places limitées</b><small>Inscription conseillée avant le {int(jj) - 3 if int(jj) > 3 else 1} {mm.lower()}</small></span></div></div></section>')
-    return "q-evenement", nav_std(m, c2, ("Accueil", "Programme", "Lieu", "Billets")) + body
+            f'<div class="pl">{ic("user")}<span><b>{e(b1)}</b><small>{e(b2.format(d=lim))}</small></span></div></div></section>')
+    return "q-evenement", nav_std(m, cta, nav) + body
 
 
 def appli(p, cp):
@@ -730,7 +761,7 @@ def produit(p, cp):
     ch = "".join(f'<span class="{"on" if j == 0 else ""}">{e(x)}</span>' for j, x in enumerate(opts))
     src = sources(p)
     if code in PHOTO_PRODUIT and src:
-        k = src[0]
+        k = PRODUIT_PHOTO.get(code) if PRODUIT_PHOTO.get(code) in src else src[0]
         main = f'<div class="vz main" style="width:520px;height:470px;{K.fond(k, 520, 470, ay=.4)}"></div>'
         thumbs = "".join(f'<div class="vz th{" on" if j == 0 else ""}" style="width:92px;height:72px;{K.fond(k, 92, 72, ax=ax, ay=.45, z=z, zmax=z)}"></div>'
                          for j, (ax, z) in enumerate(((.5, 1), (.3, 1.6), (.7, 1.6))))
@@ -831,10 +862,10 @@ CSS = r"""
 .q-carte .l1 i { flex: 1; border-bottom: 2px dotted color-mix(in oklab, var(--ali) 28%, transparent); transform: translateY(-4px); }
 .q-carte .l1 span { font-family: var(--fs); font-weight: var(--fsw); font-size: 19px; white-space: nowrap; color: var(--alk); }
 .q-carte .li small { font-size: 14px; }
-.q-carte .resa { margin-top: auto; display: flex; align-items: center; gap: 22px; padding: 12px 12px 12px 22px; font-size: 15px; font-weight: 600; }
+.q-carte .resa { margin-top: auto; display: flex; align-items: center; gap: 16px; padding: 12px 12px 12px 18px; font-size: 14px; font-weight: 600; }
 .q-carte .resa .f { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
 .q-carte .resa .f .ic { color: var(--alm); font-size: 18px; }
-.q-carte .resa .ab1 { margin-left: auto; padding: 12px 20px; font-size: 15px; }
+.q-carte .resa .ab1 { margin-left: auto; padding: 12px 16px; font-size: 14px; white-space: nowrap; }
 
 /* tableau de bord */
 .q-tableau .sb { position: absolute; left: 0; top: 0; bottom: 0; width: 230px; background: var(--sec); color: var(--sect); padding: 34px 20px;
@@ -1089,7 +1120,7 @@ CSS = r"""
 .q-landing .ld { position: absolute; left: 0; right: 0; top: 86px; bottom: 0; display: grid; grid-template-columns: 1fr 520px; }
 .q-landing .colg { padding: 40px 30px 0 52px; display: flex; flex-direction: column; }
 .q-landing h1 { font-size: 56px; margin-top: 14px; }
-.q-landing .sts { display: flex; gap: 0; margin-top: auto; margin-bottom: 52px; }
+.q-landing .sts { display: flex; gap: 0; margin-top: 64px; }
 .q-landing .sts div { padding-right: 30px; margin-right: 30px; border-right: 1px solid color-mix(in oklab, var(--ink) 16%, transparent); display: flex; flex-direction: column; }
 .q-landing .sts div:last-child { border: 0; }
 .q-landing .sts b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 32px; line-height: 1.1; }
@@ -1124,7 +1155,7 @@ CSS = r"""
 .q-produit .pk { position: relative; display: flex; align-items: center; justify-content: center; }
 .q-produit .pk .bx { position: relative; z-index: 2; width: 210px; height: 290px; border-radius: 12px; background: var(--btn); color: var(--btnt);
   padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 24px 40px -18px rgba(0,0,0,.45), inset -14px 0 0 rgba(0,0,0,.08); }
-.q-produit .pk .bx small { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.q-produit .pk .bx small { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .q-produit .pk .bx b { font-family: var(--fs); font-weight: var(--fsw); font-size: 27px; line-height: 1.08; }
 .q-produit .pk .bx i { display: block; width: 46px; height: 4px; border-radius: 2px; background: var(--acc); margin-top: 4px; }
 .q-produit .pk .bx span { margin-top: auto; font-size: 44px; opacity: .9; }
@@ -1173,7 +1204,7 @@ CSS = r"""
 .q-appli .tls { grid-template-columns: 1fr; gap: 8px; }
 .q-appli .tl { flex-direction: column; padding: 0; overflow: hidden; gap: 0; }
 .q-appli .tl .vz { border-radius: 12px 12px 0 0; }
-.q-appli .tl > div { padding: 7px 10px 8px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.q-appli .tl > div { padding: 6px 10px 7px; display: flex; flex-direction: column; gap: 1px; }
 .q-appli .tl b { height: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .q-portfolio .cap b { font-size: 15px; }
 """

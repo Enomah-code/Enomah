@@ -12,7 +12,7 @@ from collections import OrderedDict
 from html import escape as e
 from pathlib import Path
 
-from colorlib import contrast
+from colorlib import contrast, hex_to_oklch, oklch_to_hex
 import sys
 import maquettes as MQ
 from contenus import C as COPY
@@ -78,8 +78,10 @@ def variantes(code):
     return sorted(k for k in CREDITS if (k == code or k.startswith(code + "-")) and k not in EXCLUES)
 
 
-# Photos écartées après relecture (sujet hors métier) : elles restent dans photos/ mais ne servent plus.
-EXCLUES = set()
+# Photos écartées après relecture : prélèvement d'urine pour la pharmacie, safari pour une agence qui vend Ouidah et Ganvié,
+# prix en rands, bénévole flou à la tête coupée, équipe d'enfants européens, médecin sans tête, serveurs flous.
+# Elles restent dans photos/ mais ne servent plus (voir photos/PHOTOS-A-REMPLACER.html).
+EXCLUES = {"PHAR", "VOYG", "VOYG-2", "VOYG-3", "SUPR-3", "ONGA-4", "SPRT", "CLIN", "DATA"}
 
 
 def desaccord_couleur(hexc, k):
@@ -323,11 +325,23 @@ def nav(m, c1):
             f'<span>Contact</span></span><span class="nb">{e(c1)}</span></nav>')
 
 
+def carte_claire(p):
+    """Carte posée sur la photo : toujours claire, texte foncé de la palette (lisible sur toutes les palettes)."""
+    c = p["couleurs"]
+    L, C, H = hex_to_oklch(c["fond"])
+    bg = oklch_to_hex(.975, min(C * .25, .015), H)
+    ink = min((c["texte"], c["fond"], c["primaire"]), key=lambda x: hex_to_oklch(x)[0])
+    if contrast(ink, bg) < 7:
+        ink = oklch_to_hex(.22, min(C, .05), H)
+    return f"background:{bg};color:{ink};--mut:{ink}"
+
+
 def mock_ancien(p, tpl=None):
     m, t, s, c1, c2 = copy(p)
     n = int(p["id"][-2:])
     code = p["code_secteur"]
     (pr1, pr2, pr3), (nv, nl) = MQ.PREUVES[code]
+    px = next(x for x in (pr2, pr1, pr3) if x[0] != nv)  # pas deux fois le même chiffre dans le bandeau
     pc = plein_cadre(photo_key(p)) if photo_key(p) else (0, None, None)
     if tpl is None:
         tpl = 4 if (n in (2, 6) and pc[0] >= PLEIN_MIN) else n % 4
@@ -336,15 +350,15 @@ def mock_ancien(p, tpl=None):
         _, cote, st = pc
         body = (f'<div class="bgph" style="{st}"></div><div class="veil"></div>'
                 f'<section class="over"><span class="kk"><i></i>{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p>{btns}</section>'
-                f'<section class="strip"><span><b>{e(nv)}</b> {e(nl)}</span><span><b>{e(pr2[0])}</b> {e(pr2[1])}</span><span>{e(c2)}{AR}</span></section>')
+                f'<section class="strip"><span><b>{e(nv)}</b> {e(nl)}</span><span><b>{e(px[0])}</b> {e(px[1])}</span><span>{e(c2)}{AR}</span></section>')
         return f'<div class="site t4 {cote}" style="{pal_vars(p)}{voile(p)}">{nav(m, c1)}{body}</div>'
     if tpl == 0:
         body = (f'<section class="hero"><div><h1>{t}</h1><p>{e(s)}</p>{btns}</div><div class="art">{photo(p, 0) or art(p)}</div></section>'
                 f'<section class="band"><span class="k">{e(m)} en chiffres</span>'
-                + "".join(f'<span class="n"><b>{e(a)}</b><i>{e(b)}</i></span>' for a, b in (pr1, pr2, pr3)) + '</section>')
+                + "".join(f'<span class="n"><b{" class=lg" if len(a) > 5 else ""}>{e(a)}</b><i>{e(b)}</i></span>' for a, b in (pr1, pr2, pr3)) + '</section>')
     elif tpl == 1:
         body = (f'<section class="split"><div class="l"><span class="kk">{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p>{btns}</div>'
-                f'<div class="r">{photo(p, 1) or art(p, 520, 660)}<div class="float"><b>{e(nv)}</b><span>{e(nl)}</span></div></div></section>')
+                f'<div class="r">{photo(p, 1) or art(p, 520, 660)}<div class="float" style="{carte_claire(p)}"><b>{e(nv)}</b><span>{e(nl)}</span></div></div></section>')
     elif tpl == 2:
         cards = "".join(f'<div class="cd"><i class="shi">{MQ.ic(k)}</i><b>{e(lab)}</b><span>{e(txt.replace(chr(39), "’"))}</span></div>'
                         for k, lab, txt in MQ.ARGS[code])

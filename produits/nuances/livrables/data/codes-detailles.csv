@@ -62,13 +62,13 @@ SAAS-09;Olive nuit & Vert palmier;texte doux;Vert palmier;#4E6749;rgb(78, 103, 7
 SAAS-09;Olive nuit & Vert palmier;bouton;Olive nuit;#071D04;rgb(7, 29, 4);hsl(113, 76%, 6%);76/0/86/89
 SAAS-09;Olive nuit & Vert palmier;section;Vert palmier;#327425;rgb(50, 116, 37);hsl(110, 52%, 30%);57/0/68/55
 SAAS-09;Olive nuit & Vert palmier;accent;Fuchsia;#C55392;rgb(197, 83, 146);hsl(327, 50%, 55%);0/58/26/23
-SAAS-10;Vert nuit & Vert menthe vif;fond;Vert nuit;#002911;rgb(0, 41, 17);hsl(145, 100%, 8%);100/0/59/84
-SAAS-10;Vert nuit & Vert menthe vif;surface;Vert sapin;#1D3F28;rgb(29, 63, 40);hsl(139, 37%, 18%);54/0/37/75
-SAAS-10;Vert nuit & Vert menthe vif;texte;Menthe pâle;#EBF8EE;rgb(235, 248, 238);hsl(134, 48%, 95%);5/0/4/3
-SAAS-10;Vert nuit & Vert menthe vif;texte doux;Gris galet;#9AA79D;rgb(154, 167, 157);hsl(134, 7%, 63%);8/0/6/35
-SAAS-10;Vert nuit & Vert menthe vif;bouton;Mûre;#87416E;rgb(135, 65, 110);hsl(321, 35%, 39%);0/52/19/47
-SAAS-10;Vert nuit & Vert menthe vif;section;Vert menthe vif;#29D57D;rgb(41, 213, 125);hsl(149, 68%, 50%);81/0/41/16
-SAAS-10;Vert nuit & Vert menthe vif;accent;Rose bonbon;#FFA3DC;rgb(255, 163, 220);hsl(323, 100%, 82%);0/36/14/0
+SAAS-10;Vert nuit & Rouille;fond;Vert nuit;#002A13;rgb(0, 42, 19);hsl(147, 100%, 8%);100/0/55/84
+SAAS-10;Vert nuit & Rouille;surface;Vert sapin;#1B3D28;rgb(27, 61, 40);hsl(143, 39%, 17%);56/0/34/76
+SAAS-10;Vert nuit & Rouille;texte;Crème;#FAEEE3;rgb(250, 238, 227);hsl(29, 70%, 94%);0/5/9/2
+SAAS-10;Vert nuit & Rouille;texte doux;Gris galet;#AA9F95;rgb(170, 159, 149);hsl(29, 11%, 63%);0/6/12/33
+SAAS-10;Vert nuit & Rouille;bouton;Pêche;#FFCAA7;rgb(255, 202, 167);hsl(24, 100%, 83%);0/21/35/0
+SAAS-10;Vert nuit & Rouille;section;Rouille;#983A3A;rgb(152, 58, 58);hsl(0, 45%, 41%);0/62/62/40
+SAAS-10;Vert nuit & Rouille;accent;Abricot;#FFBC8E;rgb(255, 188, 142);hsl(24, 100%, 78%);0/26/44/0
 FINT-01;Vert nuit & Bleu ciel;fond;Vert nuit;#00271C;rgb(0, 39, 28);hsl(163, 100%, 8%);100/0/28/85
 FINT-01;Vert nuit & Bleu ciel;surface;Vert sapin;#1B3B31;rgb(27, 59, 49);hsl(161, 37%, 17%);54/0/17/77
 FINT-01;Vert nuit & Bleu ciel;texte;Nacre;#F8F5EA;rgb(248, 245, 234);hsl(47, 50%, 95%);0/1/6/3
@@ -118,13 +118,13 @@ FINT-07;Bleu marine & Bleu denim;texte doux;Bleu ardoise;#47627B;rgb(71, 98, 123
 FINT-07;Bleu marine & Bleu denim;bouton;Bleu marine;#00375F;rgb(0, 55, 95);hsl(205, 100%, 19%);100/42/0/63
 FINT-07;Bleu marine & Bleu denim;section;Bleu denim;#00558E;rgb(0, 85, 142);hsl(204, 100%, 28%);100/40/0/44
 FINT-07;Bleu marine & Bleu denim;accent;Vert menthe vif;#23D27F;rgb(35, 210, 127);hsl(152, 71%, 48%);83/0/40/18
-FINT-08;Vert sapin & Vanille;fond;Vert sapin;#003423;rgb(0, 52, 35);hsl(160, 100%, 10%);100/0/33/80
-FINT-08;Vert sapin & Vanille;surface;Vert forêt;#214A39;rgb(33, 74, 57);hsl(155, 38%, 21%);55/0/23/71
-FINT-08;Vert sapin & Vanille;texte;Crème;#FDF5E6;rgb(253, 245, 230);hsl(39, 85%, 95%);0/3/9/1
-FINT-08;Vert sapin & Vanille;texte doux;Grège;#AFA89A;rgb(175, 168, 154);hsl(40, 12%, 65%);0/4/12/31
-FINT-08;Vert sapin & Vanille;bouton;Rose orchidée;#DB85E7;rgb(219, 133, 231);hsl(293, 67%, 71%);5/42/0/9
-FINT-08;Vert sapin & Vanille;section;Vanille;#F3E1BE;rgb(243, 225, 190);hsl(40, 69%, 85%);0/7/22/5
-FINT-08;Vert sapin & Vanille;accent;Rose orchidée;#F5AEFF;rgb(245, 174, 255);hsl(293, 100%, 84%);4/32/0/0
+FINT-08;Vert nuit & Sable V;fond;Vert nuit;#002817;rgb(0, 40, 23);hsl(154, 100%, 8%);100/0/42/84
+FINT-08;Vert nuit & Sable V;surface;Vert sapin;#183A29;rgb(24, 58, 41);hsl(150, 41%, 16%);59/0/29/77
+FINT-08;Vert nuit & Sable V;texte;Menthe pâle;#E7FDF0;rgb(231, 253, 240);hsl(145, 85%, 95%);9/0/5/1
+FINT-08;Vert nuit & Sable V;texte doux;Vert sauge;#96AA9E;rgb(150, 170, 158);hsl(144, 11%, 63%);12/0/7/33
+FINT-08;Vert nuit & Sable V;bouton;Lagon;#5ECAD7;rgb(94, 202, 215);hsl(186, 60%, 61%);56/6/0/16
+FINT-08;Vert nuit & Sable V;section;Sable;#F0D1B6;rgb(240, 209, 182);hsl(28, 66%, 83%);0/13/24/6
+FINT-08;Vert nuit & Sable V;accent;Eucalyptus;#01929F;rgb(1, 146, 159);hsl(185, 99%, 31%);99/8/0/38
 FINT-09;Pistache & Vert nuit;fond;Pistache;#7CCCA5;rgb(124, 204, 165);hsl(151, 44%, 64%);39/0/19/20
 FINT-09;Pistache & Vert nuit;surface;Porcelaine;#EBFBF2;rgb(235, 251, 242);hsl(146, 67%, 95%);6/0/4/2
 FINT-09;Pistache & Vert nuit;texte;Vert nuit;#142414;rgb(20, 36, 20);hsl(120, 29%, 11%);44/0/44/86
@@ -1427,13 +1427,13 @@ NUTR-04;Vert sapin & Jaune soleil;texte doux;Grège;#A2ACA3;rgb(162, 172, 163);h
 NUTR-04;Vert sapin & Jaune soleil;bouton;Pêche;#FFC5B5;rgb(255, 197, 181);hsl(13, 100%, 85%);0/23/29/0
 NUTR-04;Vert sapin & Jaune soleil;section;Jaune soleil;#E3C447;rgb(227, 196, 71);hsl(48, 74%, 58%);0/14/69/11
 NUTR-04;Vert sapin & Jaune soleil;accent;Abricot;#FFAB95;rgb(255, 171, 149);hsl(12, 100%, 79%);0/33/42/0
-NUTR-05;Vert pâle & Vert prairie;fond;Vert pâle;#CFF6CB;rgb(207, 246, 203);hsl(114, 70%, 88%);16/0/17/4
-NUTR-05;Vert pâle & Vert prairie;surface;Nacre;#EEF7ED;rgb(238, 247, 237);hsl(114, 38%, 95%);4/0/4/3
-NUTR-05;Vert pâle & Vert prairie;texte;Olive nuit;#0E1E0C;rgb(14, 30, 12);hsl(113, 43%, 8%);53/0/60/88
-NUTR-05;Vert pâle & Vert prairie;texte doux;Vert palmier;#4D604B;rgb(77, 96, 75);hsl(114, 12%, 34%);20/0/22/62
-NUTR-05;Vert pâle & Vert prairie;bouton;Olive nuit;#0E1E0C;rgb(14, 30, 12);hsl(113, 43%, 8%);53/0/60/88
-NUTR-05;Vert pâle & Vert prairie;section;Vert prairie;#0E9C00;rgb(14, 156, 0);hsl(115, 100%, 31%);91/0/100/39
-NUTR-05;Vert pâle & Vert prairie;accent;Moutarde;#CEB100;rgb(206, 177, 0);hsl(52, 100%, 40%);0/14/100/19
+NUTR-05;Karité & Mandarine;fond;Karité;#F8D2A9;rgb(248, 210, 169);hsl(31, 85%, 82%);0/15/32/3
+NUTR-05;Karité & Mandarine;surface;Nacre;#FEF5EA;rgb(254, 245, 234);hsl(33, 91%, 96%);0/4/8/0
+NUTR-05;Karité & Mandarine;texte;Brun nuit;#2A1707;rgb(42, 23, 7);hsl(27, 71%, 10%);0/45/83/84
+NUTR-05;Karité & Mandarine;texte doux;Tabac;#695241;rgb(105, 82, 65);hsl(26, 24%, 33%);0/22/38/59
+NUTR-05;Karité & Mandarine;bouton;Vert forêt;#145800;rgb(20, 88, 0);hsl(106, 100%, 17%);77/0/100/65
+NUTR-05;Karité & Mandarine;section;Mandarine;#E0832C;rgb(224, 131, 44);hsl(29, 74%, 53%);0/42/80/12
+NUTR-05;Karité & Mandarine;accent;Brique;#C24431;rgb(194, 68, 49);hsl(8, 60%, 48%);0/65/75/24
 NUTR-06;Vert nuit & Vieux rose;fond;Vert nuit;#10280C;rgb(16, 40, 12);hsl(111, 54%, 10%);60/0/70/84
 NUTR-06;Vert nuit & Vieux rose;surface;Vert sapin;#2B4127;rgb(43, 65, 39);hsl(111, 25%, 20%);34/0/40/75
 NUTR-06;Vert nuit & Vieux rose;texte;Crème;#FEF0E2;rgb(254, 240, 226);hsl(30, 93%, 94%);0/6/11/0
@@ -1476,13 +1476,13 @@ ECOL-01;Bleu ciel & Vert sapin II;texte doux;Vert forêt;#394934;rgb(57, 73, 52)
 ECOL-01;Bleu ciel & Vert sapin II;bouton;Olive nuit;#0E1C0A;rgb(14, 28, 10);hsl(107, 47%, 7%);50/0/64/89
 ECOL-01;Bleu ciel & Vert sapin II;section;Vert sapin;#0F3C00;rgb(15, 60, 0);hsl(105, 100%, 12%);75/0/100/76
 ECOL-01;Bleu ciel & Vert sapin II;accent;Brique;#C24733;rgb(194, 71, 51);hsl(8, 58%, 48%);0/63/74/24
-ECOL-02;Vert forêt & Vert prairie;fond;Blanc;#FFFFFF;rgb(255, 255, 255);hsl(0, 0%, 100%);0/0/0/0
-ECOL-02;Vert forêt & Vert prairie;surface;Nacre;#F1F9EF;rgb(241, 249, 239);hsl(108, 45%, 96%);3/0/4/2
-ECOL-02;Vert forêt & Vert prairie;texte;Ébène;#081406;rgb(8, 20, 6);hsl(111, 54%, 5%);60/0/70/92
-ECOL-02;Vert forêt & Vert prairie;texte doux;Gris ardoise;#4F5E4C;rgb(79, 94, 76);hsl(110, 11%, 33%);16/0/19/63
-ECOL-02;Vert forêt & Vert prairie;bouton;Vert forêt;#144900;rgb(20, 73, 0);hsl(104, 100%, 14%);73/0/100/71
-ECOL-02;Vert forêt & Vert prairie;section;Vert prairie;#3DAD08;rgb(61, 173, 8);hsl(101, 91%, 35%);65/0/95/32
-ECOL-02;Vert forêt & Vert prairie;accent;Jaune soleil;#DFC918;rgb(223, 201, 24);hsl(53, 81%, 48%);0/10/89/13
+ECOL-02;Bleu marine & Bleu cobalt;fond;Blanc;#FFFFFF;rgb(255, 255, 255);hsl(0, 0%, 100%);0/0/0/0
+ECOL-02;Bleu marine & Bleu cobalt;surface;Porcelaine;#F2F6FB;rgb(242, 246, 251);hsl(213, 53%, 97%);4/2/0/2
+ECOL-02;Bleu marine & Bleu cobalt;texte;Bleu abysse;#021730;rgb(2, 23, 48);hsl(213, 92%, 10%);96/52/0/81
+ECOL-02;Bleu marine & Bleu cobalt;texte doux;Bleu ardoise;#47607E;rgb(71, 96, 126);hsl(213, 28%, 39%);44/24/0/51
+ECOL-02;Bleu marine & Bleu cobalt;bouton;Bleu marine;#003264;rgb(0, 50, 100);hsl(210, 100%, 20%);100/50/0/61
+ECOL-02;Bleu marine & Bleu cobalt;section;Bleu cobalt;#0071D2;rgb(0, 113, 210);hsl(208, 100%, 41%);100/46/0/18
+ECOL-02;Bleu marine & Bleu cobalt;accent;Rouge vif;#DF4928;rgb(223, 73, 40);hsl(11, 74%, 52%);0/67/82/13
 ECOL-03;Bleu ciel & Lin;fond;Bleu ciel;#7BC2FF;rgb(123, 194, 255);hsl(208, 100%, 74%);52/24/0/0
 ECOL-03;Bleu ciel & Lin;surface;Ciel pâle;#ECF6FF;rgb(236, 246, 255);hsl(208, 100%, 96%);7/4/0/0
 ECOL-03;Bleu ciel & Lin;texte;Vert nuit;#0D240A;rgb(13, 36, 10);hsl(113, 57%, 9%);64/0/72/86
@@ -1735,13 +1735,13 @@ UNIV-08;Vert sapin & Bleu horizon IV;texte doux;Grège;#A3AB9E;rgb(163, 171, 158
 UNIV-08;Vert sapin & Bleu horizon IV;bouton;Bleu ciel;#A0CAFF;rgb(160, 202, 255);hsl(213, 100%, 81%);37/21/0/0
 UNIV-08;Vert sapin & Bleu horizon IV;section;Bleu horizon;#83A8D7;rgb(131, 168, 215);hsl(214, 51%, 68%);39/22/0/16
 UNIV-08;Vert sapin & Bleu horizon IV;accent;Jaune soleil;#FFBC50;rgb(255, 188, 80);hsl(37, 100%, 66%);0/26/69/0
-UNIV-09;Kaki & Bleu glacier;fond;Kaki;#7C915C;rgb(124, 145, 92);hsl(84, 22%, 46%);14/0/37/43
-UNIV-09;Kaki & Bleu glacier;surface;Ivoire;#F4FBEC;rgb(244, 251, 236);hsl(88, 65%, 95%);3/0/6/2
-UNIV-09;Kaki & Bleu glacier;texte;Bleu abysse;#000415;rgb(0, 4, 21);hsl(229, 100%, 4%);100/81/0/92
-UNIV-09;Kaki & Bleu glacier;texte doux;Bleu nuit;#132035;rgb(19, 32, 53);hsl(217, 47%, 14%);64/40/0/79
-UNIV-09;Kaki & Bleu glacier;bouton;Bleu glacier;#D9E9FF;rgb(217, 233, 255);hsl(215, 100%, 93%);15/9/0/0
-UNIV-09;Kaki & Bleu glacier;section;Bleu glacier;#D9E9FF;rgb(217, 233, 255);hsl(215, 100%, 93%);15/9/0/0
-UNIV-09;Kaki & Bleu glacier;accent;Jaune soleil;#FDC43A;rgb(253, 196, 58);hsl(42, 98%, 61%);0/23/77/1
+UNIV-09;Bleu horizon & Bordeaux nuit;fond;Bleu horizon;#72A2CB;rgb(114, 162, 203);hsl(208, 46%, 62%);44/20/0/20
+UNIV-09;Bleu horizon & Bordeaux nuit;surface;Porcelaine;#EFF7FF;rgb(239, 247, 255);hsl(210, 100%, 97%);6/3/0/0
+UNIV-09;Bleu horizon & Bordeaux nuit;texte;Bleu nuit;#082133;rgb(8, 33, 51);hsl(205, 73%, 12%);84/35/0/80
+UNIV-09;Bleu horizon & Bordeaux nuit;texte doux;Bleu marine;#1C3548;rgb(28, 53, 72);hsl(206, 44%, 20%);61/26/0/72
+UNIV-09;Bleu horizon & Bordeaux nuit;bouton;Bordeaux nuit;#391214;rgb(57, 18, 20);hsl(357, 52%, 15%);0/68/65/78
+UNIV-09;Bleu horizon & Bordeaux nuit;section;Bordeaux nuit;#391214;rgb(57, 18, 20);hsl(357, 52%, 15%);0/68/65/78
+UNIV-09;Bleu horizon & Bordeaux nuit;accent;Abricot;#FFAE78;rgb(255, 174, 120);hsl(24, 100%, 74%);0/32/53/0
 UNIV-10;Bleu indigo & Vert palmier;fond;Blanc;#FFFFFF;rgb(255, 255, 255);hsl(0, 0%, 100%);0/0/0/0
 UNIV-10;Bleu indigo & Vert palmier;surface;Porcelaine;#F3F9F1;rgb(243, 249, 241);hsl(105, 40%, 96%);2/0/3/2
 UNIV-10;Bleu indigo & Vert palmier;texte;Olive nuit;#161E12;rgb(22, 30, 18);hsl(100, 25%, 9%);27/0/40/88
@@ -2428,27 +2428,27 @@ MODE-07;Bordeaux nuit & Bissap;texte doux;Mûre;#744D5F;rgb(116, 77, 95);hsl(332
 MODE-07;Bordeaux nuit & Bissap;bouton;Bordeaux nuit;#240516;rgb(36, 5, 22);hsl(327, 76%, 8%);0/86/39/86
 MODE-07;Bordeaux nuit & Bissap;section;Bissap;#802457;rgb(128, 36, 87);hsl(327, 56%, 32%);0/72/32/50
 MODE-07;Bordeaux nuit & Bissap;accent;Bleu canard;#0071AC;rgb(0, 113, 172);hsl(201, 100%, 34%);100/34/0/33
-MODE-08;Karité & Vert olive;fond;Karité;#F3D8AB;rgb(243, 216, 171);hsl(38, 75%, 81%);0/11/30/5
-MODE-08;Karité & Vert olive;surface;Ivoire;#FDF7EB;rgb(253, 247, 235);hsl(40, 82%, 96%);0/2/7/1
-MODE-08;Karité & Vert olive;texte;Bordeaux nuit;#2B0907;rgb(43, 9, 7);hsl(3, 72%, 10%);0/79/84/83
-MODE-08;Karité & Vert olive;texte doux;Châtaigne;#704742;rgb(112, 71, 66);hsl(7, 26%, 35%);0/37/41/56
-MODE-08;Karité & Vert olive;bouton;Grenat;#920007;rgb(146, 0, 7);hsl(357, 100%, 29%);0/100/95/43
-MODE-08;Karité & Vert olive;section;Vert olive;#716700;rgb(113, 103, 0);hsl(55, 100%, 22%);0/9/100/56
-MODE-08;Karité & Vert olive;accent;Fuchsia;#C65198;rgb(198, 81, 152);hsl(324, 51%, 55%);0/59/23/22
-MODE-09;Cacao & Corail;fond;Cacao;#2E2E00;rgb(46, 46, 0);hsl(60, 100%, 9%);0/0/100/82
-MODE-09;Cacao & Corail;surface;Vert forêt;#44441E;rgb(68, 68, 30);hsl(60, 39%, 19%);0/0/56/73
-MODE-09;Cacao & Corail;texte;Crème;#FBF3E5;rgb(251, 243, 229);hsl(38, 73%, 94%);0/3/9/2
-MODE-09;Cacao & Corail;texte doux;Grège;#AEA79A;rgb(174, 167, 154);hsl(39, 11%, 64%);0/4/11/32
-MODE-09;Cacao & Corail;bouton;Rose bonbon;#FF8ED2;rgb(255, 142, 210);hsl(324, 100%, 78%);0/44/18/0
-MODE-09;Cacao & Corail;section;Corail;#FF7577;rgb(255, 117, 119);hsl(359, 100%, 73%);0/54/53/0
-MODE-09;Cacao & Corail;accent;Rose bonbon;#FFAADB;rgb(255, 170, 219);hsl(325, 100%, 83%);0/33/14/0
-MODE-10;Rose pâle & Laiton;fond;Rose pâle;#FED1CE;rgb(254, 209, 206);hsl(4, 96%, 90%);0/18/19/0
-MODE-10;Rose pâle & Laiton;surface;Nacre;#FEF2F1;rgb(254, 242, 241);hsl(5, 87%, 97%);0/5/5/0
-MODE-10;Rose pâle & Laiton;texte;Bordeaux nuit;#270506;rgb(39, 5, 6);hsl(358, 77%, 9%);0/87/85/85
-MODE-10;Rose pâle & Laiton;texte doux;Châtaigne;#6E4442;rgb(110, 68, 66);hsl(3, 25%, 35%);0/38/40/57
-MODE-10;Rose pâle & Laiton;bouton;Bordeaux nuit;#270506;rgb(39, 5, 6);hsl(358, 77%, 9%);0/87/85/85
-MODE-10;Rose pâle & Laiton;section;Laiton;#AA9503;rgb(170, 149, 3);hsl(52, 97%, 34%);0/12/98/33
-MODE-10;Rose pâle & Laiton;accent;Rose bonbon;#FF86D1;rgb(255, 134, 209);hsl(323, 100%, 76%);0/47/18/0
+MODE-08;Rose pâle & Caramel;fond;Rose pâle;#FFDCD6;rgb(255, 220, 214);hsl(9, 100%, 92%);0/14/16/0
+MODE-08;Rose pâle & Caramel;surface;Nacre;#FEF4F3;rgb(254, 244, 243);hsl(5, 85%, 97%);0/4/4/0
+MODE-08;Rose pâle & Caramel;texte;Brun nuit;#210F00;rgb(33, 15, 0);hsl(27, 100%, 6%);0/55/100/87
+MODE-08;Rose pâle & Caramel;texte doux;Tabac;#664F3B;rgb(102, 79, 59);hsl(28, 27%, 32%);0/23/42/60
+MODE-08;Rose pâle & Caramel;bouton;Brun nuit;#210F00;rgb(33, 15, 0);hsl(27, 100%, 6%);0/55/100/87
+MODE-08;Rose pâle & Caramel;section;Caramel;#BA6D00;rgb(186, 109, 0);hsl(35, 100%, 36%);0/41/100/27
+MODE-08;Rose pâle & Caramel;accent;Orchidée;#E75CD5;rgb(231, 92, 213);hsl(308, 74%, 63%);0/60/8/9
+MODE-09;Bordeaux nuit & Lin II;fond;Bordeaux nuit;#380B11;rgb(56, 11, 17);hsl(352, 67%, 13%);0/80/70/78
+MODE-09;Bordeaux nuit & Lin II;surface;Chocolat;#4B2124;rgb(75, 33, 36);hsl(356, 39%, 21%);0/56/52/71
+MODE-09;Bordeaux nuit & Lin II;texte;Nacre;#FFEFEF;rgb(255, 239, 239);hsl(0, 100%, 97%);0/6/6/0
+MODE-09;Bordeaux nuit & Lin II;texte doux;Gris galet;#AC9D9D;rgb(172, 157, 157);hsl(0, 8%, 65%);0/9/9/33
+MODE-09;Bordeaux nuit & Lin II;bouton;Abricot;#FFB877;rgb(255, 184, 119);hsl(29, 100%, 73%);0/28/53/0
+MODE-09;Bordeaux nuit & Lin II;section;Lin;#F8DCC5;rgb(248, 220, 197);hsl(27, 78%, 87%);0/11/21/3
+MODE-09;Bordeaux nuit & Lin II;accent;Vert jade;#009DA7;rgb(0, 157, 167);hsl(184, 100%, 33%);100/6/0/35
+MODE-10;Bleu glacier & Corail;fond;Bleu glacier;#AEF6FE;rgb(174, 246, 254);hsl(186, 98%, 84%);31/3/0/0
+MODE-10;Bleu glacier & Corail;surface;Porcelaine;#EBFCFE;rgb(235, 252, 254);hsl(186, 90%, 96%);7/1/0/0
+MODE-10;Bleu glacier & Corail;texte;Bordeaux nuit;#230705;rgb(35, 7, 5);hsl(4, 75%, 8%);0/80/86/86
+MODE-10;Bleu glacier & Corail;texte doux;Tabac;#6C4943;rgb(108, 73, 67);hsl(9, 23%, 34%);0/32/38/58
+MODE-10;Bleu glacier & Corail;bouton;Vert bouteille;#004F56;rgb(0, 79, 86);hsl(185, 100%, 17%);100/8/0/66
+MODE-10;Bleu glacier & Corail;section;Corail;#FF695C;rgb(255, 105, 92);hsl(5, 100%, 68%);0/59/64/0
+MODE-10;Bleu glacier & Corail;accent;Abricot;#FFBA89;rgb(255, 186, 137);hsl(25, 100%, 77%);0/27/46/0
 WAXA-01;Cacao & Vanille;fond;Cacao;#470C06;rgb(71, 12, 6);hsl(6, 84%, 15%);0/83/92/72
 WAXA-01;Cacao & Vanille;surface;Chocolat;#5F2921;rgb(95, 41, 33);hsl(8, 48%, 25%);0/57/65/63
 WAXA-01;Cacao & Vanille;texte;Nacre;#FFEFEC;rgb(255, 239, 236);hsl(9, 100%, 96%);0/6/7/0
@@ -2701,13 +2701,13 @@ BIJX-06;Chocolat & Or;texte doux;Moka;#6F6144;rgb(111, 97, 68);hsl(40, 24%, 35%)
 BIJX-06;Chocolat & Or;bouton;Chocolat;#3F2F00;rgb(63, 47, 0);hsl(45, 100%, 12%);0/25/100/75
 BIJX-06;Chocolat & Or;section;Or;#C5A351;rgb(197, 163, 81);hsl(42, 50%, 55%);0/17/59/23
 BIJX-06;Chocolat & Or;accent;Menthe;#7EE6B5;rgb(126, 230, 181);hsl(152, 68%, 70%);45/0/21/10
-BIJX-07;Ébène & Vert olive;fond;Blanc;#FFFFFF;rgb(255, 255, 255);hsl(0, 0%, 100%);0/0/0/0
-BIJX-07;Ébène & Vert olive;surface;Nacre;#F9F6EF;rgb(249, 246, 239);hsl(42, 45%, 96%);0/1/4/2
-BIJX-07;Ébène & Vert olive;texte;Ébène;#1A1100;rgb(26, 17, 0);hsl(39, 100%, 5%);0/35/100/90
-BIJX-07;Ébène & Vert olive;texte doux;Tabac;#645A42;rgb(100, 90, 66);hsl(42, 20%, 33%);0/10/34/61
-BIJX-07;Ébène & Vert olive;bouton;Ébène;#1A1100;rgb(26, 17, 0);hsl(39, 100%, 5%);0/35/100/90
-BIJX-07;Ébène & Vert olive;section;Vert olive;#775A00;rgb(119, 90, 0);hsl(45, 100%, 23%);0/24/100/53
-BIJX-07;Ébène & Vert olive;accent;Vert menthe vif;#45D69B;rgb(69, 214, 155);hsl(156, 64%, 55%);68/0/28/16
+BIJX-07;Bleu marine & Grenat II;fond;Blanc;#FFFFFF;rgb(255, 255, 255);hsl(0, 0%, 100%);0/0/0/0
+BIJX-07;Bleu marine & Grenat II;surface;Nacre;#FEF2F3;rgb(254, 242, 243);hsl(355, 86%, 97%);0/5/4/0
+BIJX-07;Bleu marine & Grenat II;texte;Bordeaux nuit;#220F11;rgb(34, 15, 17);hsl(354, 39%, 10%);0/56/50/87
+BIJX-07;Bleu marine & Grenat II;texte doux;Moka;#6E5658;rgb(110, 86, 88);hsl(355, 12%, 38%);0/22/20/57
+BIJX-07;Bleu marine & Grenat II;bouton;Bleu marine;#003061;rgb(0, 48, 97);hsl(210, 100%, 19%);100/51/0/62
+BIJX-07;Bleu marine & Grenat II;section;Grenat;#7F2D3C;rgb(127, 45, 60);hsl(349, 48%, 34%);0/65/53/50
+BIJX-07;Bleu marine & Grenat II;accent;Vert jade;#429C63;rgb(66, 156, 99);hsl(142, 41%, 44%);58/0/37/39
 BIJX-08;Aubergine & Or;fond;Aubergine;#47213D;rgb(71, 33, 61);hsl(316, 37%, 20%);0/54/14/72
 BIJX-08;Aubergine & Or;surface;Prune;#5D3953;rgb(93, 57, 83);hsl(317, 24%, 29%);0/39/11/64
 BIJX-08;Aubergine & Or;texte;Crème;#FDF0E0;rgb(253, 240, 224);hsl(33, 88%, 94%);0/5/11/1
@@ -2848,13 +2848,13 @@ DECO-07;Brun nuit & Rouille;texte doux;Moka;#765844;rgb(118, 88, 68);hsl(24, 27%
 DECO-07;Brun nuit & Rouille;bouton;Brun nuit;#291101;rgb(41, 17, 1);hsl(24, 95%, 8%);0/59/98/84
 DECO-07;Brun nuit & Rouille;section;Rouille;#A7590E;rgb(167, 89, 14);hsl(29, 85%, 35%);0/47/92/35
 DECO-07;Brun nuit & Rouille;accent;Orange brûlé;#E05332;rgb(224, 83, 50);hsl(11, 74%, 54%);0/63/78/12
-DECO-08;Ébène & Laiton;fond;Blanc;#FFFFFF;rgb(255, 255, 255);hsl(0, 0%, 100%);0/0/0/0
-DECO-08;Ébène & Laiton;surface;Nacre;#F8F5EE;rgb(248, 245, 238);hsl(42, 42%, 95%);0/1/4/3
-DECO-08;Ébène & Laiton;texte;Ébène;#160F00;rgb(22, 15, 0);hsl(41, 100%, 4%);0/32/100/91
-DECO-08;Ébène & Laiton;texte doux;Tabac;#605842;rgb(96, 88, 66);hsl(44, 19%, 32%);0/8/31/62
-DECO-08;Ébène & Laiton;bouton;Ébène;#160F00;rgb(22, 15, 0);hsl(41, 100%, 4%);0/32/100/91
-DECO-08;Ébène & Laiton;section;Laiton;#B18D00;rgb(177, 141, 0);hsl(48, 100%, 35%);0/20/100/31
-DECO-08;Ébène & Laiton;accent;Pêche;#FFBBA9;rgb(255, 187, 169);hsl(13, 100%, 83%);0/27/34/0
+DECO-08;Vert palmier & Acajou;fond;Blanc;#FFFFFF;rgb(255, 255, 255);hsl(0, 0%, 100%);0/0/0/0
+DECO-08;Vert palmier & Acajou;surface;Nacre;#FEF2EE;rgb(254, 242, 238);hsl(15, 89%, 96%);0/5/6/0
+DECO-08;Vert palmier & Acajou;texte;Bordeaux nuit;#290D05;rgb(41, 13, 5);hsl(13, 78%, 9%);0/68/88/84
+DECO-08;Vert palmier & Acajou;texte doux;Moka;#77554A;rgb(119, 85, 74);hsl(15, 23%, 38%);0/29/38/53
+DECO-08;Vert palmier & Acajou;bouton;Vert palmier;#006548;rgb(0, 101, 72);hsl(163, 100%, 20%);100/0/29/60
+DECO-08;Vert palmier & Acajou;section;Acajou;#8E2A00;rgb(142, 42, 0);hsl(18, 100%, 28%);0/70/100/44
+DECO-08;Vert palmier & Acajou;accent;Rouge vif;#CB403E;rgb(203, 64, 62);hsl(1, 58%, 52%);0/68/69/20
 DECO-09;Chocolat & Aqua;fond;Chocolat;#483305;rgb(72, 51, 5);hsl(41, 87%, 15%);0/29/93/72
 DECO-09;Chocolat & Aqua;surface;Café;#5D4A25;rgb(93, 74, 37);hsl(40, 43%, 25%);0/20/60/64
 DECO-09;Chocolat & Aqua;texte;Albâtre;#F7F0E6;rgb(247, 240, 230);hsl(35, 52%, 94%);0/3/7/3
@@ -3065,20 +3065,20 @@ ARTI-08;Brun nuit & Chocolat;texte doux;Moka;#6C5B43;rgb(108, 91, 67);hsl(35, 23
 ARTI-08;Brun nuit & Chocolat;bouton;Brun nuit;#211300;rgb(33, 19, 0);hsl(35, 100%, 6%);0/42/100/87
 ARTI-08;Brun nuit & Chocolat;section;Chocolat;#432B00;rgb(67, 43, 0);hsl(39, 100%, 13%);0/36/100/74
 ARTI-08;Brun nuit & Chocolat;accent;Turquoise vive;#47E7A3;rgb(71, 231, 163);hsl(154, 77%, 59%);69/0/29/9
-ARTI-09;Cacao & Rouille;fond;Cacao;#3B2700;rgb(59, 39, 0);hsl(40, 100%, 12%);0/34/100/77
-ARTI-09;Cacao & Rouille;surface;Café;#513E1E;rgb(81, 62, 30);hsl(38, 46%, 22%);0/23/63/68
-ARTI-09;Cacao & Rouille;texte;Nacre;#FDF5EB;rgb(253, 245, 235);hsl(33, 82%, 96%);0/3/7/1
-ARTI-09;Cacao & Rouille;texte doux;Grège;#AFA89E;rgb(175, 168, 158);hsl(35, 10%, 65%);0/4/10/31
-ARTI-09;Cacao & Rouille;bouton;Turquoise vive;#62E99D;rgb(98, 233, 157);hsl(146, 75%, 65%);58/0/33/9
-ARTI-09;Cacao & Rouille;section;Rouille;#973B42;rgb(151, 59, 66);hsl(355, 44%, 41%);0/61/56/41
-ARTI-09;Cacao & Rouille;accent;Vert menthe vif;#2CE38B;rgb(44, 227, 139);hsl(151, 77%, 53%);81/0/39/11
-ARTI-10;Chocolat & Sable II;fond;Chocolat;#46340A;rgb(70, 52, 10);hsl(42, 75%, 16%);0/26/86/73
-ARTI-10;Chocolat & Sable II;surface;Tabac;#5E4D2B;rgb(94, 77, 43);hsl(40, 37%, 27%);0/18/54/63
-ARTI-10;Chocolat & Sable II;texte;Crème;#F9F3E4;rgb(249, 243, 228);hsl(43, 64%, 94%);0/2/8/2
-ARTI-10;Chocolat & Sable II;texte doux;Grège;#B2AC9E;rgb(178, 172, 158);hsl(42, 11%, 66%);0/3/11/30
-ARTI-10;Chocolat & Sable II;bouton;Menthe;#85DEBB;rgb(133, 222, 187);hsl(156, 57%, 70%);40/0/16/13
-ARTI-10;Chocolat & Sable II;section;Sable;#E9DCBE;rgb(233, 220, 190);hsl(42, 49%, 83%);0/6/18/9
-ARTI-10;Chocolat & Sable II;accent;Vert jade;#089A72;rgb(8, 154, 114);hsl(164, 90%, 32%);95/0/26/40
+ARTI-09;Cacao & Ocre;fond;Cacao;#461A00;rgb(70, 26, 0);hsl(22, 100%, 14%);0/63/100/73
+ARTI-09;Cacao & Ocre;surface;Chocolat;#582F19;rgb(88, 47, 25);hsl(21, 56%, 22%);0/47/72/65
+ARTI-09;Cacao & Ocre;texte;Nacre;#FEF2EC;rgb(254, 242, 236);hsl(20, 90%, 96%);0/5/7/0
+ARTI-09;Cacao & Ocre;texte doux;Grège;#B0A49F;rgb(176, 164, 159);hsl(18, 10%, 66%);0/7/10/31
+ARTI-09;Cacao & Ocre;bouton;Cannelle;#933F41;rgb(147, 63, 65);hsl(359, 40%, 41%);0/57/56/42
+ARTI-09;Cacao & Ocre;section;Ocre;#D38F37;rgb(211, 143, 55);hsl(34, 64%, 52%);0/32/74/17
+ARTI-09;Cacao & Ocre;accent;Hibiscus;#C74A4F;rgb(199, 74, 79);hsl(358, 53%, 54%);0/63/60/22
+ARTI-10;Chocolat & Rouille;fond;Chocolat;#592B00;rgb(89, 43, 0);hsl(29, 100%, 17%);0/52/100/65
+ARTI-10;Chocolat & Rouille;surface;Châtaigne;#714625;rgb(113, 70, 37);hsl(26, 51%, 29%);0/38/67/56
+ARTI-10;Chocolat & Rouille;texte;Nacre;#FFF4ED;rgb(255, 244, 237);hsl(23, 100%, 96%);0/4/7/0
+ARTI-10;Chocolat & Rouille;texte doux;Grège;#B7ADA6;rgb(183, 173, 166);hsl(25, 11%, 68%);0/5/9/28
+ARTI-10;Chocolat & Rouille;bouton;Saumon;#FF9B87;rgb(255, 155, 135);hsl(10, 100%, 76%);0/39/47/0
+ARTI-10;Chocolat & Rouille;section;Rouille;#9F3423;rgb(159, 52, 35);hsl(8, 64%, 38%);0/67/78/38
+ARTI-10;Chocolat & Rouille;accent;Jaune soleil;#FFC470;rgb(255, 196, 112);hsl(35, 100%, 72%);0/23/56/0
 LOGI-01;Bleu indigo & Mandarine;fond;Blanc;#FFFFFF;rgb(255, 255, 255);hsl(0, 0%, 100%);0/0/0/0
 LOGI-01;Bleu indigo & Mandarine;surface;Nacre;#FFF4EE;rgb(255, 244, 238);hsl(21, 100%, 97%);0/4/7/0
 LOGI-01;Bleu indigo & Mandarine;texte;Brun nuit;#23140B;rgb(35, 20, 11);hsl(22, 52%, 9%);0/43/69/86
