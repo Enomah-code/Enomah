@@ -1,0 +1,6 @@
+{
+  "functions": {
+    "api/partition.js": { "maxDuration": 300 },
+    "api/harmonie.js": { "maxDuration": 120 }
+  }
+}
