@@ -78,6 +78,21 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Fichier refusé : ' + e.message });
   }
 
+  // Connexion maintenue : on envoie un espace toutes les 5 s pendant que l'IA lit
+  // (sinon certains téléphones coupent la connexion, « Load failed » sur iPhone).
+  // La réponse finale est un JSON précédé d'espaces ; les erreurs sont dans le champ « error ».
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Accel-Buffering', 'no');
+  res.write(' ');
+  const keepAlive = setInterval(() => res.write(' '), 5_000);
+  const finish = (code, payload) => {
+    clearInterval(keepAlive);
+    res.end(JSON.stringify({ ...payload, status: code }));
+    return res;
+  };
+
   const errors = [];
   const tried = new Set();
   let quota = false;
@@ -134,16 +149,16 @@ export default async function handler(req, res) {
     for (const model of PREFERRED) {
       if (Date.now() > deadline - 20_000) break;
       const out = await tryModel(model);
-      if (out) return res.status(200).json(out);
+      if (out) return finish(200, out);
     }
     for (const model of (await discoverModels(key)).filter((m) => !tried.has(m)).slice(0, 3)) {
       const out = await tryModel(model);
-      if (out) return res.status(200).json(out);
+      if (out) return finish(200, out);
     }
   } catch (e) {
     errors.push(e.message);
   }
-  if (quota) return res.status(429).json({ error: 'Quota gratuit de l’IA atteint pour le moment. Réessayez plus tard.' });
-  if (Date.now() > deadline - 20_000) return res.status(504).json({ error: 'La partition est trop longue à lire d’un coup. Essayez avec une photo d’une seule page, bien cadrée.' });
-  return res.status(502).json({ error: 'L’IA n’a pas pu lire la partition (' + errors.slice(-3).join(' ; ') + ').' });
+  if (quota) return finish(429, { error: 'Quota gratuit de l’IA atteint pour le moment. Réessayez plus tard.' });
+  if (Date.now() > deadline - 20_000) return finish(504, { error: 'La partition est trop longue à lire d’un coup. Essayez avec une photo d’une seule page, bien cadrée.' });
+  return finish(502, { error: 'L’IA n’a pas pu lire la partition (' + errors.slice(-3).join(' ; ') + ').' });
 }

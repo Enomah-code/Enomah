@@ -7,7 +7,13 @@ function mockRes() {
   r.setHeader = (k: string, v: string) => (r.headers[k] = v);
   r.status = (c: number) => ((r.code = c), r);
   r.json = (p: unknown) => ((r.payload = p), r);
-  r.end = () => r;
+  r.body = '';
+  r.write = (x: string) => ((r.body += x), true);
+  r.end = (x?: string) => {
+    if (x) r.body += x;
+    if (r.body.trim()) r.payload = JSON.parse(r.body.trim());
+    return r;
+  };
   return r;
 }
 
@@ -31,7 +37,7 @@ describe('fonction de lecture de partition', () => {
     vi.stubGlobal('fetch', fetchMock);
     const res = mockRes();
     await handler({ method: 'POST', headers: {}, body: { mime: 'application/pdf', data: 'QUJD' } }, res);
-    expect(res.code).toBe(200);
+    expect(res.payload.status).toBe(200);
     expect(res.payload.score.voices.S).toEqual(['G4:4']);
     vi.unstubAllGlobals();
   });
