@@ -1,6 +1,7 @@
 import abcjs from 'abcjs';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Groove } from '../music/arrange';
+import { audioForPlayback } from '../audio/session';
 
 interface Props {
   tune: abcjs.TuneObject | null;
@@ -62,11 +63,13 @@ export function Player({ tune, voicesOff, program, qpm, groove }: Props) {
     setError(null);
     setStatus('loading');
     try {
-      // Contexte audio créé pendant le clic (obligatoire sur iPhone).
-      if (!audioCtx.current) {
-        audioCtx.current = new AudioContext();
-        abcjs.synth.registerAudioContext(audioCtx.current);
-      }
+      // Grand haut-parleur, puis un contexte audio neuf à chaque écoute : un contexte créé
+      // pendant que le micro était ouvert resterait sur le haut-parleur d'appel.
+      audioForPlayback();
+      const old = audioCtx.current;
+      audioCtx.current = new AudioContext({ latencyHint: 'playback' });
+      abcjs.synth.registerAudioContext(audioCtx.current);
+      if (old && old.state !== 'closed') old.close().catch(() => {});
       await audioCtx.current.resume();
 
       const s = new abcjs.synth.CreateSynth();

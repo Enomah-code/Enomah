@@ -1,3 +1,4 @@
+import { audioForPlayback, audioForRecording } from './session';
 // Enregistrement du micro + métronome, entièrement dans le navigateur.
 
 const WORKLET = `
@@ -52,6 +53,7 @@ export class Recorder {
   private beatTimers: number[] = [];
 
   async start(o: StartOptions): Promise<void> {
+    audioForRecording();
     this.stream = await navigator.mediaDevices.getUserMedia({
       audio: {
         // Ces traitements sont faits pour la parole : ils abîment une voix chantée.
@@ -138,6 +140,8 @@ export class Recorder {
     this.beatTimers.forEach((t) => clearTimeout(t));
     this.beatTimers = [];
     this.stream?.getTracks().forEach((t) => t.stop());
+    // Micro fermé : le son repasse sur le grand haut-parleur.
+    audioForPlayback();
     this.node?.disconnect();
     const ctx = this.ctx!;
     const sampleRate = ctx.sampleRate;
@@ -158,6 +162,8 @@ export class Recorder {
     if (this.timer !== null) clearInterval(this.timer);
     this.beatTimers.forEach((t) => clearTimeout(t));
     this.stream?.getTracks().forEach((t) => t.stop());
+    // Micro fermé : le son repasse sur le grand haut-parleur.
+    audioForPlayback();
     this.ctx?.close();
   }
 }
