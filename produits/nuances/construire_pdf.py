@@ -13,6 +13,8 @@ from html import escape as e
 from pathlib import Path
 
 from colorlib import contrast
+import sys
+import maquettes as MQ
 from contenus import C as COPY
 from polices import DUOS, REGLES, SECTEURS as DUOS_SECT, lien_google
 
@@ -130,8 +132,18 @@ def photo_key(p):
 FOYERS = json.loads((PHOTO_DIR / "foyers.json").read_text(encoding="utf-8")) if (PHOTO_DIR / "foyers.json").exists() else {}
 
 
+def tetes(f):
+    """Zones à garder entières : chaque visage, élargi au crâne et aux cheveux (au-dessus) et au cou (en dessous)."""
+    out = []
+    for x0, y0, x1, y1 in f.get("visages", []):
+        w, h = x1 - x0, y1 - y0
+        out.append((max(0, x0 - .35 * w), max(0, y0 - .7 * h), min(1, x1 + .35 * w), min(1, y1 + .45 * h)))
+    return sorted(out, key=lambda b: -(b[2] - b[0]) * (b[3] - b[1]))
+
+
 def cadre(k, bw, bh, ax=.5, ay=.5, zmax=1.8, z=None):
-    """Taille et position de la photo pour que sa zone nette remplisse le cadre bw×bh, centrée en (ax, ay)."""
+    """Taille et position de la photo pour que sa zone nette remplisse le cadre bw×bh, centrée en (ax, ay),
+    sans jamais couper une tête : les visages (du plus grand au plus petit) entrent entiers tant qu'ils tiennent."""
     f = FOYERS[k]
     W, H = f["W"], f["H"]
     x0, y0, x1, y1 = f["zone"]
@@ -139,9 +151,24 @@ def cadre(k, bw, bh, ax=.5, ay=.5, zmax=1.8, z=None):
     s0 = max(bw / W, bh / H)
     if z is None:
         z = min(max(1.0, min(.94 * bw / ((x1 - x0) * W * s0), .94 * bh / ((y1 - y0) * H * s0))), zmax)
-    iw, ih = W * s0 * z, H * s0 * z
+    tt = tetes(f)
+    while True:
+        iw, ih = W * s0 * z, H * s0 * z
+        u = None  # union des têtes qui tiennent dans le cadre
+        for b in tt:
+            v = b if u is None else (min(u[0], b[0]), min(u[1], b[1]), max(u[2], b[2]), max(u[3], b[3]))
+            if (v[2] - v[0]) * iw <= bw and (v[3] - v[1]) * ih <= bh:
+                u = v
+        if tt and u is None and z > 1.0:  # même la plus grande tête ne tient pas : on dézoome
+            z = max(1.0, z - .1)
+            continue
+        break
     ox = min(max(cx * iw - ax * bw, 0), iw - bw)
     oy = min(max(cy * ih - ay * bh, 0), ih - bh)
+    if u:
+        ox = min(max(ox, u[2] * iw - bw), u[0] * iw)
+        oy = min(max(oy, u[3] * ih - bh), u[1] * ih)
+        ox, oy = min(max(ox, 0), iw - bw), min(max(oy, 0), ih - bh)
     return iw, ih, ox, oy
 
 
@@ -266,6 +293,17 @@ def art(p, w=460, h=420):
 
 
 # ------------------------------------------------------------------ maquettes (dessinées en 1200×760)
+def mock(p, tpl=None):
+    """La maquette de la palette : tpl entier = ancienne mise en page (0 bande, 1 split, 2 édito, 4 plein cadre),
+    tpl texte = mise en page nommée de maquettes.py, None = celle prévue pour ce métier et ce numéro."""
+    if isinstance(tpl, int):
+        return mock_ancien(p, tpl)
+    nom = tpl or MQ.plan(p)
+    if nom in MQ.ANCIENS:
+        return mock_ancien(p, MQ.ANCIENS[nom])
+    return MQ.dessiner(p, nom)
+
+
 def copy(p):
     m, t, s, c1, c2 = COPY[p["code_secteur"]]
     return m[int(p["id"][-2:]) % 3], t.replace("'", "’"), s.replace("'", "’"), c1.replace("'", "’"), c2.replace("'", "’")
@@ -279,7 +317,7 @@ def nav(m, c1):
             f'<span>Contact</span></span><span class="nb">{e(c1)}</span></nav>')
 
 
-def mock(p, tpl=None):
+def mock_ancien(p, tpl=None):
     m, t, s, c1, c2 = copy(p)
     n = int(p["id"][-2:])
     pc = plein_cadre(photo_key(p)) if photo_key(p) else (0, None, None)
@@ -796,7 +834,8 @@ def fr_typo(html):
 guide_faces = "\n".join(
     f'@font-face{{font-family:"{m[1]}";src:url("../polices-guide/{f.name}");font-weight:{m[2]};font-style:{m[3]}}}'
     for f in sorted((ROOT / "polices-guide").glob("*.woff2")) if (m := re.match(r"(.+)-latin-(\d+)-(normal|italic)\.woff2", f.name)))
-CSS = FACES + "\n" + guide_faces + "\n" + (ROOT / "style.css").read_text(encoding="utf-8")
+CSS = FACES + "\n" + guide_faces + "\n" + (ROOT / "style.css").read_text(encoding="utf-8") + MQ.CSS
+MQ.K = sys.modules[__name__]
 
 if __name__ == "__main__":
     body = build()

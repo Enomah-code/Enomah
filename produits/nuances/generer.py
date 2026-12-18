@@ -22,7 +22,7 @@ from pathlib import Path
 from colorlib import (color_name, contrast, delta_e, hex_to_cmyk, hex_to_hsl, hex_to_oklch, hex_to_rgb, oklch_to_hex,
                       srgb_to_oklab)
 from polices import DUOS, SECTEURS as DUOS_SECTEUR, lien_google
-from secteurs import AMBIANCES, FAMILLES, PALETTES_PAR_SECTEUR
+from secteurs import AMBIANCES, FAMILLES, PALETTES_PAR_SECTEUR, REELS
 
 OUT = Path(__file__).parent / "livrables"
 SEED = 20270101
@@ -60,6 +60,7 @@ CHROMA = {"Douce": .62, "Sobre": .72, "Minimaliste": .8, "Premium": .82, "Nature
 PARTS = {"champ": (55, 20, 13, 7, 5), "teinte": (50, 25, 13, 7, 5), "profond": (55, 20, 12, 8, 5), "blanc": (50, 28, 12, 6, 4)}
 # Répartition des fonds dans chaque métier (10 palettes) : 40 % blanc, 40 % coloré (teinté + plein), 20 % sombre
 PLAN_FONDS = ["blanc"] * 4 + ["teinte"] * 2 + ["champ"] * 2 + ["profond"] * 2
+PLAN_FONDS_SECT = {"BARL": ["blanc"] * 2 + ["teinte"] * 2 + ["champ"] * 2 + ["profond"] * 4}  # un bar vit le soir
 BLANC = "#FFFFFF"
 
 CLICHES = ["#6366F1", "#8B5CF6", "#7C3AED", "#4F46E5", "#A855F7", "#3B82F6", "#EC4899", "#10B981", "#F59E0B", "#0EA5E9",
@@ -117,9 +118,60 @@ def hues(r, hue, harm):
     return wrap(h2), wrap(h3)
 
 
-def build(r, mood, hue, harm, sol):
+def harmonie(h1, h2, h3):
+    """Nom de l'harmonie d'après l'écart réel des teintes."""
+    d = lambda a, b: abs((a - b + 180) % 360 - 180)
+    d12, d13 = d(h1, h2), d(h1, h3)
+    if d12 < 22:
+        return "mono"
+    if all(20 <= h <= 100 for h in (h1, h2)) and d13 < 80:
+        return "terre"
+    if d12 < 70:
+        return "analogue"
+    if 150 <= d12 <= 210:
+        return "complementaire"
+    if 95 <= d12 <= 145 and 95 <= d13:
+        return "triadique"
+    return "split"
+
+
+# Métiers de confiance : couleurs plus retenues, grands aplats profonds plutôt que vifs.
+SERIEUX = {"BANK", "ASSU", "COMP", "JURI", "CONS", "INVS", "UNIV", "PUBL", "CYBR", "CLIN", "DENT", "PHAR"}
+# Métiers où le rose est un code du secteur ; ailleurs, un rouge éclairci (rose) n'a pas sa place en grand aplat.
+TECH = {"SAAS", "FINT", "CYBR", "DATA", "TELC"}
+# Métiers où le brun (café, bois, terre, cuir) est crédible ; ailleurs, un orange ou un jaune foncé vire au chocolat.
+BRUN_OK = {"CAFE", "ARTI", "DECO", "ARCH", "BIOE", "AGRI", "HOTL", "SPAA", "COSM", "PATI", "WAXA", "BIJX", "MODE"}
+ROSE_OK = {"PATI", "ONGL", "ENFA", "COSM", "EVNT", "MODE", "SPAA", "BARL", "MUSI", "ARTS", "WAXA", "ECOM", "FITN", "AGWB"}
+
+
+def cap(hx, code, grand=True):
+    """Garde-fous des grands aplats : pas de rose hors des métiers concernés, pas de cyan fluo, retenue des métiers sérieux."""
+    L, C, H = hex_to_oklch(hx)
+    if code not in ROSE_OK and (H >= 340 or H <= 32) and L > .56 and C > .06:
+        L = .48
+    if 165 <= H <= 230 and L > .6:
+        C = min(C, .1)
+    if code in SERIEUX and (H >= 340 or H <= 45) and L > .82:  # fond rose ou pêche pâle : ivoire, plus posé
+        H, C = 80, min(C, .03)
+    if code in SERIEUX and (H >= 340 or H <= 45) and .3 < L <= .82:  # rouge sérieux : bordeaux, pas saumon ni bois de rose
+        L, C = min(L, .42), min(max(C, .09), .13)
+    elif code in SERIEUX and grand:
+        C = min(C, .12 if L < .5 else .08)
+    lmin = .68 if H < 70 else .8  # sous ces clartés, un orange vire au caramel et un jaune au kaki
+    if code not in BRUN_OK and 35 <= H <= 105 and L < lmin and C > .03:  # orange ou jaune assombri = chocolat, olive, laiton
+        L, C = lmin + (H % 10) / 200, max(C, .14)
+    return lch(L, C, H)
+
+
+def build(r, mood, trip, sol, code=""):
     k = CHROMA[mood]
-    h2, h3 = hues(r, hue, harm)
+    hue, h2, h3 = (wrap(h + r.uniform(-8, 8)) for h in trip)
+    brun = lambda h: code not in BRUN_OK and 35 <= h <= 105
+    if sol == "profond" and brun(hue):  # fond profond orange/jaune = chocolat : on prend la teinte suivante
+        nb = h2 if not brun(h2) else h3 if not brun(h3) else None
+        if nb is not None:  # l'orange passe en accent (pas le jaune : marine + jaune = le cliché « marine et doré »)
+            hue, h2, h3 = nb, (h3 if nb == h2 else h2), (hue if hue < 65 else h3 if not 65 <= h3 <= 100 else wrap(hue - 35))
+    harm = harmonie(hue, h2, h3)
     warm = r.uniform(65, 95)
     cream = lch(U(r, .955, .975), U(r, .015, .03), r.choice([warm, hue]))
     dark_ink = lambda h: lch(U(r, .17, .25), U(r, .025, .06), h)
@@ -138,13 +190,16 @@ def build(r, mood, hue, harm, sol):
             sec = lch(U(r, .90, .95), U(r, .02, .05), r.choice([h2, warm]))
         btn = r.choice([ink, ink, sec]) if r.random() < .7 else lch(U(r, .28, .4), U(r, .1, .16) * k, h3)
     elif sol == "teinte":
-        bg = lch(U(r, .885, .95), U(r, .035, .075) * min(k, 1), r.choice([hue, hue, warm, h2]))
+        tiede = [] if code in SERIEUX | TECH else [warm]  # pas de fond pêche ou karité pour une banque ou un SaaS
+        bg = lch(U(r, .885, .95), U(r, .035, .075) * min(k, 1), r.choice([hue, hue, h2] + tiede))
         ink = push(*hex_to_oklch(dark_ink(r.choice([hue, h2]))), bg, 10, -1)
         sec = lch(U(r, .5, .76), U(r, .12, .19) * k, hue)
         btn = lch(U(r, .3, .44), U(r, .1, .16) * k, r.choice([hue, h2])) if r.random() < .6 else ink
     elif sol == "profond":
         bgL = U(r, .22, .32) if not 35 <= wrap(hue) <= 100 else U(r, .28, .35)  # un brun trop sombre ressemble à du noir
         bg = lch(bgL, U(r, .06, .1) * max(k, .85), hue)
+        if (hue <= 35 or hue >= 345) and code not in BRUN_OK:  # rouge profond peu saturé = chocolat : on le veut bordeaux
+            bg = lch(bgL, U(r, .1, .13), hue)
         ink = push(*hex_to_oklch(cream), bg, 10, +1)
         if r.random() < .5:
             sec = lch(U(r, .87, .93), U(r, .03, .06), r.choice([h2, warm]))
@@ -161,10 +216,28 @@ def build(r, mood, hue, harm, sol):
         btn = r.choice([ink, lch(U(r, .3, .45), U(r, .11, .17) * max(k, .8), r.choice([hue, h2])),
                         lch(U(r, .3, .45), U(r, .11, .17) * max(k, .8), r.choice([hue, h2]))])
 
+    bg = cap(bg, code) if bg != BLANC else bg
+    sec = cap(sec, code)
+    btn = cap(btn, code, grand=False)
     acc = lch(U(r, .62, .86), U(r, .14, .2) * max(k, .8), h3)
+    if 165 <= h3 <= 230:  # accent cyan : moins fluo
+        acc = lch(U(r, .6, .75), U(r, .1, .14), h3)
+    elif h3 >= 345 or h3 <= 35:  # rouge ou corail franc, pas rose poudré
+        acc = lch(U(r, .56, .66), U(r, .16, .2), h3)
+    elif 225 <= h3 <= 270:  # vrai bleu, pas bleu ciel pastel
+        acc = lch(U(r, .52, .62), U(r, .14, .18), h3)
+    elif 35 < h3 <= 105:  # orange et jaune bien lumineux
+        acc = lch(U(r, .74, .86), U(r, .15, .19), h3)
     Lb, Cb, Hb = hex_to_oklch(bg)
     dark = Lb < .5
-    surface = lch(Lb + (.05 if dark else -.035), Cb * 1.05, Hb) if bg != BLANC else lch(U(r, .965, .975), U(r, .008, .016), hue)
+    if bg == BLANC:
+        surface = lch(U(r, .965, .975), U(r, .008, .016), hue)
+    elif dark:
+        surface = lch(Lb + U(r, .07, .1), Cb * .9, Hb)
+    elif hex_to_oklch(ink)[0] < .5:  # texte foncé : cartes presque blanches, teintées du fond
+        surface = lch(U(r, .965, .98), min(Cb * .25, .02), Hb)
+    else:
+        surface = lch(Lb - U(r, .07, .1), Cb, Hb)
     on_sec = best_on(sec, [ink, bg, cream])
     on_btn = best_on(btn, [bg, cream, ink])
     on_acc = best_on(acc, [ink, bg])
@@ -179,6 +252,7 @@ def build(r, mood, hue, harm, sol):
         "bouton": round(contrast(on_btn, btn), 1),
         "bouton_fond": round(contrast(btn, bg), 1),
         "accent": round(contrast(on_acc, acc), 1),
+        "texte_surface": round(contrast(ink, surface), 1),
     }
     return dict(sol=sol, theme="sombre" if dark else "clair", couleurs=colors, sur_primaire=on_btn, sur_secondaire=on_sec,
                 sur_accent=on_acc, contrastes=checks, harmonie=harm, ambiance=mood)
@@ -187,7 +261,9 @@ def build(r, mood, hue, harm, sol):
 def valid(p):
     c, k = p["couleurs"], p["contrastes"]
     if k["texte_fond"] < (5.5 if p["sol"] == "champ" else 9) or k["texte_doux"] < 4.5 or k["section"] < 4.5 \
-            or k["bouton"] < 4.5 or k["accent"] < 4.5 or k["bouton_fond"] < 2.2:
+            or k["bouton"] < 4.5 or k["accent"] < 4.5 or k["bouton_fond"] < 2.2 or k.get("texte_surface", 9) < 7:
+        return False
+    if c["fond"] != BLANC and delta_e(c["surface"], c["fond"]) < .06:  # les cartes doivent se détacher du fond
         return False
     if delta_e(c["secondaire"], c["fond"]) < .14 or abs(hex_to_oklch(c["secondaire"])[0] - hex_to_oklch(c["fond"])[0]) < .1:
         return False  # deux aplats voisins doivent se distinguer en clarté
@@ -317,16 +393,20 @@ def generate():
     for fam, sectors in FAMILLES:
         for code, nom, anchors, moods, ideal in sectors:
             made, sols_sect = [], []
-            plan = PLAN_FONDS[:]
+            plan = PLAN_FONDS_SECT.get(code, PLAN_FONDS)[:]
             r.shuffle(plan)
             for i in range(PALETTES_PAR_SECTEUR):
-                mood = moods[i % len(moods)] if i < 7 else r.choice(list(AMBIANCES))
+                mood = moods[i % len(moods)] if i < 7 else r.choice(moods)
+                liste = REELS[code][0] if i < 7 else REELS[code][1]
+                base = i if i < 7 else i - 7
                 best, best_d = None, -1
-                for attempt in range(400):
-                    hue = (r.choice(anchors) + r.uniform(-16, 16)) if (i < 7 or attempt % 3 == 0) else r.uniform(0, 360)
-                    harm = r.choice(AMBIANCES[mood]["harm"] + (["terre"] if mood in ("Nature", "Chaleureuse") else []))
-                    sol = plan[i]
-                    cand = build(r, mood, hue, harm, sol)
+                essais = [plan[i]] + [x for x in ("teinte", "champ", "blanc", "profond") if x != plan[i]]
+                for attempt in range(1600):
+                    if attempt % 400 == 0 and attempt and best is not None:
+                        break
+                    trip = liste[(base + attempt // 60) % len(liste)]
+                    sol = essais[attempt // 400]
+                    cand = build(r, mood, trip, sol, code)
                     if not valid(cand) or is_cliche(cand, code) or (cand["couleurs"]["fond"] in used_fonds and sol != "blanc"):
                         continue
                     d = min((distance(cand, q) for q in allp + made), default=1)
@@ -346,8 +426,11 @@ def generate():
                 d = DUOS[duo_id]
                 p["typo"] = dict(duo=duo_id, titre=d["titre"][1], titre_graisse=d["titre"][2], texte=d["texte"][1],
                                  texte_graisse=d["texte"][2], chiffres=d.get("chiffres", (None, None))[1], google=lien_google(d))
-                base = (f"{p['noms']['secondaire']} & {p['noms']['accent']}" if p["sol"] == "blanc"
-                        else f"{p['noms']['fond']} & {p['noms']['secondaire']}")
+                nm = p["noms"]
+                a, b = (nm["secondaire"], nm["accent"]) if p["sol"] == "blanc" else (nm["fond"], nm["secondaire"])
+                if a == b:  # « Vert jade & Vert jade » : on prend la couleur suivante qui porte un autre nom
+                    b = next((nm[r] for r in ("accent", "primaire", "fond", "texte") if nm[r] != a), b)
+                base = f"{a} & {b}"
                 name, k = base, 2
                 while name in used_names:
                     name = f"{base} {['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][min(k - 2, 6)]}"

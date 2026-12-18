@@ -1,6 +1,7 @@
 """Repère la zone nette de chaque photo, pour cadrer les maquettes sur le sujet et jamais sur un flou.
 
-Écrit photos/foyers.json : taille, zone nette (x0, y0, x1, y1 en fractions), centre, grille de netteté 16×10.
+Écrit photos/foyers.json : taille, zone nette (x0, y0, x1, y1 en fractions), centre, grille de netteté 16×10,
+et les visages (détecteur YuNet, modeles/yunet_n_640_640.onnx, licence MIT) pour ne jamais couper une tête.
 Les corrections faites à l'œil sont dans MANUEL et remplacent le calcul.
 Usage : python3 cadrer_photos.py
 """
@@ -8,10 +9,14 @@ import colorsys
 import json
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image
 
 PH = Path(__file__).parent / "photos"
+MODELE = Path(__file__).parent / "modeles" / "yunet_n_640_640.onnx"
+# Visages que le détecteur ne voit pas (casque, profil, contre-jour) : boîtes posées à l'œil.
+VISAGES_MANUELS = {"BTPC": [[0.3, 0.2, 0.4, 0.38], [0.64, 0.17, 0.74, 0.36]], "SERV": [[0.26, 0.1, 0.38, 0.32]]}
 GX, GY = 16, 10
 SEUIL = 0.35
 
@@ -52,7 +57,20 @@ def analyse(path):
     zone = [pct(xs, .08) / GX, pct(ys, .08) / GY, (pct(xs, .92) + 1) / GX, (pct(ys, .92) + 1) / GY]
     c = [(np.average(xs, weights=wt) + .5) / GX, (np.average(ys, weights=wt) + .5) / GY]
     return dict(W=W, H=H, zone=[round(v, 3) for v in zone], c=[round(float(v), 3) for v in c],
-                grille=np.round(g, 2).tolist(), couleurs=dominantes(path))
+                grille=np.round(g, 2).tolist(), couleurs=dominantes(path), visages=visages(path))
+
+
+def visages(path):
+    """Boîtes des visages (x0, y0, x1, y1 en fractions de la photo)."""
+    im = cv2.imread(str(path))
+    H, W = im.shape[:2]
+    s = 960 / max(W, H)
+    g = cv2.resize(im, (round(W * s), round(H * s)))
+    det = cv2.FaceDetectorYN_create(str(MODELE), "", (g.shape[1], g.shape[0]), 0.72, 0.3, 50)
+    r = det.detect(g)[1]
+    gw, gh = g.shape[1], g.shape[0]
+    return [] if r is None else [[round(float(x) / gw, 3), round(float(y) / gh, 3), round(float(x + w) / gw, 3), round(float(y + h) / gh, 3)]
+                                 for x, y, w, h in (f[:4] for f in r)]
 
 
 def dominantes(path, n=6):
@@ -72,6 +90,8 @@ if __name__ == "__main__":
     out = {}
     for k in sorted(cred):
         out[k] = analyse(PH / f"{k}.jpg")
+        if k in VISAGES_MANUELS:
+            out[k]["visages"] = VISAGES_MANUELS[k]
         if k in MANUEL:
             m = MANUEL[k]
             if "zone" in m:
