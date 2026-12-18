@@ -651,17 +651,20 @@ export default function App() {
             <label className={'ghost file ai' + (omrBusy ? ' busy' : '')}>
               {omrBusy ? (
                 <>
-                  <span className="spinner dark" aria-hidden /> Lecture de la partition… (jusqu’à 2 minutes)
+                  <span className="spinner dark" aria-hidden /> Lecture de la partition… (jusqu’à 4 minutes)
                 </>
               ) : (
                 '📷 Photo ou PDF d’une partition (IA)'
               )}
               <input
                 type="file"
-                accept="image/*,application/pdf,.pdf"
+                accept="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.heic,.webp,audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.caf,.aiff,audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/x-wav"
                 disabled={phase !== 'idle' || omrBusy}
                 onChange={(e) => {
-                  if (e.target.files?.[0]) importPicture(e.target.files[0]);
+                  const f = e.target.files?.[0];
+                  // Un fichier audio choisi ici est analysé comme un chant enregistré.
+                  if (f && (f.type.startsWith('audio/') || /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|caf|aiff?)$/i.test(f.name))) importAudio(f);
+                  else if (f) importPicture(f);
                   e.target.value = '';
                 }}
               />
@@ -670,7 +673,7 @@ export default function App() {
               Importer une partition (MusicXML)
               <input
                 type="file"
-                accept=".musicxml,.xml,.mxl,.mscz,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml"
+                accept=".musicxml,.xml,.mxl,.mscz,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml,application/xml,text/xml,application/zip"
                 disabled={phase !== 'idle'}
                 onChange={(e) => {
                   if (e.target.files?.[0]) importScore(e.target.files[0]);
@@ -685,7 +688,7 @@ export default function App() {
               Importer un audio
               <input
                 type="file"
-                accept="audio/*"
+                accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.opus,.flac,.caf,.aiff,audio/mpeg,audio/mp3,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/x-wav"
                 disabled={phase !== 'idle'}
                 onChange={(e) => {
                   if (e.target.files?.[0]) importAudio(e.target.files[0]);
@@ -907,7 +910,7 @@ export default function App() {
                   <button type="button" className="ghost ai" onClick={harmonizeWithAi} disabled={aiBusy}>
                     {aiBusy ? (
                       <>
-                        <span className="spinner dark" aria-hidden /> L’IA réfléchit… (jusqu’à une minute)
+                        <span className="spinner dark" aria-hidden /> L’IA réfléchit… (jusqu’à 2 minutes)
                       </>
                     ) : (
                       '✨ Proposer avec l’IA (gratuit)'

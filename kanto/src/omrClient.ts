@@ -81,7 +81,7 @@ export async function readScoreFromPicture(file: File): Promise<{ score: Score; 
       out = await send();
     } catch {
       throw new Error(
-        'la connexion a été coupée pendant la lecture. Gardez l’écran allumé et l’application ouverte pendant la lecture (jusqu’à 2 minutes), vérifiez votre connexion, puis réessayez.',
+        'la connexion a été coupée pendant la lecture. Gardez l’écran allumé et l’application ouverte pendant la lecture (jusqu’à 4 minutes), vérifiez votre connexion, puis réessayez.',
       );
     }
   }

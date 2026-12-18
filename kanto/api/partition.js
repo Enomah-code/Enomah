@@ -2,7 +2,8 @@
 // et renvoie les notes de chaque voix dans un format simple que Kanto convertit en partition.
 
 const API = 'https://generativelanguage.googleapis.com/v1beta';
-const PREFERRED = [process.env.GEMINI_OMR_MODEL, 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-2.5-flash'].filter(Boolean);
+// Le modèle « Pro » (plus puissant, quota gratuit réduit) d'abord, puis les modèles rapides.
+const PREFERRED = [process.env.GEMINI_OMR_MODEL, 'gemini-pro-latest', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-2.5-flash'].filter(Boolean);
 const ALLOWED_ORIGINS = [/^https:\/\/kanto[-a-z0-9]*\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/];
 const MIME = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 const MAX_BYTES = 3_200_000;
@@ -36,8 +37,8 @@ export async function discoverModels(key) {
   return (data.models || [])
     .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
     .map((m) => String(m.name || '').replace(/^models\//, ''))
-    .filter((n) => /flash/.test(n) && !/(image|tts|audio|live|embed|exp|preview)/.test(n))
-    .sort((a, b) => (/lite/.test(a) ? 1 : 0) - (/lite/.test(b) ? 1 : 0) || version(b) - version(a));
+    .filter((n) => /(pro|flash)/.test(n) && !/(image|tts|audio|live|embed|exp|preview|vision)/.test(n))
+    .sort((a, b) => (/pro/.test(b) ? 1 : 0) - (/pro/.test(a) ? 1 : 0) || (/lite/.test(a) ? 1 : 0) - (/lite/.test(b) ? 1 : 0) || version(b) - version(a));
 }
 
 export function validate(body) {
@@ -100,7 +101,9 @@ export default async function handler(req, res) {
   const deadline = Date.now() + 270_000;
   const call = (model, thinking) => {
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), Math.max(5_000, deadline - Date.now()));
+    // Le modèle Pro a 170 s au plus, pour laisser au modèle rapide le temps de prendre le relais.
+    const limit = /pro/.test(model) ? Math.min(170_000, deadline - Date.now() - 60_000) : deadline - Date.now();
+    const timer = setTimeout(() => ctrl.abort(), Math.max(5_000, limit));
     return fetch(`${API}/models/${model}:generateContent`, {
       method: 'POST',
       signal: ctrl.signal,

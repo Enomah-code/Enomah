@@ -10,7 +10,13 @@ function mockRes() {
   r.setHeader = (k: string, v: string) => (r.headers[k] = v);
   r.status = (c: number) => ((r.code = c), r);
   r.json = (p: unknown) => ((r.payload = p), r);
-  r.end = () => r;
+  r.body = '';
+  r.write = (x: string) => ((r.body += x), true);
+  r.end = (x?: string) => {
+    if (x) r.body += x;
+    if (r.body.trim()) r.payload = JSON.parse(r.body.trim());
+    return r;
+  };
   return r;
 }
 
@@ -41,7 +47,7 @@ describe('fonction IA', () => {
     vi.stubGlobal('fetch', fetchMock);
     const res = mockRes();
     await handler({ method: 'POST', headers: { origin: 'https://kanto-partition.vercel.app' }, body }, res);
-    expect(res.code).toBe(200);
+    expect(res.payload.status).toBe(200);
     expect(res.payload.chords).toEqual(['G', 'D7']);
     expect(res.headers['Access-Control-Allow-Origin']).toBe('https://kanto-partition.vercel.app');
     vi.unstubAllGlobals();
@@ -61,7 +67,7 @@ describe('fonction IA', () => {
     }));
     const res = mockRes();
     await handler({ method: 'POST', headers: {}, body }, res);
-    expect(res.code).toBe(200);
+    expect(res.payload.status).toBe(200);
     expect(res.payload.model).toBe('gemini-9.1-flash');
     vi.unstubAllGlobals();
   });

@@ -63,8 +63,21 @@ export async function askAiChords(doc: Score, style: StyleId, rhythm: HarmonicRh
       return { notes: s.notes.map((n) => noteName(n, doc.key)), main: s.main != null ? noteName(s.main, doc.key) : null, lyric };
     }),
   };
-  const r = await fetch('/api/harmonie', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-  const data = (await r.json().catch(() => ({}))) as Partial<AiResult> & { error?: string };
-  if (!r.ok) throw new Error(data.error ?? `erreur ${r.status}`);
+  const send = async () => {
+    const r = await fetch('/api/harmonie', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const text = await r.text();
+    try {
+      return JSON.parse(text.trim()) as Partial<AiResult> & { error?: string };
+    } catch {
+      return { error: `erreur ${r.status}` };
+    }
+  };
+  let data: Partial<AiResult> & { error?: string };
+  try {
+    data = await send();
+  } catch {
+    data = await send().catch(() => ({ error: 'la connexion a été coupée. Gardez l’écran allumé pendant la réponse, puis réessayez.' }));
+  }
+  if (data.error || !data.chords) throw new Error(data.error ?? 'aucune réponse');
   return { chords: data.chords ?? [], explication: data.explication ?? '', model: data.model };
 }

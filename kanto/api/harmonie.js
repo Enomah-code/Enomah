@@ -2,7 +2,8 @@
 // pour une mélodie, dans un style donné. La clé reste sur le serveur (variable GEMINI_API_KEY).
 // L'application vérifie ensuite chaque accord et écrit elle-même les 4 voix.
 
-const PREFERRED = [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-2.5-flash'].filter(Boolean);
+// Le modèle « Pro » (plus puissant, quota gratuit réduit) d'abord, puis les modèles rapides.
+const PREFERRED = [process.env.GEMINI_MODEL, 'gemini-pro-latest', 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-2.5-flash'].filter(Boolean);
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 
 /** Demande à Google la liste des modèles « flash » disponibles pour cette clé (du plus récent au plus ancien). */
@@ -14,8 +15,8 @@ export async function discoverModels(key) {
   return (data.models || [])
     .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
     .map((m) => String(m.name || '').replace(/^models\//, ''))
-    .filter((n) => /flash/.test(n) && !/(image|tts|audio|live|embed|vision|exp|preview)/.test(n))
-    .sort((a, b) => version(b) - version(a) || (/lite/.test(a) ? 1 : 0) - (/lite/.test(b) ? 1 : 0));
+    .filter((n) => /(pro|flash)/.test(n) && !/(image|tts|audio|live|embed|exp|preview|vision)/.test(n))
+    .sort((a, b) => (/pro/.test(b) ? 1 : 0) - (/pro/.test(a) ? 1 : 0) || (/lite/.test(a) ? 1 : 0) - (/lite/.test(b) ? 1 : 0) || version(b) - version(a));
 }
 const ALLOWED_ORIGINS = [/^https:\/\/kanto[-a-z0-9]*\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/];
 
@@ -92,6 +93,17 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Requête invalide : ' + e.message });
   }
   const prompt = buildPrompt(b);
+  // Connexion maintenue pendant que l'IA réfléchit (évite « Load failed » sur iPhone).
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  res.write(' ');
+  const keepAlive = setInterval(() => res.write(' '), 5_000);
+  const finish = (code, payload) => {
+    clearInterval(keepAlive);
+    res.end(JSON.stringify({ ...payload, status: code }));
+    return res;
+  };
   const errors = [];
   const tried = new Set();
   const call = (model, fast) =>
@@ -123,17 +135,17 @@ export default async function handler(req, res) {
     for (const model of PREFERRED) {
       const out = await tryModel(model);
       if (out?.quota) { quota = true; continue; }
-      if (out) return res.status(200).json(out);
+      if (out) return finish(200, out);
     }
     // Aucun nom connu ne marche : on demande à Google les modèles disponibles.
     for (const model of (await discoverModels(key)).filter((m) => !tried.has(m)).slice(0, 4)) {
       const out = await tryModel(model);
       if (out?.quota) { quota = true; continue; }
-      if (out) return res.status(200).json(out);
+      if (out) return finish(200, out);
     }
-    if (quota) return res.status(429).json({ error: 'Quota gratuit de l’IA atteint pour le moment. Réessayez plus tard.' });
+    if (quota) return finish(429, { error: 'Quota gratuit de l’IA atteint pour le moment. Réessayez plus tard.' });
   } catch (e) {
     errors.push(e.message);
   }
-  return res.status(502).json({ error: 'L’IA n’a pas répondu (' + errors.slice(-3).join(' ; ') + ').' });
+  return finish(502, { error: 'L’IA n’a pas répondu (' + errors.slice(-3).join(' ; ') + ').' });
 }
