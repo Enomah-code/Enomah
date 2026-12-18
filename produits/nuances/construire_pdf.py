@@ -69,7 +69,22 @@ MOTIF_FAM = {"Tech & numérique": "courbe", "Finance, droit & conseil": "courbe"
 
 # ------------------------------------------------------------------ photos (Wikimedia Commons, licences libres)
 PHOTO_DIR = Path(__file__).parent / "photos"
-PHOTO_URL = "../photos/"  # chemin vu depuis livrables/ (visuels.py le remplace)
+PHOTO_URL = "../photos-pdf/"  # copies allégées pour le PDF (voir alleger_photos), chemin vu depuis livrables/ ; visuels.py le remplace
+
+
+def alleger_photos(larg=720, q=70):
+    """Copies des photos à 720 px de large : une maquette n’en affiche que 50 à 100 mm, le PDF reste léger."""
+    from PIL import Image
+    dst = ROOT / "photos-pdf"
+    dst.mkdir(exist_ok=True)
+    for f in (ROOT / "photos").glob("*.jpg"):
+        g = dst / f.name
+        if g.exists() and g.stat().st_mtime >= f.stat().st_mtime:
+            continue
+        im = Image.open(f).convert("RGB")
+        if im.width > larg:
+            im = im.resize((larg, round(im.height * larg / im.width)), Image.LANCZOS)
+        im.save(g, "JPEG", quality=q, optimize=True, progressive=False)
 CREDITS = json.loads((PHOTO_DIR / "credits.json").read_text(encoding="utf-8")) if (PHOTO_DIR / "credits.json").exists() else {}
 
 
@@ -407,32 +422,58 @@ def prompt_ia(p):
             f'Accent {h(c["accent"])} en petites touches ({pr["accent"]} % de l’écran). {po}')
 
 
+USAGES = {"fond": "arrière-plan de la page", "secondaire": "bandeaux, sections, pied de page", "texte": "titres et paragraphes",
+          "primaire": "boutons d’action", "accent": "petite touche : badge, prix", "surface": "cartes et champs",
+          "texte_doux": "légendes, dates"}
+ZONES = {1: "Le site", 2: "Les couleurs", 3: "Les polices", 4: "Comment faire", 5: "Le prompt à copier"}
+
+
+def zt(n, extra=""):
+    """Titre de zone numéroté, identique sur toutes les fiches et sur la page « Comment lire une fiche »."""
+    return f'<div class="zt"><i>{n}</i><b>{ZONES[n]}</b>{extra}</div>'
+
+
+def etapes(p):
+    """« Comment faire » en 2 à 3 étapes courtes : la recette du type de fond, puis le conseil de l’ambiance."""
+    phr = [x.strip() for x in re.split(r"(?<=\.)\s+", p["recette"]) if x.strip()]
+    phr.append(p["conseil"])
+    return "".join(f"<li><i>{i}</i><span>{e(x)}</span></li>" for i, x in enumerate(phr[:3], 1))
+
+
 def card(p, marks=False):
-    """Fiche d’une palette. marks=True ajoute les repères numérotés de la page « Comment lire une fiche »."""
+    """Fiche d’une palette, en 5 zones numérotées : 1 le site, 2 les couleurs, 3 les polices, 4 comment faire, 5 le prompt."""
     c, pr, t = p["couleurs"], p["proportions"], p["typo"]
     d = DUOS[t["duo"]]
-    M = mk if marks else (lambda n: "")
-    sw = ""
-    for key, lab, on in ROLES5:
+    rows = ""
+    for key, lab, on in ROLES5 + [("surface", "Surface", None), ("texte_doux", "Texte doux", None)]:
         h = c[key]
+        petit = key in ("surface", "texte_doux")
         ink = p[on] if on else chip_ink(h)
-        sub = f'<small>texte {p[on]}</small>' if on else ""
-        sw += (f'<div class="sw"><div class="chip" style="background:{h};color:{ink}"><span>{pr[key]} %</span>{sub}</div>'
-               f'<b>{lab}</b><i>{e(p["noms"][key])}</i><code>{h}</code></div>')
+        pct = "" if petit else f"<span>{pr[key]} %</span>"
+        aa = f'<em style="color:{ink}">Texte</em>' if on else ""
+        sur = f'<small>texte posé dessus : <b>{p[on]}</b></small>' if on else ""
+        if key == "primaire" and h.upper() == c["texte"].upper():
+            sur = f'<small>texte posé dessus : <b>{p[on]}</b> · identique au texte, voulu</small>'""
+        rows += (f'<div class="cr{" pt" if petit else ""}"><div class="cs" style="background:{h};color:{ink}">{pct}{aa}</div>'
+                 f'<div class="ct"><div><b>{lab}</b><code>{h}</code></div><p>{e(p["noms"][key])} · {USAGES[key]}</p>{sur}</div></div>')
+    bar = "".join(f'<i style="flex:{pr[k]};background:{c[k]}"></i>' for k, _, _ in ROLES5)
     k = p["contrastes"]
-    hors = f' · <span class="hs">{LOS} Hors des sentiers</span>' if p["audacieuse"] else ""
+    hors = f'<span class="hs">{LOS} Hors des sentiers</span>' if p["audacieuse"] else ""
     same = d["texte"][1] == d["titre"][1]
-    return f'''<article class="pal">
-  <div class="top"><div class="mw">{M(1)}{mock(p)}</div>
-    <div class="side"><div class="pid">{M(2)}<b>{p["id"]}</b> · {p["sol_nom"]} · {p["ambiance"]}{hors}</div>
-      <h3>{e(p["nom"])}</h3><p class="eff">{M(3)}{e(p["effet"])}</p>
-      <div class="duo">{M(4)}<span>Les polices de cette palette</span><b style="font-family:'{d["titre"][0]}';font-weight:{d["titre"][2]}">{t["titre"]}</b>
-        <em style="font-family:'{d["texte"][0]}'">{"titres et texte dans la même police" if same else "titres · texte en " + t["texte"]}</em></div>
-      <p class="rec">{M(6)}<b>Comment l’appliquer · </b>{e(p["recette"])}</p></div></div>
-  <div class="swl">{M(5)}<span>Les couleurs et leur part de l’écran</span><span class="ck">Lisibilité vérifiée · texte {virg(k["texte_fond"])}:1 · section {virg(k["section"])}:1 · bouton {virg(k["bouton"])}:1 · texte doux {virg(k["texte_doux"])}:1 · harmonie {p["harmonie_nom"].lower()}</span></div>
-  <div class="sws">{sw}<div class="sw extra"><b>Surface (cartes)</b><code>{c["surface"]}</code><b>Texte doux</b><code>{c["texte_doux"]}</code></div></div>
-  <div class="ia"><div class="ial">{M(7)}<b>Prompt à copier</b><span>pour Claude Code, Codex, Lovable, ChatGPT…</span></div>
-    <p class="iap">{prompt_ia(p)}</p></div>
+    tf = f"font-family:'{d['titre'][0]}';font-weight:{d['titre'][2]}"
+    xf = f"font-family:'{d['texte'][0]}'"
+    pol = (f'<div class="pf"><span>Titres et texte</span><b style="{tf}">{t["titre"]}</b></div>' if same else
+           f'<div class="pf"><span>Titres</span><b style="{tf}">{t["titre"]}</b></div>'
+           f'<div class="pf"><span>Texte</span><b class="tx" style="{xf}">{t["texte"]}</b></div>')
+    return f'''<article class="pal v7">
+  <div class="pt0"><div class="pc">{p["id"]}</div><h3>{e(p["nom"])}</h3>
+    <div class="ptg"><span>{p["sol_nom"]}</span><span>{p["ambiance"]}</span>{hors}<span class="lis">✓ Lisibilité vérifiée</span></div></div>
+  <p class="eff">{e(p["effet"])}</p>
+  <div class="top"><div class="z z1">{zt(1)}<div class="mw">{mock(p)}</div></div>
+    <div class="z z2">{zt(2, '<span class="zs">% et barre = part de l’écran</span>')}<div class="bar">{bar}</div><div class="crs">{rows}</div></div></div>
+  <div class="bot"><div class="z z3">{zt(3, '<span class="zs pfr">→ ' + pgl("duo:" + t["duo"]) + '</span>')}{pol}</div>
+    <div class="z z4">{zt(4)}<ol class="hw">{etapes(p)}</ol></div></div>
+  <div class="z z5"><div>{zt(5)}<span class="zs5">à coller dans Claude Code, Codex, Lovable, ChatGPT…</span></div><p class="iap">{prompt_ia(p)}</p></div>
 </article>'''
 
 
@@ -442,21 +483,42 @@ DIA = ('<svg class="dia" viewBox="0 0 20 16"><path d="M4 1h12l4 5-10 9L0 6z" fil
        '<path d="M0 6h20M7 1 5.5 6 10 15M13 1l1.5 5L10 15" stroke="#9FD0FF" stroke-width=".9" fill="none"/></svg>')
 
 
+VOL = [1]  # livret en cours de construction
+
+
 def add(cls, inner, part="", key=None, header=True):
-    n = len(PAGES) + 1
+    n = sum(1 for v, _ in PAGES if v == VOL[0]) + 1
     if key:
-        REF[key] = n
+        REF[key] = (VOL[0], n)
     hd = (f'<header class="ph"><span class="br">{DIA}NUANCES</span><span class="pt">{part}</span><span class="pn">{n}</span></header>'
           if header else "")
-    PAGES.append(f'<section class="page {cls}">{hd}{inner}</section>')
+    PAGES.append((VOL[0], f'<section class="page {cls}">{hd}{inner}</section>'))
 
 
 def pg(key):
+    """Numéro de page ; si la page est dans un autre livret : « 20 (livret 1) »."""
     return f"@@{key}@@"
 
 
+def pgl(key):
+    """Renvoi toujours complet : « livret 2, p. 14 »."""
+    return f"@@{key}|L@@"
+
+
+def resoudre(v, html):
+    def r(m):
+        k, _, mode = m[1].partition("|")
+        lv, n = REF[k]
+        if mode == "L":
+            return f"livret {lv}, p. {n}"
+        if mode == "N":
+            return str(n)
+        return str(n) if lv == v else f"{n} (livret {lv})"
+    return re.sub(r"@@(.+?)@@", r, html)
+
+
 byid = {p["id"]: p for p in PALS}
-LOGO = '<img class="logo" src="../marque/logo-600.png" alt="Emk Blue Diamond">'
+LOGO = '<img class="logo" src="../marque/logo-300.png" alt="Emk Blue Diamond">'
 PARTS = [
     ("1", "Comprendre une palette", "part1"),
     ("2", "Choisir ses polices", "part2"),
@@ -479,25 +541,27 @@ def cover():
 
 def bienvenue():
     etapes = [
-        ("Trouvez votre métier", f"Ouvrez l’index des secteurs (page {pg('index')}) : 62 métiers, du restaurant à la fintech."),
+        ("Trouvez votre métier", f"L’index (page {pg('index')}) donne le livret et la page de chacun des 62 métiers."),
         ("Choisissez une palette", "Chaque métier a 10 palettes, chacune montrée sur un vrai site. Gardez celle qui vous ressemble."),
-        ("Copiez les codes", f"Copiez les codes HEX dans Canva ou Figma, ou le prompt de la fiche dans votre outil d’IA (page {pg('outils')})."),
+        ("Suivez la fiche", f"Chaque fiche a 5 zones numérotées : le site, les couleurs, les polices, comment faire, le prompt (page {pg('anatomie')})."),
     ]
     st = "".join(f'<div class="step"><b>{i}</b><h4>{a}</h4><p>{b}</p></div>' for i, (a, b) in enumerate(etapes, 1))
+    livs = (f'<tr><td><b>Livret 1 · celui-ci</b></td><td>Le mode d’emploi (lire une fiche, choisir, utiliser dans Canva, Figma, une IA ou le code) '
+            f'et la banque des {len(DUOS)} duos de polices.</td></tr>')
+    for v, fs in LIVRETS.items():
+        nm = sum(len(FAMS[i - 1][1]) for i in fs)
+        livs += (f'<tr><td><b>Livret {v}</b></td><td>Les palettes de {nm} métiers : {", ".join(e(FAMS[i - 1][0]) for i in fs)}. '
+                 f'10 palettes par métier, chacune sur un site, avec ses codes et son prompt pour l’IA.</td></tr>')
     add("text", f'''<div class="kick">Bienvenue</div><h2>Ce guide en une minute</h2>
   <p class="lead">NUANCES vous aide à choisir les <b>couleurs</b> et les <b>polices</b> de votre site, de votre application ou de votre
   marque, en quelques minutes, sans être graphiste.</p>
   <div class="why2"><div><h4>Le problème</h4><p>Les sites créés avec l’intelligence artificielle se ressemblent tous : même mise en page,
   bouton violet, dégradé bleu-rose, police Inter. Ce n’est pas le blanc le problème, c’est l’absence de vrais choix.</p></div>
-  <div><h4>La solution</h4><p>Pour chaque métier : 4 palettes sur fond blanc avec de vrais aplats de couleur, 4 sur fond coloré
-  et 2 sur fond sombre, chacune avec ses polices. Résultat : une marque qui a sa propre allure.</p></div></div>
+  <div><h4>La solution</h4><p>Pour chaque métier, les 4 types de fond : 4 palettes sur fond blanc avec de vrais aplats de couleur,
+  2 sur fond teinté, 2 sur fond coloré et 2 sur fond profond (sombre), chacune avec ses polices. Résultat : une marque qui a sa propre allure.</p></div></div>
   <h3 class="h3b">Comment l’utiliser, en 3 étapes</h3><div class="steps3">{st}</div>
-  <h3 class="h3b">Ce que contient ce guide</h3>
-  <table class="pack">
-  <tr><td><b>Le mode d’emploi</b></td><td>Comprendre une palette, choisir ses polices, puis les utiliser dans Canva, Figma, votre site ou avec une IA.</td></tr>
-  <tr><td><b>{len(DUOS)} duos de polices</b></td><td>Chacun montré en grand, avec ses réglages et les métiers qui lui vont. Toutes gratuites sur Google Fonts.</td></tr>
-  <tr><td><b>{N} palettes</b></td><td>10 par métier, chacune sur une maquette de site, avec ses codes HEX prêts à copier dans Canva, Figma ou Photoshop.</td></tr>
-  <tr><td><b>{N} prompts prêts à copier</b></td><td>Un message par palette, à coller dans Claude Code, Codex, Lovable ou ChatGPT : l’IA applique la palette exacte.</td></tr></table>''', "Bienvenue", "bienvenue")
+  <h3 class="h3b">Les 4 livrets du guide</h3>
+  <table class="pack">{livs}</table>''', "Bienvenue", "bienvenue")
 
 
 def plan():
@@ -509,27 +573,42 @@ def plan():
                   [("Les 6 règles d’une bonne typographie", "duos"), ("Les 32 duos en un coup d’œil", "duos-liste"), ("Les fiches des 32 duos", "duo:" + next(iter(DUOS)))]),
         "part3": ("Comment utiliser une palette dans Canva, avec une IA, ou dans le code de votre site.",
                   [("Canva, Figma et l’IA", "outils"), ("Dans le code de votre site", "code"), ("Aller plus loin et licence", "plus")]),
-        "part4": ("Les 620 palettes, rangées en 9 familles et 62 métiers. Commencez par l’index pour trouver votre métier.",
-                  [(f, f"fam:{i}") for i, f in enumerate(by_family, 1)][:4] + [("…et 5 autres familles, listées en ouverture de partie", "part4")]),
     }
     rows = ""
-    for num, title, key in PARTS:
+    for num, title, key in PARTS[:3]:
         txt, items = desc[key]
         li = "".join(f'<li><span>{a}</span><i></i><b>{pg(k) if k else ""}</b></li>' for a, k in items)
         rows += (f'<div class="prt"><div class="pnum">{num}</div><div><div class="prh"><h3>{title}</h3><b>page {pg(key)}</b></div>'
                  f'<p>{txt}</p><ul class="toc2">{li}</ul></div></div>')
+    li = "".join(f'<li><span>{" · ".join(e(FAMS[i - 1][0]) for i in fs)}</span><i></i><b>livret {v}</b></li>' for v, fs in LIVRETS.items())
+    rows += (f'<div class="prt"><div class="pnum">4</div><div><div class="prh"><h3>La bibliothèque : {N} palettes</h3><b>livrets 2, 3 et 4</b></div>'
+             f'<p>Les {N} palettes, rangées en {len(by_family)} familles et {N_SECT} métiers, sont dans 3 livrets à part, plus légers à ouvrir. '
+             f'Pour trouver votre métier : l’index page {pg("index")}.</p><ul class="toc2">{li}</ul></div></div>')
     add("text", f'''<div class="kick">Sommaire</div><h2>Le plan du guide</h2>
-  <p class="lead">Le guide est organisé en 4 parties. Vous êtes pressé ? Allez directement à <b>l’index des métiers, page {pg("index")}</b>,
-  et revenez au mode d’emploi plus tard.</p><div class="parts">{rows}</div>''', "Sommaire", "plan")
+  <p class="lead">NUANCES tient en <b>4 livrets</b>. Celui-ci, le <b>livret 1</b>, est le mode d’emploi et la banque de polices ;
+  les <b>livrets 2, 3 et 4</b> contiennent les palettes. Vous êtes pressé ? Allez à <b>l’index des métiers, page {pg("index")}</b> :
+  il vous dit dans quel livret et à quelle page se trouve votre métier.</p><div class="parts">{rows}</div>''', "Sommaire", "plan")
+
+
+COURTS = {"Coaching & développement personnel": "Coaching & dév. personnel"}
+
+
+def court(nom):
+    """Nom de métier tenant sur une ligne dans les sommaires."""
+    return COURTS.get(nom, nom)
 
 
 def index_secteurs():
-    toc = "".join(f"<div class='toc-f'><h4>{e(f)}</h4>" + "".join(
-        f"<div class='toc-s'><span>{e(s)}</span><span class='dots'></span><span>{pg('sect:' + ps[0]['code_secteur'])}</span></div>"
-        for s, ps in secs.items()) + "</div>" for f, secs in by_family.items())
+    """Index des 62 métiers, une colonne par livret de palettes : on lit le livret en tête de colonne, puis la page."""
+    cols = ""
+    for v, fs in LIVRETS.items():
+        fam = "".join(f"<div class='toc-f'><h4>{e(FAMS[i - 1][0])}</h4>" + "".join(
+            f"<div class='toc-s'><span>{e(court(s_))}</span><span class='dots'></span><span>@@sect:{ps[0]['code_secteur']}|N@@</span></div>"
+            for s_, ps in FAMS[i - 1][1].items()) + "</div>" for i in fs)
+        cols += f"<div class='ixc'><div class='ixl'><b>Livret {v}</b><span>page</span></div>{fam}</div>"
     add("text", f'''<div class="kick">Trouver votre métier</div><h2>Index des {N_SECT} métiers</h2>
-  <p class="lead">Repérez votre activité et allez à la page indiquée : vous y trouverez ses 10 palettes et les 3 duos de polices conseillés.
-  Si votre métier n’y est pas, prenez le plus proche (même clientèle, même ambiance).</p><div class="toc">{toc}</div>''', "Index des métiers", "index")
+  <p class="lead">Repérez votre activité : <b>le livret</b> est en tête de colonne, <b>la page</b> à droite du métier.
+  Si votre métier n’y est pas, prenez le plus proche (même clientèle, même ambiance).</p><div class="toc ix">{cols}</div>''', "Index des métiers", "index")
 
 
 def part_page(num, title, key, intro, items):
@@ -552,20 +631,33 @@ ROLES_TXT = [
 ]
 
 
-def partie1():
+def anatomie(key, part="Partie 1 · Comprendre une palette"):
+    """Page « Comment lire une fiche » (livret 1, et rappelée au début de chaque livret de palettes)."""
     a = byid["REST-02"]
-    leg = [("Le site en exemple", "La palette appliquée sur une page d’accueil, avec ses polices : vous voyez le résultat avant de choisir."),
-           ("Le code et le type de fond", f"REST-02 = Restaurant, palette n° 2. Ce code sert à la retrouver dans l’index et à la nommer dans le prompt. {LOS} signale une palette plus audacieuse."),
-           ("Le nom et l’effet", "Le nom des deux couleurs principales et l’impression qu’elles donnent à vos visiteurs."),
-           ("Les polices", "La police des titres (en grand) et celle du texte. Elles sont gratuites sur Google Fonts."),
-           ("Les couleurs", "Les 5 couleurs principales, leur part de l’écran (%) et leur code HEX. Dans la pastille : la couleur pour écrire dessus. À droite : les contrastes vérifiés (plus le chiffre est haut, plus c’est lisible)."),
-           ("Comment l’appliquer", "Où mettre chaque couleur sur votre site : le fond, les sections, le bouton, l’accent."),
-           ("Le prompt prêt à copier", "Le message à coller dans Claude Code, Codex, Lovable ou ChatGPT : l’IA applique la palette exacte, couleur par couleur.")]
-    lg = "".join(f'<div class="lg">{mk(i)}<div><b>{x}</b><p>{y}</p></div></div>' for i, (x, y) in enumerate(leg, 1))
-    add("text anat", f'''<div class="kick">Partie 1 · Comprendre une palette</div><h2>Comment lire une fiche</h2>
-  <p class="lead">Les {N} palettes sont toutes présentées de la même façon. Une fois cette page comprise, vous savez lire toute la bibliothèque.</p>
-  {card(a, marks=True)}<div class="lgs">{lg}</div>''', "Partie 1 · Comprendre une palette", "anatomie")
+    leg = [(1, "Le site", "La palette appliquée sur un vrai site du métier : vous voyez le résultat avant de choisir."),
+           (2, "Les couleurs", "Les 7 couleurs, avec leur nom, leur code HEX et l’endroit où les mettre. Le pourcentage et la barre du haut : la place de chaque couleur sur l’écran. Le mot « Texte » dans la pastille et la ligne « texte posé dessus » : la couleur à utiliser pour écrire sur cette couleur."),
+           (3, "Les polices", "La police des titres et celle du texte, gratuites sur Google Fonts, avec la page de leur fiche dans le livret 1."),
+           (4, "Comment faire", "Les 3 gestes pour appliquer la palette sur votre site, dans l’ordre."),
+           (5, "Le prompt à copier", "Le message à coller dans Claude Code, Codex, Lovable ou ChatGPT : l’IA applique la palette exacte.")]
+    lg = "".join(f'<div class="lg"><i class="zn">{i}</i><div><b>{x}</b><p>{y}</p></div></div>' for i, x, y in leg)
+    besoin = [("Voir à quoi ressemble la palette", 1), ("Copier un code couleur dans Canva ou Figma", 2),
+              ("Savoir où mettre chaque couleur", 2), ("Trouver les polices", 3), ("Appliquer la palette pas à pas", 4),
+              ("Faire faire le site par une IA", 5)]
+    bs = "".join(f'<tr><td>{x}</td><td><i class="zn">{n}</i>{ZONES[n]}</td></tr>' for x, n in besoin)
+    add("text anat", f'''<div class="kick">{part}</div><h2>Comment lire une fiche</h2>
+  <p class="lead">Les {N} fiches sont toutes construites de la même façon : <b>un en-tête</b> (le code, le nom, le type de fond)
+  puis <b>5 zones numérotées</b>, toujours à la même place.</p>
+  {card(a)}<div class="anx"><div class="lgs">{lg}</div>
+  <div class="bes"><h4>Vous voulez…</h4><table>{bs}</table>
+  <p>Le code <b>{a["id"]}</b> se lit « Restaurant, palette n° 2 ». Les étiquettes de l’en-tête donnent <b>le type de fond</b>
+  (blanc, teinté, coloré ou profond) et <b>l’ambiance</b> (ex. Chaleureuse, Premium). Une étiquette bleue
+  « {LOS} Hors des sentiers » signale une palette plus audacieuse.</p></div></div>''',
+        part, key)
 
+
+def partie1():
+    anatomie("anatomie")
+    a = byid["REST-02"]
     ca = a["couleurs"]
     roles = "".join(f'<tr><td><i style="background:{ca[k]}"></i></td><td><b>{lab}</b><code>{ca[k]}</code></td><td>{txt}</td></tr>' for k, lab, txt in ROLES_TXT)
     props = "".join(f'<i style="flex:{a["proportions"][k]};background:{ca[k]};color:{chip_ink(ca[k])}"><b>{lab}</b>{a["proportions"][k]} %</i>'
@@ -591,7 +683,8 @@ def partie1():
     add("text", f'''<div class="kick">Partie 1 · Comprendre une palette</div><h2>Les 4 types de fond</h2>
   <p class="lead">Le blanc reste le fond le plus utilisé du web, et c’est très bien, à condition d’y mettre des couleurs franches.
   Chaque métier a les 4 types de fond : {sum(1 for x in PALS if x["sol"] == "blanc")} palettes sur fond blanc,
-  {sum(1 for x in PALS if x["sol"] in ("champ", "teinte"))} sur fond coloré et {sum(1 for x in PALS if x["sol"] == "profond")} sur fond sombre.</p>
+  {sum(1 for x in PALS if x["sol"] == "teinte")} sur fond teinté, {sum(1 for x in PALS if x["sol"] == "champ")} sur fond coloré
+  et {sum(1 for x in PALS if x["sol"] == "profond")} sur fond profond (sombre).</p>
   <div class="sols">{sol_blocks}</div>''', "Partie 1 · Comprendre une palette", "fonds")
 
     cl = "".join(f'<span style="background:{h}">{h}</span>' for h in ["#6366F1", "#8B5CF6", "#3B82F6", "#EC4899", "#64748B", "#0F172A"])
@@ -692,12 +785,12 @@ def partie3():
   <h3 class="h3b">Dans Canva, Figma ou Photoshop</h3>
   <ol class="steps">
   <li>Notez le code de votre palette (par exemple <b>{b["id"]}</b>).</li>
-  <li>Sur sa fiche, copiez ses codes HEX : {cb["fond"]}, {cb["secondaire"]}, {cb["texte"]}, {cb["primaire"]}, {cb["accent"]}.</li>
-  <li>Dans Canva : <b>Kit de marque › Couleurs</b>, collez chaque code. Dans Figma : créez un style de couleur par code.</li>
+  <li>Sur sa fiche (zone 2), copiez ses 7 codes HEX : {cb["fond"]}, {cb["secondaire"]}, {cb["texte"]}, {cb["primaire"]}, {cb["accent"]}, {cb["surface"]}, {cb["texte_doux"]}.</li>
+  <li>Dans Canva Pro : <b>Kit de marque › Couleurs</b>, collez chaque code (version gratuite : ajoutez-les dans « Couleurs du document »). Dans Figma : créez un style de couleur par code.</li>
   <li>Ajoutez les deux polices ({t["titre"]} pour les titres, {t["texte"]} pour le texte). Elles sont souvent déjà dans Canva et Figma ;
   sinon, téléchargez-les gratuitement sur fonts.google.com.</li></ol>
   <h3 class="h3b">Avec une IA (Claude Code, Codex, Lovable, Bolt, ChatGPT…)</h3>
-  <p>Chaque fiche a son <b>prompt prêt à copier</b> : le cadre sous les couleurs. Copiez son texte et collez-le dans votre outil.
+  <p>Chaque fiche a son <b>prompt prêt à copier</b> : la zone 5 de chaque fiche. Copiez son texte et collez-le dans votre outil.
   Par exemple, pour {b["id"]} :</p>
   <div class="prompt">{prompt_ia(b)}</div>
   <ol class="steps">
@@ -743,9 +836,9 @@ module.exports = {{ theme: {{ extend: {{
   <p>Peur qu’un autre acheteur choisisse la même palette ? Trois retouches de trois minutes, qui gardent l’harmonie :</p><ol class="steps">
   <li><b>Décalez la teinte.</b> En mode HSL, décalez la teinte (H) de 5 à 10° sur le fond, la section et l’accent.</li>
   <li><b>Changez de polices.</b> Chaque métier a trois duos conseillés : gardez les couleurs, prenez un autre duo.</li>
-  <li><b>Inversez fond et section.</b> La section devient le fond, et inversement : reprenez la couleur de texte indiquée dans la pastille.</li></ol>
+  <li><b>Inversez fond et section.</b> La section devient le fond, et inversement : reprenez la couleur « texte posé dessus » indiquée dans la zone 2.</li></ol>
   <h3 class="h3b">Et vos photos ?</h3>
-  <p>Les maquettes de ce guide utilisent des illustrations simples pour montrer la palette sans distraction. Sur votre site, vos
+  <p>Les maquettes de ce guide utilisent des photos d’illustration du métier. Sur votre site, vos
   photos prendront leur place. Deux conseils : <b>gardez vos photos naturelles</b> (ou appliquez le même filtre à toutes), et posez-les
   plutôt sur la couleur de section que directement sur le fond : la page reste calme.</p>
   <h3 class="h3b">Les bons réflexes</h3><ul class="check">
@@ -758,23 +851,74 @@ module.exports = {{ theme: {{ extend: {{
   en tout ou en partie, est interdit.</p>''', "Partie 3 · Utiliser vos couleurs et vos polices", "plus")
 
 
-def partie4():
-    for fi, (fam, secs) in enumerate(by_family.items(), 1):
+FAMS = list(by_family.items())
+LIVRETS = {2: (1, 2, 3), 3: (4, 5, 6), 4: (7, 8, 9)}  # numéros de famille par livret de palettes
+NOMS_LIVRETS = {1: "Mode d’emploi et polices", 2: "Palettes · Tech, finance, santé", 3: "Palettes · Éducation, restauration, mode",
+                4: "Palettes · Bâtiment, tourisme, commerce"}
+
+
+def livret_de(fi):
+    return next(v for v, fs in LIVRETS.items() if fi in fs)
+
+
+def couverture_livret(v):
+    fams = [FAMS[i - 1] for i in LIVRETS[v]]
+    ps = [p for _, secs in fams for l in secs.values() for p in l]
+    tiles = "".join(f'<i style="background:{p["couleurs"]["fond"]}"></i>' for p in ps[::1][:279])
+    choix = [next(q for q in l if q["sol"] in ("champ", "profond")) for _, secs in fams for l in list(secs.values())[:1]]
+    mocks = "".join(f'<div class="mw">{mock(q)}</div>' for q in choix[:3])
+    nsec = sum(len(secs) for _, secs in fams)
+    add("cover", f'''<div class="cvtop">{LOGO}<div><b>Emk Blue Diamond</b><span>présente</span></div></div>
+  <div class="cv"><h1>NUANCES</h1>
+  <p class="cvt">Livret {v} sur 4 · Les palettes</p>
+  <p class="cvs">{" · ".join(e(f) for f, _ in fams)}</p>
+  <div class="nums"><span><b>{len(ps)}</b>palettes</span><span><b>{nsec}</b>métiers</span><span><b>{len(fams)}</b>familles</span><span><b>100 %</b>lisibilité vérifiée</span></div>
+  <div class="cvm">{mocks}</div></div>
+  <div class="mosaic">{tiles}</div>''', header=False)
+
+
+RAPPEL = [(1, "Le rendu sur un vrai site du métier."), (2, "Les 7 couleurs, leur code HEX et où les mettre."),
+          (3, "La police des titres et celle du texte."), (4, "Les 3 gestes pour appliquer la palette."),
+          (5, "Le texte à coller dans votre outil d’IA.")]
+
+
+def sommaire_livret(v):
+    fams = [(i, FAMS[i - 1]) for i in LIVRETS[v]]
+    toc = "".join(f"<div class='toc-f'><h4>{e(f)}</h4>" + "".join(
+        f"<div class='toc-s'><span>{e(court(s_))}</span><span class='dots'></span><span>{pg('sect:' + ps[0]['code_secteur'])}</span></div>"
+        for s_, ps in secs.items()) + "</div>" for i, (f, secs) in fams)
+    autres = "".join(f"<li><b>Livret {k}</b> · " + (NOMS_LIVRETS[k] if k == 1 else " · ".join(
+        f"{e(FAMS[i - 1][0])} p. {pg('fam:' + str(i))[:-2]}|N@@" for i in LIVRETS[k])) + "</li>" for k in NOMS_LIVRETS if k != v)
+    add("text", f'''<div class="kick">Livret {v} sur 4</div><h2>Dans ce livret</h2>
+  <div class="steps3 mini3"><div class="step"><b>1</b><h4>Trouvez votre métier</h4><p>Dans la liste ci-dessous, allez à la page indiquée.</p></div>
+  <div class="step"><b>2</b><h4>Choisissez une palette</h4><p>10 palettes par métier, chacune montrée sur un vrai site.</p></div>
+  <div class="step"><b>3</b><h4>Suivez les 5 zones</h4><p>Chaque fiche se lit de la même façon : voir page {pg("anatomie:" + str(v))}.</p></div></div>
+  <div class="toc">{toc}</div>
+  <h3 class="h3b">Rappel : les 5 zones de chaque fiche</h3>
+  <div class="z5r">{"".join(f'<div><i class="zn">{n}</i><b>{ZONES[n]}</b><p>{t}</p></div>' for n, t in RAPPEL)}</div>
+  <div class="note"><b>Votre métier n’est pas ici ?</b> Il est dans un autre livret :<ul class="autres">{autres}</ul>
+  L’index complet des 62 métiers, avec livret et page, est page @@index|N@@ du livret 1.</div>''', f"Livret {v} · Sommaire", f"som:{v}")
+
+
+def partie4(v):
+    for fi in LIVRETS[v]:
+        fam, secs = FAMS[fi - 1]
         tiles = "".join(f'<i style="background:{p["couleurs"]["fond"]}"></i>' for s in secs.values() for p in s)
         names = "".join(f'<li><span>{e(s)}</span><i></i><b>{pg("sect:" + ps[0]["code_secteur"])}</b></li>' for s, ps in secs.items())
-        add("divider", f'''<div class="dk">Partie 4 · Famille {fi} sur {len(by_family)}</div><h2>{e(fam)}</h2>
+        add("divider", f'''<div class="dk">Livret {v} · Famille {fi} sur {len(by_family)}</div><h2>{e(fam)}</h2>
   <div class="pdis">Les métiers de cette famille :</div><ul class="toc2 dark">{names}</ul><div class="dt">{tiles}</div>''',
             "", f"fam:{fi}", header=False)
         for sect, ps in secs.items():
             code = ps[0]["code_secteur"]
             duos = " · ".join(f'<b style="font-family:\'{DUOS[k]["titre"][0]}\';font-weight:{DUOS[k]["titre"][2]}">{DUOS[k]["titre"][1]}</b>'
-                              f' <span>(p. {pg("duo:" + k)})</span>' for k in DUOS_SECT[code])
+                              + ("" if DUOS[k]["texte"][1] == DUOS[k]["titre"][1] else f' + {DUOS[k]["texte"][1]}')
+                              + f' <span>({pgl("duo:" + k)})</span>' for k in DUOS_SECT[code])
             for j in range(0, len(ps), 2):
                 head = (f'<div class="sh"><div><div class="kick">{e(fam)}</div><h2>{e(sect)}</h2></div>'
                         f'<div class="shr"><p><b>Idéal pour :</b> {e(ps[0]["ideal"])}</p><p><b>Polices conseillées :</b> {duos}</p></div></div>'
                         if j == 0 else "")
                 add("pals", head + "".join(card(p) for p in ps[j:j + 2]),
-                    f"Partie 4 · {e(sect)} · {ps[j]['id']} à {ps[min(j + 1, len(ps) - 1)]['id']}",
+                    f"Livret {v} · {e(sect)} · {ps[j]['id']} à {ps[min(j + 1, len(ps) - 1)]['id']}",
                     f"sect:{code}" if j == 0 else None)
 
 
@@ -814,6 +958,8 @@ def quatrieme():
 
 
 def build():
+    """Le guide en 4 livrets : 1 = mode d’emploi et polices, 2 à 4 = les palettes (3 familles chacun)."""
+    VOL[0] = 1
     cover()
     bienvenue()
     plan()
@@ -831,16 +977,16 @@ def build():
               "Votre palette est choisie : voici comment l’appliquer, que vous travailliez dans Canva, avec une IA ou dans le code.",
               [("Dans Canva, Figma ou avec une IA", "outils"), ("Dans le code de votre site", "code"), ("Aller plus loin et licence", "plus")])
     partie3()
-    part_page("4", "La bibliothèque : 620 palettes", "part4",
-              f"Les {N} palettes sont rangées en {len(by_family)} familles et {N_SECT} métiers, avec 10 palettes par métier. "
-              "Chaque palette a un code : REST-03 = Restaurant, palette n° 3.",
-              [(f, f"fam:{i}") for i, f in enumerate(by_family, 1)])
-    partie4()
     credits_photos()
     quatrieme()
-    html = "\n".join(PAGES)
-    html = re.sub(r"@@(.+?)@@", lambda m: str(REF[m[1]]), html)
-    return fr_typo(html)
+    for v in LIVRETS:
+        VOL[0] = v
+        couverture_livret(v)
+        sommaire_livret(v)
+        anatomie(f"anatomie:{v}", f"Livret {v} · Comment lire une fiche")
+        partie4(v)
+        quatrieme()
+    return {v: fr_typo(resoudre(v, "\n".join(h for w, h in PAGES if w == v))) for v in sorted({w for w, _ in PAGES})}
 
 
 def fr_typo(html):
@@ -863,8 +1009,9 @@ CSS = FACES + "\n" + guide_faces + "\n" + (ROOT / "style.css").read_text(encodin
 MQ.K = sys.modules[__name__]
 
 if __name__ == "__main__":
-    body = build()
-    doc = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>NUANCES — Bibliothèque de palettes de couleurs pour sites web</title>'
-           f'<style>{CSS}</style></head><body>{body}</body></html>')
-    (OUT / "nuances.html").write_text(doc, encoding="utf-8")
-    print("HTML écrit :", OUT / "nuances.html", "—", len(PAGES), "pages")
+    alleger_photos()
+    for v, body in build().items():
+        doc = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>NUANCES — Livret {v} · {NOMS_LIVRETS[v]}</title>'
+               f'<style>{CSS}</style></head><body>{body}</body></html>')
+        (OUT / f"nuances-{v}.html").write_text(doc, encoding="utf-8")
+        print(f"Livret {v} :", OUT / f"nuances-{v}.html", "—", sum(1 for w, _ in PAGES if w == v), "pages")

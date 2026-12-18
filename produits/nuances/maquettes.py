@@ -967,11 +967,13 @@ CSS = r"""
 .q-magazine .mast .logo { font-size: 56px; line-height: 1.1; }
 .q-magazine .rub { display: flex; justify-content: center; gap: 34px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
   padding: 12px 0; border-top: 2px solid var(--ink); }
-.q-magazine .mg { position: absolute; left: 0; right: 0; top: 196px; bottom: 0; display: grid; grid-template-columns: 640px 1fr; gap: 36px; padding: 26px 52px; }
+.q-magazine .mg { position: absolute; left: 0; right: 0; top: 196px; bottom: 0; display: grid; grid-template-columns: 600px minmax(0, 1fr); gap: 36px; padding: 26px 52px; }
 .q-magazine .leadz .kk { margin-top: 16px; color: var(--alk); }
 .q-magazine .leadz h2 { font-size: 32px; margin-top: 6px; }
 .q-magazine .leadz p { font-size: 16px; margin-top: 8px; max-width: 600px; }
-.q-magazine .sd { display: flex; flex-direction: column; gap: 18px; }
+.q-magazine .sd { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.q-magazine .st2 > div { min-width: 0; }
+.q-magazine .st2 > :first-child { flex: 0 0 auto; }
 .q-magazine .st2 { display: flex; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid color-mix(in oklab, var(--ali) 12%, transparent); }
 .q-magazine .st2 .kk { font-size: 12px; color: var(--alk); }
 .q-magazine .st2 h3 { font-family: var(--fs); font-weight: var(--fsw); letter-spacing: var(--fst); font-size: 19px; line-height: 1.15; margin-top: 6px; }
@@ -979,7 +981,7 @@ CSS = r"""
 .q-magazine .nl b { font-family: var(--fs); font-weight: var(--fsw); letter-spacing: var(--fst); font-size: 21px; }
 .q-magazine .nl small { color: inherit; opacity: .85; font-size: 14px; }
 .q-magazine .nl .inz { margin-top: 10px; display: flex; align-items: center; background: var(--cd); color: var(--alm); border-radius: 30px; padding: 5px 5px 5px 16px; font-size: 13px; }
-.q-magazine .nl .inz span { flex: 1; }
+.q-magazine .nl .inz span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .q-magazine .nl .inz i { font-style: normal; background: var(--abtn); color: var(--abtnt); padding: 8px 14px; border-radius: 30px; font-weight: 600; white-space: nowrap; }
 
 /* portfolio */

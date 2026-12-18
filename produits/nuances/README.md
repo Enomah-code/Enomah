@@ -4,8 +4,13 @@ Produit numérique : 620 palettes de couleurs pour le web, les applications et l
 
 ## Livrables (`livrables/`)
 
-- `NUANCES-pack-acheteur.zip` : **le fichier à vendre** (PDF + fichiers de codes + LISEZ-MOI)
-- `NUANCES-palettes-de-couleurs.pdf` : le guide (369 pages A4, habillage Emk Blue Diamond : mode d’emploi, plan, index des métiers, puis 4 parties : comprendre une palette, polices, utilisation, 620 fiches)
+Le guide est livré en **4 livrets PDF** (A4, habillage Emk Blue Diamond), plus légers à ouvrir qu’un seul gros fichier :
+- `NUANCES-1-mode-emploi-et-polices.pdf` : mode d’emploi, plan, index des 62 métiers (livret + page), comprendre une palette, les 32 duos de polices, utilisation (Canva, IA, code), crédits photos
+- `NUANCES-2-palettes-tech-finance-sante.pdf` : familles 1 à 3 (21 métiers, 210 palettes)
+- `NUANCES-3-palettes-education-restauration-mode.pdf` : familles 4 à 6 (20 métiers, 200 palettes)
+- `NUANCES-4-palettes-batiment-tourisme-commerce.pdf` : familles 7 à 9 (21 métiers, 210 palettes)
+
+Chaque fiche palette a un en-tête (code, nom, type de fond) et 5 zones numérotées : 1 le site, 2 les couleurs (code HEX, part de l’écran, où les mettre, couleur pour écrire dessus), 3 les polices, 4 comment faire, 5 le prompt à copier. Les photos des maquettes passent par `photos-pdf/` (copies 720 px, générées au build) pour garder les PDF légers.
 - `data/` : palettes en CSV, JSON, CSS, Tailwind, codes détaillés (HEX/RGB/HSL/CMJN)
 - `visuels/couverture.png`, `visuels/apercu.png` : visuels de vente 1200×1200
 - `FICHE-PRODUIT-CHARIOW.md` (à la racine du dossier) : textes de vente, FAQ, SEO, plan de lancement
@@ -17,8 +22,8 @@ Produit numérique : 620 palettes de couleurs pour le web, les applications et l
 
 # ou étape par étape :
 python3 generer.py        # palettes -> livrables/data/
-python3 construire_pdf.py # HTML du guide
-node rendu.js             # PDF (Chromium via Playwright)
+python3 construire_pdf.py # HTML des 4 livrets (livrables/nuances-1.html à nuances-4.html)
+node rendu.js             # les 4 PDF (Chromium via Playwright)
 python3 visuels.py && node visuels.js
 ```
 

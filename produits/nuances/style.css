@@ -388,3 +388,135 @@ table.cred td:nth-child(2) { max-width: 70mm; overflow-wrap: anywhere; }
 .iap { font-size: 6.8pt; } .iap .hx { font-size: 6.5pt; } .ia { padding: 1.5mm 3mm; }
 .chip small { font-size: 6.6pt; font-weight: 600; }
 .chip span { white-space: nowrap; }
+
+/* v7 : fiche en 5 zones numérotées (1 site · 2 couleurs · 3 polices · 4 comment faire · 5 prompt) */
+.pal.v7 { gap: 1.6mm; }
+.v7 .pt0 { display: flex; align-items: center; gap: 3mm; }
+.v7 .pc { font-family: "oswald"; font-weight: 600; font-size: 10pt; letter-spacing: .06em; color: #fff; background: var(--blue); padding: .5mm 2.4mm; border-radius: 1mm; }
+.v7 .pt0 h3 { font-size: 14pt; white-space: nowrap; }
+.v7 .ptg { margin-left: auto; display: flex; gap: 1.6mm; font-family: "oswald"; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.v7 .ptg span { border: 1px solid var(--rule); padding: .3mm 1.8mm; border-radius: 1mm; white-space: nowrap; }
+.v7 .ptg .hs { color: var(--blue); border-color: #9CC4F5; }
+.v7 .eff { font-size: 7.8pt; line-height: 1.4; color: #2B3240; margin-top: -.6mm; }
+.v7 .top { grid-template-columns: 110mm 1fr; gap: 4mm; }
+.v7 .mw .site { zoom: .3464; }
+.zt { display: flex; align-items: center; gap: 1.5mm; font-family: "oswald"; font-size: 7.4pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.2mm; line-height: 1; }
+.zt i { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: var(--blue); color: #fff; font-size: 7pt; letter-spacing: 0; flex: 0 0 auto; }
+.zt .zs { font-family: "open-sans"; font-weight: 400; font-size: 6.4pt; letter-spacing: 0; text-transform: none; color: var(--mut); margin-left: auto; }
+.v7 .z1 .mw { position: relative; }
+.v7 .z2 { display: flex; flex-direction: column; min-width: 0; }
+.v7 .bar { display: flex; height: 2.2mm; border-radius: .6mm; overflow: hidden; box-shadow: inset 0 0 0 .5px rgba(21,26,35,.2); margin-bottom: 1.4mm; }
+.v7 .bar i { display: block; }
+.v7 .crs { display: flex; flex-direction: column; gap: .9mm; }
+.v7 .cr { display: grid; grid-template-columns: 12.5mm 1fr; gap: 2mm; align-items: center; }
+.v7 .cs { height: 7.6mm; border-radius: 1mm; box-shadow: inset 0 0 0 .5px rgba(21,26,35,.22); display: flex; align-items: center; justify-content: space-between; padding: 0 1.2mm;
+  font-family: "oswald"; font-weight: 600; font-size: 7.2pt; }
+.v7 .cs em { font-style: normal; font-family: "oswald"; font-size: 7.6pt; }
+.v7 .cr.pt .cs { height: 5mm; }
+.v7 .ct { min-width: 0; line-height: 1.22; }
+.v7 .ct div { display: flex; align-items: baseline; gap: 1.6mm; }
+.v7 .ct b { font-family: "oswald"; font-weight: 600; font-size: 8pt; }
+.v7 .ct code { font-size: 7.4pt; margin-left: auto; }
+.v7 .ct p { font-size: 6.5pt; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v7 .ct small { display: block; font-size: 6.1pt; color: var(--mut); }
+.v7 .ok { margin-top: auto; font-size: 6.3pt; color: #1F7A3E; padding-top: 1mm; }
+.v7 .bot { display: grid; grid-template-columns: 56mm 1fr; gap: 4mm; }
+.v7 .z3, .v7 .z4, .v7 .z5 { background: var(--box); border-radius: 1.2mm; padding: 2mm 3mm 2.2mm; }
+.v7 .pf { display: flex; align-items: baseline; gap: 2mm; }
+.v7 .pf span { font-size: 6.4pt; color: var(--mut); width: 16mm; flex: 0 0 auto; }
+.v7 .pf b { font-size: 12pt; line-height: 1.2; white-space: nowrap; }
+.v7 .pf b.tx { font-size: 9.5pt; font-weight: 400; }
+.v7 .gf { font-size: 6.2pt; color: var(--mut); margin-top: .6mm; }
+.v7 .hw { list-style: none; display: flex; flex-direction: column; gap: .7mm; }
+.v7 .hw li { display: flex; gap: 1.6mm; font-size: 7.4pt; line-height: 1.36; color: #2B3240; }
+.v7 .hw li i { font-style: normal; font-family: "oswald"; font-weight: 600; color: var(--blue); font-size: 7.6pt; flex: 0 0 2.4mm; }
+.v7 .z5 { border-left: 3px solid var(--blue); border-radius: 0 1.2mm 1.2mm 0; padding: 1.6mm 3mm 1.8mm; }
+.v7 .z5 .zt { margin-bottom: .9mm; }
+.v7 .iap { font-size: 6.8pt; line-height: 1.36; }
+/* v7 : réglage de hauteur (2 fiches par page, même sous la tête de métier) */
+.v7 .top { grid-template-columns: 104mm 1fr; }
+.v7 .mw .site { zoom: .3276; }
+.v7 .crs { gap: .7mm; }
+.v7 .cs { height: 7mm; }
+.v7 .cr.pt .cs { height: 4.6mm; }
+.v7 .ct { line-height: 1.16; }
+.v7 .bar { margin-bottom: 1.1mm; }
+.v7 .zt { margin-bottom: 1mm; }
+.v7 .z3, .v7 .z4 { padding: 1.6mm 3mm 1.8mm; }
+.v7 .eff { line-height: 1.32; }
+.v7 .top { grid-template-columns: 98mm 1fr; }
+.v7 .mw .site { zoom: .3087; }
+.v7 .bot { grid-template-columns: 47mm 1fr; }
+.v7 .hw li { font-size: 7.1pt; line-height: 1.3; }
+.v7 .hw { gap: .4mm; }
+.v7 .z5 { display: grid; grid-template-columns: 31mm 1fr; gap: 3mm; align-items: center; padding: 1.4mm 3mm; }
+.v7 .z5 .zt { flex-wrap: wrap; row-gap: .8mm; margin: 0; }
+.v7 .z5 .zt .zs { margin-left: 5.7mm; flex-basis: 100%; line-height: 1.2; font-size: 6pt; }
+.v7 .iap { font-size: 6.6pt; line-height: 1.33; }
+.v7 .pf b { font-size: 11pt; }
+.v7 .pf span { width: 13mm; }
+.v7 .ptg .lis { color: #1F7A3E; border-color: #A9D8B8; letter-spacing: .04em; }
+.v7 .z5 .zt { flex-wrap: nowrap; white-space: nowrap; margin-bottom: .6mm; }
+.v7 .zs5 { display: block; font-size: 6pt; line-height: 1.25; color: var(--mut); padding-left: 5.7mm; }
+.v7 .bar { box-shadow: inset 0 0 0 .6px rgba(21,26,35,.35); }
+.v7 .ct p { font-size: 6.3pt; }
+.v7 .ct small { font-size: 5.9pt; line-height: 1.1; }
+.v7 .top .mw::after { display: none; }
+.v7 .top .mw .site { box-shadow: 0 1.2mm 3.5mm rgba(21,26,35,.16), inset 0 0 0 1px rgba(21,26,35,.16); }
+.v7 .z3 { display: flex; flex-direction: column; }
+.v7 .pf { flex-direction: column; align-items: flex-start; gap: 0; margin-bottom: .6mm; }
+.v7 .pf span { width: auto; font-size: 6pt; line-height: 1.2; }
+.v7 .pf b { white-space: normal; font-size: 10.5pt; line-height: 1.15; }
+.v7 .pf b.tx { font-size: 9pt; }
+.v7 .gf { margin-top: auto; }
+/* v7 : page « Comment lire une fiche » */
+.anat .pal.v7 { outline: none; margin: 0; }
+.anx { display: grid; grid-template-columns: 1fr 66mm; gap: 6mm; margin-top: 1mm; }
+.anx .lgs { grid-template-columns: 1fr; gap: 2.2mm; margin: 0; }
+.anx .lg { gap: 2mm; font-size: 8.2pt; line-height: 1.4; }
+.anx .lg b { font-size: 10pt; }
+.zn { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 4.6mm; height: 4.6mm; border-radius: 50%;
+  background: var(--blue); color: #fff; font-family: "oswald"; font-weight: 600; font-size: 7.4pt; flex: 0 0 auto; margin-right: 1.6mm; vertical-align: -.8mm; }
+.bes { background: #EAF3FF; border-radius: 1.5mm; padding: 3mm 3.5mm; font-size: 8pt; align-self: start; }
+.bes h4 { font-size: 10.5pt; margin-bottom: 1.5mm; }
+.bes table { width: 100%; border-collapse: collapse; }
+.bes td { padding: 1.1mm 0; border-bottom: 1px solid #C9DDF7; vertical-align: middle; line-height: 1.3; }
+.bes td:last-child { font-family: "oswald"; font-weight: 600; color: var(--blue); white-space: nowrap; padding-left: 2mm; }
+.bes p { margin-top: 2mm; font-size: 7.4pt; color: #2B3240; }
+.anx { grid-template-columns: 1fr 84mm; }
+.bes td:first-child { padding-right: 2mm; }
+.anx .lgs { gap: 3.2mm; align-content: start; }
+/* livrets : sommaire de livret */
+.mini3 .step { padding: 3mm 3.5mm; }
+.mini3 .step b { font-size: 18pt; }
+.mini3 .step p { font-size: 8pt; }
+.note .autres { margin: 1.5mm 0 1.5mm 5mm; }
+.toc-s span:last-child { white-space: nowrap; }
+/* ombre nette (sans flou) : Chrome transforme les ombres floues en images, qui alourdissent le PDF */
+.v7 .top .mw .site { box-shadow: inset 0 0 0 1px rgba(21,26,35,.18); outline: 1px solid rgba(21,26,35,.06); outline-offset: 0; }
+/* index par livret */
+.toc.ix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; column-count: initial; }
+.ixc { display: flex; flex-direction: column; gap: 3mm; }
+.ixl { display: flex; align-items: baseline; justify-content: space-between; background: var(--blue); color: #fff; padding: 1.6mm 3mm; border-radius: 1.2mm; }
+.ixl b { font-family: "oswald"; font-weight: 600; font-size: 13pt; letter-spacing: .04em; }
+.ixl span { font-family: "oswald"; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.ix .toc-f { break-inside: avoid; margin: 0; }
+.ix .toc-s { font-size: 8.4pt; }
+/* sommaire de livret : plus grand, il y a la place */
+.mini3 + .toc .toc-s { font-size: 9.6pt; line-height: 1.9; }
+.mini3 + .toc .toc-f h4 { font-size: 11.5pt; }
+.z5r { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; }
+.z5r div { background: var(--box); border-radius: 1.2mm; padding: 2.6mm 3mm; font-size: 7.8pt; line-height: 1.35; }
+.z5r b { font-family: "oswald"; font-weight: 600; font-size: 9.6pt; display: block; margin: 1.4mm 0 .6mm; color: var(--ink); }
+.z5r p { color: #2B3240; }
+.toc + .h3b { margin-top: auto; }
+/* v7 : retours du test de lecture (lisibilité des usages, renvoi police, pastille « Texte ») */
+.v7 .cs em { font-size: 6.2pt; letter-spacing: .02em; }
+.v7 .ct p { color: #2B3240; line-height: 1.32; padding-bottom: .2mm; }
+.v7 .ct small { color: #2B3240; line-height: 1.25; }
+.v7 .ct small b { font-family: inherit; font-size: inherit; font-weight: 700; }
+.zt .zs { font-size: 6.8pt; color: #2B3240; }
+.v7 .pfr { margin-top: auto; font-size: 6pt; line-height: 1.2; color: var(--blue); font-weight: 600; }
+.v7 .cr { grid-template-columns: 15.5mm 1fr; }
+.v7 .cs { padding: 0 1mm; }
+.zt .zs.pfr { margin-top: 0; color: var(--blue); font-weight: 600; font-size: 6.6pt; white-space: nowrap; }

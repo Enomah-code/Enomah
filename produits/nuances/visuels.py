@@ -8,6 +8,7 @@
   metiers.png    1200×1200  62 métiers, 10 palettes chacun
 """
 from pathlib import Path
+import re
 
 import construire_pdf
 from construire_pdf import CSS, DUOS, PALS, N, N_SECT, mock, card, prompt_ia
@@ -103,14 +104,14 @@ page("fiche", 1200, 1200, """
 .in { padding:56px 64px 0; }
 .fc { position:absolute; left:64px; top:292px; } .fc > div { width:688px; zoom:1.55; }
 .fc .pal { gap:2mm; }
-.tags { position:absolute; left:64px; right:64px; bottom:44px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.tags span { font-size:19px; padding:9px 16px; border:1.5px solid #DDE2EA; border-radius:999px; color:#2B3240; background:#fff; }
+.tags { position:absolute; left:64px; right:64px; bottom:44px; display:flex; flex-wrap:wrap; justify-content:center; gap:10px 12px; }
+.tags span { font-size:18px; padding:8px 16px; border:1.5px solid #DDE2EA; border-radius:999px; color:#2B3240; background:#fff; }
 .tags b { color:#0064D2; font-weight:700; }
 """, f"""<div class="in"><div class="kick">Dans le guide · une fiche par palette</div>
 <div class="h">Tout ce qu’il faut pour l’appliquer,<br>sur une seule fiche</div></div>
-<div class="fc"><div>{card(FP)}</div></div>
-<div class="tags"><span><b>1</b> la palette sur un vrai site</span><span><b>2</b> ses 2 polices Google Fonts</span>
-<span><b>3</b> les codes HEX et la part de l’écran</span><span><b>4</b> le prompt prêt à copier</span></div>""")
+<div class="fc"><div>{re.sub(r'<span class="zs pfr">[^<]*</span>', "", card(FP))}</div></div>
+<div class="tags"><span><b>1</b> le site</span><span><b>2</b> les couleurs et leurs codes</span><span><b>3</b> les polices</span>
+<span><b>4</b> comment faire</span><span><b>5</b> le prompt pour l’IA</span></div>""")
 
 # 4. Le prompt ---------------------------------------------------------------
 PP = byid["REST-04"]

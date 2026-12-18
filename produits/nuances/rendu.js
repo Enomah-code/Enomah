@@ -1,22 +1,22 @@
-// Rendu PDF + aperçus PNG du guide NUANCES (Chromium via Playwright).
-// Usage : node rendu.js [--apercu]
+// Rendu des 4 livrets PDF du guide NUANCES (Chromium via Playwright).
+// Usage : node rendu.js            → livrables/NUANCES-1-…pdf à NUANCES-4-…pdf
 const { chromium } = require('playwright');
 const path = require('path');
-
+const NOMS = {
+  1: 'NUANCES-1-mode-emploi-et-polices.pdf',
+  2: 'NUANCES-2-palettes-tech-finance-sante.pdf',
+  3: 'NUANCES-3-palettes-education-restauration-mode.pdf',
+  4: 'NUANCES-4-palettes-batiment-tourisme-commerce.pdf',
+};
 (async () => {
   const dir = path.join(__dirname, 'livrables');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 794, height: 1123 }, deviceScaleFactor: 2 });
-  await page.goto('file://' + path.join(dir, 'nuances.html'), { waitUntil: 'load' });
-  await page.evaluate(() => document.fonts.ready);
-  if (process.argv.includes('--apercu')) {
-    const pages = await page.$$('.page');
-    const want = (process.env.PAGES || '0,1,2,3,4,5,6,7').split(',').map(Number);
-    for (const i of want) {
-      if (pages[i]) await pages[i].screenshot({ path: path.join(dir, 'apercus', `page-${String(i + 1).padStart(3, '0')}.png`) });
-    }
-  } else {
-    await page.pdf({ path: path.join(dir, 'NUANCES-palettes-de-couleurs.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  for (const [v, nom] of Object.entries(NOMS)) {
+    await page.goto('file://' + path.join(dir, `nuances-${v}.html`), { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.pdf({ path: path.join(dir, nom), format: 'A4', printBackground: true, preferCSSPageSize: true });
+    console.log(nom);
   }
   await browser.close();
 })();
