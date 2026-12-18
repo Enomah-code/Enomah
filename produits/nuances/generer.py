@@ -387,9 +387,51 @@ def pick_sol(r, mood):
     return "teinte"
 
 
+# Retouches après relecture : palettes qui ne collaient pas au métier (rose pour un garage, rouge sang pour la
+# cybersécurité, olive boueux, vert pomme criard, fond sombre pour un site d'enfants…). Chacune est refaite à part,
+# avec son propre tirage, sans changer les autres palettes du guide : (ambiance, fond, (teinte, teinte 2, teinte 3)).
+RETOUCHES = {
+    "AUTO-07": ("Audacieuse", "teinte", (245, 28, 55)),
+    "CYBR-08": ("Tech", "champ", (222, 248, 160)),
+    "CYBR-09": ("Tech", "blanc", (246, 195, 150)),
+    "DATA-10": ("Sobre", "blanc", (250, 200, 30)),
+    "CONS-10": ("Sobre", "profond", (165, 215, 30)),
+    "SPAA-07": ("Douce", "blanc", (155, 70, 30)),
+    "PSYC-06": ("Douce", "blanc", (45, 150, 240), 3),
+    "FORM-10": ("Tech", "champ", (245, 210, 40), 1),
+    "ENFA-02": ("Solaire", "champ", (230, 30, 145), 3),
+    "ENFA-04": ("Solaire", "teinte", (25, 235, 145)),
+    "ENFA-08": ("Douce", "champ", (165, 30, 245)),
+    "WAXA-03": ("Chaleureuse", "champ", (50, 165, 22)),
+}
+
+
+def retouche(pid, code, autres, used_fonds):
+    mood, sol, trip, *graine = RETOUCHES[pid]
+    if graine:  # tirage choisi à l'œil parmi plusieurs candidats : on garde le premier valide de cette graine
+        r2 = random.Random(f"{pid}{graine[0]}")
+        for _ in range(3000):
+            cand = build(r2, mood, trip, sol, code)
+            if valid(cand) and not is_cliche(cand, code):
+                return cand, min((distance(cand, q) for q in autres), default=1)
+    r2 = random.Random(pid)
+    best, best_d = None, -1
+    for attempt in range(4000):
+        cand = build(r2, mood, trip, sol, code)
+        if cand["sol"] != sol or not valid(cand) or is_cliche(cand, code) or (cand["couleurs"]["fond"] in used_fonds and sol != "blanc"):
+            continue
+        d = min((distance(cand, q) for q in autres), default=1)
+        if d > best_d:
+            best, best_d = cand, d
+        if d > .12:
+            break
+    assert best is not None, pid
+    return best, best_d
+
+
 def generate():
     r = random.Random(SEED)
-    allp, used_names, used_fonds = [], set(), set()
+    allp, used_names, used_fonds, sortie = [], set(), set(), {}
     for fam, sectors in FAMILLES:
         for code, nom, anchors, moods, ideal in sectors:
             made, sols_sect = [], []
@@ -418,29 +460,40 @@ def generate():
                 assert p is not None, (code, i)
                 sols_sect.append(p["sol"])
                 used_fonds.add(p["couleurs"]["fond"])
-                p["id"] = f"{code}-{i + 1:02d}"
-                p["famille"], p["secteur"], p["code_secteur"] = fam, nom, code
-                p["audacieuse"] = i >= 7
-                describe(p, ideal)
-                duo_id = DUOS_SECTEUR[code][DUO_ORDRE[i]]
-                d = DUOS[duo_id]
-                p["typo"] = dict(duo=duo_id, titre=d["titre"][1], titre_graisse=d["titre"][2], texte=d["texte"][1],
-                                 texte_graisse=d["texte"][2], chiffres=d.get("chiffres", (None, None))[1], google=lien_google(d))
-                nm = p["noms"]
-                a, b = (nm["secondaire"], nm["accent"]) if p["sol"] == "blanc" else (nm["fond"], nm["secondaire"])
-                if a == b:  # « Vert jade & Vert jade » : on prend la couleur suivante qui porte un autre nom
-                    b = next((nm[r] for r in ("accent", "primaire", "fond", "texte") if nm[r] != a), b)
-                base = f"{a} & {b}"
-                name, k = base, 2
-                while name in used_names:
-                    name = f"{base} {['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][min(k - 2, 6)]}"
-                    k += 1
-                used_names.add(name)
-                p["nom"] = name
-                p["distance_min"] = round(best_d, 3)
+                finir(p, code, i, fam, nom, ideal, best_d, used_names)
                 made.append(p)
+                pid = p["id"]
+                if pid in RETOUCHES:  # refaite à part : le tirage et les palettes suivantes restent inchangés
+                    q, qd = retouche(pid, code, allp + made, used_fonds)
+                    sortie[pid] = (q, (code, i, fam, nom, ideal, qd))
             allp.extend(made)
-    return allp
+    for pid, (q, args) in sortie.items():  # nommées en dernier : les noms des autres palettes ne bougent pas
+        finir(q, *args, used_names)
+    return [sortie[p["id"]][0] if p["id"] in sortie else p for p in allp]
+
+
+def finir(p, code, i, fam, nom, ideal, best_d, used_names):
+    p["id"] = f"{code}-{i + 1:02d}"
+    p["famille"], p["secteur"], p["code_secteur"] = fam, nom, code
+    p["audacieuse"] = i >= 7
+    describe(p, ideal)
+    duo_id = DUOS_SECTEUR[code][DUO_ORDRE[i]]
+    d = DUOS[duo_id]
+    p["typo"] = dict(duo=duo_id, titre=d["titre"][1], titre_graisse=d["titre"][2], texte=d["texte"][1],
+                     texte_graisse=d["texte"][2], chiffres=d.get("chiffres", (None, None))[1], google=lien_google(d))
+    nm = p["noms"]
+    # le nom suit les deux couleurs qui se voient le plus : sur fond blanc, le bouton (primaire) et les sections
+    a, b = (nm["primaire"], nm["secondaire"]) if p["sol"] == "blanc" else (nm["fond"], nm["secondaire"])
+    if a == b:  # « Vert jade & Vert jade » : on prend la couleur suivante qui porte un autre nom
+        b = next((nm[r] for r in ("accent", "secondaire", "primaire", "fond", "texte") if nm[r] != a), b)
+    base = f"{a} & {b}"
+    name, k = base, 2
+    while name in used_names:
+        name = f"{base} {['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][min(k - 2, 6)]}"
+        k += 1
+    used_names.add(name)
+    p["nom"] = name
+    p["distance_min"] = round(best_d, 3)
 
 
 ROLES = ["fond", "surface", "texte", "texte_doux", "primaire", "secondaire", "accent"]

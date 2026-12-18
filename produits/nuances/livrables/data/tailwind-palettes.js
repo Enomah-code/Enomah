@@ -300,26 +300,26 @@ const palettes = {
   "sur-secondaire": "#00291A"
  },
  "cybr-08": {
-  "fond": "#8FD8F0",
-  "surface": "#E9F9FF",
-  "texte": "#012029",
-  "texte-doux": "#395863",
-  "primaire": "#004F30",
-  "secondaire": "#4D0004",
-  "accent": "#43D391",
-  "sur-primaire": "#F7F2E4",
-  "sur-secondaire": "#F7F2E4"
+  "fond": "#59A3B9",
+  "surface": "#E6F8FD",
+  "texte": "#041931",
+  "texte-doux": "#1A304A",
+  "primaire": "#003062",
+  "secondaire": "#003062",
+  "accent": "#43D492",
+  "sur-primaire": "#E9F7FC",
+  "sur-secondaire": "#E9F7FC"
  },
  "cybr-09": {
   "fond": "#FFFFFF",
-  "surface": "#EFF8F9",
-  "texte": "#001E23",
-  "texte-doux": "#47666C",
-  "primaire": "#6A1428",
-  "secondaire": "#55A4B1",
-  "accent": "#00EBA3",
+  "surface": "#F1F6FB",
+  "texte": "#06172A",
+  "texte-doux": "#4C6077",
+  "primaire": "#035097",
+  "secondaire": "#658BB8",
+  "accent": "#59D774",
   "sur-primaire": "#FFFFFF",
-  "sur-secondaire": "#001E23"
+  "sur-secondaire": "#06172A"
  },
  "cybr-10": {
   "fond": "#092402",
@@ -543,14 +543,14 @@ const palettes = {
  },
  "data-10": {
   "fond": "#FFFFFF",
-  "surface": "#F2F6EA",
-  "texte": "#131A00",
-  "texte-doux": "#596343",
-  "primaire": "#445600",
-  "secondaire": "#86A41D",
-  "accent": "#FF8966",
+  "surface": "#F0F7FF",
+  "texte": "#0A131E",
+  "texte-doux": "#515C6A",
+  "primaire": "#006064",
+  "secondaire": "#183D68",
+  "accent": "#C83E33",
   "sur-primaire": "#FFFFFF",
-  "sur-secondaire": "#131A00"
+  "sur-secondaire": "#FFFFFF"
  },
  "game-01": {
   "fond": "#D0F1CA",
@@ -1312,15 +1312,15 @@ const palettes = {
   "sur-secondaire": "#1A190A"
  },
  "cons-10": {
-  "fond": "#2E3312",
-  "surface": "#44492C",
-  "texte": "#FCF1E5",
-  "texte-doux": "#B1A79C",
-  "primaire": "#93C9FF",
-  "secondaire": "#7CA7D3",
-  "accent": "#D33F26",
-  "sur-primaire": "#2E3312",
-  "sur-secondaire": "#2E3312"
+  "fond": "#002917",
+  "surface": "#204230",
+  "texte": "#E4F8EB",
+  "texte-doux": "#95A79B",
+  "primaire": "#E97D62",
+  "secondaire": "#B4E6F8",
+  "accent": "#E45D3C",
+  "sur-primaire": "#002917",
+  "sur-secondaire": "#002917"
  },
  "immo-01": {
   "fond": "#FFFFFF",
@@ -1929,14 +1929,14 @@ const palettes = {
  },
  "psyc-06": {
   "fond": "#FFFFFF",
-  "surface": "#F0F6EE",
-  "texte": "#061503",
-  "texte-doux": "#4D5F48",
-  "primaire": "#061503",
-  "secondaire": "#59AA3C",
-  "accent": "#DD5B3D",
+  "surface": "#FEF3EE",
+  "texte": "#291810",
+  "texte-doux": "#735E54",
+  "primaire": "#003A1C",
+  "secondaire": "#E88451",
+  "accent": "#0079BC",
   "sur-primaire": "#FFFFFF",
-  "sur-secondaire": "#061503"
+  "sur-secondaire": "#291810"
  },
  "psyc-07": {
   "fond": "#243A08",
@@ -2050,14 +2050,14 @@ const palettes = {
  },
  "spaa-07": {
   "fond": "#FFFFFF",
-  "surface": "#F3F9F1",
-  "texte": "#141F10",
-  "texte-doux": "#596755",
-  "primaire": "#704A00",
-  "secondaire": "#79BE5E",
-  "accent": "#C3388E",
+  "surface": "#F1F8F3",
+  "texte": "#15251B",
+  "texte-doux": "#596B5F",
+  "primaire": "#7A4700",
+  "secondaire": "#006839",
+  "accent": "#FF8D6F",
   "sur-primaire": "#FFFFFF",
-  "sur-secondaire": "#141F10"
+  "sur-secondaire": "#FFFFFF"
  },
  "spaa-08": {
   "fond": "#EED5DD",
@@ -2522,15 +2522,15 @@ const palettes = {
   "sur-secondaire": "#002417"
  },
  "form-10": {
-  "fond": "#29D28B",
-  "surface": "#EDFCF3",
-  "texte": "#0E1F15",
-  "texte-doux": "#384A3F",
-  "primaire": "#532421",
-  "secondaire": "#532421",
-  "accent": "#C3AB00",
-  "sur-primaire": "#FAF3E3",
-  "sur-secondaire": "#FAF3E3"
+  "fond": "#61B8FF",
+  "surface": "#EDF6FF",
+  "texte": "#061F32",
+  "texte-doux": "#2B4459",
+  "primaire": "#003F49",
+  "secondaire": "#003F49",
+  "accent": "#FFBCA6",
+  "sur-primaire": "#FAF1DC",
+  "sur-secondaire": "#FAF1DC"
  },
  "enfa-01": {
   "fond": "#F1D3E3",
@@ -2544,15 +2544,15 @@ const palettes = {
   "sur-secondaire": "#E9FBFB"
  },
  "enfa-02": {
-  "fond": "#48A600",
-  "surface": "#EEF8EA",
-  "texte": "#051402",
-  "texte-doux": "#1C2D17",
-  "primaire": "#051402",
-  "secondaire": "#F4E5D1",
-  "accent": "#FFA97D",
-  "sur-primaire": "#FAF0E3",
-  "sur-secondaire": "#051402"
+  "fond": "#76D1F4",
+  "surface": "#ECF9FF",
+  "texte": "#260F0A",
+  "texte-doux": "#60453E",
+  "primaire": "#1C5518",
+  "secondaire": "#FFDAD2",
+  "accent": "#7FDF76",
+  "sur-primaire": "#FFF2E4",
+  "sur-secondaire": "#260F0A"
  },
  "enfa-03": {
   "fond": "#F0DFC1",
@@ -2566,15 +2566,15 @@ const palettes = {
   "sur-secondaire": "#341327"
  },
  "enfa-04": {
-  "fond": "#002408",
-  "surface": "#1B3B20",
-  "texte": "#F8F3E4",
-  "texte-doux": "#A5A092",
-  "primaire": "#77B6FF",
-  "secondaire": "#D4E6FD",
-  "accent": "#FFBA8D",
-  "sur-primaire": "#002408",
-  "sur-secondaire": "#002408"
+  "fond": "#FFCBC2",
+  "surface": "#FFF2F0",
+  "texte": "#2B130F",
+  "texte-doux": "#6B4E49",
+  "primaire": "#882217",
+  "secondaire": "#D76D5D",
+  "accent": "#23AB00",
+  "sur-primaire": "#FFECE9",
+  "sur-secondaire": "#2B130F"
  },
  "enfa-05": {
   "fond": "#FFFFFF",
@@ -2610,15 +2610,15 @@ const palettes = {
   "sur-secondaire": "#001516"
  },
  "enfa-08": {
-  "fond": "#4B0B34",
-  "surface": "#5D2445",
-  "texte": "#FFF1F8",
-  "texte-doux": "#B1A4AA",
-  "primaire": "#8DE0E2",
-  "secondaire": "#72BEC0",
-  "accent": "#EFD000",
-  "sur-primaire": "#4B0B34",
-  "sur-secondaire": "#4B0B34"
+  "fond": "#94F1BC",
+  "surface": "#E9F8EF",
+  "texte": "#052616",
+  "texte-doux": "#42624F",
+  "primaire": "#052616",
+  "secondaire": "#47201E",
+  "accent": "#006CB9",
+  "sur-primaire": "#E7F5EC",
+  "sur-secondaire": "#E7F5EC"
  },
  "enfa-09": {
   "fond": "#F891C4",
@@ -3875,15 +3875,15 @@ const palettes = {
   "sur-secondaire": "#520C18"
  },
  "waxa-03": {
-  "fond": "#73E26C",
-  "surface": "#F1FCF0",
-  "texte": "#0B160A",
-  "texte-doux": "#414E40",
-  "primaire": "#620012",
-  "secondaire": "#342900",
-  "accent": "#D1434C",
-  "sur-primaire": "#ECF7EB",
-  "sur-secondaire": "#ECF7EB"
+  "fond": "#BE7240",
+  "surface": "#FFF5F0",
+  "texte": "#000000",
+  "texte-doux": "#1A1A1A",
+  "primaire": "#004234",
+  "secondaire": "#004234",
+  "accent": "#C33F54",
+  "sur-primaire": "#FFF4EE",
+  "sur-secondaire": "#FFF4EE"
  },
  "waxa-04": {
   "fond": "#FFFFFF",
@@ -5019,15 +5019,15 @@ const palettes = {
   "sur-secondaire": "#FFFFFF"
  },
  "auto-07": {
-  "fond": "#FFD9D2",
-  "surface": "#FFF6F4",
-  "texte": "#2D1611",
-  "texte-doux": "#6F534D",
-  "primaire": "#2D1611",
-  "secondaire": "#006DA6",
-  "accent": "#F8C427",
-  "sur-primaire": "#FAF3E1",
-  "sur-secondaire": "#FAF3E1"
+  "fond": "#B3E1FF",
+  "surface": "#EAF5FD",
+  "texte": "#06151E",
+  "texte-doux": "#42535E",
+  "primaire": "#931021",
+  "secondaire": "#007DB3",
+  "accent": "#FFAD77",
+  "sur-primaire": "#FAF4E7",
+  "sur-secondaire": "#FFFDF8"
  },
  "auto-08": {
   "fond": "#580219",

@@ -46,7 +46,7 @@ C = {
  "DECO": (["Maison Kpè", "Intérieur Sahel", "Raphia"], "Un intérieur<br>qui vous ressemble.", "Mobilier, textiles et décoration fabriqués par des artisans locaux.", "La boutique", "Inspirations"),
  "ARCH": (["ATELIER BANCO", "Plan Libre", "Kpodé Architectes"], "Habiter<br>la lumière.", "Architecture bioclimatique, terre crue et matériaux locaux. Bénin, Togo, Sénégal.", "Parler du projet", "Réalisations"),
  "BTPC": (["TERRAIN.", "Bâti Sûr", "Béton & Co"], "On bâtit<br>ce qui reste.", "Gros œuvre, rénovation et voirie depuis 1998. Devis en 48 h.", "Demander un devis", "Nos chantiers"),
- "ARTI": (["Établi", "Main d'Œuvre", "Fer & Bois"], "Fait main,<br>fait pour durer.", "Menuiserie, ferronnerie et pièces sur mesure, de la maquette à la pose.", "Demander un devis", "Atelier"),
+ "ARTI": (["Établi", "Main d'Œuvre", "Bois Sacré"], "Fait main,<br>fait pour durer.", "Masques, statuettes et mobilier sculptés à la main, en pièce unique ou sur mesure.", "Demander un devis", "Atelier"),
  "LOGI": (["Rapido", "Fret Sahel", "Colis Express"], "Livré.<br>Point.", "Transport, transit et livraison du dernier kilomètre, suivis en temps réel.", "Envoyer un colis", "Suivre"),
  "AUTO": (["Garage Moteur", "Auto Lagune", "Roue Libre"], "Votre voiture,<br>entre de bonnes mains.", "Entretien, diagnostic et pièces d'origine, avec devis avant chaque réparation.", "Prendre rendez-vous", "Services"),
  "ENER": (["Soleil+", "Kilowatt", "Énergie Verte"], "L'énergie<br>du soleil.", "Kits solaires pour maisons, boutiques et fermes, installés et garantis 5 ans.", "Calculer mes besoins", "Réalisations"),

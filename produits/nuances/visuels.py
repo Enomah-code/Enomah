@@ -44,9 +44,21 @@ def strip(n=48, start=0, step=13):
         for k in range(n)) + "</div>"
 
 
+def portee(css):
+    """Les règles de page ne doivent pas toucher l'intérieur des maquettes (.site) :
+    on les enferme dans @scope (#v) to (.site), sauf celles qui visent .site lui-même."""
+    dedans, dehors = [], []
+    for r in css.split("}"):
+        if "{" not in r:
+            continue
+        sel = r.split("{")[0]
+        (dehors if any(k in sel for k in (".site", "body", "html", "#v")) else dedans).append(r.strip() + " }")
+    return "\n".join(dehors) + "\n@scope (#v) to (.site) {\n" + "\n".join(dedans) + "\n}"
+
+
 def page(name, w, h, css, body):
     (OUT / f"{name}.html").write_text(
-        f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>{CSSV}{BASE}{css}</style></head>'
+        f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><style>{CSSV}{portee(BASE + css)}</style></head>'
         f'<body><div id="v" style="width:{w}px;height:{h}px">{body}</div></body></html>', encoding="utf-8")
 
 

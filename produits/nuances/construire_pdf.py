@@ -38,7 +38,14 @@ FACES = "\n".join(faces)
 def fz(p):
     d = DUOS[p["typo"]["duo"]]
     (ts, _, tw, tr), (xs, _, xw) = d["titre"], d["texte"]
-    return f"--ft:'{ts}';--fw:{tw};--tr:{tr}em;--fx:'{xs}';--xw:{xw}"
+    # police des petits titres (prix, noms d'articles) : les polices d'affiche très larges ou très fines y deviennent illisibles
+    aff = ts in AFFICHE_SEULE
+    fs, fsw, fst = (xs, 700, 0) if aff else (ts, tw, tr)
+    return f"--ft:'{ts}';--fw:{tw};--tr:{tr}em;--fx:'{xs}';--xw:{xw};--fs:'{fs}';--fsw:{fsw};--fst:{fst}em"
+
+
+AFFICHE_SEULE = {"unbounded", "dela-gothic-one", "shrikhand", "caprasimo", "archivo-black", "syne", "anton", "bebas-neue",
+                 "big-shoulders-display", "instrument-serif", "libre-caslon-display", "darker-grotesque"}
 
 
 def pal_vars(p):
@@ -68,7 +75,11 @@ CREDITS = json.loads((PHOTO_DIR / "credits.json").read_text(encoding="utf-8")) i
 
 def variantes(code):
     """Photos disponibles pour un métier : CODE, CODE-2, CODE-3…"""
-    return sorted(k for k in CREDITS if k == code or k.startswith(code + "-"))
+    return sorted(k for k in CREDITS if (k == code or k.startswith(code + "-")) and k not in EXCLUES)
+
+
+# Photos écartées après relecture (sujet hors métier) : elles restent dans photos/ mais ne servent plus.
+EXCLUES = set()
 
 
 def desaccord_couleur(hexc, k):
@@ -101,11 +112,8 @@ def desaccord(p, k, tpl):
 
 # Revue à l'œil de toutes les maquettes photo : là où la couleur posée contre la photo jure malgré le calcul
 # (rose orchidée contre des tons chauds, cyan ou vert acide contre une photo terreuse…), on impose une autre
-# photo du métier, ou None pour montrer l'illustration aux couleurs de la palette.
+# photo du métier. (Plus aucune illustration abstraite quand le métier a une vraie photo.)
 CHOIX_PHOTO = {
-    "ARTS-08": None, "ARTS-09": None, "IMMO-01": None, "EVNT-05": None, "WAXA-01": None, "TELC-09": None,
-    "CONS-05": None, "JURI-05": None, "ARTI-01": None, "SUPR-01": None, "SUPR-09": None, "SPRT-01": None,
-    "SPRT-09": None, "HOTL-09": None, "LOGI-09": None,
     "ONGA-09": "ONGA-4", "EVNT-09": "EVNT-3", "BTPC-09": "BTPC-2",
 }
 
@@ -122,9 +130,7 @@ def photo_key(p):
     if tpl not in VOISINES or not FOYERS:
         return v[n % len(v)]
     sc = {k: desaccord(p, k, tpl) for k in v}
-    best = min(sc.values())
-    if best > ACCORD_MAX:
-        return None
+    best = min(sc.values())  # même si les couleurs s'accordent mal, une vraie photo vaut mieux qu'une illustration abstraite
     proches = [k for k in v if sc[k] <= best + .08]
     return proches[n % len(proches)]
 
@@ -320,6 +326,8 @@ def nav(m, c1):
 def mock_ancien(p, tpl=None):
     m, t, s, c1, c2 = copy(p)
     n = int(p["id"][-2:])
+    code = p["code_secteur"]
+    (pr1, pr2, pr3), (nv, nl) = MQ.PREUVES[code]
     pc = plein_cadre(photo_key(p)) if photo_key(p) else (0, None, None)
     if tpl is None:
         tpl = 4 if (n in (2, 6) and pc[0] >= PLEIN_MIN) else n % 4
@@ -328,21 +336,22 @@ def mock_ancien(p, tpl=None):
         _, cote, st = pc
         body = (f'<div class="bgph" style="{st}"></div><div class="veil"></div>'
                 f'<section class="over"><span class="kk"><i></i>{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p>{btns}</section>'
-                f'<section class="strip"><span><b>4,9/5</b> · 312 avis</span><span>Réponse en 24 h</span><span>{e(c2)}{AR}</span></section>')
+                f'<section class="strip"><span><b>{e(nv)}</b> {e(nl)}</span><span><b>{e(pr2[0])}</b> {e(pr2[1])}</span><span>{e(c2)}{AR}</span></section>')
         return f'<div class="site t4 {cote}" style="{pal_vars(p)}{voile(p)}">{nav(m, c1)}{body}</div>'
     if tpl == 0:
         body = (f'<section class="hero"><div><h1>{t}</h1><p>{e(s)}</p>{btns}</div><div class="art">{photo(p, 0) or art(p)}</div></section>'
-                f'<section class="band"><span class="k">01 — {e(c2)}</span>'
-                f'<span class="n"><b>12</b><i>ans d’expérience</i></span><span class="n"><b>480+</b><i>clients</i></span>'
-                f'<span class="n"><b>4,9/5</b><i>note moyenne</i></span></section>')
+                f'<section class="band"><span class="k">{e(m)} en chiffres</span>'
+                + "".join(f'<span class="n"><b>{e(a)}</b><i>{e(b)}</i></span>' for a, b in (pr1, pr2, pr3)) + '</section>')
     elif tpl == 1:
         body = (f'<section class="split"><div class="l"><span class="kk">{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p>{btns}</div>'
-                f'<div class="r">{photo(p, 1) or art(p, 520, 660)}<div class="float"><b>4,9</b><span>sur 5 · 312 avis</span></div></div></section>')
+                f'<div class="r">{photo(p, 1) or art(p, 520, 660)}<div class="float"><b>{e(nv)}</b><span>{e(nl)}</span></div></div></section>')
     elif tpl == 2:
-        cards = "".join(f'<div class="cd"><i class="sh{j}"></i><b>{lab}</b><span>{txt}</span></div>' for j, (lab, txt) in enumerate(
-            [("Sur mesure", "Une réponse pensée pour vous."), ("Rapide", "Un premier retour en 48 h."), ("Proche", "Une équipe qui répond.")]))
-        body = (f'<section class="edito"><span class="kk">{e(m)} · {e(p["secteur"])}</span><h1>{t.replace("<br>", " ")}</h1>'
-                f'<p>{e(s)}</p>{btns}</section><section class="cards">{cards}</section>')
+        cards = "".join(f'<div class="cd"><i class="shi">{MQ.ic(k)}</i><b>{e(lab)}</b><span>{e(txt.replace(chr(39), "’"))}</span></div>'
+                        for k, lab, txt in MQ.ARGS[code])
+        k = photo_key(p)
+        ph = f'<div class="edph" style="{fond(k, 420, 300, ay=.4)}"></div>' if k else ""
+        body = (f'<section class="edito{" avph" if k else ""}"><span class="kk">{e(m)} · {e(p["secteur"])}</span><h1>{t.replace("<br>", " ")}</h1>'
+                f'<p>{e(s)}</p>{btns}</section>{ph}<section class="cards">{cards}</section>')
     else:
         words = '<i class="sep"></i>'.join(f"<span>{e(w)}</span>" for w in (c2, p["secteur"], c1))
         body = (f'<section class="hero"><div><h1>{t}</h1><p>{e(s)}</p>{btns}</div><div class="obj"><div class="dev">'
@@ -444,7 +453,7 @@ PARTS = [
 
 def cover():
     tiles = "".join(f'<i style="background:{p["couleurs"]["fond"]}"></i>' for p in PALS[::2][:279])
-    mocks = "".join(f'<div class="mw">{mock(byid[i], t)}</div>' for i, t in (("REST-01", 1), ("BTPC-03", 0), ("FINT-03", 3)))
+    mocks = "".join(f'<div class="mw">{mock(byid[i], t)}</div>' for i, t in (("REST-01", "carte"), ("BTPC-03", 0), ("FINT-01", "appli")))
     add("cover", f'''<div class="cvtop">{LOGO}<div><b>Emk Blue Diamond</b><span>présente</span></div></div>
   <div class="cv"><h1>NUANCES</h1>
   <p class="cvt">Bibliothèque de palettes de couleurs pour sites web</p>
@@ -557,10 +566,12 @@ def partie1():
   <div class="note"><b>« Écrire dessus en… »</b> Sur chaque fiche, sous la section, le bouton et l’accent, vous trouvez la couleur à
   utiliser pour le texte posé sur cette couleur. C’est déjà vérifié : il reste lisible.</div>''', "Partie 1 · Comprendre une palette", "roles")
 
-    sols = [byid[i] for i in ("BTPC-03", "SPAA-04", "FINT-03", "JURI-04")]
+    pref = {"champ": ("BTPC", "FAST", "ECOM"), "teinte": ("SPAA", "CLIN", "ECOL"), "profond": ("FINT", "BARL", "BANK"), "blanc": ("JURI", "CONS", "COMP")}
+    sols = [next(p for c in pref[t] for p in PALS if p["code_secteur"] == c and p["sol"] == t and not p["audacieuse"])
+            for t in ("champ", "teinte", "profond", "blanc")]
     quand = {"champ": "Pour : énergie, commerce, jeunesse, alimentation.", "teinte": "Pour : bien-être, santé, éducation, services.",
              "profond": "Pour : finance, luxe, soirée, technologie.", "blanc": "Pour : tous les métiers, en particulier droit, santé, conseil, boutique en ligne."}
-    sol_blocks = "".join(f'''<div class="solx"><div class="mw">{mock(q, [0, 1, 3, 2][i])}</div>
+    sol_blocks = "".join(f'''<div class="solx"><div class="mw">{mock(q, ["bande", "split", "landing", "edito"][i])}</div>
       <div><b>{q["sol_nom"]}</b><p>{e(q["sol_desc"])}</p><p class="quand">{quand[q["sol"]]}</p>
       <small>{sum(1 for x in PALS if x["sol"] == q["sol"])} palettes · exemple {q["id"]}</small></div></div>''' for i, q in enumerate(sols))
     add("text", f'''<div class="kick">Partie 1 · Comprendre une palette</div><h2>Les 4 types de fond</h2>
@@ -604,7 +615,7 @@ def duo_page(k, d, i):
     for q in users[1:]:
         if len(trio) < 3 and q not in trio:
             trio.append(q)
-    minis = "".join(f'<div class="mini"><div class="mw">{mock(q, j % 4 if j != 1 else 2)}</div><small>{q["id"]} · {q["sol_nom"]}</small></div>'
+    minis = "".join(f'<div class="mini"><div class="mw">{mock(q)}</div><small>{q["id"]} · {q["sol_nom"]}</small></div>'
                     for j, q in enumerate(trio[:3]))
     c = p["couleurs"]
     (ts, tn, tw, tr), (xs, xn, xw) = d["titre"], d["texte"]

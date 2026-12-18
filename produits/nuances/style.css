@@ -268,11 +268,15 @@ pre .url { word-break: break-all; color: #9FD0FF; }
 .t2 .edito { padding: 46px 52px 0; height: 420px; display: flex; flex-direction: column; }
 .t2 .edito h1 { font-size: 64px; max-width: 1060px; margin-top: 18px; line-height: 1.02; }
 .t2 .edito p { max-width: 640px; }
+.t2 .edito.avph h1 { font-size: 54px; max-width: 640px; }
+.t2 .edito.avph p { max-width: 600px; }
+.t2 .edph { position: absolute; right: 52px; top: 112px; width: 420px; height: 300px; border-radius: 14px; background-repeat: no-repeat; }
 .t2 .cards { position: absolute; left: 0; right: 0; bottom: 0; height: 254px; background: var(--sec); color: var(--sect);
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 40px 52px; }
 .t2 .cd { background: var(--sf); color: var(--ink); border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 8px; }
-.t2 .cd i { display: block; width: 46px; height: 46px; margin-bottom: 10px; background: var(--btn); }
-.t2 .cd .sh0 { border-radius: 50%; } .t2 .cd .sh1 { border-radius: 4px; background: var(--acc); } .t2 .cd .sh2 { border-radius: 24px 24px 0 0; background: var(--sec); }
+.t2 .cd .shi { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-bottom: 10px; border-radius: 14px;
+  background: color-mix(in oklab, var(--btn) 15%, var(--sf)); color: var(--ink); font-size: 26px; }
+.t2 .cd .shi svg { width: 1em; height: 1em; }
 .t2 .cd b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 25px; line-height: 1.1; }
 .t2 .cd span { font-size: 16px; color: var(--mut); }
 

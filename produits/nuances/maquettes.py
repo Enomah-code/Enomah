@@ -11,7 +11,7 @@ K est le module construire_pdf (branché par lui au chargement) : photos, cadrag
 import re
 
 from colorlib import contrast, hex_to_oklch, oklch_to_hex
-from contenus_ui import DASH, EVT, ITEMS, TITRES
+from contenus_ui import ARGS, DASH, EVT, IC_ITEMS, ITEMS, PREUVES, TITRES
 
 K = None  # module construire_pdf
 
@@ -130,8 +130,11 @@ def zones(p):
                        if contrast(b, al) >= 1.9)
     # couleur de lien / prix sur zone claire : le bouton s'il se lit comme du texte, sinon l'encre
     alk = abtn if contrast(abtn, al) >= 4.5 else ali
+    # étoiles : l'accent s'il se voit sur le fond de la palette, sinon une couleur qui s'y lit
+    stc = next((x for x in (c["accent"], c["primaire"], c["secondaire"]) if contrast(x, fond) >= 2.4), ink)
+    stl = next((x for x in (c["accent"], c["primaire"], c["secondaire"]) if contrast(x, cd) >= 2.4), ali)
     return (f"--al:{al};--ali:{ali};--alm:{alm};--cd:{cd};--abtn:{abtn};--abtnt:{abtnt};--aacc:{aacc};--aacct:{aacct};"
-            f"--alk:{alk};")
+            f"--alk:{alk};--stc:{stc};--stl:{stl};")
 
 
 # ------------------------------------------------------------------ icônes (traits simples)
@@ -180,6 +183,82 @@ IC = {
     "watch": '<rect x="6.5" y="7" width="11" height="10" rx="3"/><path d="M9 7l.8-3.5h4.4L15 7M9 17l.8 3.5h4.4L15 17M12 9.8V12l1.6 1"/>',
     "bottle": '<path d="M10 3h4v3.5l1.5 2.5V20a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V9l1.5-2.5z"/><path d="M8.5 12.5h7"/>',
     "box": '<path d="M3.5 8L12 4l8.5 4v8.5L12 20.5l-8.5-4z"/><path d="M3.5 8L12 12l8.5-4M12 12v8.5"/>',
+    "bolt": '<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',
+    "drop": '<path d="M12 3.5s6 6.6 6 10.6a6 6 0 0 1-12 0c0-4 6-10.6 6-10.6z"/>',
+    "car": '<path d="M3.5 16v-3.5l2-5h13l2 5V16z"/><path d="M3.5 12.5h17"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
+    "compass": '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    "bed": '<path d="M3 18.5V6M3 14h18v4.5M21 14v-2.5a3 3 0 0 0-3-3h-7.5V14"/><circle cx="6.8" cy="10.8" r="1.8"/>',
+    "dish": '<path d="M3 17.5h18M5 17.5a7 7 0 0 1 14 0M12 8.5V7M10.5 7h3"/>',
+    "glass": '<path d="M5 4.5h14l-7 8zM12 12.5v7M8 19.5h8"/>',
+    "bread": '<path d="M5 19.5V10a3.5 3.5 0 0 1-1.2-6.5C5.5 2.6 9 3 12 3s6.5-.4 8.2.5A3.5 3.5 0 0 1 19 10v9.5z"/>',
+    "fish": '<path d="M3 12c3-4.5 9-6 14-1.5l4-3v9l-4-3C12 18 6 16.5 3 12z"/><circle cx="8" cy="11" r=".9" fill="currentColor"/>',
+    "skewer": '<path d="M4 20L20 4"/><rect x="6.3" y="11.2" width="4.5" height="4.5" rx="1" transform="rotate(-45 8.5 13.5)"/><rect x="11.3" y="6.2" width="4.5" height="4.5" rx="1" transform="rotate(-45 13.5 8.5)"/>',
+    "burger": '<path d="M4 11a8 6 0 0 1 16 0zM3.5 14h17M4.5 17h15l-1.5 3h-12z"/>',
+    "steth": '<path d="M6 3.5v5a4 4 0 0 0 8 0v-5M10 12.5v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="10.5" r="2"/>',
+    "tooth": '<path d="M7.5 3.5c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5s1 5 2.5 5 1.5-4 4-4 2.5 4 4 4 2-2 2.5-5 2-4.5 2-7.5c0-2.5-1.5-4.5-4-4.5-2 0-3 1-4.5 1s-2.5-1-4.5-1z"/>',
+    "baby": '<circle cx="12" cy="12" r="8.5"/><circle cx="9.3" cy="11" r=".8" fill="currentColor"/><circle cx="14.7" cy="11" r=".8" fill="currentColor"/><path d="M9.5 15c1.5 1.2 3.5 1.2 5 0M12 3.5c-1 1.5 0 3 1.5 2.5"/>',
+    "book": '<path d="M12 6.5c-2-1.5-5-2-8.5-1.5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/>',
+    "cap": '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c3 2.5 8 2.5 11 0v-4.5M21.5 9.5v5"/>',
+    "mic": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+    "music": '<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+    "camera": '<path d="M3.5 7.5h4l1.8-2.5h5.4l1.8 2.5h4V19h-17z"/><circle cx="12" cy="12.8" r="3.6"/>',
+    "video": '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/>',
+    "ball": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3.5v4M16 10.4l4-1M14.5 15l2.5 3.5M9.5 15L7 18.5M8 10.4l-4-1"/>',
+    "trophy": '<path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0zM7.5 6H4.5a3 3 0 0 0 3 4M16.5 6h3a3 3 0 0 1-3 4M12 13.5V17M8 20.5h8l-.8-3.5H8.8z"/>',
+    "brush": '<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.3 0 2-.8 2-1.8 0-1.6-1.5-1.7-1.5-3.2 0-1 .8-1.5 1.8-1.5h2.2a4 4 0 0 0 4-4c0-3.6-3.8-6.5-8.5-6.5z"/><circle cx="7.8" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7.3" r="1" fill="currentColor"/><circle cx="14.5" cy="7.3" r="1" fill="currentColor"/>',
+    "building": '<path d="M4 20.5V4h10v16.5M14 9h6v11.5M2.5 20.5h19M7 7.5h1.5M10 7.5h1.5M7 11h1.5M10 11h1.5M7 14.5h1.5M10 14.5h1.5M16.8 12.5h.8M16.8 15.8h.8"/>',
+    "coin": '<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',
+    "percent": '<path d="M18.5 5.5l-13 13"/><circle cx="7" cy="7" r="2.3"/><circle cx="17" cy="17" r="2.3"/>',
+    "lock": '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
+    "wifi": '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 15.8a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/>',
+    "signal": '<path d="M5 19v-3M9.5 19v-6M14 19V9M18.5 19V5"/>',
+    "code": '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>',
+    "users": '<circle cx="9" cy="8.5" r="3.3"/><path d="M2.5 19.5c1-3.4 3.6-5 6.5-5s5.5 1.6 6.5 5M15.5 5.6a3.2 3.2 0 0 1 0 6M17.5 14.8c2 .6 3.4 2.2 4 4.7"/>',
+    "gift": '<rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v8h14v-8M12 8.5v12M12 8.5c-1-3-4.5-4.5-5.5-2.5S9 8.5 12 8.5zM12 8.5c1-3 4.5-4.5 5.5-2.5S15 8.5 12 8.5z"/>',
+    "scissors": '<circle cx="6" cy="6.5" r="2.5"/><circle cx="6" cy="17.5" r="2.5"/><path d="M8 8l12 10M8 16L20 6"/>',
+    "eye": '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+    "headphones": '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.5"/>',
+    "game": '<path d="M7 7.5h10a4.5 4.5 0 0 1 4.4 5.4l-.8 4a2.4 2.4 0 0 1-4.1 1.2L14 15.5h-4l-2.5 2.6a2.4 2.4 0 0 1-4.1-1.2l-.8-4A4.5 4.5 0 0 1 7 7.5z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="16" cy="11" r=".8" fill="currentColor"/><circle cx="17.5" cy="13" r=".8" fill="currentColor"/>',
+    "flame": '<path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.6 3-5.5 3.8-9.5 2 1.4 3 3.3 3.2 5 1-.7 1.7-2 1.8-3.4 2.4 1.9 4.2 4.8 4.2 7.9 0 3.4-2.6 6-6.5 6z"/>',
+    "boat": '<path d="M3 15.5h18l-2.5 4.5h-13zM6 15.5l1.5-6h9l1.5 6M12 9.5V3.5l4 3-4 1"/>',
+    "map": '<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.5v13M15 6.5v13"/>',
+    "sprout": '<path d="M12 20.5V11M12 11c0-3.5-2.5-6-7-6 0 4 2.5 6 7 6zM12 13c0-3.5 2.5-6 7-6 0 4-2.5 6-7 6z"/>',
+    "church": '<path d="M12 2.5v4M10.3 4.2h3.4M5.5 20.5V12L12 7l6.5 5v8.5zM10 20.5v-4a2 2 0 0 1 4 0v4M3.5 20.5h17"/>',
+    "key": '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2.5"/>',
+    "shirt": '<path d="M8.5 3.5L3 6.5l2 4.5 2.5-1v10.5h9V10l2.5 1 2-4.5-5.5-3c-.6 1.6-1.9 2.5-3.5 2.5S9.1 5.1 8.5 3.5z"/>',
+    "hammer": '<path d="M13.5 4.5l6 6-2.5 2.5-6-6zM12.2 8.8L4 17a1.4 1.4 0 0 0 2 2l8.2-8.2"/>',
+    "paint": '<rect x="7.5" y="11" width="9" height="9.5" rx="2"/><path d="M10 11V7.5h4V11M11 7.5V3h2v4.5"/>',
+    "flower": '<circle cx="12" cy="12" r="2.4"/><path d="M12 9.6c-1.5-2.5-1.5-4.5 0-6.1 1.5 1.6 1.5 3.6 0 6.1zM12 14.4c-1.5 2.5-1.5 4.5 0 6.1 1.5-1.6 1.5-3.6 0-6.1zM9.6 12c-2.5-1.5-4.5-1.5-6.1 0 1.6 1.5 3.6 1.5 6.1 0zM14.4 12c2.5-1.5 4.5-1.5 6.1 0-1.6 1.5-3.6 1.5-6.1 0z"/>',
+    "dumbbell": '<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+    "apple": '<path d="M12 7.5c-1.6-1.2-5.5-1.3-6.5 2.5-.9 3.6 1.4 9.5 4 9.5 1 0 1.5-.6 2.5-.6s1.5.6 2.5.6c2.6 0 4.9-5.9 4-9.5-1-3.8-4.9-3.7-6.5-2.5zM12 7.5c0-2 1-3.5 3-4"/>',
+    "chat": '<path d="M4 5.5h16v10.5h-9l-4.5 3.5V16H4z"/>',
+    "mega": '<path d="M3.5 10v4h3l8 4.5v-13l-8 4.5zM18 9a4 4 0 0 1 0 6M6.5 14l1.2 5"/>',
+    "trend": '<path d="M3.5 17l5.5-5.5 4 4 7.5-8M15 7.5h5.5V13"/>',
+    "store": '<path d="M3.5 9.5l1.5-5h14l1.5 5M3.5 9.5a2.8 2.8 0 0 0 5.6 0 2.9 2.9 0 0 0 5.8 0 2.8 2.8 0 0 0 5.6 0M5 11.5v9h14v-9M10 20.5v-5h4v5"/>',
+    "brief": '<rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5.5h6v2M3.5 12.5h17"/>',
+    "wave": '<path d="M2.5 12h4l2-5 3 10 3-8 2 3h5"/>',
+    "net": '<path d="M12 3.5L4 20.5h16zM12 3.5v17M8 12h8M6 16.3h12"/>',
+    "sparkle": '<path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/>',
+    "smile": '<circle cx="12" cy="12" r="8.5"/><path d="M8 13.5c2 2.5 6 2.5 8 0M7.5 13.5h9"/>',
+    "soap": '<rect x="4" y="8" width="16" height="11" rx="4"/><circle cx="9" cy="5" r="1.6"/><circle cx="14" cy="4" r="1"/>',
+    "braid": '<path d="M9 3.5c3 2 3 4 0 6s-3 4 0 6 3 4 0 5M15 3.5c-3 2-3 4 0 6s3 4 0 6-3 4 0 5"/>',
+    "hoop": '<path d="M12 3v4"/><circle cx="12" cy="13" r="6"/>',
+    "necklace": '<path d="M4.5 4.5c0 6 3.5 10 7.5 10s7.5-4 7.5-10"/><circle cx="12" cy="17.5" r="2.5"/>',
+    "bracelet": '<ellipse cx="12" cy="12" rx="8.5" ry="5"/><ellipse cx="12" cy="12" rx="6" ry="3"/>',
+    "cushion": '<path d="M5 6c4 1.5 10 1.5 14 0-1.5 4-1.5 8 0 12-4-1.5-10-1.5-14 0 1.5-4 1.5-8 0-12z"/>',
+    "rug": '<rect x="4" y="5" width="16" height="14" rx="1"/><path d="M8 5v14M12 5v14M16 5v14M2.5 8h1.5M2.5 12h1.5M2.5 16h1.5M20 8h1.5M20 12h1.5M20 16h1.5"/>',
+    "road": '<path d="M8 3.5L4.5 20.5M16 3.5l3.5 17M12 4v3M12 10v3.5M12 17v3"/>',
+    "table": '<path d="M3 8.5h18M5 8.5V19M19 8.5V19M5 12.5h14"/>',
+    "gate": '<path d="M4 20.5V9a8 8 0 0 1 16 0v11.5M8 20.5V6M12 20.5V4.5M16 20.5V6M3 20.5h18M4 13h16"/>',
+    "shelf": '<rect x="4.5" y="3.5" width="15" height="17" rx="1"/><path d="M4.5 9h15M4.5 14.5h15M7.5 6.5v2.5M9.5 6v3M14 11.5v3M16 12v2.5"/>',
+    "stool": '<path d="M6 5.5h12v3H6zM8 8.5L6.5 20M16 8.5l1.5 11.5M7.3 14h9.4"/>',
+    "carton": '<path d="M7 8.5L9 4h6l2 4.5V20.5H7zM7 8.5h10M12 12v5"/>',
+    "broom": '<path d="M14 3.5l-3.5 9M6 12.5h8.5l1 8H5zM8.5 16.5v4M11.5 16.5v4"/>',
+    "disc": '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5"/>',
+    "frame": '<rect x="3.5" y="4.5" width="17" height="15" rx="1"/><path d="M3.5 16l5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="8.5" r="1.4"/>',
+    "mask": '<path d="M5 4.5c4-1.5 10-1.5 14 0v6.5c0 5.5-3.5 9.5-7 9.5s-7-4-7-9.5z"/><path d="M8.5 10.5h2.2M13.3 10.5h2.2M10 15.5c1.3.8 2.7.8 4 0"/>',
+    "statue": '<circle cx="12" cy="5.5" r="2.2"/><path d="M9.5 9h5l-1 6h-3zM10.5 15l-1 5.5h5l-1-5.5M8 20.5h8"/>',
+    "sofa": '<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 11.5a2 2 0 0 1 4 0V14h10v-2.5a2 2 0 0 1 4 0V18H3zM5.5 18v2M18.5 18v2"/>',
 }
 # Silhouette des produits d'une boutique sans photo : une par article.
 OBJETS = {"MODE": ("hanger", "hanger", "hanger", "hanger"), "WAXA": ("hanger", "hanger", "hanger", "bag"), "COSM": ("jar", "jar", "bottle", "box"),
@@ -193,7 +272,7 @@ OBJETS = {"MODE": ("hanger", "hanger", "hanger", "hanger"), "WAXA": ("hanger", "
 def tuile(p, i, w, h, extra="", obj=None):
     """Visuel d'article sans photo : fond pâle teinté d'une couleur de la palette, silhouette de l'objet au centre."""
     code = p["code_secteur"]
-    k = OBJETS.get(code, ("box",) * 4)[(i if obj is None else obj) % 4]
+    k = IC_ITEMS[code][(i if obj is None else obj) % 4]
     teinte = ("var(--sec)", "var(--acc)", "var(--btn)", "var(--sec)")[i % 4]
     return (f'<div class="vz tuile" style="width:{w}px;height:{h}px;background:color-mix(in oklab, {teinte} 22%, #FFFFFF)">'
             f'<span style="font-size:{min(w, h) * .42:.0f}px">{ic(k)}</span>{extra}</div>')
@@ -211,14 +290,13 @@ def etoiles(n=5):
 # ------------------------------------------------------------------ images
 def sources(p):
     """Photos du métier qui s'accordent avec la palette, la plus juste d'abord."""
-    k0 = K.photo_key(p)
-    if not k0:
+    v = K.variantes(p["code_secteur"])
+    if not v:
         return []
-    out = [k0]
-    for k in K.variantes(p["code_secteur"]):
-        if k != k0 and K.desaccord(p, k, 0) <= K.ACCORD_MAX:
-            out.append(k)
-    return out
+    k0 = K.photo_key(p)
+    if k0 not in v:
+        k0 = min(v, key=lambda k: K.desaccord(p, k, 0))
+    return [k0] + sorted((k for k in v if k != k0), key=lambda k: K.desaccord(p, k, 0))
 
 
 def art_variante(p, i, w, h):
@@ -244,7 +322,10 @@ def visuel(p, i, w, h, ay=.45, cls="vz", extra=""):
     sans = [k for k in src if not K.FOYERS[k].get("visages")]
     if j < len(sans):
         k = sans[j]
-        return f'<div class="{cls}" style="{st}{K.fond(k, w, h, ax=.3 if j % 2 else .7, ay=.5, z=1.7, zmax=2.2)}">{extra}</div>'
+        return f'<div class="{cls}" style="{st}{K.fond(k, w, h, ax=.3 if j % 2 else .7, ay=.38 if j % 2 else .55, z=1.7, zmax=2.2)}">{extra}</div>'
+    if src:  # un autre plan d'une photo du métier (têtes protégées par le cadrage) plutôt qu'une illustration
+        k = src[j % len(src)]
+        return f'<div class="{cls}" style="{st}{K.fond(k, w, h, ax=(.25, .75, .5)[j % 3], ay=ay, z=1.35, zmax=1.6)}">{extra}</div>'
     return f'<div class="{cls} artz" style="{st}">{art_variante(p, i, w, h)}{extra}</div>'
 
 
@@ -278,7 +359,7 @@ RESA = {"food": (("cal", "Ven. 14 févr."), ("user", "2 personnes"), ("clock", "
         "soin": (("cal", "Sam. 15 févr."), ("user", "Avec Aïcha"), ("clock", "10:30")),
         "HOTL": (("cal", "14 – 16 févr."), ("user", "2 adultes"), ("home", "Chambre Jardin"))}
 SEARCH = {"IMMO": (("pin", "Ville", "Cotonou"), ("home", "Type de bien", "Villa"), ("card", "Budget", "Jusqu'à 90 M F")),
-          "AUTO": (("search", "Marque", "Toyota"), ("grid", "Modèle", "RAV4"), ("card", "Budget", "Jusqu'à 15 M F")),
+          "AUTO": (("search", "Marque", "Toyota"), ("grid", "Modèle", "Hilux"), ("card", "Budget", "Jusqu'à 15 M F")),
           "HOTL": (("cal", "Arrivée", "14 févr."), ("cal", "Départ", "16 févr."), ("user", "Voyageurs", "2 adultes")),
           "VOYG": (("pin", "Destination", "Pendjari"), ("cal", "Départ", "Avril 2026"), ("user", "Voyageurs", "2 adultes")),
           "LOGI": (("pin", "Départ", "Cotonou"), ("pin", "Arrivée", "Parakou"), ("truck", "Poids", "12 kg"))}
@@ -290,10 +371,10 @@ MENU = {"FINT": ("Accueil", "Transferts", "Cartes", "Épargne", "Profil"), "BANK
         "ENER": ("Production", "Batterie", "Historique", "Entretien", "Compte"), "TELC": ("Mon compte", "Consommation", "Factures", "Assistance", "Offres"),
         "INVS": ("Portefeuille", "Marchés", "Versements", "Documents", "Profil"), "COMP": ("Dossiers", "Factures", "Déclarations", "Paie", "Documents"),
         "DATA": ("Vue d'ensemble", "Ventes", "Prévisions", "Agences", "Réglages")}
-OPTS = {"COSM": ("Format", ("100 g", "200 g", "500 g")), "BIJX": ("Métal", ("Bronze", "Argent", "Or")), "ENER": ("Puissance", ("1 kW", "2 kW", "3 kW")),
+OPTS = {"COSM": ("Format", ("100 g", "200 g", "500 g")), "BIJX": ("Métal", ("Argent", "Bronze", "Or")), "ENER": ("Puissance", ("1 kW", "2 kW", "3 kW")),
         "PHAR": ("Quantité", ("1 boîte", "2 boîtes", "3 boîtes")), "AUTO": ("Version", ("Essence", "Diesel", "Hybride")),
-        "ECOM": ("Pointure", ("40", "42", "44")), "AGRI": ("Sac", ("10 kg", "25 kg", "50 kg")), "DECO": ("Finition", ("Naturel", "Teck", "Blanchi")),
-        "ARTI": ("Taille", ("6 places", "8 places", "10 places")), "MODE": ("Taille", ("S", "M", "L", "XL")), "WAXA": ("Taille", ("S", "M", "L", "XL")),
+        "ECOM": ("Pointure", ("40", "42", "44")), "AGRI": ("Sac", ("10 kg", "25 kg", "50 kg")), "DECO": ("Tissu", ("Lin écru", "Coton", "Velours")),
+        "ARTI": ("Essence", ("Iroko", "Ébène", "Teck")), "MODE": ("Taille", ("S", "M", "L", "XL")), "WAXA": ("Taille", ("S", "M", "L", "XL")),
         "BIOE": ("Poids", ("2 kg", "5 kg", "10 kg")), "SUPR": ("Quantité", ("1 sac", "2 sacs", "5 sacs"))}
 SV_IC = {"BTPC": ("home", "tool", "truck", "grid"), "SERV": ("home", "tool", "sun", "check"), "LOGI": ("truck", "send", "globe", "grid"),
          "ENER": ("sun", "home", "leaf", "tool"), "AGRI": ("leaf", "sun", "user", "truck"), "CYBR": ("search", "shield", "grid", "user"),
@@ -301,6 +382,65 @@ SV_IC = {"BTPC": ("home", "tool", "truck", "grid"), "SERV": ("home", "tool", "su
          "AUTO": ("truck", "tool", "search", "cal"), "CLIN": ("user", "heart", "search", "doc"), "PHAR": ("check", "heart", "shield", "user"),
          "DENT": ("search", "check", "sun", "user"), "SPAA": ("leaf", "heart", "sun", "user"), "UNIV": ("doc", "chart", "user", "globe"),
          "ECOL": ("doc", "user", "heart", "sun")}
+
+
+# ---- dictionnaires de vocabulaire par famille de métiers
+FAM = {}
+for f, codes in {"tech": "SAAS FINT CYBR AGWB DATA GAME TELC", "fin": "BANK ASSU COMP JURI CONS IMMO INVS",
+                 "sante": "CLIN PHAR DENT PSYC SPAA FITN NUTR", "edu": "ECOL FORM ENFA UNIV COAC LANG",
+                 "food": "REST FAST CAFE PATI TRAI BARL BIOE", "style": "MODE WAXA COSM COIF BIJX ONGL DECO",
+                 "batir": "ARCH BTPC ARTI LOGI AUTO ENER AGRI", "loisir": "HOTL VOYG EVNT MUSI PHOT SPRT ARTS",
+                 "commerce": "ECOM SUPR SERV", "cite": "ONGA RELI MEDI PUBL"}.items():
+    for c in codes.split():
+        FAM[c] = f
+
+PF = {  # portfolio : menu, surtitre du bloc mis en avant, lien
+    "food": (("La carte", "Le lieu", "Événements", "Contact"), "Spécialité", "Voir la carte"),
+    "style": (("Collections", "Créations", "Atelier", "Contact"), "Création", "Découvrir"),
+    "HOTL": (("Chambres", "Restaurant", "Réserver", "Contact"), "Chambre", "Réserver"),
+    "VOYG": (("Circuits", "Destinations", "Conseils", "Contact"), "Circuit", "Voir le circuit"),
+    "EVNT": (("Réalisations", "Prestations", "Galerie", "Contact"), "Réalisation", "Voir la galerie"),
+    "MUSI": (("Musique", "Concerts", "Vidéos", "Contact"), "En écoute", "Écouter"),
+    "PHOT": (("Portfolio", "Prestations", "Tarifs", "Contact"), "Prestation", "Voir les tarifs"),
+    "ARTS": (("Expositions", "Artistes", "Agenda", "Contact"), "Exposition", "Voir l’expo"),
+    "MEDI": (("Émissions", "Podcasts", "Vidéos", "Contact"), "Émission", "Écouter"),
+    "IMMO": (("Acheter", "Louer", "Estimer", "Contact"), "À la une", "Voir le bien"),
+    "COIF": (("Prestations", "Galerie", "Tarifs", "Contact"), "Prestation", "Réserver"),
+    "ONGL": (("Prestations", "Galerie", "Tarifs", "Contact"), "Prestation", "Réserver"),
+    "AGWB": (("Réalisations", "Expertises", "Studio", "Contact"), "Projet", "Voir le projet"),
+}
+PF_DEF = (("Réalisations", "Atelier", "Démarche", "Contact"), "Projet", "Découvrir")
+
+APP_NAV = {"food": ("Le menu", "Livraison", "Promos", "Aide"), "commerce": ("Catalogue", "Livraison", "Promos", "Aide"),
+           "SERV": ("Services", "Tarifs", "Zones", "Aide"), "cite": ("À la une", "Rubriques", "Abonnement", "Aide"),
+           "LOGI": ("Envoyer", "Suivre", "Tarifs", "Aide"), "ENER": ("Kits", "Suivi", "Entretien", "Aide"),
+           "sante": ("Programmes", "Coachs", "Tarifs", "Aide"), "edu": ("Cours", "Planning", "Tarifs", "Aide"),
+           "loisir": ("Agenda", "Billets", "Galerie", "Aide")}
+
+# tarifs : 2 avantages de chaque offre (en plus de son détail)
+PERKS = {
+    "tech": (("Sans engagement", "Paiement Mobile Money"), ("Assistance 7 j/7", "Mises à jour incluses"), ("Conseiller dédié", "Tout de l’offre {prev}")),
+    "fin": (("Sans engagement", "Souscription en ligne"), ("Conseiller attitré", "Suivi dans l’appli"), ("Conseiller attitré", "Tout de l’offre {prev}")),
+    "sante": (("Sans engagement", "Accès 7 j/7"), ("Bilan offert", "Suivi personnalisé"), ("Coach dédié", "Tout de l’offre {prev}")),
+    "edu": (("Support de cours inclus", "Paiement en 3 fois"), ("Petits groupes", "Certificat à la fin"), ("Suivi individuel", "Tout de l’offre {prev}")),
+    "loisir": (("Réservation en ligne", "Annulation gratuite"), ("Accès prioritaire", "Photos incluses"), ("Accompagnement dédié", "Tout de l’offre {prev}")),
+    "commerce": (("Devis gratuit", "Paiement à la fin"), ("Intervention sous 24 h", "Matériel fourni"), ("Garantie 6 mois", "Tout de l’offre {prev}")),
+}
+PERKS_DEF = (("Sans engagement", "Paiement Mobile Money"), ("Conseil inclus", "Suivi personnalisé"), ("Interlocuteur dédié", "Tout de l’offre {prev}"))
+
+RESA2 = {"FAST": (("truck", "Livraison"), ("pin", "Haie Vive"), ("clock", "Dans 30 min")),
+         "CAFE": (("cup", "Sur place"), ("user", "2 personnes"), ("clock", "08:30")),
+         "PATI": (("bag", "Retrait en boutique"), ("cal", "Sam. 10 janv."), ("cake", "8 parts")),
+         "TRAI": (("cal", "Sam. 17 janv."), ("users", "120 invités"), ("pin", "Cotonou")),
+         "BARL": (("cal", "Sam. 10 janv."), ("users", "4 personnes"), ("clock", "21:00"))}
+
+TEMOIN = {"ECOL": "maman d’élève", "ENFA": "maman de Léa", "UNIV": "étudiante", "FORM": "apprenante", "LANG": "élève",
+          "CLIN": "patiente", "DENT": "patiente", "PSYC": "patiente", "NUTR": "patiente", "SPAA": "cliente", "COAC": "cliente",
+          "JURI": "cliente", "PHOT": "mariée", "MUSI": "auditrice", "ARCH": "cliente", "COSM": "cliente", "COIF": "cliente", "ONGL": "cliente"}
+
+ACHAT = {"AUTO": ("cal", "Réserver un essai"), "ENER": ("doc", "Demander un devis"), "ARTI": ("cart", "Commander"),
+         "AGRI": ("cart", "Commander"), "PHAR": ("cart", "Ajouter au panier")}
+PHOTO_PRODUIT = {"MODE", "WAXA", "BIJX", "COSM", "DECO", "ARTI", "AUTO", "BIOE", "ENER"}  # la photo du métier montre bien l'article
 
 
 def nav_std(m, c1, liens=("Accueil", "Services", "À propos", "Contact")):
@@ -353,7 +493,7 @@ def carte(p, cp):
     tabs = "".join(f'<span class="{"on" if j == 0 else ""}">{e(x)}</span>' for j, x in enumerate(TABS.get(code, ("Tout", "Populaire", "Nouveau"))))
     lignes = "".join(f'<div class="li"><div class="l1"><b>{e(apos(n))}</b><i></i><span>{e(v)}</span></div><small>{e(d)}</small></div>'
                      for n, d, v in it)
-    rs = RESA.get(code) or RESA["food" if code in ("REST", "FAST", "CAFE", "PATI", "TRAI", "BARL") else "soin"]
+    rs = RESA2.get(code) or RESA.get(code) or RESA["food" if code in ("REST",) else "soin"]
     resa = "".join(f'<span class="f">{ic(i)}{e(x)}</span>' for i, x in rs)
     body = (f'<section class="ct al">{visuel(p, 0, 430, 598, cls="vz bigz")}<div class="cold"><span class="kk">{e(CARTE_KK.get(code, "La carte"))}</span>'
             f'<h1>{t}</h1><div class="tabs">{tabs}</div><div class="lis">{lignes}</div>'
@@ -362,9 +502,13 @@ def carte(p, cp):
 
 
 def _barres(p, w, h, n=12):
-    seed = sum(ord(ch) for ch in p["id"])
-    vals = [.35 + ((seed * (i + 3) * 37) % 55) / 100 for i in range(n)]
-    vals[-3] = max(vals) + .05 if max(vals) < .9 else .95
+    import random
+    rnd = random.Random(p["id"])
+    v, vals = .42, []
+    for i in range(n):
+        v = min(.86, max(.28, v + rnd.uniform(-.16, .2)))
+        vals.append(v)
+    vals[-3] = .96
     bw = w / n * .56
     out = []
     for i, v in enumerate(vals):
@@ -377,6 +521,19 @@ def _barres(p, w, h, n=12):
     return f'<svg viewBox="0 0 {w} {h}" style="width:{w}px;height:{h}px">{grid}{"".join(out)}</svg>'
 
 
+def periode(titre):
+    t = titre.lower()
+    if "6 mois" in t:
+        return "6 derniers mois"
+    if "jour" in t:
+        return "14 derniers jours"
+    if "mois" in t:
+        return "Ce mois-ci"
+    if "année" in t or "an " in t:
+        return "12 mois"
+    return "12 semaines"
+
+
 def tableau(p, cp):
     m, t, s, c1, c2 = cp
     code = p["code_secteur"]
@@ -385,12 +542,16 @@ def tableau(p, cp):
     icons = ("grid", "chart", "user", "doc", "bell")
     sb = "".join(f'<span class="{"on" if j == 0 else ""}">{ic(icons[j])}{e(x)}</span>' for j, x in enumerate(menu))
     kp = "".join(f'<div class="kp cdd"><small>{e(a)}</small><b>{e(b)}</b><i>{e(c)}</i></div>' for a, b, c in kpis)
-    rw = "".join(f'<div class="rw"><span class="dot"></span><div><b>{e(a)}</b><small>{e(b)}</small></div><em>{e(c)}</em></div>' for a, b, c in rows)
+    lignes = list(rows) + [(f"{ITEMS[code][3][0]}", "Hier · 17:40", ITEMS[code][3][2] if len(ITEMS[code][3][2]) < 14 else "Nouveau")]
+    rw = "".join(f'<div class="rw"><span class="dot">{ic(IC_ITEMS[code][j % 4])}</span><div><b>{e(apos(a))}</b><small>{e(b)}</small></div><em>{e(c)}</em></div>'
+                 for j, (a, b, c) in enumerate(lignes))
+    leg = (f'<span class="lg"><i style="background:var(--abtn)"></i>Réalisé</span>'
+           f'<span class="lg"><i style="background:var(--aacc)"></i>Record</span>')
     body = (f'<aside class="sb"><b class="logo">{e(m)}</b><div class="mn">{sb}</div><div class="hp">{ic("phone")}<span>Assistance<br>7 j/7</span></div></aside>'
             f'<main class="al"><div class="tpz"><div><small>Jeudi 18 décembre</small><h1>Bonjour, Afi</h1></div>'
             f'<span class="srch">{ic("search")}Rechercher</span><span class="avz">AK</span></div>'
-            f'<div class="kps">{kp}</div><div class="row2"><div class="ch cdd"><div class="hdr"><b>{e(titre)}</b><span>12 semaines</span></div>'
-            f'{_barres(p, 470, 250)}</div><div class="ls cdd"><div class="hdr"><b>Activité récente</b><span>Tout voir</span></div>{rw}</div></div></main>')
+            f'<div class="kps">{kp}</div><div class="row2"><div class="ch cdd"><div class="hdr"><b>{e(titre)}</b><span>{e(periode(titre))}</span></div>'
+            f'{_barres(p, 470, 300)}<div class="lgs">{leg}</div></div><div class="ls cdd"><div class="hdr"><b>Activité récente</b><span>Tout voir</span></div>{rw}</div></div></main>')
     return "q-tableau", body
 
 
@@ -400,14 +561,15 @@ def rdv(p, cp):
     opts = "".join(f'<div class="op{" on" if j == 0 else ""}"><i></i><div><b>{e(apos(n))}</b><small>{e(d)}</small></div><span>{e(v)}</span></div>'
                    for j, (n, d, v) in enumerate(it[:3]))
     jours = "".join(f"<span>{x}</span>" for x in "LMMJVSD")
-    cells = '<span class="x"></span>' * 6
-    for d in range(1, 29):
-        cl = "off" if d < 10 or d % 7 == 1 else "on" if d == 14 else ""
+    cells = '<span class="x"></span>' * 3  # janvier 2027 commence un vendredi
+    for d in range(1, 32):
+        wd = (d + 3) % 7  # 0 = lundi
+        cl = "off" if d < 5 or wd == 6 else "on" if d == 9 else ""
         cells += f'<span class="{cl}">{d}</span>'
     slots = "".join(f'<span class="{"on" if x == "10:30" else ""}">{x}</span>' for x in ("09:00", "10:30", "11:15", "14:00", "15:30", "17:00"))
     body = (f'<section class="rv"><div class="colg"><span class="kk">{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p><div class="ops">{opts}</div></div>'
-            f'<div class="cold al"><div class="bk cdd"><div class="hdr"><b>Choisir une date</b><span>{ic("chevl")}Février 2026{ic("chev")}</span></div>'
-            f'<div class="wk">{jours}</div><div class="days">{cells}</div><b class="sl">Samedi 14 février</b><div class="slots">{slots}</div>'
+            f'<div class="cold al"><div class="bk cdd"><div class="hdr"><b>Choisir une date</b><span>{ic("chevl")}Janvier 2027{ic("chev")}</span></div>'
+            f'<div class="wk">{jours}</div><div class="days">{cells}</div><b class="sl">Samedi 9 janvier</b><div class="slots">{slots}</div>'
             f'<span class="ab1 full">{e(c1)}{K.AR}</span></div></div></section>')
     return "q-rdv", nav_std(m, c2) + body
 
@@ -421,7 +583,7 @@ def annonces(p, cp):
     cards = "".join(
         f'<div class="lc cdd">{visuel(p, j, 333, 150, extra=(f"<span class=bdg>{bdg[j]}</span>" if bdg[j] else ""))}<div class="inz">'
         f'<b class="pz">{e(v)}</b><b>{e(apos(n))}</b><small>{ic("pin")}{e(d)}</small></div></div>' for j, (n, d, v) in enumerate(it[:3]))
-    body = (f'<section class="anh"><h1>{t}</h1><p>{e(s)}</p></section>'
+    body = (f'<section class="anh"><h1>{t}</h1><p>{e(s)}</p>{visuel(p, 3, 400, 236, cls="vz anv")}</section>'
             f'<div class="sbar cdd">{champs}<span class="ab1">{ic("search")}Rechercher</span></div>'
             f'<section class="anl al"><div class="shd"><b>{e(AN_TITRE.get(code, "Nos offres"))}</b><span>Voir tout{K.AR}</span></div>'
             f'<div class="g3">{cards}</div></section>')
@@ -440,37 +602,42 @@ def magazine(p, cp):
             f'<div class="mast"><b class="logo">{e(m)}</b></div><div class="rub">{rub}</div>'
             f'<section class="mg al"><div class="leadz">{visuel(p, 0, 640, 290)}<span class="kk">{e(r0)}</span><h2>{e(t0)}</h2><p>{e(s)}</p></div>'
             f'<div class="sd">{side}<div class="nl"><b>La lettre du dimanche</b><small>Le meilleur de la semaine, en 5 minutes.</small>'
-            f'<div class="inz"><span>Votre adresse e-mail</span><i>{e(c1)}</i></div></div></div></section>')
+            f'<div class="inz"><span>Votre adresse e-mail</span><i>S’abonner</i></div></div></div></section>')
     return "q-magazine", body
 
 
 def portfolio(p, cp):
     m, t, s, c1, c2 = cp
-    it = ITEMS[p["code_secteur"]]
-    cap = lambda n, d: f'<span class="cap"><b>{e(apos(n))}</b><small>{e(d)}</small></span>'
+    code = p["code_secteur"]
+    it = ITEMS[code]
+    liens, kk, lien = PF.get(code) or PF.get(FAM[code]) or PF_DEF
+    cap = lambda txt: f'<span class="cap"><b>{e(txt)}</b></span>'
     body = (f'<section class="pfh"><h1>{t}</h1><div><p>{e(s)}</p><span class="b2">{e(c2)}{K.AR}</span></div></section>'
-            f'<section class="pfg">{visuel(p, 0, 420, 446, cls="vz pa", extra=cap(*it[0][:2]))}'
-            f'{visuel(p, 1, 322, 215, cls="vz", extra=cap(*it[1][:2]))}'
-            f'<div class="blkz s"><span class="kk">Projet</span><b>{e(apos(it[2][0]))}</b><small>{e(it[2][1])}</small><span class="lk2">Découvrir{K.AR}</span></div>'
-            f'<div class="blkz a2"><b>{e(apos(it[3][0]))}</b><small>{e(it[3][1])}</small></div>'
-            f'{visuel(p, 2, 322, 215, cls="vz")}</section>')
-    return "q-portfolio", nav_std(m, c1, ("Projets", "Atelier", "Démarche", "Contact")) + body
+            f'<section class="pfg">{visuel(p, 0, 420, 446, cls="vz pa", extra=cap(m))}'
+            f'{visuel(p, 1, 322, 215, cls="vz")}'
+            f'<div class="blkz s"><span class="kk">{e(kk)}</span><b>{e(apos(it[0][0]))}</b><small>{e(it[0][1])}</small><span class="lk2">{e(lien)}{K.AR}</span></div>'
+            f'{visuel(p, 2, 322, 215, cls="vz")}{visuel(p, 3, 322, 215, cls="vz")}</section>')
+    return "q-portfolio", nav_std(m, c1, liens) + body
 
 
 def tarifs(p, cp):
     m, t, s, c1, c2 = cp
-    it = ITEMS[p["code_secteur"]][:3]
+    code = p["code_secteur"]
+    it = ITEMS[code][:3]
+    perks = PERKS.get(FAM[code], PERKS_DEF)
+    abo = sum("/ mois" in v for n, d, v in it) >= 2
     cards = ""
     for j, (n, d, v) in enumerate(it):
         a, b = prix(v)
-        feats = "".join(f"<span>{ic('check')}{e(x)}</span>" for x in (d, ("Sans engagement", "Assistance 7 j/7", "Conseiller dédié")[j],
-                                                                      ("Paiement Mobile Money", "Mises à jour incluses", "Tout de l'offre Équipe")[j]))
+        prev = apos(it[j - 1][0]) if j else ""
+        feats = "".join(f"<span>{ic('check')}{e(x.format(prev=prev))}</span>" for x in (d,) + perks[j])
         top = '<em class="pop">Le plus choisi</em>' if j == 1 else ""
         btn = f'<span class="{"ab1" if j == 1 else "ab2"} full">{e(c1)}</span>'
         cards += (f'<div class="tc{" mid" if j == 1 else " cdd"}">{top}<b class="nm">{e(apos(n))}</b>'
                   f'<div class="pz"><b>{e(a)}</b><small>{e(b)}</small></div><div class="ftz">{feats}</div>{btn}</div>')
-    body = (f'<section class="tfh"><span class="kk">Nos offres</span><h1>{sans_br(t)}</h1>'
-            f'<div class="tg"><span class="on">Mensuel</span><span>Annuel <i>−15 %</i></span></div></section>'
+    tg = '<div class="tg"><span class="on">Mensuel</span><span>Annuel <i>−15 %</i></span></div>' if abo else \
+        f'<p class="tgp">{e(s)}</p>'
+    body = (f'<section class="tfh"><span class="kk">Nos offres</span><h1>{sans_br(t)}</h1>{tg}</section>'
             f'<div class="tfz al"></div><section class="tfc">{cards}</section>')
     return "q-tarifs", nav_std(m, c2, ("Accueil", "Offres", "Questions", "Contact")) + body
 
@@ -480,11 +647,13 @@ def evenement(p, cp):
     titre, (jj, mm), lieu, prog = EVT[p["code_secteur"]]
     cd = "".join(f'<div><b>{a}</b><small>{b}</small></div>' for a, b in (("12", "jours"), ("08", "heures"), ("45", "minutes"), ("20", "secondes")))
     pr = "".join(f'<div class="pg"><b>{e(h)}</b><span>{e(apos(x))}</span></div>' for h, x in prog)
+    desc = f"Rendez-vous le {jj} {mm.lower()} à {lieu}. Le programme est ci-contre ; l’entrée se fait sur inscription."
     body = (f'<section class="ev"><div class="colg"><div class="hd"><div class="dte"><b>{jj}</b><small>{mm}</small></div>'
-            f'<div><span class="kk">Événement</span><span class="lieu">{ic("pin")}{e(lieu)}</span></div></div>'
-            f'<h1>{e(apos(titre))}</h1><p>{e(s)}</p><div class="cdn">{cd}</div>'
+            f'<div><span class="kk">{e(m)} présente</span><span class="lieu">{ic("pin")}{e(lieu)}</span></div></div>'
+            f'<h1>{e(apos(titre))}</h1><p>{e(desc)}</p><div class="cdn">{cd}</div>'
             f'<div class="bt"><span class="b1">{e(c1)}{K.AR}</span><span class="b2">Ajouter à mon agenda</span></div></div>'
-            f'<div class="cold al"><b class="tt">Programme</b>{pr}<div class="pl">{ic("user")}<span><b>Places limitées</b><small>{e(c2)}</small></span></div></div></section>')
+            f'<div class="cold al"><b class="tt">Programme</b><div class="pgs">{pr}</div>'
+            f'<div class="pl">{ic("user")}<span><b>Places limitées</b><small>Inscription conseillée avant le {int(jj) - 3 if int(jj) > 3 else 1} {mm.lower()}</small></span></div></div></section>')
     return "q-evenement", nav_std(m, c2, ("Accueil", "Programme", "Lieu", "Billets")) + body
 
 
@@ -498,24 +667,26 @@ def appli(p, cp):
     else:
         k0, v0, d0 = it[0][0], it[0][2], it[0][1]
         rows = [(n, d, v) for n, d, v in it[1:]]
-    rw = "".join(f'<div class="rw"><i></i><div><b>{e(apos(a))}</b><small>{e(b)}</small></div><em>{e(c)}</em></div>' for a, b, c in rows[:3])
-    tiles = "".join(f'<div class="tl t{j}"><i></i><b>{e(apos(n))}</b><small>{e(v)}</small></div>' for j, (n, d, v) in enumerate(it[:4]))
+    rw = "".join(f'<div class="rw"><i>{ic(IC_ITEMS[code][(j + 1) % 4])}</i><div><b>{e(apos(a))}</b><small>{e(b)}</small></div></div>' for j, (a, b, c) in enumerate(rows[:3]))
+    tiles = "".join(f'<div class="tl">{visuel(p, j, 188, 64, cls="vz") if sources(p) else tuile(p, j, 188, 64)}'
+                    f'<div><b>{e(apos(n))}</b><small>{e(v)}</small></div></div>' for j, (n, d, v) in enumerate(it[:3]))
     badges = (f'<span class="bdg2">{ic("play")}<span><small>Disponible sur</small><b>Google Play</b></span></span>'
               f'<span class="bdg2"><svg class="ic" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.9-.9-3.1-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2-.1 1.6-.8 3-.8s1.8.8 3.1.7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z" fill="currentColor"/></svg>'
               f'<span><small>Télécharger dans</small><b>l’App Store</b></span></span>')
+    nav = APP_NAV.get(code) or APP_NAV.get(FAM[code]) or ("Fonctionnalités", "Tarifs", "Sécurité", "Aide")
     body = (f'<section class="apl"><span class="kk">L’application {e(m)}</span><h1>{t}</h1><p>{e(s)}</p><div class="bdgs">{badges}</div>'
             f'<div class="rt">{etoiles()}<span><b>4,8</b> · 12 000 avis</span></div></section>'
             f'<div class="apz"><div class="phn ph1"><div class="scr"><small class="hi">Bonjour, Afi</small><div class="heroz"><small>{e(k0)}</small>'
-            f'<b>{e(v0)}</b><span>{e(d0)}</span></div>{rw}<div class="tbz">{ic("home")}{ic("grid")}{ic("bell")}{ic("user")}</div></div></div>'
+            f'<b{" class=lg" if len(v0) > 10 else ""}>{e(v0)}</b><span>{e(d0)}</span></div>{rw}<div class="tbz">{ic("home")}{ic("grid")}{ic("bell")}{ic("user")}</div></div></div>'
             f'<div class="phn ph2"><div class="scr"><b class="h2">Pour vous</b><div class="tls">{tiles}</div></div></div></div>')
-    return "q-appli", nav_std(m, c1, ("Fonctionnalités", "Tarifs", "Sécurité", "Aide")) + body
+    return "q-appli", nav_std(m, c1, nav) + body
 
 
 def institution(p, cp):
     m, t, s, c1, c2 = cp
     code = p["code_secteur"]
     it = ITEMS[code]
-    ics = SV_IC.get(code, ("doc", "cal", "user", "pin"))
+    ics = IC_ITEMS[code]
     tiles = "".join(f'<div class="qa cdd"><i class="ci">{ic(ics[j])}</i><b>{e(apos(n))}</b><small>{e(d)}</small><span class="go">{ic("chev")}</span></div>'
                     for j, (n, d, v) in enumerate(it))
     body = (f'<div class="ut"><span>{ic("phone")}Numéro vert : 80 00 11 22</span><span>Lun.–ven. de 8 h à 17 h</span><span class="lgz">FR · EN</span></div>'
@@ -528,11 +699,13 @@ def institution(p, cp):
 
 def landing(p, cp):
     m, t, s, c1, c2 = cp
-    stats = "".join(f'<div><b>{a}</b><small>{b}</small></div>' for a, b in (("10 ans", "d’expérience"), ("1 200+", "personnes accompagnées"), ("4,9/5", "note moyenne")))
+    code = p["code_secteur"]
+    stats = "".join(f'<div><b>{e(a)}</b><small>{e(b)}</small></div>' for a, b in PREUVES[code][0])
+    qui = TEMOIN.get(code, "cliente")
     body = (f'<section class="ld"><div class="colg"><span class="kk">{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p>'
             f'<div class="bt"><span class="b1">{e(c1)}{K.AR}</span><span class="b2">{e(c2)}</span></div><div class="sts">{stats}</div></div>'
-            f'<div class="cold"><i class="disc"></i>{visuel(p, 0, 360, 470, cls="vz arch", ay=.35)}'
-            f'<div class="qt cdd">{etoiles()}<span>« Clair, humain et efficace. Je recommande les yeux fermés. »</span><small>Aïcha K. · cliente</small></div></div></section>')
+            f'<div class="cold"><i class="disc"></i>{visuel(p, 0, 430, 430, cls="vz rond", ay=.3)}'
+            f'<div class="qt cdd">{etoiles()}<span>« Clair, humain et efficace. Je recommande les yeux fermés. »</span><small>Aïcha K. · {e(qui)}</small></div></div></section>')
     return "q-landing", nav_std(m, c1, ("Accueil", "Approche", "Témoignages", "Contact")) + body
 
 
@@ -540,7 +713,7 @@ def services(p, cp):
     m, t, s, c1, c2 = cp
     code = p["code_secteur"]
     it = ITEMS[code]
-    ics = SV_IC.get(code, ("grid", "clock", "check", "phone"))
+    ics = IC_ITEMS[code]
     cards = "".join(f'<div class="sv cdd"><i class="ci">{ic(ics[j])}</i><b>{e(apos(n))}</b><small>{e(d)}</small>'
                     f'<div class="ftz"><span>{e(v)}</span>{ic("chev")}</div></div>' for j, (n, d, v) in enumerate(it))
     body = (f'<section class="svh"><div><span class="kk">{e(p["secteur"])}</span><h1>{t}</h1><p>{e(s)}</p>'
@@ -555,13 +728,33 @@ def produit(p, cp):
     n, d, v = ITEMS[code][0]
     lab, opts = OPTS.get(code, ("Format", ("Standard", "Grand", "Coffret")))
     ch = "".join(f'<span class="{"on" if j == 0 else ""}">{e(x)}</span>' for j, x in enumerate(opts))
-    thumbs = "".join(objet(p, j, 92, 72, cls="vz th" + (" on" if j == 0 else "")) for j in range(3))
-    body = (f'<section class="pd"><div class="colg al">{objet(p, 0, 520, 470, cls="vz main")}<div class="ths">{thumbs}</div></div>'
+    src = sources(p)
+    if code in PHOTO_PRODUIT and src:
+        k = src[0]
+        main = f'<div class="vz main" style="width:520px;height:470px;{K.fond(k, 520, 470, ay=.4)}"></div>'
+        thumbs = "".join(f'<div class="vz th{" on" if j == 0 else ""}" style="width:92px;height:72px;{K.fond(k, 92, 72, ax=ax, ay=.45, z=z, zmax=z)}"></div>'
+                         for j, (ax, z) in enumerate(((.5, 1), (.3, 1.6), (.7, 1.6))))
+        ths = f'<div class="ths">{thumbs}</div>'
+    else:
+        def pk(fond, z=1):
+            return (f'<div class="pk" style="width:520px;height:470px;background:color-mix(in oklab, {fond} 20%, #FFFFFF)">'
+                    f'<div class="bx2"></div><div class="bx"><small>{e(m)}</small><b>{e(apos(n))}</b><i></i>'
+                    f'<span>{ic(IC_ITEMS[code][0])}</span></div><div class="omb"></div></div>')
+        main = f'<div class="vz main" style="width:520px;height:470px;overflow:hidden">{pk("var(--sec)")}</div>'
+        ths = '<div class="ths">' + "".join(
+            f'<div class="vz th{" on" if j == 0 else ""}" style="width:92px;height:72px;overflow:hidden"><div style="zoom:.177;margin-top:-30px">{pk(f)}</div></div>'
+            for j, f in enumerate(("var(--sec)", "var(--acc)", "var(--btn)"))) + '</div>'
+
+    ico, achat = ACHAT.get(code, ("cart", "Ajouter au panier"))
+    qty = "" if code == "AUTO" else f'<span class="qty">{ic("minus")}<b>1</b>{ic("plus")}</span>'
+    rs = ((("shield", "Garantie 12 mois"), ("doc", "Carte grise à jour")) if code == "AUTO"
+          else (("truck", "Livraison en 24 h"), ("shield", "Paiement à la livraison")))
+    body = (f'<section class="pd"><div class="colg al">{main}{ths}</div>'
             f'<div class="cold"><small class="crumb">Accueil / Boutique / {e(apos(n))}</small><h1>{e(apos(n))}</h1>'
             f'<div class="rt">{etoiles()}<span>128 avis</span></div><b class="pz">{e(v)}</b><p>{e(d)}. {e(s)}</p>'
             f'<small class="lb">{e(lab)}</small><div class="chs">{ch}</div>'
-            f'<div class="buy"><span class="qty">{ic("minus")}<b>1</b>{ic("plus")}</span><span class="ab1">{ic("cart")}Ajouter au panier</span></div>'
-            f'<div class="rs"><span>{ic("truck")}Livraison en 24 h</span><span>{ic("shield")}Paiement à la livraison</span></div></div></section>')
+            f'<div class="buy">{qty}<span class="ab1">{ic(ico)}{e(achat)}</span></div>'
+            f'<div class="rs">' + "".join(f'<span>{ic(i)}{e(x)}</span>' for i, x in rs) + '</div></div></section>')
     return "q-produit", nav_shop(m, RAYONS.get(code, ("Nouveautés", "Boutique", "À propos", "Contact"))) + body
 
 
@@ -594,11 +787,12 @@ CSS = r"""
 .mq .full { width: 100%; display: flex; }
 .mq .bdg { position: absolute; left: 12px; top: 12px; background: var(--aacc); color: var(--aacct); font-size: 12px; font-weight: 700;
   padding: 5px 11px; border-radius: 20px; letter-spacing: .02em; }
-.mq .etl { display: inline-flex; gap: 2px; color: var(--aacc); font-size: 15px; }
+.mq .etl { display: inline-flex; gap: 2px; color: var(--stc); font-size: 15px; }
+.mq .cdd .etl, .mq .al .etl { color: var(--stl); }
 .mq .shd { display: flex; justify-content: space-between; align-items: baseline; }
-.mq .shd b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 24px; }
+.mq .shd b { font-family: var(--fs); font-weight: var(--fsw); letter-spacing: var(--fst); font-size: 24px; }
 .mq .shd span { font-size: 15px; font-weight: 600; color: var(--alk); }
-.mq h1, .mq h2, .mq h3 { font-family: var(--ft), serif; font-weight: var(--fw); letter-spacing: var(--tr); line-height: 1.04; }
+.mq h1, .mq h2, .mq h3 { font-family: var(--ft), serif; font-weight: var(--fw); letter-spacing: var(--tr); line-height: 1.04; color: inherit; }
 .mq .kk { display: block; }
 .mq nav.nshop .lk { justify-content: flex-start; margin-left: 30px; color: var(--ink); opacity: .8; }
 .mq .ics { display: flex; gap: 20px; font-size: 23px; align-items: center; }
@@ -620,7 +814,7 @@ CSS = r"""
 .q-boutique .pc b { font-size: 16px; font-weight: 600; margin-top: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .q-boutique .pc small { font-size: 13px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .q-boutique .pr { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
-.q-boutique .pr span { font-family: var(--ft); font-weight: var(--fw); font-size: 19px; }
+.q-boutique .pr span { font-family: var(--fs); font-weight: var(--fsw); letter-spacing: var(--fst); font-size: 19px; }
 .q-boutique .add { width: 32px; height: 32px; border-radius: 50%; background: var(--btn); color: var(--btnt); display: flex; align-items: center;
   justify-content: center; font-size: 17px; }
 
@@ -635,7 +829,7 @@ CSS = r"""
 .q-carte .l1 { display: flex; align-items: baseline; gap: 10px; }
 .q-carte .l1 b { font-size: 18px; font-weight: 600; white-space: nowrap; }
 .q-carte .l1 i { flex: 1; border-bottom: 2px dotted color-mix(in oklab, var(--ali) 28%, transparent); transform: translateY(-4px); }
-.q-carte .l1 span { font-family: var(--ft); font-weight: var(--fw); font-size: 19px; white-space: nowrap; color: var(--alk); }
+.q-carte .l1 span { font-family: var(--fs); font-weight: var(--fsw); font-size: 19px; white-space: nowrap; color: var(--alk); }
 .q-carte .li small { font-size: 14px; }
 .q-carte .resa { margin-top: auto; display: flex; align-items: center; gap: 22px; padding: 12px 12px 12px 22px; font-size: 15px; font-weight: 600; }
 .q-carte .resa .f { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
@@ -713,8 +907,9 @@ CSS = r"""
 
 /* annonces */
 .q-annonces .anh { padding: 18px 52px 0; height: 258px; }
-.q-annonces .anh h1 { font-size: 50px; max-width: 760px; }
-.q-annonces .anh p { margin-top: 14px; font-size: 18px; max-width: 620px; }
+.q-annonces .anh h1 { font-size: 50px; max-width: 640px; }
+.q-annonces .anv { position: absolute; right: 52px; top: 96px; border-radius: 14px; }
+.q-annonces .anh p { margin-top: 14px; font-size: 18px; max-width: 560px; }
 .q-annonces .sbar { position: absolute; left: 52px; right: 52px; top: 330px; height: 80px; z-index: 2; display: flex; align-items: center;
   padding: 0 12px 0 10px; }
 .q-annonces .fd { flex: 1; display: flex; gap: 12px; align-items: center; padding: 0 20px; height: 48px;
@@ -730,7 +925,7 @@ CSS = r"""
 .q-annonces .lc .vz { border-radius: 12px 12px 0 0; }
 .q-annonces .inz { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 2px; }
 .q-annonces .inz b { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.q-annonces .inz .pz { font-family: var(--ft); font-weight: var(--fw); font-size: 21px; color: var(--alk); }
+.q-annonces .inz .pz { font-family: var(--fs); font-weight: var(--fsw); font-size: 21px; color: var(--alk); }
 .q-annonces .inz small { font-size: 13px; display: flex; gap: 5px; align-items: center; white-space: nowrap; }
 
 /* magazine */
@@ -748,9 +943,9 @@ CSS = r"""
 .q-magazine .sd { display: flex; flex-direction: column; gap: 18px; }
 .q-magazine .st2 { display: flex; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid color-mix(in oklab, var(--ali) 12%, transparent); }
 .q-magazine .st2 .kk { font-size: 12px; color: var(--alk); }
-.q-magazine .st2 h3 { font-size: 20px; margin-top: 6px; }
+.q-magazine .st2 h3 { font-family: var(--fs); font-weight: var(--fsw); letter-spacing: var(--fst); font-size: 19px; line-height: 1.15; margin-top: 6px; }
 .q-magazine .nl { margin-top: auto; background: var(--sec); color: var(--sect); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; }
-.q-magazine .nl b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 21px; }
+.q-magazine .nl b { font-family: var(--fs); font-weight: var(--fsw); letter-spacing: var(--fst); font-size: 21px; }
 .q-magazine .nl small { color: inherit; opacity: .85; font-size: 14px; }
 .q-magazine .nl .inz { margin-top: 10px; display: flex; align-items: center; background: var(--cd); color: var(--alm); border-radius: 30px; padding: 5px 5px 5px 16px; font-size: 13px; }
 .q-magazine .nl .inz span { flex: 1; }
@@ -847,8 +1042,9 @@ CSS = r"""
 .q-appli .hi { font-size: 13px; }
 .q-appli .heroz { background: var(--abtn); color: var(--abtnt); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; }
 .q-appli .heroz small { color: inherit; opacity: .85; font-size: 12px; }
-.q-appli .heroz b { font-family: var(--ft); font-weight: var(--fw); font-size: 25px; line-height: 1.15; white-space: nowrap; }
+.q-appli .heroz b { font-family: var(--fs); font-weight: var(--fsw); font-size: 25px; line-height: 1.15; white-space: nowrap; }
 .q-appli .heroz span { font-size: 11.5px; opacity: .9; }
+.q-appli .heroz b.lg { font-size: 19px; }
 .q-appli .rw { display: flex; gap: 9px; align-items: center; background: var(--cd); border-radius: 12px; padding: 9px 10px; }
 .q-appli .rw i { width: 28px; height: 28px; border-radius: 8px; background: color-mix(in oklab, var(--aacc) 40%, var(--cd)); flex: 0 0 auto; }
 .q-appli .rw div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -858,7 +1054,7 @@ CSS = r"""
 .q-appli .tbz { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: var(--cd); display: flex; justify-content: space-around; align-items: center;
   font-size: 20px; color: var(--alm); }
 .q-appli .tbz .ic:first-child { color: var(--alk); }
-.q-appli .h2 { font-family: var(--ft); font-weight: var(--fw); font-size: 21px; }
+.q-appli .h2 { font-family: var(--fs); font-weight: var(--fsw); font-size: 21px; }
 .q-appli .tls { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .q-appli .tl { background: var(--cd); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 3px; }
 .q-appli .tl i { height: 62px; border-radius: 8px; margin-bottom: 4px; background: color-mix(in oklab, var(--sec) 55%, var(--cd)); }
@@ -915,7 +1111,7 @@ CSS = r"""
 .q-services .sv { padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 4px; height: 256px; }
 .q-services .ci { width: 48px; height: 48px; border-radius: 12px; background: var(--sec); color: var(--sect); display: flex; align-items: center; justify-content: center;
   font-size: 23px; margin-bottom: 12px; }
-.q-services .sv b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 21px; line-height: 1.12; }
+.q-services .sv b { font-family: var(--fs); font-weight: var(--fsw); letter-spacing: var(--fst); font-size: 21px; line-height: 1.12; }
 .q-services .sv small { font-size: 14px; }
 .q-services .sv .ftz { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 12px; font-size: 15px; font-weight: 700;
   color: var(--alk); border-top: 1px solid color-mix(in oklab, var(--ali) 10%, transparent); }
@@ -925,6 +1121,16 @@ CSS = r"""
 .q-produit .pd { position: absolute; left: 0; right: 0; top: 86px; bottom: 0; display: grid; grid-template-columns: 580px 1fr; gap: 52px; padding: 8px 52px 34px; }
 .q-produit .colg { border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
 .q-produit .main { border-radius: 12px; }
+.q-produit .pk { position: relative; display: flex; align-items: center; justify-content: center; }
+.q-produit .pk .bx { position: relative; z-index: 2; width: 210px; height: 290px; border-radius: 12px; background: var(--btn); color: var(--btnt);
+  padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 24px 40px -18px rgba(0,0,0,.45), inset -14px 0 0 rgba(0,0,0,.08); }
+.q-produit .pk .bx small { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.q-produit .pk .bx b { font-family: var(--fs); font-weight: var(--fsw); font-size: 27px; line-height: 1.08; }
+.q-produit .pk .bx i { display: block; width: 46px; height: 4px; border-radius: 2px; background: var(--acc); margin-top: 4px; }
+.q-produit .pk .bx span { margin-top: auto; font-size: 44px; opacity: .9; }
+.q-produit .pk .bx2 { position: absolute; z-index: 1; width: 170px; height: 236px; border-radius: 12px; background: var(--sec); transform: translate(118px, 30px) rotate(7deg);
+  box-shadow: 0 20px 30px -16px rgba(0,0,0,.35); }
+.q-produit .pk .omb { position: absolute; bottom: 70px; left: 50%; width: 300px; height: 22px; margin-left: -150px; border-radius: 50%; background: rgba(0,0,0,.12); filter: blur(6px); }
 .q-produit .ths { display: flex; gap: 12px; }
 .q-produit .th { border-radius: 8px; opacity: .75; }
 .q-produit .th.on { opacity: 1; box-shadow: 0 0 0 2.5px var(--ali); }
@@ -944,4 +1150,30 @@ CSS = r"""
 .q-produit .rs { display: flex; gap: 26px; margin-top: 22px; font-size: 14px; color: var(--mut); }
 .q-produit .rs span { display: flex; gap: 8px; align-items: center; }
 .q-produit .rs .ic { font-size: 19px; color: var(--ink); }
+
+/* corrections après relecture */
+.q-tableau .mn span { opacity: 1; }
+.q-tableau .rw .dot { display: flex; align-items: center; justify-content: center; color: var(--ali); font-size: 18px; }
+.q-tableau .ch svg { margin-top: 4px; }
+.q-tableau .lgs { display: flex; gap: 18px; font-size: 12.5px; color: var(--alm); }
+.q-tableau .lg { display: flex; gap: 7px; align-items: center; }
+.q-tableau .lg i { width: 10px; height: 10px; border-radius: 3px; }
+.q-tableau .ls { gap: 6px; }
+.q-tableau .ls .hdr { margin-bottom: 8px; }
+.q-evenement .colg p { color: var(--ink); }
+.q-evenement .cdn small { color: var(--ink); opacity: .8; }
+.q-evenement .cold { justify-content: center; }
+.q-evenement .pgs { display: flex; flex-direction: column; }
+.q-evenement .pg { padding: 18px 0; }
+.q-evenement .pl { margin-top: 26px; }
+.q-tarifs .tg i { background: var(--ink); color: var(--bg); padding: 2px 8px; border-radius: 10px; margin-left: 4px; font-size: 12px; }
+.q-tarifs .tgp { margin-top: 14px; font-size: 17px; max-width: 640px; color: var(--mut); }
+.q-landing .rond { position: absolute; left: 50px; top: 80px; border-radius: 50%; }
+.q-appli .rw i { display: flex; align-items: center; justify-content: center; color: var(--ali); font-size: 16px; }
+.q-appli .tls { grid-template-columns: 1fr; gap: 8px; }
+.q-appli .tl { flex-direction: column; padding: 0; overflow: hidden; gap: 0; }
+.q-appli .tl .vz { border-radius: 12px 12px 0 0; }
+.q-appli .tl > div { padding: 7px 10px 8px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.q-appli .tl b { height: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.q-portfolio .cap b { font-size: 15px; }
 """

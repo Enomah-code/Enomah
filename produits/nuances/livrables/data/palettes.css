@@ -55,7 +55,7 @@
   --police-texte: "Schibsted Grotesk";
 }
 
-/* SAAS-04 · Pervenche & Rouge vif · Start-up & SaaS · Fond blanc
+/* SAAS-04 · Vert palmier & Pervenche · Start-up & SaaS · Fond blanc
    Polices : Space Grotesk (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-saas-04 {
@@ -73,7 +73,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* SAAS-05 · Vert émeraude & Moutarde · Start-up & SaaS · Fond blanc
+/* SAAS-05 · Bleu indigo & Vert émeraude · Start-up & SaaS · Fond blanc
    Polices : Chivo (titres) + Chivo Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@900&family=Chivo+Mono:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-saas-05 {
@@ -91,7 +91,7 @@
   --police-texte: "Chivo Mono";
 }
 
-/* SAAS-06 · Vert sapin & Jaune soleil · Start-up & SaaS · Fond blanc
+/* SAAS-06 · Vert nuit & Vert sapin · Start-up & SaaS · Fond blanc
    Polices : Space Grotesk (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-saas-06 {
@@ -145,7 +145,7 @@
   --police-texte: "Chivo Mono";
 }
 
-/* SAAS-09 · Vert palmier & Fuchsia · Start-up & SaaS · Fond blanc
+/* SAAS-09 · Olive nuit & Vert palmier · Start-up & SaaS · Fond blanc
    Polices : Space Grotesk (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-saas-09 {
@@ -199,7 +199,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* FINT-02 · Bleu acier & Vert menthe vif · Fintech & paiement mobile · Fond blanc
+/* FINT-02 · Mandarine & Bleu acier · Fintech & paiement mobile · Fond blanc
    Polices : Sora (titres) + Sora (texte)
    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-fint-02 {
@@ -217,7 +217,7 @@
   --police-texte: "Sora";
 }
 
-/* FINT-03 · Vert sapin & Abricot · Fintech & paiement mobile · Fond blanc
+/* FINT-03 · Bleu roi & Vert sapin · Fintech & paiement mobile · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-fint-03 {
@@ -253,7 +253,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* FINT-05 · Bleu marine & Vert menthe vif · Fintech & paiement mobile · Fond blanc
+/* FINT-05 · Mandarine & Bleu marine · Fintech & paiement mobile · Fond blanc
    Polices : Sora (titres) + Sora (texte)
    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-fint-05 {
@@ -289,7 +289,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* FINT-07 · Bleu denim & Vert menthe vif · Fintech & paiement mobile · Fond blanc
+/* FINT-07 · Bleu marine & Bleu denim · Fintech & paiement mobile · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-fint-07 {
@@ -361,7 +361,7 @@
   --police-texte: "Red Hat Text";
 }
 
-/* CYBR-01 · Vert sapin & Vert jade · Cybersécurité · Fond blanc
+/* CYBR-01 · Vert palmier & Vert sapin · Cybersécurité · Fond blanc
    Polices : Sora (titres) + Sora (texte)
    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-cybr-01 {
@@ -397,7 +397,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* CYBR-03 · Bleu horizon & Vert moringa · Cybersécurité · Fond blanc
+/* CYBR-03 · Vert sapin & Bleu horizon · Cybersécurité · Fond blanc
    Polices : Big Shoulders Display (titres) + IBM Plex Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cybr-03 {
@@ -433,7 +433,7 @@
   --police-texte: "Sora";
 }
 
-/* CYBR-05 · Vert jade & Vert forêt · Cybersécurité · Fond blanc
+/* CYBR-05 · Vert forêt & Vert jade · Cybersécurité · Fond blanc
    Polices : Space Grotesk (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-cybr-05 {
@@ -487,38 +487,38 @@
   --police-texte: "IBM Plex Sans";
 }
 
-/* CYBR-08 · Aqua & Cacao · Cybersécurité · Fond coloré
+/* CYBR-08 · Bleu horizon & Bleu marine · Cybersécurité · Fond coloré
    Polices : Space Grotesk (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-cybr-08 {
-  --fond: #8FD8F0;
-  --surface: #E9F9FF;
-  --texte: #012029;
-  --texte-doux: #395863;
-  --primaire: #004F30;
-  --secondaire: #4D0004;
-  --accent: #43D391;
-  --sur-primaire: #F7F2E4;
-  --sur-secondaire: #F7F2E4;
-  --sur-accent: #012029;
+  --fond: #59A3B9;
+  --surface: #E6F8FD;
+  --texte: #041931;
+  --texte-doux: #1A304A;
+  --primaire: #003062;
+  --secondaire: #003062;
+  --accent: #43D492;
+  --sur-primaire: #E9F7FC;
+  --sur-secondaire: #E9F7FC;
+  --sur-accent: #041931;
   --police-titres: "Space Grotesk";
   --police-texte: "Space Grotesk";
 }
 
-/* CYBR-09 · Turquoise & Turquoise vive · Cybersécurité · Fond blanc
+/* CYBR-09 · Bleu roi & Pervenche · Cybersécurité · Fond blanc
    Polices : Sora (titres) + Sora (texte)
    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-cybr-09 {
   --fond: #FFFFFF;
-  --surface: #EFF8F9;
-  --texte: #001E23;
-  --texte-doux: #47666C;
-  --primaire: #6A1428;
-  --secondaire: #55A4B1;
-  --accent: #00EBA3;
+  --surface: #F1F6FB;
+  --texte: #06172A;
+  --texte-doux: #4C6077;
+  --primaire: #035097;
+  --secondaire: #658BB8;
+  --accent: #59D774;
   --sur-primaire: #FFFFFF;
-  --sur-secondaire: #001E23;
-  --sur-accent: #001E23;
+  --sur-secondaire: #06172A;
+  --sur-accent: #06172A;
   --police-titres: "Sora";
   --police-texte: "Sora";
 }
@@ -541,7 +541,7 @@
   --police-texte: "IBM Plex Sans";
 }
 
-/* AGWB-01 · Corail & Jaune soleil · Agence web & digitale · Fond blanc
+/* AGWB-01 · Bleu indigo & Corail · Agence web & digitale · Fond blanc
    Polices : Chivo (titres) + Chivo Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@900&family=Chivo+Mono:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-agwb-01 {
@@ -577,7 +577,7 @@
   --police-texte: "Epilogue";
 }
 
-/* AGWB-03 · Corail & Jaune soleil II · Agence web & digitale · Fond blanc
+/* AGWB-03 · Corail & Jaune soleil · Agence web & digitale · Fond blanc
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-agwb-03 {
@@ -649,7 +649,7 @@
   --police-texte: "Chivo Mono";
 }
 
-/* AGWB-07 · Cacao & Moutarde · Agence web & digitale · Fond blanc
+/* AGWB-07 · Acajou & Cacao · Agence web & digitale · Fond blanc
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-agwb-07 {
@@ -667,7 +667,7 @@
   --police-texte: "Space Mono";
 }
 
-/* AGWB-08 · Magenta & Jaune soleil · Agence web & digitale · Fond blanc
+/* AGWB-08 · Prune & Magenta · Agence web & digitale · Fond blanc
    Polices : Syne (titres) + Epilogue (texte)
    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Epilogue:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-agwb-08 {
@@ -721,7 +721,7 @@
   --police-texte: "Space Mono";
 }
 
-/* DATA-01 · Bleu acier & Jaune soleil · IA & data · Fond blanc
+/* DATA-01 · Vert bouteille & Bleu acier · IA & data · Fond blanc
    Polices : Space Grotesk (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-data-01 {
@@ -829,7 +829,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* DATA-07 · Vert jade & Saumon · IA & data · Fond blanc
+/* DATA-07 · Vert nuit & Vert jade · IA & data · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-data-07 {
@@ -847,7 +847,7 @@
   --police-texte: "Instrument Sans";
 }
 
-/* DATA-08 · Vert gazon & Rouge vif · IA & data · Fond blanc
+/* DATA-08 · Bleu indigo & Vert gazon · IA & data · Fond blanc
    Polices : Chivo (titres) + Chivo Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@900&family=Chivo+Mono:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-data-08 {
@@ -883,20 +883,20 @@
   --police-texte: "Space Grotesk";
 }
 
-/* DATA-10 · Vert gazon & Saumon · IA & data · Fond blanc
+/* DATA-10 · Bleu pétrole & Bleu marine · IA & data · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-data-10 {
   --fond: #FFFFFF;
-  --surface: #F2F6EA;
-  --texte: #131A00;
-  --texte-doux: #596343;
-  --primaire: #445600;
-  --secondaire: #86A41D;
-  --accent: #FF8966;
+  --surface: #F0F7FF;
+  --texte: #0A131E;
+  --texte-doux: #515C6A;
+  --primaire: #006064;
+  --secondaire: #183D68;
+  --accent: #C83E33;
   --sur-primaire: #FFFFFF;
-  --sur-secondaire: #131A00;
-  --sur-accent: #131A00;
+  --sur-secondaire: #FFFFFF;
+  --sur-accent: #FFFFFF;
   --police-titres: "Instrument Serif";
   --police-texte: "Instrument Sans";
 }
@@ -973,7 +973,7 @@
   --police-texte: "Space Mono";
 }
 
-/* GAME-05 · Grenat & Jaune soleil · Jeux vidéo & e-sport · Fond blanc
+/* GAME-05 · Bordeaux nuit & Grenat · Jeux vidéo & e-sport · Fond blanc
    Polices : Dela Gothic One (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-game-05 {
@@ -991,7 +991,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* GAME-06 · Vert palmier & Rose orchidée · Jeux vidéo & e-sport · Fond blanc
+/* GAME-06 · Outremer & Vert palmier · Jeux vidéo & e-sport · Fond blanc
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-game-06 {
@@ -1045,7 +1045,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* GAME-09 · Prune & Jaune soleil · Jeux vidéo & e-sport · Fond blanc
+/* GAME-09 · Bleu pétrole & Prune · Jeux vidéo & e-sport · Fond blanc
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-game-09 {
@@ -1063,7 +1063,7 @@
   --police-texte: "Space Mono";
 }
 
-/* GAME-10 · Bleu pétrole & Jaune soleil · Jeux vidéo & e-sport · Fond blanc
+/* GAME-10 · Bissap & Bleu pétrole · Jeux vidéo & e-sport · Fond blanc
    Polices : Bebas Neue (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-game-10 {
@@ -1081,7 +1081,7 @@
   --police-texte: "Archivo";
 }
 
-/* TELC-01 · Mandarine & Brique · Télécoms & internet · Fond blanc
+/* TELC-01 · Charbon & Mandarine · Télécoms & internet · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-telc-01 {
@@ -1117,7 +1117,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* TELC-03 · Rouge carmin & Moutarde · Télécoms & internet · Fond blanc
+/* TELC-03 · Grenat & Rouge carmin · Télécoms & internet · Fond blanc
    Polices : Sora (titres) + Sora (texte)
    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-telc-03 {
@@ -1207,7 +1207,7 @@
   --police-texte: "Sora";
 }
 
-/* TELC-08 · Grenat & Pêche · Télécoms & internet · Fond blanc
+/* TELC-08 · Bleu marine & Grenat · Télécoms & internet · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-telc-08 {
@@ -1261,7 +1261,7 @@
   --police-texte: "Sora";
 }
 
-/* BANK-01 · Vert sapin & Abricot II · Banque & microfinance · Fond profond
+/* BANK-01 · Vert sapin & Abricot · Banque & microfinance · Fond profond
    Polices : DM Serif Display (titres) + Libre Franklin (texte)
    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bank-01 {
@@ -1297,7 +1297,7 @@
   --police-texte: "Red Hat Text";
 }
 
-/* BANK-03 · Vert sauge & Jaune soleil · Banque & microfinance · Fond blanc
+/* BANK-03 · Bleu indigo & Vert sauge · Banque & microfinance · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bank-03 {
@@ -1315,7 +1315,7 @@
   --police-texte: "Instrument Sans";
 }
 
-/* BANK-04 · Vert sapin & Bleu cobalt · Banque & microfinance · Fond blanc
+/* BANK-04 · Ébène & Vert sapin · Banque & microfinance · Fond blanc
    Polices : DM Serif Display (titres) + Libre Franklin (texte)
    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bank-04 {
@@ -1387,7 +1387,7 @@
   --police-texte: "Instrument Sans";
 }
 
-/* BANK-08 · Eucalyptus & Jaune soleil · Banque & microfinance · Fond blanc
+/* BANK-08 · Bordeaux & Eucalyptus · Banque & microfinance · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bank-08 {
@@ -1423,7 +1423,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* BANK-10 · Turquoise & Jaune soleil · Banque & microfinance · Fond blanc
+/* BANK-10 · Vert bouteille & Turquoise · Banque & microfinance · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bank-10 {
@@ -1477,7 +1477,7 @@
   --police-texte: "Lexend";
 }
 
-/* ASSU-03 · Bleu denim & Vert jade · Assurance & mutuelle · Fond blanc
+/* ASSU-03 · Bordeaux & Bleu denim · Assurance & mutuelle · Fond blanc
    Polices : DM Serif Display (titres) + Libre Franklin (texte)
    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-assu-03 {
@@ -1495,7 +1495,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* ASSU-04 · Bleu horizon & Terracotta · Assurance & mutuelle · Fond blanc
+/* ASSU-04 · Bleu pétrole & Bleu horizon · Assurance & mutuelle · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-assu-04 {
@@ -1567,7 +1567,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* ASSU-08 · Vert sauge & Rouge vif · Assurance & mutuelle · Fond blanc
+/* ASSU-08 · Vert sapin & Vert sauge · Assurance & mutuelle · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-assu-08 {
@@ -1585,7 +1585,7 @@
   --police-texte: "Lexend";
 }
 
-/* ASSU-09 · Vert sapin & Orange brûlé · Assurance & mutuelle · Fond blanc
+/* ASSU-09 · Bleu pétrole & Vert sapin · Assurance & mutuelle · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-assu-09 {
@@ -1621,7 +1621,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* COMP-01 · Vert sapin & Jaune soleil II · Expertise comptable · Fond blanc
+/* COMP-01 · Vert palmier & Vert sapin II · Expertise comptable · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-comp-01 {
@@ -1639,7 +1639,7 @@
   --police-texte: "Instrument Sans";
 }
 
-/* COMP-02 · Turquoise & Jaune soleil II · Expertise comptable · Fond coloré
+/* COMP-02 · Turquoise & Jaune soleil · Expertise comptable · Fond coloré
    Polices : DM Serif Display (titres) + Libre Franklin (texte)
    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-comp-02 {
@@ -1657,7 +1657,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* COMP-03 · Vert émeraude & Jaune soleil · Expertise comptable · Fond blanc
+/* COMP-03 · Vert palmier & Vert émeraude · Expertise comptable · Fond blanc
    Polices : Schibsted Grotesk (titres) + Schibsted Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-comp-03 {
@@ -1711,7 +1711,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* COMP-06 · Bleu pétrole & Hibiscus · Expertise comptable · Fond blanc
+/* COMP-06 · Vert sapin & Bleu pétrole · Expertise comptable · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-comp-06 {
@@ -1747,7 +1747,7 @@
   --police-texte: "Schibsted Grotesk";
 }
 
-/* COMP-08 · Cacao & Vert jade · Expertise comptable · Fond blanc
+/* COMP-08 · Bordeaux nuit & Cacao · Expertise comptable · Fond blanc
    Polices : DM Serif Display (titres) + Libre Franklin (texte)
    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-comp-08 {
@@ -1819,7 +1819,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* JURI-02 · Bleu marine & Jaune soleil · Cabinet d'avocats & notaires · Fond blanc
+/* JURI-02 · Bordeaux & Bleu marine · Cabinet d'avocats & notaires · Fond blanc
    Polices : Libre Caslon Display (titres) + Source Sans 3 (texte)
    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-juri-02 {
@@ -1855,7 +1855,7 @@
   --police-texte: "Newsreader";
 }
 
-/* JURI-04 · Vert palmier & Jaune soleil · Cabinet d'avocats & notaires · Fond blanc
+/* JURI-04 · Vert sapin & Vert palmier · Cabinet d'avocats & notaires · Fond blanc
    Polices : DM Serif Display (titres) + Libre Franklin (texte)
    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-juri-04 {
@@ -1873,7 +1873,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* JURI-05 · Bleu horizon & Jaune soleil · Cabinet d'avocats & notaires · Fond blanc
+/* JURI-05 · Bleu indigo & Bleu horizon · Cabinet d'avocats & notaires · Fond blanc
    Polices : Libre Caslon Display (titres) + Source Sans 3 (texte)
    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-juri-05 {
@@ -1909,7 +1909,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* JURI-07 · Bleu horizon & Jaune soleil II · Cabinet d'avocats & notaires · Fond blanc
+/* JURI-07 · Bordeaux & Bleu horizon · Cabinet d'avocats & notaires · Fond blanc
    Polices : Newsreader (titres) + Newsreader (texte)
    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet"> */
 .palette-juri-07 {
@@ -1981,7 +1981,7 @@
   --police-texte: "Newsreader";
 }
 
-/* CONS-01 · Vert sauge & Jaune soleil II · Conseil & consulting · Fond blanc
+/* CONS-01 · Ébène & Vert sauge · Conseil & consulting · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cons-01 {
@@ -2035,7 +2035,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* CONS-04 · Bleu pétrole & Saumon · Conseil & consulting · Fond blanc
+/* CONS-04 · Vert bouteille & Bleu pétrole · Conseil & consulting · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cons-04 {
@@ -2071,7 +2071,7 @@
   --police-texte: "Schibsted Grotesk";
 }
 
-/* CONS-06 · Eucalyptus & Mandarine · Conseil & consulting · Fond blanc
+/* CONS-06 · Bleu pétrole & Eucalyptus · Conseil & consulting · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cons-06 {
@@ -2125,7 +2125,7 @@
   --police-texte: "Schibsted Grotesk";
 }
 
-/* CONS-09 · Jaune soleil & Saumon · Conseil & consulting · Fond blanc
+/* CONS-09 · Bleu marine & Jaune soleil · Conseil & consulting · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cons-09 {
@@ -2143,25 +2143,25 @@
   --police-texte: "Instrument Sans";
 }
 
-/* CONS-10 · Vert sapin & Bleu horizon · Conseil & consulting · Fond profond
+/* CONS-10 · Vert nuit & Bleu glacier III · Conseil & consulting · Fond profond
    Polices : DM Serif Display (titres) + Libre Franklin (texte)
    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cons-10 {
-  --fond: #2E3312;
-  --surface: #44492C;
-  --texte: #FCF1E5;
-  --texte-doux: #B1A79C;
-  --primaire: #93C9FF;
-  --secondaire: #7CA7D3;
-  --accent: #D33F26;
-  --sur-primaire: #2E3312;
-  --sur-secondaire: #2E3312;
-  --sur-accent: #FFFDF8;
+  --fond: #002917;
+  --surface: #204230;
+  --texte: #E4F8EB;
+  --texte-doux: #95A79B;
+  --primaire: #E97D62;
+  --secondaire: #B4E6F8;
+  --accent: #E45D3C;
+  --sur-primaire: #002917;
+  --sur-secondaire: #002917;
+  --sur-accent: #15120F;
   --police-titres: "DM Serif Display";
   --police-texte: "Libre Franklin";
 }
 
-/* IMMO-01 · Corail & Eucalyptus · Immobilier · Fond blanc
+/* IMMO-01 · Acajou & Corail · Immobilier · Fond blanc
    Polices : Darker Grotesque (titres) + Hanken Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@900&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-immo-01 {
@@ -2179,7 +2179,7 @@
   --police-texte: "Hanken Grotesk";
 }
 
-/* IMMO-02 · Bleu pétrole & Rouge vif · Immobilier · Fond blanc
+/* IMMO-02 · Ocre & Bleu pétrole · Immobilier · Fond blanc
    Polices : Spectral (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-immo-02 {
@@ -2197,7 +2197,7 @@
   --police-texte: "Karla";
 }
 
-/* IMMO-03 · Rouille & Bleu canard · Immobilier · Fond blanc
+/* IMMO-03 · Vert bouteille & Rouille · Immobilier · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-immo-03 {
@@ -2269,7 +2269,7 @@
   --police-texte: "Hanken Grotesk";
 }
 
-/* IMMO-07 · Chocolat & Eucalyptus · Immobilier · Fond blanc
+/* IMMO-07 · Corail & Chocolat · Immobilier · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-immo-07 {
@@ -2377,7 +2377,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* INVS-03 · Vert émeraude & Jaune soleil II · Investissement & bourse · Fond blanc
+/* INVS-03 · Ébène & Vert émeraude · Investissement & bourse · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-invs-03 {
@@ -2395,7 +2395,7 @@
   --police-texte: "Jost";
 }
 
-/* INVS-04 · Bleu denim & Abricot · Investissement & bourse · Fond blanc
+/* INVS-04 · Bleu indigo & Bleu denim · Investissement & bourse · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-invs-04 {
@@ -2467,7 +2467,7 @@
   --police-texte: "Jost";
 }
 
-/* INVS-08 · Chocolat & Vert menthe vif · Investissement & bourse · Fond blanc
+/* INVS-08 · Bleu indigo & Chocolat · Investissement & bourse · Fond blanc
    Polices : Space Grotesk (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet"> */
 .palette-invs-08 {
@@ -2485,7 +2485,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* INVS-09 · Acajou & Turquoise vive · Investissement & bourse · Fond blanc
+/* INVS-09 · Bordeaux & Acajou · Investissement & bourse · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-invs-09 {
@@ -2521,7 +2521,7 @@
   --police-texte: "Jost";
 }
 
-/* CLIN-01 · Sarcelle & Bleu canard · Clinique & centre médical · Fond blanc
+/* CLIN-01 · Vert bouteille & Sarcelle · Clinique & centre médical · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-clin-01 {
@@ -2557,7 +2557,7 @@
   --police-texte: "Red Hat Text";
 }
 
-/* CLIN-03 · Vert sapin & Bleu canard · Clinique & centre médical · Fond blanc
+/* CLIN-03 · Bleu pétrole & Vert sapin II · Clinique & centre médical · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-clin-03 {
@@ -2575,7 +2575,7 @@
   --police-texte: "Figtree";
 }
 
-/* CLIN-04 · Eucalyptus & Bleu azur · Clinique & centre médical · Fond blanc
+/* CLIN-04 · Vert sapin & Eucalyptus · Clinique & centre médical · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-clin-04 {
@@ -2665,7 +2665,7 @@
   --police-texte: "Red Hat Text";
 }
 
-/* CLIN-09 · Vert palmier & Abricot · Clinique & centre médical · Fond blanc
+/* CLIN-09 · Bleu pétrole & Vert palmier · Clinique & centre médical · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-clin-09 {
@@ -2719,7 +2719,7 @@
   --police-texte: "Lexend";
 }
 
-/* PHAR-02 · Vert sauge & Bleu canard · Pharmacie & parapharmacie · Fond blanc
+/* PHAR-02 · Olive nuit & Vert sauge · Pharmacie & parapharmacie · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-phar-02 {
@@ -2755,7 +2755,7 @@
   --police-texte: "Figtree";
 }
 
-/* PHAR-04 · Vert mousse & Bleu azur · Pharmacie & parapharmacie · Fond blanc
+/* PHAR-04 · Ébène & Vert mousse · Pharmacie & parapharmacie · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-phar-04 {
@@ -2773,7 +2773,7 @@
   --police-texte: "Lexend";
 }
 
-/* PHAR-05 · Vert sapin & Vert sauge · Pharmacie & parapharmacie · Fond profond
+/* PHAR-05 · Vert sapin & Vert sauge II · Pharmacie & parapharmacie · Fond profond
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-phar-05 {
@@ -2827,7 +2827,7 @@
   --police-texte: "Figtree";
 }
 
-/* PHAR-08 · Vert sauge & Abricot · Pharmacie & parapharmacie · Fond blanc
+/* PHAR-08 · Vert sapin & Vert sauge III · Pharmacie & parapharmacie · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-phar-08 {
@@ -2845,7 +2845,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* PHAR-09 · Eucalyptus & Rouge vif · Pharmacie & parapharmacie · Fond blanc
+/* PHAR-09 · Vert bouteille & Eucalyptus · Pharmacie & parapharmacie · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-phar-09 {
@@ -2863,7 +2863,7 @@
   --police-texte: "Lexend";
 }
 
-/* PHAR-10 · Vert sapin & Vert sauge II · Pharmacie & parapharmacie · Fond profond
+/* PHAR-10 · Vert sapin & Vert sauge IV · Pharmacie & parapharmacie · Fond profond
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-phar-10 {
@@ -2935,7 +2935,7 @@
   --police-texte: "Red Hat Text";
 }
 
-/* DENT-04 · Eucalyptus & Vert menthe vif · Cabinet dentaire · Fond blanc
+/* DENT-04 · Bleu pétrole & Eucalyptus II · Cabinet dentaire · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-dent-04 {
@@ -2989,7 +2989,7 @@
   --police-texte: "Lexend";
 }
 
-/* DENT-07 · Vert sapin & Vert menthe vif · Cabinet dentaire · Fond blanc
+/* DENT-07 · Bleu pétrole & Vert sapin III · Cabinet dentaire · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-dent-07 {
@@ -3007,7 +3007,7 @@
   --police-texte: "Red Hat Text";
 }
 
-/* DENT-08 · Bleu horizon & Saumon · Cabinet dentaire · Fond blanc
+/* DENT-08 · Vert sapin & Bleu horizon III · Cabinet dentaire · Fond blanc
    Polices : Fredoka (titres) + Atkinson Hyperlegible (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-dent-08 {
@@ -3043,7 +3043,7 @@
   --police-texte: "Lexend";
 }
 
-/* DENT-10 · Bleu canard & Corail · Cabinet dentaire · Fond blanc
+/* DENT-10 · Vert bouteille & Bleu canard · Cabinet dentaire · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-dent-10 {
@@ -3061,7 +3061,7 @@
   --police-texte: "Red Hat Text";
 }
 
-/* PSYC-01 · Vert palmier & Orange brûlé · Psychologie & santé mentale · Fond blanc
+/* PSYC-01 · Vert forêt & Vert palmier · Psychologie & santé mentale · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-psyc-01 {
@@ -3079,7 +3079,7 @@
   --police-texte: "Figtree";
 }
 
-/* PSYC-02 · Vert sapin & Brique · Psychologie & santé mentale · Fond blanc
+/* PSYC-02 · Ébène & Vert sapin II · Psychologie & santé mentale · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-psyc-02 {
@@ -3097,7 +3097,7 @@
   --police-texte: "Lexend";
 }
 
-/* PSYC-03 · Vert pomme & Saumon · Psychologie & santé mentale · Fond blanc
+/* PSYC-03 · Olive nuit & Vert pomme · Psychologie & santé mentale · Fond blanc
    Polices : Newsreader (titres) + Newsreader (texte)
    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet"> */
 .palette-psyc-03 {
@@ -3151,20 +3151,20 @@
   --police-texte: "Lexend";
 }
 
-/* PSYC-06 · Vert gazon & Terracotta · Psychologie & santé mentale · Fond blanc
+/* PSYC-06 · Vert sapin & Mandarine III · Psychologie & santé mentale · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-psyc-06 {
   --fond: #FFFFFF;
-  --surface: #F0F6EE;
-  --texte: #061503;
-  --texte-doux: #4D5F48;
-  --primaire: #061503;
-  --secondaire: #59AA3C;
-  --accent: #DD5B3D;
+  --surface: #FEF3EE;
+  --texte: #291810;
+  --texte-doux: #735E54;
+  --primaire: #003A1C;
+  --secondaire: #E88451;
+  --accent: #0079BC;
   --sur-primaire: #FFFFFF;
-  --sur-secondaire: #061503;
-  --sur-accent: #061503;
+  --sur-secondaire: #291810;
+  --sur-accent: #FFFFFF;
   --police-titres: "Fraunces";
   --police-texte: "Figtree";
 }
@@ -3259,7 +3259,7 @@
   --police-texte: "Figtree";
 }
 
-/* SPAA-02 · Olive nuit & Rose bonbon · Spa, massage & soins · Fond blanc
+/* SPAA-02 · Châtaigne & Olive nuit · Spa, massage & soins · Fond blanc
    Polices : Gilda Display (titres) + Mulish (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Mulish:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-spaa-02 {
@@ -3313,7 +3313,7 @@
   --police-texte: "Figtree";
 }
 
-/* SPAA-05 · Vieux rose & Vert menthe vif · Spa, massage & soins · Fond blanc
+/* SPAA-05 · Bordeaux nuit & Vieux rose · Spa, massage & soins · Fond blanc
    Polices : Gilda Display (titres) + Mulish (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Mulish:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-spaa-05 {
@@ -3331,7 +3331,7 @@
   --police-texte: "Mulish";
 }
 
-/* SPAA-06 · Brique & Vert jade · Spa, massage & soins · Fond blanc
+/* SPAA-06 · Ébène & Brique · Spa, massage & soins · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-spaa-06 {
@@ -3349,20 +3349,20 @@
   --police-texte: "Figtree";
 }
 
-/* SPAA-07 · Vert pomme & Fuchsia · Spa, massage & soins · Fond blanc
+/* SPAA-07 · Cannelle & Vert palmier II · Spa, massage & soins · Fond blanc
    Polices : Spectral (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-spaa-07 {
   --fond: #FFFFFF;
-  --surface: #F3F9F1;
-  --texte: #141F10;
-  --texte-doux: #596755;
-  --primaire: #704A00;
-  --secondaire: #79BE5E;
-  --accent: #C3388E;
+  --surface: #F1F8F3;
+  --texte: #15251B;
+  --texte-doux: #596B5F;
+  --primaire: #7A4700;
+  --secondaire: #006839;
+  --accent: #FF8D6F;
   --sur-primaire: #FFFFFF;
-  --sur-secondaire: #141F10;
-  --sur-accent: #FFFFFF;
+  --sur-secondaire: #FFFFFF;
+  --sur-accent: #15251B;
   --police-titres: "Spectral";
   --police-texte: "Karla";
 }
@@ -3421,7 +3421,7 @@
   --police-texte: "Karla";
 }
 
-/* FITN-01 · Hibiscus & Vert gazon · Fitness & salle de sport · Fond blanc
+/* FITN-01 · Bleu roi & Hibiscus · Fitness & salle de sport · Fond blanc
    Polices : Bebas Neue (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-fitn-01 {
@@ -3475,7 +3475,7 @@
   --police-texte: "Archivo";
 }
 
-/* FITN-04 · Corail & Jaune soleil III · Fitness & salle de sport · Fond blanc
+/* FITN-04 · Grenat & Corail · Fitness & salle de sport · Fond blanc
    Polices : Bebas Neue (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-fitn-04 {
@@ -3493,7 +3493,7 @@
   --police-texte: "Archivo";
 }
 
-/* FITN-05 · Bleu roi & Vert lime · Fitness & salle de sport · Fond blanc
+/* FITN-05 · Bordeaux & Bleu roi · Fitness & salle de sport · Fond blanc
    Polices : Dela Gothic One (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-fitn-05 {
@@ -3583,7 +3583,7 @@
   --police-texte: "Archivo";
 }
 
-/* FITN-10 · Rose néon & Jaune soleil · Fitness & salle de sport · Fond blanc
+/* FITN-10 · Prune nuit & Rose néon · Fitness & salle de sport · Fond blanc
    Polices : Archivo Black (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-fitn-10 {
@@ -3601,7 +3601,7 @@
   --police-texte: "Archivo";
 }
 
-/* NUTR-01 · Vert palmier & Jaune soleil II · Nutrition & diététique · Fond blanc
+/* NUTR-01 · Mandarine & Vert palmier · Nutrition & diététique · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-nutr-01 {
@@ -3637,7 +3637,7 @@
   --police-texte: "Rethink Sans";
 }
 
-/* NUTR-03 · Mandarine & Moutarde · Nutrition & diététique · Fond blanc
+/* NUTR-03 · Vert palmier & Mandarine · Nutrition & diététique · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-nutr-03 {
@@ -3655,7 +3655,7 @@
   --police-texte: "Lexend";
 }
 
-/* NUTR-04 · Vert sapin & Jaune soleil III · Nutrition & diététique · Fond profond
+/* NUTR-04 · Vert sapin & Jaune soleil · Nutrition & diététique · Fond profond
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-nutr-04 {
@@ -3745,7 +3745,7 @@
   --police-texte: "Rethink Sans";
 }
 
-/* NUTR-09 · Bois de rose & Safran · Nutrition & diététique · Fond blanc
+/* NUTR-09 · Vert sapin & Bois de rose · Nutrition & diététique · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-nutr-09 {
@@ -3763,7 +3763,7 @@
   --police-texte: "Figtree";
 }
 
-/* NUTR-10 · Chocolat & Jaune soleil · Nutrition & diététique · Fond blanc
+/* NUTR-10 · Vert sapin & Chocolat · Nutrition & diététique · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-nutr-10 {
@@ -3799,7 +3799,7 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* ECOL-02 · Vert prairie & Jaune soleil II · École & collège · Fond blanc
+/* ECOL-02 · Vert forêt & Vert prairie · École & collège · Fond blanc
    Polices : Fredoka (titres) + Atkinson Hyperlegible (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-ecol-02 {
@@ -3853,7 +3853,7 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* ECOL-05 · Rouge carmin & Jaune soleil · École & collège · Fond blanc
+/* ECOL-05 · Bleu denim & Rouge carmin · École & collège · Fond blanc
    Polices : Fredoka (titres) + Atkinson Hyperlegible (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-ecol-05 {
@@ -3889,7 +3889,7 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* ECOL-07 · Bleu cobalt & Rouge vif · École & collège · Fond blanc
+/* ECOL-07 · Bleu indigo & Bleu cobalt · École & collège · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-ecol-07 {
@@ -3907,7 +3907,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* ECOL-08 · Rouille & Jaune soleil · École & collège · Fond blanc
+/* ECOL-08 · Bordeaux & Rouille · École & collège · Fond blanc
    Polices : Fredoka (titres) + Atkinson Hyperlegible (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-ecol-08 {
@@ -3961,7 +3961,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* FORM-01 · Mandarine & Jaune soleil · Formation en ligne · Fond blanc
+/* FORM-01 · Ébène & Mandarine · Formation en ligne · Fond blanc
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-form-01 {
@@ -3979,7 +3979,7 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* FORM-02 · Bleu indigo & Jaune soleil · Formation en ligne · Fond blanc
+/* FORM-02 · Mandarine & Bleu indigo · Formation en ligne · Fond blanc
    Polices : Schibsted Grotesk (titres) + Schibsted Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-form-02 {
@@ -4015,7 +4015,7 @@
   --police-texte: "Chivo Mono";
 }
 
-/* FORM-04 · Vert sapin & Hibiscus · Formation en ligne · Fond blanc
+/* FORM-04 · Mandarine & Vert sapin · Formation en ligne · Fond blanc
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-form-04 {
@@ -4051,7 +4051,7 @@
   --police-texte: "Schibsted Grotesk";
 }
 
-/* FORM-06 · Vert jade & Hibiscus · Formation en ligne · Fond blanc
+/* FORM-06 · Mandarine & Vert jade · Formation en ligne · Fond blanc
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-form-06 {
@@ -4123,20 +4123,20 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* FORM-10 · Vert menthe vif & Chocolat · Formation en ligne · Fond coloré
+/* FORM-10 · Bleu ciel & Vert sapin III · Formation en ligne · Fond coloré
    Polices : Chivo (titres) + Chivo Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@900&family=Chivo+Mono:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-form-10 {
-  --fond: #29D28B;
-  --surface: #EDFCF3;
-  --texte: #0E1F15;
-  --texte-doux: #384A3F;
-  --primaire: #532421;
-  --secondaire: #532421;
-  --accent: #C3AB00;
-  --sur-primaire: #FAF3E3;
-  --sur-secondaire: #FAF3E3;
-  --sur-accent: #0E1F15;
+  --fond: #61B8FF;
+  --surface: #EDF6FF;
+  --texte: #061F32;
+  --texte-doux: #2B4459;
+  --primaire: #003F49;
+  --secondaire: #003F49;
+  --accent: #FFBCA6;
+  --sur-primaire: #FAF1DC;
+  --sur-secondaire: #FAF1DC;
+  --sur-accent: #061F32;
   --police-titres: "Chivo";
   --police-texte: "Chivo Mono";
 }
@@ -4159,20 +4159,20 @@
   --police-texte: "Atkinson Hyperlegible";
 }
 
-/* ENFA-02 · Vert prairie & Lin II · Petite enfance & crèche · Fond coloré
+/* ENFA-02 · Bleu ciel & Rose pâle II · Petite enfance & crèche · Fond coloré
    Polices : Baloo 2 (titres) + Nunito (texte)
    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-enfa-02 {
-  --fond: #48A600;
-  --surface: #EEF8EA;
-  --texte: #051402;
-  --texte-doux: #1C2D17;
-  --primaire: #051402;
-  --secondaire: #F4E5D1;
-  --accent: #FFA97D;
-  --sur-primaire: #FAF0E3;
-  --sur-secondaire: #051402;
-  --sur-accent: #051402;
+  --fond: #76D1F4;
+  --surface: #ECF9FF;
+  --texte: #260F0A;
+  --texte-doux: #60453E;
+  --primaire: #1C5518;
+  --secondaire: #FFDAD2;
+  --accent: #7FDF76;
+  --sur-primaire: #FFF2E4;
+  --sur-secondaire: #260F0A;
+  --sur-accent: #260F0A;
   --police-titres: "Baloo 2";
   --police-texte: "Nunito";
 }
@@ -4195,25 +4195,25 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* ENFA-04 · Vert nuit & Bleu glacier II · Petite enfance & crèche · Fond profond
+/* ENFA-04 · Pêche & Terracotta · Petite enfance & crèche · Fond teinté
    Polices : Fredoka (titres) + Atkinson Hyperlegible (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-enfa-04 {
-  --fond: #002408;
-  --surface: #1B3B20;
-  --texte: #F8F3E4;
-  --texte-doux: #A5A092;
-  --primaire: #77B6FF;
-  --secondaire: #D4E6FD;
-  --accent: #FFBA8D;
-  --sur-primaire: #002408;
-  --sur-secondaire: #002408;
-  --sur-accent: #002408;
+  --fond: #FFCBC2;
+  --surface: #FFF2F0;
+  --texte: #2B130F;
+  --texte-doux: #6B4E49;
+  --primaire: #882217;
+  --secondaire: #D76D5D;
+  --accent: #23AB00;
+  --sur-primaire: #FFECE9;
+  --sur-secondaire: #2B130F;
+  --sur-accent: #2B130F;
   --police-titres: "Fredoka";
   --police-texte: "Atkinson Hyperlegible";
 }
 
-/* ENFA-05 · Sarcelle & Mauve · Petite enfance & crèche · Fond blanc
+/* ENFA-05 · Vert sapin & Sarcelle · Petite enfance & crèche · Fond blanc
    Polices : Baloo 2 (titres) + Nunito (texte)
    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-enfa-05 {
@@ -4231,7 +4231,7 @@
   --police-texte: "Nunito";
 }
 
-/* ENFA-06 · Vert prairie & Pêche · Petite enfance & crèche · Fond blanc
+/* ENFA-06 · Bleu marine & Vert prairie · Petite enfance & crèche · Fond blanc
    Polices : Fredoka (titres) + Atkinson Hyperlegible (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-enfa-06 {
@@ -4249,7 +4249,7 @@
   --police-texte: "Atkinson Hyperlegible";
 }
 
-/* ENFA-07 · Sarcelle & Rose orchidée · Petite enfance & crèche · Fond blanc
+/* ENFA-07 · Vert forêt & Sarcelle · Petite enfance & crèche · Fond blanc
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-enfa-07 {
@@ -4267,20 +4267,20 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* ENFA-08 · Aubergine & Lagon · Petite enfance & crèche · Fond profond
+/* ENFA-08 · Menthe & Cacao · Petite enfance & crèche · Fond coloré
    Polices : Baloo 2 (titres) + Nunito (texte)
    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-enfa-08 {
-  --fond: #4B0B34;
-  --surface: #5D2445;
-  --texte: #FFF1F8;
-  --texte-doux: #B1A4AA;
-  --primaire: #8DE0E2;
-  --secondaire: #72BEC0;
-  --accent: #EFD000;
-  --sur-primaire: #4B0B34;
-  --sur-secondaire: #4B0B34;
-  --sur-accent: #4B0B34;
+  --fond: #94F1BC;
+  --surface: #E9F8EF;
+  --texte: #052616;
+  --texte-doux: #42624F;
+  --primaire: #052616;
+  --secondaire: #47201E;
+  --accent: #006CB9;
+  --sur-primaire: #E7F5EC;
+  --sur-secondaire: #E7F5EC;
+  --sur-accent: #FFFDF8;
   --police-titres: "Baloo 2";
   --police-texte: "Nunito";
 }
@@ -4303,7 +4303,7 @@
   --police-texte: "Atkinson Hyperlegible";
 }
 
-/* ENFA-10 · Fuchsia & Jaune soleil · Petite enfance & crèche · Fond blanc
+/* ENFA-10 · Bleu pétrole & Fuchsia · Petite enfance & crèche · Fond blanc
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-enfa-10 {
@@ -4357,7 +4357,7 @@
   --police-texte: "Newsreader";
 }
 
-/* UNIV-03 · Aubergine & Jaune soleil · Université & recherche · Fond blanc
+/* UNIV-03 · Bleu marine & Aubergine · Université & recherche · Fond blanc
    Polices : DM Serif Display (titres) + Libre Franklin (texte)
    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-univ-03 {
@@ -4411,7 +4411,7 @@
   --police-texte: "Newsreader";
 }
 
-/* UNIV-06 · Bordeaux & Jaune soleil · Université & recherche · Fond blanc
+/* UNIV-06 · Bleu indigo & Bordeaux · Université & recherche · Fond blanc
    Polices : Libre Caslon Display (titres) + Source Sans 3 (texte)
    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-univ-06 {
@@ -4429,7 +4429,7 @@
   --police-texte: "Source Sans 3";
 }
 
-/* UNIV-07 · Chocolat & Pêche · Université & recherche · Fond blanc
+/* UNIV-07 · Bordeaux nuit & Chocolat · Université & recherche · Fond blanc
    Polices : DM Serif Display (titres) + Libre Franklin (texte)
    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-univ-07 {
@@ -4447,7 +4447,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* UNIV-08 · Vert sapin & Bleu horizon II · Université & recherche · Fond profond
+/* UNIV-08 · Vert sapin & Bleu horizon IV · Université & recherche · Fond profond
    Polices : Newsreader (titres) + Newsreader (texte)
    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet"> */
 .palette-univ-08 {
@@ -4483,7 +4483,7 @@
   --police-texte: "Source Sans 3";
 }
 
-/* UNIV-10 · Vert palmier & Jaune soleil III · Université & recherche · Fond blanc
+/* UNIV-10 · Bleu indigo & Vert palmier · Université & recherche · Fond blanc
    Polices : DM Serif Display (titres) + Libre Franklin (texte)
    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Libre+Franklin:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-univ-10 {
@@ -4501,7 +4501,7 @@
   --police-texte: "Libre Franklin";
 }
 
-/* COAC-01 · Vert jade & Jaune soleil II · Coaching & développement personnel · Fond blanc
+/* COAC-01 · Corail & Vert jade · Coaching & développement personnel · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-coac-01 {
@@ -4591,7 +4591,7 @@
   --police-texte: "Figtree";
 }
 
-/* COAC-06 · Vert sapin & Jaune soleil IV · Coaching & développement personnel · Fond blanc
+/* COAC-06 · Corail & Vert sapin · Coaching & développement personnel · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-coac-06 {
@@ -4609,7 +4609,7 @@
   --police-texte: "Instrument Sans";
 }
 
-/* COAC-07 · Corail & Vert sapin · Coaching & développement personnel · Fond coloré
+/* COAC-07 · Corail & Vert sapin II · Coaching & développement personnel · Fond coloré
    Polices : Syne (titres) + Epilogue (texte)
    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Epilogue:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-coac-07 {
@@ -4627,7 +4627,7 @@
   --police-texte: "Epilogue";
 }
 
-/* COAC-08 · Aubergine & Jaune soleil II · Coaching & développement personnel · Fond blanc
+/* COAC-08 · Violine & Aubergine · Coaching & développement personnel · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-coac-08 {
@@ -4645,7 +4645,7 @@
   --police-texte: "Figtree";
 }
 
-/* COAC-09 · Magenta & Jaune soleil II · Coaching & développement personnel · Fond blanc
+/* COAC-09 · Vert bouteille & Magenta · Coaching & développement personnel · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-coac-09 {
@@ -4681,7 +4681,7 @@
   --police-texte: "Epilogue";
 }
 
-/* LANG-01 · Vert nuit & Jaune soleil · Langues & centres culturels · Fond blanc
+/* LANG-01 · Bordeaux & Vert nuit · Langues & centres culturels · Fond blanc
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-lang-01 {
@@ -4735,7 +4735,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* LANG-04 · Vert palmier & Jaune soleil IV · Langues & centres culturels · Fond blanc
+/* LANG-04 · Grenat & Vert palmier · Langues & centres culturels · Fond blanc
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-lang-04 {
@@ -4825,7 +4825,7 @@
   --police-texte: "Newsreader";
 }
 
-/* LANG-09 · Bleu pétrole & Rose poudré · Langues & centres culturels · Fond blanc
+/* LANG-09 · Ocre & Bleu pétrole II · Langues & centres culturels · Fond blanc
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-lang-09 {
@@ -4843,7 +4843,7 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* LANG-10 · Rose néon & Jaune soleil II · Langues & centres culturels · Fond blanc
+/* LANG-10 · Mûre & Rose néon · Langues & centres culturels · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-lang-10 {
@@ -4879,7 +4879,7 @@
   --police-texte: "Work Sans";
 }
 
-/* REST-02 · Ocre & Vert gazon · Restaurant & gastronomie · Fond blanc
+/* REST-02 · Grenat & Ocre · Restaurant & gastronomie · Fond blanc
    Polices : Spectral (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-rest-02 {
@@ -4933,7 +4933,7 @@
   --police-texte: "Work Sans";
 }
 
-/* REST-05 · Rouge carmin & Vert gazon · Restaurant & gastronomie · Fond blanc
+/* REST-05 · Bordeaux & Rouge carmin · Restaurant & gastronomie · Fond blanc
    Polices : Spectral (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-rest-05 {
@@ -4969,7 +4969,7 @@
   --police-texte: "Work Sans";
 }
 
-/* REST-07 · Bordeaux & Jaune soleil II · Restaurant & gastronomie · Fond profond
+/* REST-07 · Bordeaux & Jaune soleil · Restaurant & gastronomie · Fond profond
    Polices : Gloock (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-rest-07 {
@@ -5005,7 +5005,7 @@
   --police-texte: "Karla";
 }
 
-/* REST-09 · Mandarine & Hibiscus · Restaurant & gastronomie · Fond blanc
+/* REST-09 · Vert palmier & Mandarine II · Restaurant & gastronomie · Fond blanc
    Polices : Young Serif (titres) + Work Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-rest-09 {
@@ -5023,7 +5023,7 @@
   --police-texte: "Work Sans";
 }
 
-/* REST-10 · Vert jade & Jaune soleil III · Restaurant & gastronomie · Fond blanc
+/* REST-10 · Vert bouteille & Vert jade · Restaurant & gastronomie · Fond blanc
    Polices : Gloock (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-rest-10 {
@@ -5095,7 +5095,7 @@
   --police-texte: "Archivo";
 }
 
-/* FAST-04 · Bordeaux & Safran · Fast-food & street food · Fond blanc
+/* FAST-04 · Mandarine & Bordeaux · Fast-food & street food · Fond blanc
    Polices : Shrikhand (titres) + DM Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-fast-04 {
@@ -5113,7 +5113,7 @@
   --police-texte: "DM Sans";
 }
 
-/* FAST-05 · Rouge carmin & Jaune soleil II · Fast-food & street food · Fond blanc
+/* FAST-05 · Mandarine & Rouge carmin · Fast-food & street food · Fond blanc
    Polices : Young Serif (titres) + Work Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-fast-05 {
@@ -5131,7 +5131,7 @@
   --police-texte: "Work Sans";
 }
 
-/* FAST-06 · Terracotta & Abricot · Fast-food & street food · Fond blanc
+/* FAST-06 · Acajou & Terracotta · Fast-food & street food · Fond blanc
    Polices : Shrikhand (titres) + DM Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-fast-06 {
@@ -5149,7 +5149,7 @@
   --police-texte: "DM Sans";
 }
 
-/* FAST-07 · Ocre & Jaune soleil · Fast-food & street food · Fond blanc
+/* FAST-07 · Bordeaux & Ocre · Fast-food & street food · Fond blanc
    Polices : Bebas Neue (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-fast-07 {
@@ -5239,7 +5239,7 @@
   --police-texte: "Rethink Sans";
 }
 
-/* CAFE-02 · Cuivre & Vert pomme · Café & salon de thé · Fond blanc
+/* CAFE-02 · Café & Cuivre · Café & salon de thé · Fond blanc
    Polices : Gloock (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cafe-02 {
@@ -5275,7 +5275,7 @@
   --police-texte: "Work Sans";
 }
 
-/* CAFE-04 · Chocolat & Rouge vif · Café & salon de thé · Fond blanc
+/* CAFE-04 · Acajou & Chocolat · Café & salon de thé · Fond blanc
    Polices : Caprasimo (titres) + Rethink Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Rethink+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cafe-04 {
@@ -5311,7 +5311,7 @@
   --police-texte: "Karla";
 }
 
-/* CAFE-06 · Caramel & Brique · Café & salon de thé · Fond blanc
+/* CAFE-06 · Acajou & Caramel · Café & salon de thé · Fond blanc
    Polices : Caprasimo (titres) + Rethink Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Rethink+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cafe-06 {
@@ -5383,7 +5383,7 @@
   --police-texte: "Rethink Sans";
 }
 
-/* CAFE-10 · Bois de rose & Jaune soleil · Café & salon de thé · Fond blanc
+/* CAFE-10 · Cannelle & Bois de rose · Café & salon de thé · Fond blanc
    Polices : Young Serif (titres) + Work Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cafe-10 {
@@ -5401,7 +5401,7 @@
   --police-texte: "Work Sans";
 }
 
-/* PATI-01 · Tabac & Vert prairie · Pâtisserie & boulangerie · Fond blanc
+/* PATI-01 · Chocolat & Tabac · Pâtisserie & boulangerie · Fond blanc
    Polices : Gloock (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-pati-01 {
@@ -5473,7 +5473,7 @@
   --police-texte: "Karla";
 }
 
-/* PATI-05 · Chocolat & Vert moringa · Pâtisserie & boulangerie · Fond blanc
+/* PATI-05 · Bordeaux & Chocolat · Pâtisserie & boulangerie · Fond blanc
    Polices : Baloo 2 (titres) + Nunito (texte)
    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-pati-05 {
@@ -5491,7 +5491,7 @@
   --police-texte: "Nunito";
 }
 
-/* PATI-06 · Ocre & Vert gazon II · Pâtisserie & boulangerie · Fond blanc
+/* PATI-06 · Olive nuit & Ocre · Pâtisserie & boulangerie · Fond blanc
    Polices : Gloock (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-pati-06 {
@@ -5527,7 +5527,7 @@
   --police-texte: "Mulish";
 }
 
-/* PATI-08 · Moutarde & Pêche · Pâtisserie & boulangerie · Fond blanc
+/* PATI-08 · Bissap & Moutarde · Pâtisserie & boulangerie · Fond blanc
    Polices : Baloo 2 (titres) + Nunito (texte)
    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-pati-08 {
@@ -5671,7 +5671,7 @@
   --police-texte: "Rethink Sans";
 }
 
-/* TRAI-06 · Cannelle & Vert pomme · Traiteur & cuisine maison · Fond blanc
+/* TRAI-06 · Mandarine & Cannelle · Traiteur & cuisine maison · Fond blanc
    Polices : Young Serif (titres) + Work Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-trai-06 {
@@ -5689,7 +5689,7 @@
   --police-texte: "Work Sans";
 }
 
-/* TRAI-07 · Vert pomme & Moutarde · Traiteur & cuisine maison · Fond blanc
+/* TRAI-07 · Ocre & Vert pomme · Traiteur & cuisine maison · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-trai-07 {
@@ -5707,7 +5707,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* TRAI-08 · Jaune soleil & Vert néon · Traiteur & cuisine maison · Fond blanc
+/* TRAI-08 · Bordeaux & Jaune soleil II · Traiteur & cuisine maison · Fond blanc
    Polices : Caprasimo (titres) + Rethink Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Rethink+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-trai-08 {
@@ -5743,7 +5743,7 @@
   --police-texte: "Work Sans";
 }
 
-/* TRAI-10 · Jaune soleil & Turquoise vive · Traiteur & cuisine maison · Fond blanc
+/* TRAI-10 · Corail & Jaune soleil II · Traiteur & cuisine maison · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-trai-10 {
@@ -5779,7 +5779,7 @@
   --police-texte: "Space Mono";
 }
 
-/* BARL-02 · Aubergine & Vert jade · Bar, lounge & boîte de nuit · Fond blanc
+/* BARL-02 · Bissap & Aubergine · Bar, lounge & boîte de nuit · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-barl-02 {
@@ -5905,7 +5905,7 @@
   --police-texte: "Jost";
 }
 
-/* BARL-09 · Améthyste & Vert jade · Bar, lounge & boîte de nuit · Fond blanc
+/* BARL-09 · Violet profond & Améthyste · Bar, lounge & boîte de nuit · Fond blanc
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-barl-09 {
@@ -5941,7 +5941,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* BIOE-01 · Vert olive & Pêche · Épicerie & produits bio · Fond blanc
+/* BIOE-01 · Café & Vert olive · Épicerie & produits bio · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bioe-01 {
@@ -5977,7 +5977,7 @@
   --police-texte: "Source Sans 3";
 }
 
-/* BIOE-03 · Tabac & Saumon · Épicerie & produits bio · Fond blanc
+/* BIOE-03 · Olive nuit & Tabac · Épicerie & produits bio · Fond blanc
    Polices : Caprasimo (titres) + Rethink Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Rethink+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bioe-03 {
@@ -6049,7 +6049,7 @@
   --police-texte: "Figtree";
 }
 
-/* BIOE-07 · Cannelle & Jaune soleil · Épicerie & produits bio · Fond blanc
+/* BIOE-07 · Vert forêt & Cannelle · Épicerie & produits bio · Fond blanc
    Polices : Caprasimo (titres) + Rethink Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Rethink+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bioe-07 {
@@ -6103,7 +6103,7 @@
   --police-texte: "Figtree";
 }
 
-/* BIOE-10 · Rouge carmin & Moutarde II · Épicerie & produits bio · Fond blanc
+/* BIOE-10 · Vert palmier & Rouge carmin · Épicerie & produits bio · Fond blanc
    Polices : Caprasimo (titres) + Rethink Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Rethink+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bioe-10 {
@@ -6121,7 +6121,7 @@
   --police-texte: "Rethink Sans";
 }
 
-/* MODE-01 · Mûre & Bleu azur · Mode & prêt-à-porter · Fond blanc
+/* MODE-01 · Châtaigne & Mûre · Mode & prêt-à-porter · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-mode-01 {
@@ -6193,7 +6193,7 @@
   --police-texte: "Jost";
 }
 
-/* MODE-05 · Rouge carmin & Fuchsia · Mode & prêt-à-porter · Fond blanc
+/* MODE-05 · Bordeaux & Rouge carmin II · Mode & prêt-à-porter · Fond blanc
    Polices : Syne (titres) + Epilogue (texte)
    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Epilogue:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-mode-05 {
@@ -6211,7 +6211,7 @@
   --police-texte: "Epilogue";
 }
 
-/* MODE-06 · Cannelle & Bleu canard · Mode & prêt-à-porter · Fond blanc
+/* MODE-06 · Grenat & Cannelle · Mode & prêt-à-porter · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-mode-06 {
@@ -6229,7 +6229,7 @@
   --police-texte: "Jost";
 }
 
-/* MODE-07 · Bissap & Bleu canard · Mode & prêt-à-porter · Fond blanc
+/* MODE-07 · Bordeaux nuit & Bissap · Mode & prêt-à-porter · Fond blanc
    Polices : Darker Grotesque (titres) + Hanken Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@900&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-mode-07 {
@@ -6319,7 +6319,7 @@
   --police-texte: "Epilogue";
 }
 
-/* WAXA-02 · Cacao & Moutarde II · Mode africaine & wax · Fond profond
+/* WAXA-02 · Cacao & Moutarde · Mode africaine & wax · Fond profond
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-waxa-02 {
@@ -6337,25 +6337,25 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* WAXA-03 · Vert pomme & Cacao · Mode africaine & wax · Fond coloré
+/* WAXA-03 · Caramel & Vert sapin II · Mode africaine & wax · Fond coloré
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-waxa-03 {
-  --fond: #73E26C;
-  --surface: #F1FCF0;
-  --texte: #0B160A;
-  --texte-doux: #414E40;
-  --primaire: #620012;
-  --secondaire: #342900;
-  --accent: #D1434C;
-  --sur-primaire: #ECF7EB;
-  --sur-secondaire: #ECF7EB;
+  --fond: #BE7240;
+  --surface: #FFF5F0;
+  --texte: #000000;
+  --texte-doux: #1A1A1A;
+  --primaire: #004234;
+  --secondaire: #004234;
+  --accent: #C33F54;
+  --sur-primaire: #FFF4EE;
+  --sur-secondaire: #FFF4EE;
   --sur-accent: #FFFDF8;
   --police-titres: "Bodoni Moda";
   --police-texte: "Jost";
 }
 
-/* WAXA-04 · Bordeaux nuit & Bleu canard · Mode africaine & wax · Fond blanc
+/* WAXA-04 · Café & Bordeaux nuit · Mode africaine & wax · Fond blanc
    Polices : Syne (titres) + Epilogue (texte)
    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Epilogue:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-waxa-04 {
@@ -6373,7 +6373,7 @@
   --police-texte: "Epilogue";
 }
 
-/* WAXA-05 · Corail & Bleu canard · Mode africaine & wax · Fond blanc
+/* WAXA-05 · Bordeaux nuit & Corail · Mode africaine & wax · Fond blanc
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-waxa-05 {
@@ -6445,7 +6445,7 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* WAXA-09 · Rose orchidée & Vert jade · Mode africaine & wax · Fond blanc
+/* WAXA-09 · Tabac & Rose orchidée · Mode africaine & wax · Fond blanc
    Polices : Syne (titres) + Epilogue (texte)
    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Epilogue:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-waxa-09 {
@@ -6463,7 +6463,7 @@
   --police-texte: "Epilogue";
 }
 
-/* WAXA-10 · Magenta & Vert jade · Mode africaine & wax · Fond blanc
+/* WAXA-10 · Cacao & Magenta · Mode africaine & wax · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-waxa-10 {
@@ -6535,7 +6535,7 @@
   --police-texte: "Jost";
 }
 
-/* COSM-04 · Prune & Pistache · Cosmétiques & skincare · Fond blanc
+/* COSM-04 · Châtaigne & Prune · Cosmétiques & skincare · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cosm-04 {
@@ -6553,7 +6553,7 @@
   --police-texte: "Figtree";
 }
 
-/* COSM-05 · Lilas & Vert lime · Cosmétiques & skincare · Fond blanc
+/* COSM-05 · Châtaigne & Lilas · Cosmétiques & skincare · Fond blanc
    Polices : Gilda Display (titres) + Mulish (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Mulish:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cosm-05 {
@@ -6607,7 +6607,7 @@
   --police-texte: "Jost";
 }
 
-/* COSM-08 · Vert palmier & Abricot II · Cosmétiques & skincare · Fond blanc
+/* COSM-08 · Prune & Vert palmier · Cosmétiques & skincare · Fond blanc
    Polices : Gilda Display (titres) + Mulish (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Mulish:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cosm-08 {
@@ -6625,7 +6625,7 @@
   --police-texte: "Mulish";
 }
 
-/* COSM-09 · Vert sapin & Pêche · Cosmétiques & skincare · Fond blanc
+/* COSM-09 · Bissap & Vert sapin · Cosmétiques & skincare · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-cosm-09 {
@@ -6661,7 +6661,7 @@
   --police-texte: "Jost";
 }
 
-/* COIF-01 · Chocolat & Jaune soleil II · Coiffure & barbier · Fond blanc
+/* COIF-01 · Acajou & Chocolat II · Coiffure & barbier · Fond blanc
    Polices : Dela Gothic One (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-coif-01 {
@@ -6697,7 +6697,7 @@
   --police-texte: "Mulish";
 }
 
-/* COIF-03 · Terracotta & Jaune soleil · Coiffure & barbier · Fond blanc
+/* COIF-03 · Bleu marine & Terracotta · Coiffure & barbier · Fond blanc
    Polices : Syne (titres) + Epilogue (texte)
    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Epilogue:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-coif-03 {
@@ -6805,7 +6805,7 @@
   --police-texte: "Mulish";
 }
 
-/* COIF-09 · Orchidée & Bleu canard · Coiffure & barbier · Fond blanc
+/* COIF-09 · Corail & Orchidée · Coiffure & barbier · Fond blanc
    Polices : Dela Gothic One (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-coif-09 {
@@ -6823,7 +6823,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* COIF-10 · Prune & Bleu canard · Coiffure & barbier · Fond blanc
+/* COIF-10 · Bordeaux & Prune · Coiffure & barbier · Fond blanc
    Polices : Syne (titres) + Epilogue (texte)
    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Epilogue:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-coif-10 {
@@ -6859,7 +6859,7 @@
   --police-texte: "Jost";
 }
 
-/* BIJX-02 · Moutarde & Vert jade · Bijouterie & accessoires · Fond blanc
+/* BIJX-02 · Bordeaux & Moutarde · Bijouterie & accessoires · Fond blanc
    Polices : Gilda Display (titres) + Mulish (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Mulish:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bijx-02 {
@@ -6931,7 +6931,7 @@
   --police-texte: "Mulish";
 }
 
-/* BIJX-06 · Or & Menthe · Bijouterie & accessoires · Fond blanc
+/* BIJX-06 · Chocolat & Or · Bijouterie & accessoires · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bijx-06 {
@@ -6949,7 +6949,7 @@
   --police-texte: "Jost";
 }
 
-/* BIJX-07 · Vert olive & Vert menthe vif · Bijouterie & accessoires · Fond blanc
+/* BIJX-07 · Ébène & Vert olive · Bijouterie & accessoires · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bijx-07 {
@@ -7003,7 +7003,7 @@
   --police-texte: "Jost";
 }
 
-/* BIJX-10 · Rose orchidée & Vert jade II · Bijouterie & accessoires · Fond blanc
+/* BIJX-10 · Mûre & Rose orchidée · Bijouterie & accessoires · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-bijx-10 {
@@ -7021,7 +7021,7 @@
   --police-texte: "Instrument Sans";
 }
 
-/* ONGL-01 · Vieux rose & Pêche · Onglerie & maquillage · Fond blanc
+/* ONGL-01 · Aubergine & Vieux rose · Onglerie & maquillage · Fond blanc
    Polices : Gilda Display (titres) + Mulish (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Mulish:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ongl-01 {
@@ -7057,7 +7057,7 @@
   --police-texte: "DM Sans";
 }
 
-/* ONGL-03 · Bois de rose & Abricot · Onglerie & maquillage · Fond blanc
+/* ONGL-03 · Bissap & Bois de rose · Onglerie & maquillage · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ongl-03 {
@@ -7093,7 +7093,7 @@
   --police-texte: "Mulish";
 }
 
-/* ONGL-05 · Ocre & Rouge vif · Onglerie & maquillage · Fond blanc
+/* ONGL-05 · Grenat & Ocre II · Onglerie & maquillage · Fond blanc
    Polices : Shrikhand (titres) + DM Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ongl-05 {
@@ -7165,7 +7165,7 @@
   --police-texte: "DM Sans";
 }
 
-/* ONGL-09 · Orchidée & Hibiscus · Onglerie & maquillage · Fond blanc
+/* ONGL-09 · Prune & Orchidée · Onglerie & maquillage · Fond blanc
    Polices : Gilda Display (titres) + Mulish (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Mulish:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ongl-09 {
@@ -7201,7 +7201,7 @@
   --police-texte: "Jost";
 }
 
-/* DECO-01 · Vert palmier & Eucalyptus · Décoration & ameublement · Fond blanc
+/* DECO-01 · Café & Vert palmier · Décoration & ameublement · Fond blanc
    Polices : Darker Grotesque (titres) + Hanken Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@900&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-deco-01 {
@@ -7273,7 +7273,7 @@
   --police-texte: "Hanken Grotesk";
 }
 
-/* DECO-05 · Vert moringa & Lagon · Décoration & ameublement · Fond blanc
+/* DECO-05 · Châtaigne & Vert moringa · Décoration & ameublement · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-deco-05 {
@@ -7309,7 +7309,7 @@
   --police-texte: "Hanken Grotesk";
 }
 
-/* DECO-07 · Rouille & Orange brûlé · Décoration & ameublement · Fond blanc
+/* DECO-07 · Brun nuit & Rouille · Décoration & ameublement · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-deco-07 {
@@ -7327,7 +7327,7 @@
   --police-texte: "Figtree";
 }
 
-/* DECO-08 · Laiton & Pêche · Décoration & ameublement · Fond blanc
+/* DECO-08 · Ébène & Laiton · Décoration & ameublement · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-deco-08 {
@@ -7381,7 +7381,7 @@
   --police-texte: "Figtree";
 }
 
-/* ARCH-01 · Rouille & Mandarine · Architecture & design d'intérieur · Fond blanc
+/* ARCH-01 · Bleu pétrole & Rouille · Architecture & design d'intérieur · Fond blanc
    Polices : Darker Grotesque (titres) + Hanken Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@900&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arch-01 {
@@ -7399,7 +7399,7 @@
   --police-texte: "Hanken Grotesk";
 }
 
-/* ARCH-02 · Bleu pétrole & Moutarde · Architecture & design d'intérieur · Fond blanc
+/* ARCH-02 · Acajou & Bleu pétrole · Architecture & design d'intérieur · Fond blanc
    Polices : Instrument Serif (titres) + Instrument Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arch-02 {
@@ -7471,7 +7471,7 @@
   --police-texte: "Instrument Sans";
 }
 
-/* ARCH-06 · Cannelle & Rouge vif · Architecture & design d'intérieur · Fond blanc
+/* ARCH-06 · Chocolat & Cannelle · Architecture & design d'intérieur · Fond blanc
    Polices : Darker Grotesque (titres) + Hanken Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@900&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arch-06 {
@@ -7489,7 +7489,7 @@
   --police-texte: "Hanken Grotesk";
 }
 
-/* ARCH-07 · Vert sauge & Vert jade · Architecture & design d'intérieur · Fond blanc
+/* ARCH-07 · Châtaigne & Vert sauge · Architecture & design d'intérieur · Fond blanc
    Polices : Chivo (titres) + Chivo Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@900&family=Chivo+Mono:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arch-07 {
@@ -7561,7 +7561,7 @@
   --police-texte: "Chivo Mono";
 }
 
-/* BTPC-01 · Jaune soleil & Pêche · BTP & construction · Fond blanc
+/* BTPC-01 · Olive nuit & Jaune soleil · BTP & construction · Fond blanc
    Polices : Archivo Black (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-btpc-01 {
@@ -7615,7 +7615,7 @@
   --police-texte: "IBM Plex Sans";
 }
 
-/* BTPC-04 · Jaune soleil & Abricot · BTP & construction · Fond blanc
+/* BTPC-04 · Bleu denim & Jaune soleil · BTP & construction · Fond blanc
    Polices : Archivo Black (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-btpc-04 {
@@ -7669,7 +7669,7 @@
   --police-texte: "Archivo";
 }
 
-/* BTPC-07 · Bleu azur & Pêche · BTP & construction · Fond blanc
+/* BTPC-07 · Bleu denim & Bleu azur · BTP & construction · Fond blanc
    Polices : Big Shoulders Display (titres) + IBM Plex Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-btpc-07 {
@@ -7723,7 +7723,7 @@
   --police-texte: "Archivo";
 }
 
-/* BTPC-10 · Vert pomme & Bleu canard · BTP & construction · Fond blanc
+/* BTPC-10 · Vert palmier & Vert pomme · BTP & construction · Fond blanc
    Polices : Big Shoulders Display (titres) + IBM Plex Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-btpc-10 {
@@ -7777,7 +7777,7 @@
   --police-texte: "IBM Plex Sans";
 }
 
-/* ARTI-03 · Vert moringa & Orange brûlé · Atelier & artisanat · Fond blanc
+/* ARTI-03 · Acajou & Vert moringa · Atelier & artisanat · Fond blanc
    Polices : Gloock (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arti-03 {
@@ -7831,7 +7831,7 @@
   --police-texte: "IBM Plex Sans";
 }
 
-/* ARTI-06 · Vert palmier & Mandarine · Atelier & artisanat · Fond blanc
+/* ARTI-06 · Cannelle & Vert palmier · Atelier & artisanat · Fond blanc
    Polices : Zilla Slab (titres) + Source Sans 3 (texte)
    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arti-06 {
@@ -7849,7 +7849,7 @@
   --police-texte: "Source Sans 3";
 }
 
-/* ARTI-07 · Saumon & Vert gazon · Atelier & artisanat · Fond blanc
+/* ARTI-07 · Ébène & Saumon · Atelier & artisanat · Fond blanc
    Polices : Gloock (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arti-07 {
@@ -7867,7 +7867,7 @@
   --police-texte: "Karla";
 }
 
-/* ARTI-08 · Chocolat & Turquoise vive · Atelier & artisanat · Fond blanc
+/* ARTI-08 · Brun nuit & Chocolat · Atelier & artisanat · Fond blanc
    Polices : Big Shoulders Display (titres) + IBM Plex Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arti-08 {
@@ -7921,7 +7921,7 @@
   --police-texte: "Karla";
 }
 
-/* LOGI-01 · Mandarine & Vert jade · Logistique & transport · Fond blanc
+/* LOGI-01 · Bleu indigo & Mandarine · Logistique & transport · Fond blanc
    Polices : Anton (titres) + Barlow (texte)
    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-logi-01 {
@@ -7993,7 +7993,7 @@
   --police-texte: "Barlow";
 }
 
-/* LOGI-05 · Bleu denim & Vert prairie · Logistique & transport · Fond blanc
+/* LOGI-05 · Ocre & Bleu denim · Logistique & transport · Fond blanc
    Polices : Archivo Black (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-logi-05 {
@@ -8029,7 +8029,7 @@
   --police-texte: "Barlow";
 }
 
-/* LOGI-07 · Bleu canard & Vert prairie · Logistique & transport · Fond blanc
+/* LOGI-07 · Bleu indigo & Bleu canard · Logistique & transport · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-logi-07 {
@@ -8137,7 +8137,7 @@
   --police-texte: "Barlow";
 }
 
-/* AUTO-03 · Bleu canard & Jaune soleil · Automobile & garage · Fond blanc
+/* AUTO-03 · Grenat & Bleu canard · Automobile & garage · Fond blanc
    Polices : Dela Gothic One (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-auto-03 {
@@ -8155,7 +8155,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* AUTO-04 · Brique & Jaune soleil · Automobile & garage · Fond blanc
+/* AUTO-04 · Bordeaux nuit & Brique · Automobile & garage · Fond blanc
    Polices : Big Shoulders Display (titres) + IBM Plex Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-auto-04 {
@@ -8191,7 +8191,7 @@
   --police-texte: "Barlow";
 }
 
-/* AUTO-06 · Vert bouteille & Jaune soleil · Automobile & garage · Fond blanc
+/* AUTO-06 · Grenat & Vert bouteille · Automobile & garage · Fond blanc
    Polices : Big Shoulders Display (titres) + IBM Plex Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-auto-06 {
@@ -8209,20 +8209,20 @@
   --police-texte: "IBM Plex Sans";
 }
 
-/* AUTO-07 · Rose pâle & Bleu canard · Automobile & garage · Fond teinté
+/* AUTO-07 · Bleu glacier & Bleu canard II · Automobile & garage · Fond teinté
    Polices : Dela Gothic One (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-auto-07 {
-  --fond: #FFD9D2;
-  --surface: #FFF6F4;
-  --texte: #2D1611;
-  --texte-doux: #6F534D;
-  --primaire: #2D1611;
-  --secondaire: #006DA6;
-  --accent: #F8C427;
-  --sur-primaire: #FAF3E1;
-  --sur-secondaire: #FAF3E1;
-  --sur-accent: #2D1611;
+  --fond: #B3E1FF;
+  --surface: #EAF5FD;
+  --texte: #06151E;
+  --texte-doux: #42535E;
+  --primaire: #931021;
+  --secondaire: #007DB3;
+  --accent: #FFAD77;
+  --sur-primaire: #FAF4E7;
+  --sur-secondaire: #FFFDF8;
+  --sur-accent: #06151E;
   --police-titres: "Dela Gothic One";
   --police-texte: "Space Grotesk";
 }
@@ -8263,7 +8263,7 @@
   --police-texte: "IBM Plex Sans";
 }
 
-/* AUTO-10 · Vert mousse & Abricot · Automobile & garage · Fond blanc
+/* AUTO-10 · Vert sapin & Vert mousse · Automobile & garage · Fond blanc
    Polices : Dela Gothic One (titres) + Space Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-auto-10 {
@@ -8281,7 +8281,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* ENER-01 · Vert nuit & Jaune soleil II · Énergie solaire & environnement · Fond profond
+/* ENER-01 · Vert nuit & Jaune soleil · Énergie solaire & environnement · Fond profond
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ener-01 {
@@ -8299,7 +8299,7 @@
   --police-texte: "Red Hat Text";
 }
 
-/* ENER-02 · Jaune soleil & Vert jade · Énergie solaire & environnement · Fond blanc
+/* ENER-02 · Vert sapin & Jaune soleil II · Énergie solaire & environnement · Fond blanc
    Polices : Big Shoulders Display (titres) + IBM Plex Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ener-02 {
@@ -8317,7 +8317,7 @@
   --police-texte: "IBM Plex Sans";
 }
 
-/* ENER-03 · Sarcelle & Vert néon · Énergie solaire & environnement · Fond blanc
+/* ENER-03 · Vert sapin & Sarcelle II · Énergie solaire & environnement · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ener-03 {
@@ -8335,7 +8335,7 @@
   --police-texte: "Figtree";
 }
 
-/* ENER-04 · Vert prairie & Vert jade · Énergie solaire & environnement · Fond blanc
+/* ENER-04 · Olive nuit & Vert prairie · Énergie solaire & environnement · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ener-04 {
@@ -8407,7 +8407,7 @@
   --police-texte: "Figtree";
 }
 
-/* ENER-08 · Mandarine & Vert pomme · Énergie solaire & environnement · Fond blanc
+/* ENER-08 · Vert bouteille & Mandarine · Énergie solaire & environnement · Fond blanc
    Polices : Big Shoulders Display (titres) + IBM Plex Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ener-08 {
@@ -8461,7 +8461,7 @@
   --police-texte: "Figtree";
 }
 
-/* AGRI-01 · Moutarde & Orange brûlé · Agriculture & agro-business · Fond blanc
+/* AGRI-01 · Café & Moutarde · Agriculture & agro-business · Fond blanc
    Polices : Zilla Slab (titres) + Source Sans 3 (texte)
    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-agri-01 {
@@ -8497,7 +8497,7 @@
   --police-texte: "Figtree";
 }
 
-/* AGRI-03 · Cacao & Abricot · Agriculture & agro-business · Fond blanc
+/* AGRI-03 · Vert palmier & Cacao · Agriculture & agro-business · Fond blanc
    Polices : Anton (titres) + Barlow (texte)
    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-agri-03 {
@@ -8515,7 +8515,7 @@
   --police-texte: "Barlow";
 }
 
-/* AGRI-04 · Laiton & Brique · Agriculture & agro-business · Fond blanc
+/* AGRI-04 · Vert forêt & Laiton · Agriculture & agro-business · Fond blanc
    Polices : Zilla Slab (titres) + Source Sans 3 (texte)
    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-agri-04 {
@@ -8587,7 +8587,7 @@
   --police-texte: "Barlow";
 }
 
-/* AGRI-08 · Vert nuit & Rouge vif · Agriculture & agro-business · Fond blanc
+/* AGRI-08 · Chocolat & Vert nuit · Agriculture & agro-business · Fond blanc
    Polices : Fraunces (titres) + Figtree (texte)
    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400&family=Figtree:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-agri-08 {
@@ -8641,7 +8641,7 @@
   --police-texte: "Barlow";
 }
 
-/* HOTL-01 · Vert émeraude & Saumon · Hôtel & résidence · Fond blanc
+/* HOTL-01 · Tabac & Vert émeraude · Hôtel & résidence · Fond blanc
    Polices : Spectral (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-hotl-01 {
@@ -8677,7 +8677,7 @@
   --police-texte: "Jost";
 }
 
-/* HOTL-03 · Sarcelle & Vert jade · Hôtel & résidence · Fond blanc
+/* HOTL-03 · Chocolat & Sarcelle · Hôtel & résidence · Fond blanc
    Polices : Darker Grotesque (titres) + Hanken Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@900&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-hotl-03 {
@@ -8695,7 +8695,7 @@
   --police-texte: "Hanken Grotesk";
 }
 
-/* HOTL-04 · Caramel & Pêche · Hôtel & résidence · Fond blanc
+/* HOTL-04 · Vert sapin & Caramel · Hôtel & résidence · Fond blanc
    Polices : Spectral (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-hotl-04 {
@@ -8713,7 +8713,7 @@
   --police-texte: "Karla";
 }
 
-/* HOTL-05 · Chocolat & Mandarine · Hôtel & résidence · Fond blanc
+/* HOTL-05 · Vert sapin & Chocolat II · Hôtel & résidence · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-hotl-05 {
@@ -8821,7 +8821,7 @@
   --police-texte: "Hanken Grotesk";
 }
 
-/* VOYG-01 · Vert émeraude & Terracotta · Agence de voyage & tourisme · Fond blanc
+/* VOYG-01 · Bleu pétrole & Vert émeraude · Agence de voyage & tourisme · Fond blanc
    Polices : Spectral (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-voyg-01 {
@@ -8875,7 +8875,7 @@
   --police-texte: "DM Sans";
 }
 
-/* VOYG-04 · Lagon & Vert jade · Agence de voyage & tourisme · Fond blanc
+/* VOYG-04 · Mandarine & Lagon · Agence de voyage & tourisme · Fond blanc
    Polices : Spectral (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-voyg-04 {
@@ -8929,7 +8929,7 @@
   --police-texte: "Karla";
 }
 
-/* VOYG-07 · Vert nuit & Mandarine · Agence de voyage & tourisme · Fond blanc
+/* VOYG-07 · Vert bouteille & Vert nuit · Agence de voyage & tourisme · Fond blanc
    Polices : Shrikhand (titres) + DM Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-voyg-07 {
@@ -8965,7 +8965,7 @@
   --police-texte: "Epilogue";
 }
 
-/* VOYG-09 · Jaune soleil & Brique · Agence de voyage & tourisme · Fond blanc
+/* VOYG-09 · Ébène & Jaune soleil · Agence de voyage & tourisme · Fond blanc
    Polices : Spectral (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-voyg-09 {
@@ -9001,7 +9001,7 @@
   --police-texte: "DM Sans";
 }
 
-/* EVNT-01 · Brique & Jaune soleil II · Événementiel & mariage · Fond blanc
+/* EVNT-01 · Vert palmier & Brique · Événementiel & mariage · Fond blanc
    Polices : Gilda Display (titres) + Mulish (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Mulish:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-evnt-01 {
@@ -9037,7 +9037,7 @@
   --police-texte: "Jost";
 }
 
-/* EVNT-03 · Aubergine & Jaune soleil III · Événementiel & mariage · Fond profond
+/* EVNT-03 · Aubergine & Jaune soleil · Événementiel & mariage · Fond profond
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-evnt-03 {
@@ -9073,7 +9073,7 @@
   --police-texte: "Mulish";
 }
 
-/* EVNT-05 · Corail & Jaune soleil IV · Événementiel & mariage · Fond blanc
+/* EVNT-05 · Vert sapin & Corail · Événementiel & mariage · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-evnt-05 {
@@ -9109,7 +9109,7 @@
   --police-texte: "Mulish";
 }
 
-/* EVNT-07 · Aubergine & Hibiscus · Événementiel & mariage · Fond blanc
+/* EVNT-07 · Mûre & Aubergine · Événementiel & mariage · Fond blanc
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-evnt-07 {
@@ -9145,7 +9145,7 @@
   --police-texte: "Jost";
 }
 
-/* EVNT-09 · Vert jade & Jaune soleil IV · Événementiel & mariage · Fond blanc
+/* EVNT-09 · Violine & Vert jade · Événementiel & mariage · Fond blanc
    Polices : Gilda Display (titres) + Mulish (texte)
    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Mulish:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-evnt-09 {
@@ -9181,7 +9181,7 @@
   --police-texte: "Space Mono";
 }
 
-/* MUSI-01 · Jaune soleil & Rouge vif · Musique, label & artistes · Fond blanc
+/* MUSI-01 · Bleu indigo & Jaune soleil · Musique, label & artistes · Fond blanc
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-musi-01 {
@@ -9217,7 +9217,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* MUSI-03 · Brique & Moutarde · Musique, label & artistes · Fond blanc
+/* MUSI-03 · Bleu marine & Brique · Musique, label & artistes · Fond blanc
    Polices : Bebas Neue (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-musi-03 {
@@ -9235,7 +9235,7 @@
   --police-texte: "Archivo";
 }
 
-/* MUSI-04 · Sarcelle & Moutarde · Musique, label & artistes · Fond blanc
+/* MUSI-04 · Violine & Sarcelle · Musique, label & artistes · Fond blanc
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-musi-04 {
@@ -9325,7 +9325,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* MUSI-09 · Vert sapin & Bleu horizon III · Musique, label & artistes · Fond profond
+/* MUSI-09 · Vert sapin & Bleu horizon V · Musique, label & artistes · Fond profond
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-musi-09 {
@@ -9343,7 +9343,7 @@
   --police-texte: "Space Mono";
 }
 
-/* MUSI-10 · Vert prairie & Orchidée · Musique, label & artistes · Fond blanc
+/* MUSI-10 · Vert forêt & Vert prairie II · Musique, label & artistes · Fond blanc
    Polices : Bebas Neue (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-musi-10 {
@@ -9379,7 +9379,7 @@
   --police-texte: "Chivo Mono";
 }
 
-/* PHOT-02 · Lagon & Rouge vif · Photo, vidéo & création · Fond blanc
+/* PHOT-02 · Mandarine & Lagon II · Photo, vidéo & création · Fond blanc
    Polices : Darker Grotesque (titres) + Hanken Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@900&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-phot-02 {
@@ -9397,7 +9397,7 @@
   --police-texte: "Hanken Grotesk";
 }
 
-/* PHOT-03 · Ocre & Terracotta II · Photo, vidéo & création · Fond blanc
+/* PHOT-03 · Bleu pétrole & Ocre · Photo, vidéo & création · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-phot-03 {
@@ -9433,7 +9433,7 @@
   --police-texte: "Chivo Mono";
 }
 
-/* PHOT-05 · Rouille & Pêche · Photo, vidéo & création · Fond blanc
+/* PHOT-05 · Bordeaux nuit & Rouille · Photo, vidéo & création · Fond blanc
    Polices : Darker Grotesque (titres) + Hanken Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@900&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-phot-05 {
@@ -9451,7 +9451,7 @@
   --police-texte: "Hanken Grotesk";
 }
 
-/* PHOT-06 · Bordeaux & Mandarine · Photo, vidéo & création · Fond blanc
+/* PHOT-06 · Bleu pétrole & Bordeaux · Photo, vidéo & création · Fond blanc
    Polices : Chivo (titres) + Chivo Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@900&family=Chivo+Mono:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-phot-06 {
@@ -9541,7 +9541,7 @@
   --police-texte: "Jost";
 }
 
-/* SPRT-01 · Vert prairie & Jaune soleil III · Club & association sportive · Fond blanc
+/* SPRT-01 · Bleu denim & Vert prairie · Club & association sportive · Fond blanc
    Polices : Bebas Neue (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-sprt-01 {
@@ -9595,7 +9595,7 @@
   --police-texte: "Archivo";
 }
 
-/* SPRT-04 · Vert prairie & Moutarde · Club & association sportive · Fond blanc
+/* SPRT-04 · Grenat & Vert prairie · Club & association sportive · Fond blanc
    Polices : Bebas Neue (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-sprt-04 {
@@ -9685,7 +9685,7 @@
   --police-texte: "Space Grotesk";
 }
 
-/* SPRT-09 · Mandarine & Vert néon · Club & association sportive · Fond blanc
+/* SPRT-09 · Bleu marine & Mandarine · Club & association sportive · Fond blanc
    Polices : Bebas Neue (titres) + Archivo (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-sprt-09 {
@@ -9721,7 +9721,7 @@
   --police-texte: "Archivo";
 }
 
-/* ARTS-01 · Corail & Jaune soleil V · Galerie, musée & arts · Fond coloré
+/* ARTS-01 · Corail & Jaune soleil III · Galerie, musée & arts · Fond coloré
    Polices : Chivo (titres) + Chivo Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Chivo:wght@900&family=Chivo+Mono:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arts-01 {
@@ -9739,7 +9739,7 @@
   --police-texte: "Chivo Mono";
 }
 
-/* ARTS-02 · Jaune soleil & Magenta · Galerie, musée & arts · Fond blanc
+/* ARTS-02 · Corail & Jaune soleil IV · Galerie, musée & arts · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arts-02 {
@@ -9793,7 +9793,7 @@
   --police-texte: "Chivo Mono";
 }
 
-/* ARTS-05 · Jaune soleil & Rose bonbon · Galerie, musée & arts · Fond blanc
+/* ARTS-05 · Bordeaux & Jaune soleil III · Galerie, musée & arts · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arts-05 {
@@ -9829,7 +9829,7 @@
   --police-texte: "Chivo Mono";
 }
 
-/* ARTS-07 · Brique & Bleu cobalt · Galerie, musée & arts · Fond blanc
+/* ARTS-07 · Bordeaux & Brique · Galerie, musée & arts · Fond blanc
    Polices : Newsreader (titres) + Newsreader (texte)
    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet"> */
 .palette-arts-07 {
@@ -9847,7 +9847,7 @@
   --police-texte: "Newsreader";
 }
 
-/* ARTS-08 · Framboise & Vert jade · Galerie, musée & arts · Fond blanc
+/* ARTS-08 · Bordeaux & Framboise · Galerie, musée & arts · Fond blanc
    Polices : Bodoni Moda (titres) + Jost (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Jost:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-arts-08 {
@@ -9991,7 +9991,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* ECOM-06 · Vert émeraude & Bleu azur · E-commerce & boutique en ligne · Fond blanc
+/* ECOM-06 · Ocre & Vert émeraude · E-commerce & boutique en ligne · Fond blanc
    Polices : Syne (titres) + Epilogue (texte)
    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Epilogue:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ecom-06 {
@@ -10009,7 +10009,7 @@
   --police-texte: "Epilogue";
 }
 
-/* ECOM-07 · Vert sapin & Bleu canard II · E-commerce & boutique en ligne · Fond blanc
+/* ECOM-07 · Ocre & Vert sapin II · E-commerce & boutique en ligne · Fond blanc
    Polices : Shrikhand (titres) + DM Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ecom-07 {
@@ -10027,7 +10027,7 @@
   --police-texte: "DM Sans";
 }
 
-/* ECOM-08 · Bissap & Vert jade · E-commerce & boutique en ligne · Fond blanc
+/* ECOM-08 · Mandarine & Bissap · E-commerce & boutique en ligne · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-ecom-08 {
@@ -10045,7 +10045,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* ECOM-09 · Rose bonbon & Vert jade · E-commerce & boutique en ligne · Fond blanc
+/* ECOM-09 · Mandarine & Rose bonbon · E-commerce & boutique en ligne · Fond blanc
    Polices : Syne (titres) + Epilogue (texte)
    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Epilogue:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-ecom-09 {
@@ -10081,7 +10081,7 @@
   --police-texte: "DM Sans";
 }
 
-/* SUPR-01 · Vert palmier & Moutarde · Supermarché & distribution · Fond blanc
+/* SUPR-01 · Vert nuit & Vert palmier · Supermarché & distribution · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-supr-01 {
@@ -10099,7 +10099,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* SUPR-02 · Grenat & Vert prairie · Supermarché & distribution · Fond blanc
+/* SUPR-02 · Bleu indigo & Grenat · Supermarché & distribution · Fond blanc
    Polices : Shrikhand (titres) + DM Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-supr-02 {
@@ -10117,7 +10117,7 @@
   --police-texte: "DM Sans";
 }
 
-/* SUPR-03 · Bordeaux & Bleu horizon · Supermarché & distribution · Fond profond
+/* SUPR-03 · Bordeaux & Bleu horizon II · Supermarché & distribution · Fond profond
    Polices : Anton (titres) + Barlow (texte)
    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-supr-03 {
@@ -10189,7 +10189,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* SUPR-07 · Vert pomme & Jaune soleil II · Supermarché & distribution · Fond blanc
+/* SUPR-07 · Bordeaux & Vert pomme · Supermarché & distribution · Fond blanc
    Polices : Anton (titres) + Barlow (texte)
    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-supr-07 {
@@ -10207,7 +10207,7 @@
   --police-texte: "Barlow";
 }
 
-/* SUPR-08 · Mandarine & Bleu cobalt · Supermarché & distribution · Fond blanc
+/* SUPR-08 · Vert forêt & Mandarine · Supermarché & distribution · Fond blanc
    Polices : Shrikhand (titres) + DM Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-supr-08 {
@@ -10225,7 +10225,7 @@
   --police-texte: "DM Sans";
 }
 
-/* SUPR-09 · Mandarine & Vert sapin · Supermarché & distribution · Fond coloré
+/* SUPR-09 · Mandarine & Vert sapin II · Supermarché & distribution · Fond coloré
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-supr-09 {
@@ -10261,7 +10261,7 @@
   --police-texte: "Barlow";
 }
 
-/* SERV-01 · Bleu marine & Vert jade · Nettoyage & services à domicile · Fond blanc
+/* SERV-01 · Bleu denim & Bleu marine · Nettoyage & services à domicile · Fond blanc
    Polices : Familjen Grotesk (titres) + Familjen Grotesk (texte)
    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap" rel="stylesheet"> */
 .palette-serv-01 {
@@ -10297,7 +10297,7 @@
   --police-texte: "Lexend";
 }
 
-/* SERV-03 · Sarcelle & Vert pomme · Nettoyage & services à domicile · Fond blanc
+/* SERV-03 · Bleu marine & Sarcelle · Nettoyage & services à domicile · Fond blanc
    Polices : Public Sans (titres) + Public Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet"> */
 .palette-serv-03 {
@@ -10369,7 +10369,7 @@
   --police-texte: "Familjen Grotesk";
 }
 
-/* SERV-07 · Vert moringa & Abricot · Nettoyage & services à domicile · Fond blanc
+/* SERV-07 · Bleu pétrole & Vert moringa · Nettoyage & services à domicile · Fond blanc
    Polices : Public Sans (titres) + Public Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet"> */
 .palette-serv-07 {
@@ -10387,7 +10387,7 @@
   --police-texte: "Public Sans";
 }
 
-/* SERV-08 · Vert sapin & Pêche II · Nettoyage & services à domicile · Fond blanc
+/* SERV-08 · Vert sapin & Pêche · Nettoyage & services à domicile · Fond blanc
    Polices : Lexend (titres) + Lexend (texte)
    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-serv-08 {
@@ -10477,7 +10477,7 @@
   --police-texte: "Public Sans";
 }
 
-/* ONGA-03 · Vert prairie & Lagon · ONG & association · Fond blanc
+/* ONGA-03 · Vert palmier & Vert prairie · ONG & association · Fond blanc
    Polices : Newsreader (titres) + Newsreader (texte)
    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet"> */
 .palette-onga-03 {
@@ -10495,7 +10495,7 @@
   --police-texte: "Newsreader";
 }
 
-/* ONGA-04 · Mandarine & Lagon · ONG & association · Fond blanc
+/* ONGA-04 · Vert sapin & Mandarine · ONG & association · Fond blanc
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-onga-04 {
@@ -10531,7 +10531,7 @@
   --police-texte: "Public Sans";
 }
 
-/* ONGA-06 · Vert sapin & Mandarine · ONG & association · Fond profond
+/* ONGA-06 · Vert sapin & Mandarine II · ONG & association · Fond profond
    Polices : Bricolage Grotesque (titres) + Bricolage Grotesque (texte)
    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&display=swap" rel="stylesheet"> */
 .palette-onga-06 {
@@ -10567,7 +10567,7 @@
   --police-texte: "Newsreader";
 }
 
-/* ONGA-08 · Prune & Vert prairie · ONG & association · Fond blanc
+/* ONGA-08 · Ocre & Prune · ONG & association · Fond blanc
    Polices : Public Sans (titres) + Public Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet"> */
 .palette-onga-08 {
@@ -10603,7 +10603,7 @@
   --police-texte: "Bricolage Grotesque";
 }
 
-/* ONGA-10 · Rose bonbon & Pistache · ONG & association · Fond blanc
+/* ONGA-10 · Ocre & Rose bonbon · ONG & association · Fond blanc
    Polices : Newsreader (titres) + Newsreader (texte)
    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet"> */
 .palette-onga-10 {
@@ -10639,7 +10639,7 @@
   --police-texte: "Source Sans 3";
 }
 
-/* RELI-02 · Bleu marine & Jaune soleil II · Église & communauté · Fond blanc
+/* RELI-02 · Vert sapin & Bleu marine · Église & communauté · Fond blanc
    Polices : Spectral (titres) + Karla (texte)
    <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Karla:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-reli-02 {
@@ -10657,7 +10657,7 @@
   --police-texte: "Karla";
 }
 
-/* RELI-03 · Brique & Jaune soleil III · Église & communauté · Fond blanc
+/* RELI-03 · Bleu indigo & Brique · Église & communauté · Fond blanc
    Polices : Public Sans (titres) + Public Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet"> */
 .palette-reli-03 {
@@ -10765,7 +10765,7 @@
   --police-texte: "Karla";
 }
 
-/* RELI-09 · Vert gazon & Jaune soleil · Église & communauté · Fond blanc
+/* RELI-09 · Olive nuit & Vert gazon · Église & communauté · Fond blanc
    Polices : Libre Caslon Display (titres) + Source Sans 3 (texte)
    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-reli-09 {
@@ -10783,7 +10783,7 @@
   --police-texte: "Source Sans 3";
 }
 
-/* RELI-10 · Vert pomme & Jaune soleil III · Église & communauté · Fond blanc
+/* RELI-10 · Vert sapin & Vert pomme · Église & communauté · Fond blanc
    Polices : Public Sans (titres) + Public Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet"> */
 .palette-reli-10 {
@@ -10819,7 +10819,7 @@
   --police-texte: "Schibsted Grotesk";
 }
 
-/* MEDI-02 · Bleu azur & Jaune soleil · Média, presse & podcast · Fond blanc
+/* MEDI-02 · Bordeaux & Bleu azur · Média, presse & podcast · Fond blanc
    Polices : Newsreader (titres) + Newsreader (texte)
    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet"> */
 .palette-medi-02 {
@@ -10837,7 +10837,7 @@
   --police-texte: "Newsreader";
 }
 
-/* MEDI-03 · Acajou & Moutarde · Média, presse & podcast · Fond blanc
+/* MEDI-03 · Bleu marine & Acajou · Média, presse & podcast · Fond blanc
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-medi-03 {
@@ -10873,7 +10873,7 @@
   --police-texte: "Schibsted Grotesk";
 }
 
-/* MEDI-05 · Framboise & Jaune soleil · Média, presse & podcast · Fond blanc
+/* MEDI-05 · Bordeaux nuit & Framboise · Média, presse & podcast · Fond blanc
    Polices : Newsreader (titres) + Newsreader (texte)
    <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&display=swap" rel="stylesheet"> */
 .palette-medi-05 {
@@ -10909,7 +10909,7 @@
   --police-texte: "Schibsted Grotesk";
 }
 
-/* MEDI-07 · Cacao & Jaune soleil · Média, presse & podcast · Fond blanc
+/* MEDI-07 · Bissap & Cacao · Média, presse & podcast · Fond blanc
    Polices : Unbounded (titres) + Space Mono (texte)
    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"> */
 .palette-medi-07 {
@@ -10999,7 +10999,7 @@
   --police-texte: "Public Sans";
 }
 
-/* PUBL-02 · Vert sapin & Jaune soleil V · Administration & collectivité · Fond blanc
+/* PUBL-02 · Bleu marine & Vert sapin · Administration & collectivité · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-publ-02 {
@@ -11035,7 +11035,7 @@
   --police-texte: "Source Sans 3";
 }
 
-/* PUBL-04 · Vert moringa & Jaune soleil · Administration & collectivité · Fond blanc
+/* PUBL-04 · Bleu indigo & Vert moringa · Administration & collectivité · Fond blanc
    Polices : Public Sans (titres) + Public Sans (texte)
    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet"> */
 .palette-publ-04 {
@@ -11089,7 +11089,7 @@
   --police-texte: "Public Sans";
 }
 
-/* PUBL-07 · Bleu denim & Jaune soleil · Administration & collectivité · Fond blanc
+/* PUBL-07 · Vert palmier & Bleu denim · Administration & collectivité · Fond blanc
    Polices : Libre Caslon Display (titres) + Source Sans 3 (texte)
    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-publ-07 {
@@ -11107,7 +11107,7 @@
   --police-texte: "Source Sans 3";
 }
 
-/* PUBL-08 · Vert palmier & Terracotta · Administration & collectivité · Fond blanc
+/* PUBL-08 · Bleu indigo & Vert palmier II · Administration & collectivité · Fond blanc
    Polices : Red Hat Display (titres) + Red Hat Text (texte)
    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet"> */
 .palette-publ-08 {
