@@ -148,7 +148,7 @@ function children(el: Element, name?: string): Element[] {
   return out;
 }
 
-function pickMeter(beats: number, beatType: number): MeterId {
+export function pickMeter(beats: number, beatType: number): MeterId {
   const id = `${beats}/${beatType}` as MeterId;
   if (ALL_METER_IDS.includes(id)) return id;
   if (beatType === 4 && beats === 1) return '2/4';

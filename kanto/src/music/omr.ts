@@ -1,0 +1,102 @@
+// Conversion de la partition lue par l'IA (photo ou PDF) en partition Kanto.
+// Format demandé à l'IA : une liste de jetons par voix, « G4:4 » = sol4 d'une noire
+// (durée en doubles croches), « r:8 » = silence d'une blanche, « ~ » à la fin = liée à la suivante.
+import { meterInfo } from './meter';
+import { pickMeter } from './musicxml';
+import { layoutMeasures } from './quantize';
+import type { Key, Note, Score, VoiceId } from './types';
+
+export interface OmrJson {
+  title?: string;
+  key?: { fifths?: number; mode?: string };
+  time?: { beats?: number; beatType?: number };
+  tempo?: number;
+  /** Durée (doubles croches) de la levée, 0 s'il n'y en a pas. */
+  pickup?: number;
+  voices?: Partial<Record<VoiceId, string[]>>;
+  /** Une syllabe par note chantée du soprano ; « - » à la fin si le mot continue ; null = mélisme. */
+  lyrics?: (string | null)[];
+}
+
+const STEP: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+export function parseToken(tok: string): { pitch: number | null; dur: number; tie: boolean } | null {
+  const m = /^\s*(r|([A-G])(#{1,2}|b{1,2}|n)?(-?\d))\s*:\s*(\d+(?:\.\d+)?)\s*(~)?\s*$/i.exec(tok);
+  if (!m) return null;
+  const dur = Math.round(parseFloat(m[5]));
+  if (!(dur > 0) || dur > 64) return null;
+  if (m[1].toLowerCase() === 'r') return { pitch: null, dur, tie: false };
+  const acc = m[3] ?? '';
+  const alter = acc.startsWith('#') ? acc.length : acc.startsWith('b') ? -acc.length : 0;
+  const pitch = 12 * (parseInt(m[4], 10) + 1) + STEP[m[2].toUpperCase()] + alter;
+  if (pitch < 28 || pitch > 96) return null;
+  return { pitch, dur, tie: !!m[6] };
+}
+
+export function omrToScore(j: OmrJson): { score: Score; warnings: string[] } {
+  const warnings: string[] = [];
+  const meter = pickMeter(Number(j.time?.beats) || 4, Number(j.time?.beatType) || 4);
+  const mi = meterInfo(meter);
+  const f = Math.max(-7, Math.min(7, Math.round(Number(j.key?.fifths) || 0)));
+  const mode = j.key?.mode === 'minor' ? 'minor' : 'major';
+  const majorTonic = (((f * 7) % 12) + 12) % 12;
+  const key: Key = { tonic: mode === 'major' ? majorTonic : (majorTonic + 9) % 12, mode };
+  // Levée : on la place en fin de première mesure pour garder les temps forts au bon endroit.
+  const pickup = Math.round(Number(j.pickup) || 0);
+  const lead = pickup > 0 && pickup < mi.measureTicks ? mi.measureTicks - pickup : 0;
+
+  const voices: Partial<Record<VoiceId, Note[]>> = {};
+  let bad = 0;
+  for (const v of ['S', 'A', 'T', 'B'] as VoiceId[]) {
+    const toks = j.voices?.[v];
+    if (!Array.isArray(toks) || !toks.length) continue;
+    const notes: Note[] = [];
+    let t = lead;
+    if (lead) notes.push({ pitch: null, start: 0, dur: lead });
+    for (const tok of toks.slice(0, 2000)) {
+      const p = parseToken(String(tok));
+      if (!p) {
+        bad++;
+        continue;
+      }
+      notes.push({ pitch: p.pitch, start: t, dur: p.dur, tieNext: p.tie && p.pitch != null ? true : undefined });
+      t += p.dur;
+    }
+    if (notes.some((n) => n.pitch != null)) voices[v] = notes;
+  }
+  if (!voices.S) {
+    // Une seule voix lue sous un autre nom : elle devient la mélodie.
+    const first = (['A', 'T', 'B'] as VoiceId[]).find((v) => voices[v]);
+    if (!first) throw new Error('Aucune note n’a été reconnue sur cette partition.');
+    voices.S = voices[first];
+    delete voices[first];
+  }
+  if (bad) warnings.push(`${bad} élément(s) illisible(s) ont été ignorés.`);
+
+  // Toutes les voix ont le même nombre de mesures.
+  const ends = Object.values(voices).map((n) => n!.reduce((m, x) => Math.max(m, x.start + x.dur), 0));
+  const measures = Math.max(1, ...ends.map((e) => Math.ceil(e / mi.measureTicks)));
+  const lengths = new Set(ends.map((e) => Math.ceil(e / mi.measureTicks)));
+  if (lengths.size > 1) warnings.push('Les voix n’ont pas toutes la même longueur : vérifiez la fin de chaque voix.');
+  for (const v of Object.keys(voices) as VoiceId[]) voices[v] = layoutMeasures(voices[v]!, meter, measures);
+
+  // Paroles : syllabes du soprano -> texte Kanto (« Sei-gneur », « _ » pour un mélisme).
+  let lyrics = '';
+  if (Array.isArray(j.lyrics)) {
+    const parts: string[] = [];
+    for (const s of j.lyrics.slice(0, 2000)) {
+      if (s == null || String(s).trim() === '' || String(s).trim() === '_') parts.push('_ ');
+      else {
+        const txt = String(s).trim().replace(/\s+/g, '');
+        parts.push(txt.endsWith('-') ? txt : txt + ' ');
+      }
+    }
+    lyrics = parts.join('').replace(/\s+$/, '');
+  }
+  const beatQuarters = mi.beatTicks / 4;
+  const tempo = Number(j.tempo) > 20 && Number(j.tempo) < 300 ? Math.round(Number(j.tempo) / beatQuarters) : 80;
+  return {
+    score: { title: String(j.title ?? '').slice(0, 120), tempo, meter, key, voices: voices as Score['voices'], lyrics },
+    warnings,
+  };
+}

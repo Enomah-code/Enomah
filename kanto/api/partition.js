@@ -1,0 +1,124 @@
+// Fonction serveur (Vercel) : lit une photo ou un PDF de partition avec l'IA gratuite (Google Gemini)
+// et renvoie les notes de chaque voix dans un format simple que Kanto convertit en partition.
+
+const API = 'https://generativelanguage.googleapis.com/v1beta';
+const PREFERRED = [process.env.GEMINI_OMR_MODEL, 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-2.5-flash'].filter(Boolean);
+const ALLOWED_ORIGINS = [/^https:\/\/kanto[-a-z0-9]*\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/];
+const MIME = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+const MAX_BYTES = 3_200_000;
+
+export const PROMPT = `You are an expert music engraver. Read this sheet music (photo or PDF, possibly several pages) and transcribe it EXACTLY, note by note, for a choir (soprano, alto, tenor, bass).
+
+Return ONLY JSON with this shape:
+{"title": string, "key": {"fifths": number (-7..7, sharps positive, flats negative), "mode": "major"|"minor"},
+ "time": {"beats": number, "beatType": number}, "tempo": number (quarter notes per minute, 80 if absent),
+ "pickup": number (length of the anacrusis in sixteenths, 0 if none),
+ "voices": {"S": [tokens], "A": [tokens], "T": [tokens], "B": [tokens]},
+ "lyrics": [one syllable per sung soprano note, in order]}
+
+Tokens: "<pitch>:<duration>" with duration in sixteenth notes (1=16th, 2=8th, 3=dotted 8th, 4=quarter, 6=dotted quarter, 8=half, 12=dotted half, 16=whole).
+Pitch = letter A-G, accidental "#" or "b" when the SOUNDING note is altered (apply the key signature and accidentals: in G major every F is F#), then octave (C4 = middle C). Rest: "r:<duration>". Add "~" at the end of a note tied to the next one.
+- Two voices on one staff (stems up = upper voice, stems down = lower voice): split them. Treble staff: S and A. Bass staff: T and B. If a note is shared by both voices, write it in both.
+- Tenor: write the real sounding pitch (one octave below what a treble clef with an 8 shows).
+- A voice that only rests in a passage gets rests of the right length, so that all voices stay aligned measure by measure.
+- Repeats and D.S./D.C.: write the music once, as printed (do not unfold repeats).
+- If there are several verses, use only verse 1 for lyrics. A syllable followed by a hyphen keeps a final "-" (e.g. "Sei-"). Use null for a note that continues the previous syllable (melisma).
+- Only one melody line (no choir parts)? Put it in "S" and leave the others empty.
+- Be precise: check that each measure of each voice adds up to the time signature.`;
+
+export async function discoverModels(key) {
+  const r = await fetch(`${API}/models?pageSize=200`, { headers: { 'x-goog-api-key': key } });
+  if (!r.ok) return [];
+  const data = await r.json();
+  const version = (n) => parseFloat((/gemini-(\d+(?:\.\d+)?)/.exec(n) || [])[1] || '0');
+  return (data.models || [])
+    .filter((m) => (m.supportedGenerationMethods || []).includes('generateContent'))
+    .map((m) => String(m.name || '').replace(/^models\//, ''))
+    .filter((n) => /flash/.test(n) && !/(image|tts|audio|live|embed|exp|preview)/.test(n))
+    .sort((a, b) => (/lite/.test(a) ? 1 : 0) - (/lite/.test(b) ? 1 : 0) || version(b) - version(a));
+}
+
+export function validate(body) {
+  if (!body || typeof body !== 'object') throw new Error('requête vide');
+  const mime = String(body.mime || '');
+  if (!MIME.includes(mime)) throw new Error('format non pris en charge (photo JPEG/PNG/WebP ou PDF)');
+  const data = String(body.data || '').replace(/^data:[^,]*,/, '');
+  if (!/^[A-Za-z0-9+/=\s]+$/.test(data)) throw new Error('fichier illisible');
+  const bytes = Math.floor((data.replace(/\s/g, '').length * 3) / 4);
+  if (bytes > MAX_BYTES) throw new Error('fichier trop lourd (3 Mo au plus)');
+  return { mime, data: data.replace(/\s/g, '') };
+}
+
+export function parseAnswer(text) {
+  const json = JSON.parse(String(text).replace(/^```(json)?|```$/g, '').trim());
+  if (!json || typeof json !== 'object' || !json.voices) throw new Error('réponse sans notes');
+  return json;
+}
+
+export default async function handler(req, res) {
+  const origin = req.headers.origin || '';
+  if (ALLOWED_ORIGINS.some((r) => r.test(origin))) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Methods', 'POST');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    return res.status(204).end();
+  }
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Méthode non permise' });
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return res.status(503).json({ error: 'IA non configurée : la clé GEMINI_API_KEY manque dans les réglages Vercel du projet.' });
+  let file;
+  try {
+    file = validate(typeof req.body === 'string' ? JSON.parse(req.body) : req.body);
+  } catch (e) {
+    return res.status(400).json({ error: 'Fichier refusé : ' + e.message });
+  }
+
+  const errors = [];
+  const tried = new Set();
+  let quota = false;
+  const tryModel = async (model) => {
+    tried.add(model);
+    const r = await fetch(`${API}/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ inline_data: { mime_type: file.mime, data: file.data } }, { text: PROMPT }] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
+      }),
+    });
+    if (r.status === 429) {
+      quota = true;
+      return null;
+    }
+    if (!r.ok) {
+      const detail = await r.json().catch(() => ({}));
+      errors.push(`${model} : ${r.status}${detail?.error?.message ? ' ' + String(detail.error.message).slice(0, 120) : ''}`);
+      return null;
+    }
+    const data = await r.json();
+    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') ?? '';
+    try {
+      return { score: parseAnswer(text), model };
+    } catch (e) {
+      errors.push(`${model} : ${e.message}`);
+      return null;
+    }
+  };
+  try {
+    for (const model of PREFERRED) {
+      const out = await tryModel(model);
+      if (out) return res.status(200).json(out);
+    }
+    for (const model of (await discoverModels(key)).filter((m) => !tried.has(m)).slice(0, 3)) {
+      const out = await tryModel(model);
+      if (out) return res.status(200).json(out);
+    }
+  } catch (e) {
+    errors.push(e.message);
+  }
+  if (quota) return res.status(429).json({ error: 'Quota gratuit de l’IA atteint pour le moment. Réessayez plus tard.' });
+  return res.status(502).json({ error: 'L’IA n’a pas pu lire la partition (' + errors.slice(-3).join(' ; ') + ').' });
+}

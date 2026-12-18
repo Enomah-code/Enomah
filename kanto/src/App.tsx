@@ -1,6 +1,7 @@
 import abcjs from 'abcjs';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { askAiChords } from './ai';
+import { readScoreFromPicture } from './omrClient';
 import { analyzeInWorker } from './audio/analyze';
 import { decodeAudioFile, Recorder } from './audio/recorder';
 import { EditorBar, type EditAction } from './components/EditorBar';
@@ -73,6 +74,7 @@ export default function App() {
   const [style, setStyle] = useState<StyleId>('benin');
   const [accomp, setAccomp] = useState(true);
   const [aiBusy, setAiBusy] = useState(false);
+  const [omrBusy, setOmrBusy] = useState(false);
   /** Durée de saisie (comme le mode de saisie de MuseScore) : utilisée quand on écrit sur un silence. */
   const [inputDur, setInputDur] = useState(4);
 
@@ -428,6 +430,27 @@ export default function App() {
     }
   };
 
+  const importPicture = async (file: File) => {
+    setError(null);
+    setNotice(null);
+    setOmrBusy(true);
+    try {
+      const { score, warnings } = await readScoreFromPicture(file);
+      if (!score.title) score.title = file.name.replace(/\.[^.]+$/, '');
+      if (audioUrl) URL.revokeObjectURL(audioUrl);
+      setAudioUrl(null);
+      openDoc(score);
+      setNotice(
+        'Partition lue par l’IA. Relisez-la avec l’original : l’IA peut se tromper sur une note ou un rythme. Touchez une note pour la corriger, puis harmonisez ou écoutez.' +
+          (warnings.length ? ' ' + warnings.join(' ') : ''),
+      );
+    } catch (e) {
+      setError('Lecture impossible : ' + String((e as Error)?.message ?? e));
+    } finally {
+      setOmrBusy(false);
+    }
+  };
+
   const loadDemo = () => {
     if (audioUrl) URL.revokeObjectURL(audioUrl);
     setAudioUrl(null);
@@ -625,6 +648,24 @@ export default function App() {
           </div>
 
           <div className="alt">
+            <label className={'ghost file ai' + (omrBusy ? ' busy' : '')}>
+              {omrBusy ? (
+                <>
+                  <span className="spinner dark" aria-hidden /> Lecture de la partition… (jusqu’à 2 minutes)
+                </>
+              ) : (
+                '📷 Photo ou PDF d’une partition (IA)'
+              )}
+              <input
+                type="file"
+                accept="image/*,application/pdf,.pdf"
+                disabled={phase !== 'idle' || omrBusy}
+                onChange={(e) => {
+                  if (e.target.files?.[0]) importPicture(e.target.files[0]);
+                  e.target.value = '';
+                }}
+              />
+            </label>
             <label className="ghost file">
               Importer une partition (MusicXML)
               <input
@@ -661,7 +702,7 @@ export default function App() {
             {metronome
               ? 'Une mesure de décompte, puis chantez sur les clics. Une seule voix à la fois, dans un endroit calme.'
               : 'Chantez librement : le tempo sera estimé, vous pourrez le corriger ensuite.'}{' '}
-            Depuis MuseScore : « Fichier → Exporter → MusicXML », puis importez le fichier ici.
+            Une photo ou un PDF de partition est lu par l’IA gratuite (le fichier est envoyé à Google). Depuis MuseScore : « Fichier → Exporter → MusicXML », puis importez le fichier ici.
           </p>
           {error && (
             <p className="error" role="alert">
