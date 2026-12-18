@@ -1,0 +1,615 @@
+/* NUANCES v3 — guide imprimé (A4), habillage Emk Blue Diamond.
+   Pages blanches (les couleurs des palettes restent lisibles), titres Oswald, texte Open Sans,
+   bleu diamant #0064D2 pour les repères, bleu clair #3D8BFF en simple filet (plus de doré), pages « nuit » pour les ouvertures. */
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+:root { --ink: #151A23; --mut: #5A6372; --rule: #DDE2EA; --box: #F2F4F7; --blue: #0064D2; --deep: #002A85; --gold: #3D8BFF; --night: #0B1530; }
+body { font-family: "open-sans", sans-serif; color: var(--ink); background: #fff; font-size: 9.4pt; line-height: 1.5; }
+.page { width: 210mm; height: 297mm; padding: 10mm 14mm 11mm; background: #fff; page-break-after: always; overflow: hidden;
+  display: flex; flex-direction: column; gap: 4.4mm; position: relative; }
+.ph { display: flex; align-items: center; gap: 4mm; font-family: "oswald"; font-weight: 500; font-size: 7.4pt; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--mut); border-bottom: 1px solid var(--rule); padding-bottom: 2.4mm; flex: 0 0 auto; }
+.ph .br { display: flex; align-items: center; gap: 1.6mm; color: var(--ink); font-weight: 600; }
+.ph .pt { flex: 1; } .ph .pn { color: var(--blue); font-weight: 600; font-size: 8.4pt; }
+.dia { width: 4.4mm; height: 3.5mm; flex: 0 0 auto; }
+h2 { font-family: "oswald"; font-weight: 600; font-size: 26pt; line-height: 1.08; letter-spacing: -.005em; color: var(--ink); }
+h3 { font-family: "oswald"; font-weight: 600; font-size: 15pt; line-height: 1.15; }
+h4 { font-family: "oswald"; font-weight: 600; font-size: 11pt; line-height: 1.2; letter-spacing: .01em; }
+.h3b { font-size: 14pt; display: flex; align-items: center; gap: 3mm; margin-top: 1.5mm; }
+.h3b::before { content: ""; width: 7mm; height: 2px; background: var(--gold); }
+.kick { font-family: "oswald"; font-weight: 500; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+.lead { font-size: 11.2pt; line-height: 1.5; color: #2B3240; max-width: 176mm; }
+b { font-weight: 600; }
+code, pre { font-family: "ibm-plex-mono", monospace; font-weight: 500; }
+.text p { max-width: 180mm; }
+.note { background: #EAF3FF; border-left: 3px solid var(--blue); padding: 3mm 4mm; font-size: 9pt; }
+
+/* ---------- couverture et dos */
+.cover, .part, .divider, .back { background: var(--night); color: #fff; }
+.cover { padding: 12mm 14mm 0; gap: 0; }
+.cvtop { display: flex; align-items: center; gap: 4mm; font-family: "oswald"; }
+.cvtop .logo { width: 20mm; height: auto; display: block; }
+.cvtop b { display: block; font-size: 13pt; letter-spacing: .14em; text-transform: uppercase; color: #9FD0FF; font-weight: 600; }
+.cvtop span { font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase; color: #9FB3D6; }
+.cv { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6mm; padding-top: 16mm; }
+.cv h1 { font-family: "oswald"; font-weight: 700; font-size: 78pt; line-height: .95; letter-spacing: .02em; }
+.cv h1::after { content: ""; display: block; width: 26mm; height: 3px; background: var(--gold); margin-top: 6mm; }
+.cvt { font-family: "oswald"; font-weight: 500; font-size: 21pt; line-height: 1.15; color: #FFFFFF; margin-top: -2mm; }
+.cvs { font-size: 13.5pt; line-height: 1.45; max-width: 160mm; color: #D8E2F2; }
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2A3A63; border-bottom: 1px solid #2A3A63; }
+.nums span { padding: 4mm 0; display: flex; flex-direction: column; font-size: 8.5pt; color: #9FB3D6; text-transform: uppercase; letter-spacing: .12em; }
+.nums b { font-family: "oswald"; font-size: 24pt; color: #fff; letter-spacing: 0; line-height: 1.1; font-weight: 600; }
+.cvm { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 2mm; }
+.cvm .mw .site { zoom: .1826; border-radius: 10px; }
+.mosaic { display: grid; grid-template-columns: repeat(31, 1fr); margin: auto -14mm 0; height: 62mm; }
+.mosaic i { display: block; }
+.back { align-items: center; justify-content: center; text-align: center; gap: 7mm; }
+.back .logo.big { width: 66mm; height: auto; display: block; }
+.back h2 { color: #fff; font-size: 24pt; }
+.back p { color: #C9D5EA; font-size: 11pt; max-width: 130mm; }
+
+/* ---------- bienvenue */
+.why2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.why2 > div { background: var(--box); padding: 4mm 5mm; border-top: 3px solid var(--blue); }
+.why2 > div:first-child { border-top-color: #9AA3B2; }
+.why2 h4 { margin-bottom: 1.4mm; }
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.step { border: 1px solid var(--rule); padding: 4.5mm; display: flex; flex-direction: column; gap: 1.6mm; }
+.step b { font-family: "oswald"; font-size: 28pt; line-height: 1; color: var(--blue); font-weight: 700; }
+.step h4 { font-size: 12.5pt; }
+.step p { font-size: 9pt; color: #2B3240; }
+.pack { border-collapse: collapse; width: 100%; font-size: 9pt; }
+.pack td { padding: 2.4mm 3mm; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.pack td:first-child { width: 52mm; font-family: "oswald"; font-size: 10.5pt; }
+.pack td:first-child b { font-weight: 500; }
+
+/* ---------- plan, index */
+.parts { display: flex; flex-direction: column; gap: 4.4mm; flex: 1; justify-content: space-between; }
+.prt { display: grid; grid-template-columns: 20mm 1fr; gap: 5mm; border-top: 1px solid var(--rule); padding-top: 4mm; }
+.pnum { font-family: "oswald"; font-weight: 700; font-size: 40pt; line-height: .9; color: var(--blue); }
+.prh { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.prh b { font-family: "oswald"; color: var(--blue); font-size: 10pt; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.prt p { color: var(--mut); margin: 1mm 0 2mm; }
+.toc2 { list-style: none; display: flex; flex-direction: column; gap: 1mm; }
+.toc2 li { display: flex; align-items: baseline; gap: 2mm; font-size: 9.6pt; }
+.toc2 li i { flex: 1; border-bottom: 1px dotted #AAB2C0; transform: translateY(-1mm); }
+.toc2 li b { font-family: "oswald"; font-weight: 600; color: var(--blue); }
+.toc { columns: 3; column-gap: 7mm; font-size: 9.4pt; flex: 1; }
+.toc-f { break-inside: avoid; margin-bottom: 6mm; }
+.toc-f h4 { font-size: 9.6pt; color: var(--blue); text-transform: uppercase; letter-spacing: .06em; border-bottom: 1.5px solid var(--blue); padding-bottom: .8mm; margin-bottom: 1.2mm; }
+.toc-s { display: flex; gap: 1.5mm; line-height: 2.05; }
+.toc-s .dots { flex: 1; border-bottom: 1px dotted #AAB2C0; transform: translateY(-1.4mm); }
+.toc-s span:last-child { font-family: "oswald"; font-weight: 600; }
+
+/* ---------- ouvertures de parties et de familles */
+.part, .divider { padding: 26mm 18mm 16mm; gap: 6mm; }
+.pbig, .dk { font-family: "oswald"; font-weight: 500; font-size: 13pt; letter-spacing: .22em; text-transform: uppercase; color: #9FD0FF; }
+.part h2, .divider h2 { color: #fff; font-size: 44pt; line-height: 1.02; max-width: 170mm; }
+.part h2::after, .divider h2::after { content: ""; display: block; width: 26mm; height: 3px; background: var(--gold); margin-top: 7mm; }
+.pin { font-size: 13pt; line-height: 1.5; color: #D8E2F2; max-width: 160mm; }
+.pdis { font-family: "oswald"; font-weight: 500; font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: #9FB3D6; margin-top: 8mm; }
+.toc2.dark li { font-size: 12pt; color: #fff; padding: 1.4mm 0; }
+.toc2.dark li i { border-color: #3A4C78; }
+.toc2.dark li b { color: #7FB6FF; font-size: 13pt; }
+.pfoot { margin-top: auto; display: flex; align-items: center; gap: 2mm; font-family: "oswald"; letter-spacing: .14em; font-size: 8pt; color: #9FB3D6; }
+.dt { margin-top: auto; display: grid; grid-template-columns: repeat(20, 1fr); gap: 1.2mm; }
+.part .dt { margin-bottom: 6mm; }
+.part .pfoot { margin-top: 0; }
+.dt i { display: block; aspect-ratio: 1; border-radius: 1mm; }
+
+/* ---------- partie 1 */
+.mk { display: inline-flex; align-items: center; justify-content: center; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: var(--blue);
+  color: #fff; font-style: normal; font-family: "oswald"; font-weight: 600; font-size: 8pt; margin-right: 1.5mm; flex: 0 0 auto; vertical-align: middle; }
+.anat .pal { outline: 1.5px dashed #9CC4F5; outline-offset: 2mm; margin: 2mm 0; }
+.anat .mw { position: relative; }
+.anat .mw > .mk { position: absolute; left: -3mm; top: -3mm; z-index: 3; box-shadow: 0 0 0 2px #fff; }
+.lgs { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; margin-top: 1mm; }
+.lg { display: flex; gap: 1mm; font-size: 8.8pt; }
+.lg b { font-family: "oswald"; font-size: 10.5pt; }
+.lg p { color: #2B3240; }
+.roles { border-collapse: collapse; width: 100%; font-size: 9pt; }
+.roles td { padding: 2.2mm 2.6mm; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.roles td:first-child { width: 14mm; } .roles td:first-child i { display: block; width: 11mm; height: 11mm; border-radius: 1.5mm; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.roles td:nth-child(2) { width: 34mm; } .roles td:nth-child(2) b { display: block; font-family: "oswald"; font-size: 11pt; }
+.roles code { font-size: 8pt; color: var(--mut); }
+.bar6 { display: flex; height: 20mm; border-radius: 2mm; overflow: hidden; }
+.bar6 i { display: flex; flex-direction: column; justify-content: flex-end; padding: 2mm; font-style: normal; font-size: 8pt; min-width: 15mm; }
+.bar6 i b { font-family: "oswald"; font-size: 9.5pt; }
+.sols { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm 6mm; flex: 1; align-content: center; }
+.solx { display: flex; flex-direction: column; gap: 2.4mm; }
+.solx .mw .site { zoom: .2770; }
+.solx b { font-family: "oswald"; font-size: 14pt; font-weight: 600; }
+.solx p { font-size: 8.8pt; color: #2B3240; }
+.solx .quand { color: var(--blue); font-weight: 600; }
+.solx small { font-size: 7.8pt; color: var(--mut); }
+.q4 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 5mm; }
+.q { display: flex; gap: 3mm; background: var(--box); padding: 3.4mm 4mm; }
+.q > b { font-family: "oswald"; font-size: 20pt; color: var(--blue); line-height: 1; }
+.q h4 { margin-bottom: .8mm; } .q p { font-size: 8.8pt; }
+.cliche { display: flex; gap: 2mm; }
+.cliche span { flex: 1; height: 22mm; color: #fff; font-family: "ibm-plex-mono"; font-size: 7.5pt; display: flex; align-items: flex-end; padding: 1.4mm;
+  position: relative; }
+.cliche span::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - 1px), rgba(255,255,255,.9) 50%, transparent calc(50% + 1px)); }
+
+/* ---------- partie 2 : règles et duos */
+.rgs { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; }
+.rg { display: flex; gap: 3mm; }
+.rg > span { font-family: "oswald"; font-weight: 700; color: var(--blue); font-size: 17pt; line-height: 1; width: 7mm; flex: 0 0 auto; }
+.rg b { font-family: "oswald"; font-size: 10.5pt; display: block; }
+.rg p { font-size: 8.6pt; color: #2B3240; }
+.dms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; flex: 1; align-content: start; }
+.dmini { border: 1px solid var(--rule); padding: 2.4mm 3mm; display: flex; flex-direction: column; gap: .5mm; }
+.dmini div { font-size: 12.5pt; line-height: 1.15; }
+.dmini small { font-size: 7.4pt; color: var(--mut); }
+.dmini em { font-style: normal; font-family: "oswald"; font-size: 7.8pt; color: var(--blue); letter-spacing: .06em; text-transform: uppercase; }
+.tp { gap: 4mm; }
+.duoh { display: flex; align-items: baseline; gap: 4mm; }
+.dn2 { font-family: "oswald"; font-weight: 600; color: #fff; background: var(--blue); padding: 1mm 3mm; font-size: 10pt; letter-spacing: .08em; text-transform: uppercase; }
+.duoh h2 { font-size: 22pt; }
+.spec { display: grid; grid-template-columns: 62mm 1fr; gap: 6mm; padding: 6mm 7mm; border-radius: 2mm; align-items: center; }
+.aa { font-size: 92pt; line-height: 1; }
+.smeta small, .spec2 small { font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.smeta .fn { font-size: 21pt; line-height: 1.15; }
+.smeta p { font-size: 8.8pt; margin: 1mm 0 2mm; }
+.gl { font-size: 13pt; line-height: 1.3; }
+.spec2 { display: grid; grid-template-columns: 1fr 78mm; gap: 6mm; }
+.fn2 { font-size: 16pt; line-height: 1.2; }
+.sample { font-size: 10.4pt; line-height: 1.55; margin-top: 1.5mm; }
+.num { font-size: 8.4pt; color: var(--mut); margin-top: 1.5mm; }
+.action { padding: 5mm; border-radius: 2mm; display: flex; flex-direction: column; gap: 1.6mm; }
+.action .h { font-size: 16pt; line-height: 1.12; }
+.action p { font-size: 8.8pt; }
+.action .pill { align-self: flex-start; padding: 2mm 4.5mm; border-radius: 10mm; font-size: 9pt; font-weight: 600; margin-top: 1mm; }
+.why { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; font-size: 8.8pt; }
+.why h4 { margin-bottom: 1mm; color: var(--deep); }
+.why p { margin-bottom: 2mm; }
+.reg { color: #2B3240; }
+.avoid { background: #FFF4F2; border-left: 3px solid #C8412E; padding: 2mm 3mm; }
+.users { color: #2B3240; }
+.trio h4, .scale h4 { margin-bottom: 1.6mm; color: var(--deep); }
+.minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.mini small { font-size: 7.4pt; color: var(--mut); display: block; margin-top: 1mm; }
+.mini .mw .site { zoom: .1826; border-radius: 10px; }
+.scale { border-top: 1px solid var(--rule); padding-top: 2mm; }
+.sc { display: grid; grid-template-columns: 30mm 1fr; align-items: baseline; gap: 3mm; padding: 1.2mm 0; }
+.sc em { font-style: normal; font-size: 7.6pt; color: var(--mut); text-transform: uppercase; letter-spacing: .1em; }
+.sc span { line-height: 1.15; }
+
+/* ---------- partie 3 */
+.steps { padding-left: 6mm; display: flex; flex-direction: column; gap: 1.6mm; max-width: 180mm; }
+.steps li::marker { font-family: "oswald"; font-weight: 600; color: var(--blue); }
+.check { list-style: none; display: flex; flex-direction: column; gap: 1.6mm; }
+.check li { padding-left: 6mm; position: relative; }
+.check li::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 2.6mm; height: 1.4mm; border-left: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: rotate(-45deg); }
+.prompt { background: var(--box); border: 1px solid var(--rule); padding: 4mm 5mm; font-family: "ibm-plex-mono"; font-size: 8.4pt; line-height: 1.6; }
+pre { background: #0F1A33; color: #E6EDF8; padding: 3.6mm 4.4mm; border-radius: 1.5mm; font-size: 7.9pt; line-height: 1.6; white-space: pre-wrap; }
+pre .url { word-break: break-all; color: #9FD0FF; }
+
+/* ---------- partie 4 : métiers et fiches */
+.pals { gap: 4.2mm; justify-content: space-between; }
+.sh { display: grid; grid-template-columns: 1fr 98mm; gap: 6mm; align-items: end; border-bottom: 2px solid var(--blue); padding-bottom: 2.6mm; }
+.sh h2 { font-size: 24pt; }
+.shr p { font-size: 8pt; line-height: 1.45; color: #2B3240; }
+.shr p + p { margin-top: .8mm; }
+.shr span { color: var(--mut); font-size: 7.4pt; }
+.pal { display: flex; flex-direction: column; gap: 2.4mm; flex: 0 0 auto; }
+.top { display: grid; grid-template-columns: 117mm 1fr; gap: 5mm; }
+.mw { line-height: 0; }
+.mw .site { zoom: .3685; }
+.side { display: flex; flex-direction: column; gap: 1.7mm; min-width: 0; font-size: 8.3pt; line-height: 1.45; }
+.pid { font-family: "oswald"; font-size: 7.6pt; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); display: flex; align-items: center; flex-wrap: wrap; }
+.pid b { color: var(--blue); font-weight: 600; font-size: 9pt; margin-right: 1mm; }
+.hs { color: #B4441F; font-weight: 600; margin-left: 1mm; }
+.side h3 { font-size: 13.5pt; }
+.eff { color: #2B3240; }
+.duo { display: flex; flex-direction: column; gap: .4mm; background: var(--box); padding: 2.2mm 3mm; border-left: 3px solid var(--blue); }
+.duo span { font-family: "oswald"; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.duo b { font-size: 13pt; line-height: 1.15; }
+.duo em { font-style: normal; font-size: 8pt; color: #2B3240; }
+.rec { color: #2B3240; font-size: 8pt; }
+.rec b { font-family: "oswald"; font-weight: 600; color: var(--ink); }
+.swl { font-family: "oswald"; font-size: 7.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); display: flex; align-items: center; }
+.sws { display: grid; grid-template-columns: repeat(5, 1fr) 25mm; gap: 2mm; }
+.sw { display: flex; flex-direction: column; font-size: 7.4pt; line-height: 1.32; min-width: 0; }
+.chip { height: 14mm; display: flex; align-items: flex-end; padding: 1.2mm 1.8mm; font-family: "oswald"; font-size: 9pt; font-weight: 600; margin-bottom: 1.2mm;
+  border-radius: 1.2mm; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.sw b { font-family: "oswald"; font-size: 8.6pt; font-weight: 600; }
+.sw i { font-style: normal; color: #2B3240; }
+.sw code { font-size: 7.8pt; }
+.sw small { font-size: 6.8pt; color: var(--mut); line-height: 1.25; }
+.sw.extra { background: var(--box); padding: 1.8mm 2.2mm; justify-content: center; gap: .2mm; border-radius: 1.2mm; }
+.sw.extra b { font-size: 7.6pt; }
+.meta { display: flex; justify-content: space-between; gap: 4mm; font-size: 7pt; color: var(--mut); border-top: 1px solid var(--rule); padding-top: 1.4mm; }
+
+/* =========================================================
+   LE FAUX SITE — dessiné à 1200×760 px puis réduit (zoom)
+   Polices : --ft / --fw / --tr (titres), --fx / --xw (texte)
+   ========================================================= */
+.site { width: 1200px; height: 760px; position: relative; overflow: hidden; background: var(--bg); color: var(--ink);
+  font-family: var(--fx), sans-serif; font-weight: var(--xw); line-height: 1.4; border-radius: 14px; }
+.site h1 { font-family: var(--ft), serif; font-weight: var(--fw); letter-spacing: var(--tr); line-height: 1.02; }
+.site nav { display: flex; align-items: center; gap: 30px; padding: 30px 52px 0; font-size: 15px; height: 86px; }
+.site .logo { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 27px; white-space: nowrap; }
+.site .lk { flex: 1; display: flex; gap: 28px; justify-content: center; color: var(--mut); }
+.site .nb { border: 2px solid currentColor; padding: 9px 18px; border-radius: 40px; font-weight: 600; white-space: nowrap; }
+.site .bt { display: flex; gap: 24px; align-items: center; font-size: 17px; font-weight: 600; margin-top: 30px; }
+.site .b1 { background: var(--btn); color: var(--btnt); padding: 17px 28px; border-radius: 40px; white-space: nowrap; }
+.site .b2 { border-bottom: 2px solid currentColor; padding-bottom: 3px; white-space: nowrap; }
+.site p { font-size: 19px; line-height: 1.5; color: var(--mut); max-width: 470px; margin-top: 22px; }
+.site svg { display: block; width: 100%; height: 100%; }
+.site .kk { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--mut); }
+
+/* t0 · affiche : héros + grand mot + bandeau section */
+.t0 .hero, .t3 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; padding: 34px 52px 0; height: 452px; align-items: center; }
+.t0 h1, .t3 h1 { font-size: 62px; }
+.t0 .art { height: 400px; border-radius: 10px; overflow: hidden; }
+.t0 .band { position: absolute; left: 0; right: 0; bottom: 0; height: 132px; background: var(--sec); color: var(--sect); display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr; align-items: center; padding: 0 52px; gap: 24px; }
+.t0 .band .k { font-size: 14px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+.t0 .band .n { display: flex; flex-direction: column; }
+.t0 .band .n b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 44px; line-height: 1; white-space: nowrap; }
+.t0 .band .n b.lg { font-size: 34px; }
+.t0 .band .n i { font-style: normal; font-size: 14px; opacity: .85; margin-top: 6px; }
+
+/* t1 · split : texte à gauche, aplat section à droite */
+.t1 nav { position: relative; z-index: 2; width: 640px; }
+.t1 nav .lk { display: none; }
+.t1 .split { position: absolute; inset: 0; display: grid; grid-template-columns: 640px 1fr; }
+.t1 .l { padding: 150px 52px 0; display: flex; flex-direction: column; }
+.t1 .l h1 { font-size: 58px; margin-top: 18px; }
+.t1 .r { background: var(--sec); position: relative; padding: 50px 40px; }
+.t1 .r svg { border-radius: 8px; height: 660px; }
+.t1 .float { position: absolute; left: 64px; bottom: 74px; background: var(--sf); color: var(--ink); padding: 18px 24px; border-radius: 10px;
+  display: flex; flex-direction: column; box-shadow: 0 18px 40px -20px rgba(0,0,0,.35); }
+.t1 .float b { font-family: var(--ft); font-weight: var(--fw); font-size: 40px; line-height: 1; letter-spacing: var(--tr); }
+.t1 .float span { font-size: 14px; color: var(--mut); opacity: .78; margin-top: 4px; }
+
+/* t2 · édito : grand titre + 3 cartes sur section */
+.t2 .edito { padding: 46px 52px 0; height: 420px; display: flex; flex-direction: column; }
+.t2 .edito h1 { font-size: 64px; max-width: 1060px; margin-top: 18px; line-height: 1.02; }
+.t2 .edito p { max-width: 640px; }
+.t2 .edito.avph h1 { font-size: 54px; max-width: 640px; }
+.t2 .edito.avph p { max-width: 600px; }
+.t2 .edph { position: absolute; right: 52px; top: 112px; width: 420px; height: 300px; border-radius: 14px; background-repeat: no-repeat; }
+.t2 .cards { position: absolute; left: 0; right: 0; bottom: 0; height: 254px; background: var(--sec); color: var(--sect);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 40px 52px; }
+.t2 .cd { background: var(--sf); color: var(--ink); border-radius: 10px; padding: 26px; display: flex; flex-direction: column; gap: 8px; }
+.t2 .cd .shi { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-bottom: 10px; border-radius: 14px;
+  background: color-mix(in oklab, var(--btn) 15%, var(--sf)); color: var(--ink); font-size: 26px; }
+.t2 .cd .shi svg { width: 1em; height: 1em; }
+.t2 .cd b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 25px; line-height: 1.1; }
+.t2 .cd span { font-size: 16px; color: var(--mut); }
+
+/* t3 · produit : appareil sur aplat + bandeau défilant */
+.t3 .obj { position: relative; height: 400px; background: var(--sec); border-radius: 200px 200px 10px 10px; display: flex; align-items: flex-end; justify-content: center; }
+.t3 .dev { width: 250px; height: 360px; background: var(--sf); color: var(--ink); border-radius: 30px 30px 0 0; padding: 30px 24px;
+  display: flex; flex-direction: column; gap: 12px; box-shadow: 0 -10px 40px -20px rgba(0,0,0,.4); }
+.t3 .dev span { font-size: 13px; color: var(--mut); letter-spacing: .1em; text-transform: uppercase; }
+.t3 .dev b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 30px; line-height: 1.05; }
+.t3 .dev .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+.t3 .dev .row i { display: block; height: 64px; border-radius: 8px; background: var(--bg); }
+.t3 .dev .row i:nth-child(2) { background: var(--acc); }
+.t3 .dev .pill { margin-top: auto; background: var(--btn); color: var(--btnt); text-transform: none; letter-spacing: 0; font-size: 15px;
+  font-weight: 600; padding: 13px; border-radius: 30px; text-align: center; }
+.t3 .dot1 { position: absolute; width: 80px; height: 80px; border-radius: 50%; background: var(--acc); right: 34px; top: 60px; }
+.t3 .dot2 { position: absolute; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); left: 46px; top: 150px; }
+.t3 .marq { position: absolute; left: 0; right: 0; bottom: 0; height: 118px; background: var(--ink); color: var(--bg); display: flex; align-items: center;
+  justify-content: space-between; white-space: nowrap; padding: 0 52px; font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 30px; }
+
+/* flèche et séparateur dessinés (les polices « latin » n’ont pas de → ; Caprasimo n’a pas de ·) */
+.ar { display: inline-block; width: .95em; height: .6em; margin-left: .45em; vertical-align: .04em; }
+.site svg.ar { width: .95em; height: .6em; display: inline-block; }
+.t3 .marq .sep { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: currentColor; margin: 0 22px; flex: 0 0 auto; }
+
+/* exemples de contraste */
+.cx { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.cx div { padding: 6mm 6mm; border-radius: 1.5mm; display: flex; flex-direction: column; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.cx b { font-family: "open-sans"; font-size: 26pt; line-height: 1.1; }
+.cx span { font-family: "oswald"; font-size: 13pt; font-weight: 600; }
+.cx small { font-size: 8pt; }
+.rules .rgs { gap: 8mm 8mm; margin: 2mm 0; }
+.rules .rg p { font-size: 9.8pt; }
+.rules .rg b { font-size: 13pt; margin-bottom: 1mm; }
+.rules .rg > span { font-size: 24pt; width: 10mm; }
+.rules .check { font-size: 10.2pt; gap: 2.6mm; }
+.rules .note { font-size: 10pt; margin-top: 2mm; }
+.dms { grid-auto-rows: 1fr; align-content: stretch; }
+.dmini { justify-content: center; }
+.dmini div { font-size: 14pt; }
+.los { display: inline-block; width: .62em; height: .62em; vertical-align: .02em; margin-right: .2em; }
+
+/* v4 : un site sur fond blanc doit garder son bord visible sur la page blanche */
+.site { box-shadow: inset 0 0 0 1px rgba(21,26,35,.16); }
+
+/* v5 : sur les fiches, la maquette flotte au-dessus de la page, entourée d'une aura floue
+   (image partagée dessinée par aura.py ; les cotes ci-dessous en dépendent) */
+.pal .top ~ * { position: relative; z-index: 2; }
+.top .mw { position: relative; isolation: isolate; }
+.top .mw::after { content: ""; position: absolute; left: -13.6mm; right: -13.6mm; top: -13.6mm; bottom: -14.4mm; z-index: -1;
+  background: url("../marque/aura.png") 0 0 / 100% 100% no-repeat; }
+.top .mw .site { border-radius: 7px; }
+
+/* photos de métier dans les maquettes */
+.site .photo { width: 100%; height: 100%; background-size: cover; background-repeat: no-repeat; border-radius: 8px; }
+.t1 .r .photo { height: 660px; }
+table.cred { width: 100%; border-collapse: collapse; font-size: 6.6pt; line-height: 1.25; margin-top: 3mm; }
+table.cred th { text-align: left; font-family: "oswald"; font-weight: 500; font-size: 7.4pt; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); border-bottom: 1px solid var(--rule); padding: 1mm 1.5mm; }
+table.cred td { border-bottom: 1px solid #EEF1F5; padding: .55mm 1.5mm; vertical-align: top; }
+table.cred td:nth-child(2) { max-width: 70mm; overflow-wrap: anywhere; }
+.credn { font-size: 7.4pt; color: var(--mut); margin-top: 3mm; }
+
+/* Maquette « photo plein cadre » : la photo occupe tout le site, le texte se pose dessus. */
+.t4 { background: var(--dk); color: var(--lt); }
+.t4 .bgph { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; }
+.t4 .veil { position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--dka) 0%, var(--dka) 50%, var(--dkb) 66%, transparent 82%),
+              linear-gradient(180deg, var(--dka) 0%, var(--dkb) 11%, transparent 24%); }
+.t4.d .veil { background: linear-gradient(270deg, var(--dka) 0%, var(--dka) 50%, var(--dkb) 66%, transparent 82%),
+              linear-gradient(180deg, var(--dka) 0%, var(--dkb) 11%, transparent 24%); }
+.t4.d .over { margin-left: auto; padding-left: 0; padding-right: 52px; max-width: 570px; }
+.t4 nav, .t4 .over, .t4 .strip { position: relative; z-index: 2; }
+.t4 nav .lk { color: var(--lt); opacity: .82; }
+.t4 .over { padding: 92px 52px 0; max-width: 700px; }
+.t4 .over .kk { color: var(--lt); opacity: .9; display: flex; align-items: center; gap: 14px; }
+.t4 .over .kk i { display: block; width: 34px; height: 3px; background: var(--acc); }
+.t4 .over h1 { font-size: 66px; margin-top: 20px; color: var(--lt); }
+.t4 .over p { color: var(--lt); opacity: .9; text-shadow: 0 1px 14px var(--dk); }
+.t4 .b1 { background: var(--hb); color: var(--hbt); }
+.t4 .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; background: var(--sec); color: var(--sect);
+  display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; padding: 0 52px; font-size: 17px; font-weight: 600; }
+.t4 .strip b { font-family: var(--ft); font-weight: var(--fw); letter-spacing: var(--tr); font-size: 26px; }
+.t4 .strip span:last-child { justify-self: end; }
+
+/* v6 : prompt prêt à copier sous chaque palette (remplace la ligne .meta, dont les contrastes passent sur la ligne .swl) */
+.swl .ck { margin-left: auto; font-family: "open-sans"; font-size: 6.6pt; letter-spacing: 0; text-transform: none; color: var(--mut); }
+.chip { height: 10mm; }
+.pal { gap: 2mm; }
+.ia { display: grid; grid-template-columns: 33mm 1fr; gap: 3.5mm; background: var(--box); border-left: 3px solid var(--blue); padding: 1.8mm 3mm; align-items: center; }
+.ial { display: flex; flex-direction: column; gap: .6mm; font-size: 6.3pt; line-height: 1.3; color: var(--mut); }
+.ial b { font-family: "oswald"; font-weight: 600; font-size: 7.4pt; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.iap { font-size: 7pt; line-height: 1.42; color: var(--ink); -webkit-user-select: text; user-select: text; hyphens: none; }
+.iap .hx { font-family: "ibm-plex-mono"; font-weight: 500; font-size: 6.8pt; }
+.chip { height: 9.5mm; justify-content: space-between; gap: 1mm; }
+.chip small { font-family: "ibm-plex-mono"; font-weight: 500; font-size: 6.3pt; letter-spacing: 0; white-space: nowrap; }
+.ia { grid-template-columns: 25mm 1fr; gap: 3mm; padding: 1.6mm 3mm; }
+.ial b { line-height: 1.15; }
+/* tête de métier compacte (sur une ligne) pour laisser la place au prompt */
+.sh { grid-template-columns: auto 1fr; gap: 8mm; padding-bottom: 2mm; }
+.sh h2 { font-size: 17pt; white-space: nowrap; }
+.sh .kick { font-size: 7pt; }
+.shr { text-align: right; }
+.shr p { font-size: 7.4pt; line-height: 1.4; }
+.shr p + p { margin-top: .3mm; }
+.shr span { font-size: 6.8pt; }
+.iap { line-height: 1.38; }
+.ia { grid-template-columns: 29mm 1fr; }
+.ial b { letter-spacing: .06em; white-space: nowrap; }
+.iap { font-size: 6.8pt; } .iap .hx { font-size: 6.5pt; } .ia { padding: 1.5mm 3mm; }
+.chip small { font-size: 6.6pt; font-weight: 600; }
+.chip span { white-space: nowrap; }
+
+/* v7 : fiche en 5 zones numérotées (1 site · 2 couleurs · 3 polices · 4 comment faire · 5 prompt) */
+.pal.v7 { gap: 1.6mm; }
+.v7 .pt0 { display: flex; align-items: center; gap: 3mm; }
+.v7 .pc { font-family: "oswald"; font-weight: 600; font-size: 10pt; letter-spacing: .06em; color: #fff; background: var(--blue); padding: .5mm 2.4mm; border-radius: 1mm; }
+.v7 .pt0 h3 { font-size: 14pt; white-space: nowrap; }
+.v7 .ptg { margin-left: auto; display: flex; gap: 1.6mm; font-family: "oswald"; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+.v7 .ptg span { border: 1px solid var(--rule); padding: .3mm 1.8mm; border-radius: 1mm; white-space: nowrap; }
+.v7 .ptg .hs { color: var(--blue); border-color: #9CC4F5; }
+.v7 .eff { font-size: 7.8pt; line-height: 1.4; color: #2B3240; margin-top: -.6mm; }
+.v7 .top { grid-template-columns: 110mm 1fr; gap: 4mm; }
+.v7 .mw .site { zoom: .3464; }
+.zt { display: flex; align-items: center; gap: 1.5mm; font-family: "oswald"; font-size: 7.4pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 1.2mm; line-height: 1; }
+.zt i { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: var(--blue); color: #fff; font-size: 7pt; letter-spacing: 0; flex: 0 0 auto; }
+.zt .zs { font-family: "open-sans"; font-weight: 400; font-size: 6.4pt; letter-spacing: 0; text-transform: none; color: var(--mut); margin-left: auto; }
+.v7 .z1 .mw { position: relative; }
+.v7 .z2 { display: flex; flex-direction: column; min-width: 0; }
+.v7 .bar { display: flex; height: 2.2mm; border-radius: .6mm; overflow: hidden; box-shadow: inset 0 0 0 .5px rgba(21,26,35,.2); margin-bottom: 1.4mm; }
+.v7 .bar i { display: block; }
+.v7 .crs { display: flex; flex-direction: column; gap: .9mm; }
+.v7 .cr { display: grid; grid-template-columns: 12.5mm 1fr; gap: 2mm; align-items: center; }
+.v7 .cs { height: 7.6mm; border-radius: 1mm; box-shadow: inset 0 0 0 .5px rgba(21,26,35,.22); display: flex; align-items: center; justify-content: space-between; padding: 0 1.2mm;
+  font-family: "oswald"; font-weight: 600; font-size: 7.2pt; }
+.v7 .cs em { font-style: normal; font-family: "oswald"; font-size: 7.6pt; }
+.v7 .cr.pt .cs { height: 5mm; }
+.v7 .ct { min-width: 0; line-height: 1.22; }
+.v7 .ct div { display: flex; align-items: baseline; gap: 1.6mm; }
+.v7 .ct b { font-family: "oswald"; font-weight: 600; font-size: 8pt; }
+.v7 .ct code { font-size: 7.4pt; margin-left: auto; }
+.v7 .ct p { font-size: 6.5pt; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v7 .ct small { display: block; font-size: 6.1pt; color: var(--mut); }
+.v7 .ok { margin-top: auto; font-size: 6.3pt; color: #1F7A3E; padding-top: 1mm; }
+.v7 .bot { display: grid; grid-template-columns: 56mm 1fr; gap: 4mm; }
+.v7 .z3, .v7 .z4, .v7 .z5 { background: var(--box); border-radius: 1.2mm; padding: 2mm 3mm 2.2mm; }
+.v7 .pf { display: flex; align-items: baseline; gap: 2mm; }
+.v7 .pf span { font-size: 6.4pt; color: var(--mut); width: 16mm; flex: 0 0 auto; }
+.v7 .pf b { font-size: 12pt; line-height: 1.2; white-space: nowrap; }
+.v7 .pf b.tx { font-size: 9.5pt; font-weight: 400; }
+.v7 .gf { font-size: 6.2pt; color: var(--mut); margin-top: .6mm; }
+.v7 .hw { list-style: none; display: flex; flex-direction: column; gap: .7mm; }
+.v7 .hw li { display: flex; gap: 1.6mm; font-size: 7.4pt; line-height: 1.36; color: #2B3240; }
+.v7 .hw li i { font-style: normal; font-family: "oswald"; font-weight: 600; color: var(--blue); font-size: 7.6pt; flex: 0 0 2.4mm; }
+.v7 .z5 { border-left: 3px solid var(--blue); border-radius: 0 1.2mm 1.2mm 0; padding: 1.6mm 3mm 1.8mm; }
+.v7 .z5 .zt { margin-bottom: .9mm; }
+.v7 .iap { font-size: 6.8pt; line-height: 1.36; }
+/* v7 : réglage de hauteur (2 fiches par page, même sous la tête de métier) */
+.v7 .top { grid-template-columns: 104mm 1fr; }
+.v7 .mw .site { zoom: .3276; }
+.v7 .crs { gap: .7mm; }
+.v7 .cs { height: 7mm; }
+.v7 .cr.pt .cs { height: 4.6mm; }
+.v7 .ct { line-height: 1.16; }
+.v7 .bar { margin-bottom: 1.1mm; }
+.v7 .zt { margin-bottom: 1mm; }
+.v7 .z3, .v7 .z4 { padding: 1.6mm 3mm 1.8mm; }
+.v7 .eff { line-height: 1.32; }
+.v7 .top { grid-template-columns: 98mm 1fr; }
+.v7 .mw .site { zoom: .3087; }
+.v7 .bot { grid-template-columns: 47mm 1fr; }
+.v7 .hw li { font-size: 7.1pt; line-height: 1.3; }
+.v7 .hw { gap: .4mm; }
+.v7 .z5 { display: grid; grid-template-columns: 31mm 1fr; gap: 3mm; align-items: center; padding: 1.4mm 3mm; }
+.v7 .z5 .zt { flex-wrap: wrap; row-gap: .8mm; margin: 0; }
+.v7 .z5 .zt .zs { margin-left: 5.7mm; flex-basis: 100%; line-height: 1.2; font-size: 6pt; }
+.v7 .iap { font-size: 6.6pt; line-height: 1.33; }
+.v7 .pf b { font-size: 11pt; }
+.v7 .pf span { width: 13mm; }
+.v7 .ptg .lis { color: #1F7A3E; border-color: #A9D8B8; letter-spacing: .04em; }
+.v7 .z5 .zt { flex-wrap: nowrap; white-space: nowrap; margin-bottom: .6mm; }
+.v7 .zs5 { display: block; font-size: 6pt; line-height: 1.25; color: var(--mut); padding-left: 5.7mm; }
+.v7 .bar { box-shadow: inset 0 0 0 .6px rgba(21,26,35,.35); }
+.v7 .ct p { font-size: 6.3pt; }
+.v7 .ct small { font-size: 5.9pt; line-height: 1.1; }
+.v7 .top .mw::after { display: none; }
+.v7 .top .mw .site { box-shadow: 0 1.2mm 3.5mm rgba(21,26,35,.16), inset 0 0 0 1px rgba(21,26,35,.16); }
+.v7 .z3 { display: flex; flex-direction: column; }
+.v7 .pf { flex-direction: column; align-items: flex-start; gap: 0; margin-bottom: .6mm; }
+.v7 .pf span { width: auto; font-size: 6pt; line-height: 1.2; }
+.v7 .pf b { white-space: normal; font-size: 10.5pt; line-height: 1.15; }
+.v7 .pf b.tx { font-size: 9pt; }
+.v7 .gf { margin-top: auto; }
+/* v7 : page « Comment lire une fiche » */
+.anat .pal.v7 { outline: none; margin: 0; }
+.anx { display: grid; grid-template-columns: 1fr 66mm; gap: 6mm; margin-top: 1mm; }
+.anx .lgs { grid-template-columns: 1fr; gap: 2.2mm; margin: 0; }
+.anx .lg { gap: 2mm; font-size: 8.2pt; line-height: 1.4; }
+.anx .lg b { font-size: 10pt; }
+.zn { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 4.6mm; height: 4.6mm; border-radius: 50%;
+  background: var(--blue); color: #fff; font-family: "oswald"; font-weight: 600; font-size: 7.4pt; flex: 0 0 auto; margin-right: 1.6mm; vertical-align: -.8mm; }
+.bes { background: #EAF3FF; border-radius: 1.5mm; padding: 3mm 3.5mm; font-size: 8pt; align-self: start; }
+.bes h4 { font-size: 10.5pt; margin-bottom: 1.5mm; }
+.bes table { width: 100%; border-collapse: collapse; }
+.bes td { padding: 1.1mm 0; border-bottom: 1px solid #C9DDF7; vertical-align: middle; line-height: 1.3; }
+.bes td:last-child { font-family: "oswald"; font-weight: 600; color: var(--blue); white-space: nowrap; padding-left: 2mm; }
+.bes p { margin-top: 2mm; font-size: 7.4pt; color: #2B3240; }
+.anx { grid-template-columns: 1fr 84mm; }
+.bes td:first-child { padding-right: 2mm; }
+.anx .lgs { gap: 3.2mm; align-content: start; }
+/* livrets : sommaire de livret */
+.mini3 .step { padding: 3mm 3.5mm; }
+.mini3 .step b { font-size: 18pt; }
+.mini3 .step p { font-size: 8pt; }
+.note .autres { margin: 1.5mm 0 1.5mm 5mm; }
+.toc-s span:last-child { white-space: nowrap; }
+/* ombre nette (sans flou) : Chrome transforme les ombres floues en images, qui alourdissent le PDF */
+.v7 .top .mw .site { box-shadow: inset 0 0 0 1px rgba(21,26,35,.18); outline: 1px solid rgba(21,26,35,.06); outline-offset: 0; }
+/* index par livret */
+.toc.ix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; column-count: initial; }
+.ixc { display: flex; flex-direction: column; gap: 3mm; }
+.ixl { display: flex; align-items: baseline; justify-content: space-between; background: var(--blue); color: #fff; padding: 1.6mm 3mm; border-radius: 1.2mm; }
+.ixl b { font-family: "oswald"; font-weight: 600; font-size: 13pt; letter-spacing: .04em; }
+.ixl span { font-family: "oswald"; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.ix .toc-f { break-inside: avoid; margin: 0; }
+.ix .toc-s { font-size: 8.4pt; }
+/* sommaire de livret : plus grand, il y a la place */
+.mini3 + .toc .toc-s { font-size: 9.6pt; line-height: 1.9; }
+.mini3 + .toc .toc-f h4 { font-size: 11.5pt; }
+.z5r { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; }
+.z5r div { background: var(--box); border-radius: 1.2mm; padding: 2.6mm 3mm; font-size: 7.8pt; line-height: 1.35; }
+.z5r b { font-family: "oswald"; font-weight: 600; font-size: 9.6pt; display: block; margin: 1.4mm 0 .6mm; color: var(--ink); }
+.z5r p { color: #2B3240; }
+.toc + .h3b { margin-top: auto; }
+/* v7 : retours du test de lecture (lisibilité des usages, renvoi police, pastille « Texte ») */
+.v7 .cs em { font-size: 6.2pt; letter-spacing: .02em; }
+.v7 .ct p { color: #2B3240; line-height: 1.32; padding-bottom: .2mm; }
+.v7 .ct small { color: #2B3240; line-height: 1.25; }
+.v7 .ct small b { font-family: inherit; font-size: inherit; font-weight: 700; }
+.zt .zs { font-size: 6.8pt; color: #2B3240; }
+.v7 .pfr { margin-top: auto; font-size: 6pt; line-height: 1.2; color: var(--blue); font-weight: 600; }
+.v7 .cr { grid-template-columns: 15.5mm 1fr; }
+.v7 .cs { padding: 0 1mm; }
+.zt .zs.pfr { margin-top: 0; color: var(--blue); font-weight: 600; font-size: 6.6pt; white-space: nowrap; }
+/* v7 : l'aura floue revient derrière la maquette (marque/aura-fiche.png, dessinée par aura.py pour 98 mm de large) */
+.v7 .top { gap: 7mm; }
+.v7 .top .mw { position: relative; isolation: isolate; }
+.v7 .top .mw .site { box-shadow: inset 0 0 0 1px rgba(21,26,35,.12); outline: none; }
+.v7 .top .mw::after { display: block; content: ""; position: absolute; left: -7.2mm; right: -7.2mm; top: -7.2mm; bottom: -8mm; z-index: -1;
+  background: url("../marque/aura-fiche.png") 0 0 / 100% 100% no-repeat; }
+/* v8 : une palette par page, textes lisibles à l'écran sans zoomer (corps 9 à 11 pt) */
+.pals.one { gap: 0; justify-content: flex-start; }
+.pals.one .sh { margin-bottom: 4mm; }
+.v8 { display: flex; flex-direction: column; gap: 4mm; flex: 1; }
+.v8 .pt0 { gap: 3mm; }
+.v8 .pc { font-size: 13pt; padding: .7mm 3mm; }
+.v8 .pt0 h3 { font-size: 21pt; }
+.v8 .ptg { font-size: 8.4pt; gap: 2mm; }
+.v8 .ptg span { padding: .5mm 2.2mm; }
+.v8 .eff { font-size: 10.5pt; line-height: 1.4; margin-top: -1.5mm; }
+.zt { }
+.v8 .zt { font-size: 9.6pt; margin-bottom: 2mm; gap: 2mm; }
+.v8 .zt i { width: 5.4mm; height: 5.4mm; font-size: 8.6pt; }
+.v8 .zt .zs { font-size: 8.6pt; }
+.v8 .top { display: flex; flex-direction: column; gap: 4mm; }
+.v8 .z1 { align-self: center; }
+.v8 .top .mw .site { zoom: .5039; }
+.avec-tete .v8 .top .mw .site { zoom: .4409; }
+.v8 .top .mw::after { left: -10mm; right: -10mm; top: -10mm; bottom: -11mm; background-image: url("../marque/aura-page.png"); }
+.v8 .z1 .zt { margin-bottom: 3mm; }
+.v8 .bar { height: 3mm; margin-bottom: 2.4mm; }
+.v8 .crs { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-template-columns: 1fr 1fr; column-gap: 7mm; row-gap: 2mm; }
+.v8 .cr { grid-template-columns: 21mm 1fr; gap: 3mm; }
+.v8 .cs { height: 11mm; font-size: 10pt; padding: 0 1.8mm; border-radius: 1.4mm; }
+.v8 .cs em { font-size: 8.4pt; }
+.v8 .cr.pt .cs { height: 8mm; }
+.v8 .ct { line-height: 1.25; }
+.v8 .ct b { font-size: 11pt; }
+.v8 .ct code { font-size: 10pt; }
+.v8 .ct p { font-size: 8.8pt; white-space: normal; }
+.v8 .ct small { font-size: 8.4pt; }
+.v8 .bot { grid-template-columns: 62mm 1fr; gap: 5mm; }
+.v8 .z3, .v8 .z4 { padding: 3mm 4mm 3.2mm; border-radius: 1.6mm; }
+.v8 .pf span { font-size: 8.2pt; }
+.v8 .pf b { font-size: 15pt; }
+.v8 .pf b.tx { font-size: 12.5pt; }
+.v8 .pf { margin-bottom: 1.4mm; }
+.v8 .hw { gap: 1.2mm; }
+.v8 .hw li { font-size: 9.8pt; line-height: 1.4; gap: 2.4mm; }
+.v8 .hw li i { font-size: 10pt; flex-basis: 3.2mm; }
+.v8 .z5 { grid-template-columns: 40mm 1fr; padding: 3mm 4mm; gap: 4mm; }
+.v8 .zs5 { font-size: 8pt; padding-left: 7.4mm; }
+.v8 .iap { font-size: 9.2pt; line-height: 1.42; }
+.pals.one .sh h2 { font-size: 26pt; }
+.pals.one .shr p { font-size: 9.4pt; }
+.avec-tete .v8 .top .mw::after { left: -8.75mm; right: -8.75mm; top: -8.75mm; bottom: -9.6mm; }
+/* v8 : réglage de hauteur */
+.v8 .pc { white-space: nowrap; }
+.v8 .bar { width: 100%; align-self: stretch; }
+.v8 .top .mw .site { zoom: .4598; }
+.v8 .top .mw::after { left: -9.1mm; right: -9.1mm; top: -9.1mm; bottom: -10mm; }
+.avec-tete .v8 .top .mw .site { zoom: .3716; }
+.avec-tete .v8 .top .mw::after { left: -7.4mm; right: -7.4mm; top: -7.4mm; bottom: -8.1mm; }
+.v8 { gap: 3.4mm; }
+.v8 .top { gap: 3.4mm; }
+.v8 .cs { height: 9.5mm; }
+.v8 .cr.pt .cs { height: 7mm; }
+.v8 .crs { row-gap: 1.6mm; }
+.pals.one .sh { grid-template-columns: 1fr 112mm; margin-bottom: 3mm; padding-bottom: 2mm; }
+.pals.one .sh h2 { font-size: 24pt; }
+.pals.one .shr p { font-size: 8.8pt; line-height: 1.4; }
+.shr .nw { white-space: nowrap; }
+.v8 .iap code, .v8 .iap b { font-size: .94em; }
+.avec-tete .v8 .top .mw .site { zoom: .3528; }
+.avec-tete .v8 .top .mw::after { left: -7mm; right: -7mm; top: -7mm; bottom: -7.7mm; }
+/* page « Comment lire une fiche » : la fiche réduite à gauche, la légende des 5 zones à droite */
+.anx2 { display: grid; grid-template-columns: 112mm 1fr; gap: 6mm; margin-top: 1mm; }
+.anx2 .anc { zoom: .615; width: 182mm; }
+.anx2 .lgs { grid-template-columns: 1fr; gap: 3.4mm; align-content: start; margin: 0; }
+.anx2 .lg { display: flex; gap: 2mm; font-size: 8.6pt; line-height: 1.42; }
+.anx2 .lg b { font-size: 10.5pt; }
+.anat .anx { grid-template-columns: 1fr; margin-top: 4mm; }
+.anat .bes table { columns: 2; }
+.anat .bes { font-size: 8.8pt; }
+.anat .bes p { font-size: 8.4pt; }
+.anat .bes td { padding: .7mm 0; }
+.anat .anx { margin-top: 3mm; }
+.anat .bes { padding: 2.6mm 3.5mm; }
+.pack td:last-child { white-space: nowrap; text-align: right; }
+.v8 .iap .hx { font-size: 8.8pt; }
+.v8 .bar { box-shadow: none; border: 1px solid rgba(21,26,35,.22); }
+.v8 .pt0 { flex-wrap: wrap; row-gap: 1.6mm; }
+.v8 .ptg { flex-wrap: wrap; justify-content: flex-end; }
+.v8 .top .mw .site { zoom: .4346; }
+.v8 .top .mw::after { left: -8.6mm; right: -8.6mm; top: -8.6mm; bottom: -9.5mm; }
+.avec-tete .v8 .top .mw .site { zoom: .335; }
+.avec-tete .v8 .top .mw::after { left: -6.65mm; right: -6.65mm; top: -6.65mm; bottom: -7.3mm; }
