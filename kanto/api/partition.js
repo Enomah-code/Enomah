@@ -11,11 +11,12 @@ export const PROMPT = `You are an expert music engraver. Read this sheet music (
 
 Return ONLY JSON with this shape:
 {"title": string, "key": {"fifths": number (-7..7, sharps positive, flats negative), "mode": "major"|"minor"},
- "time": {"beats": number, "beatType": number}, "tempo": number (quarter notes per minute, 80 if absent),
- "pickup": number (length of the anacrusis in sixteenths, 0 if none),
- "voices": {"S": [tokens], "A": [tokens], "T": [tokens], "B": [tokens]},
+ "time": {"beats": number, "beatType": number}, "tempo": number (quarter notes per minute, as printed),
+ "voices": {"S": [measures], "A": [measures], "T": [measures], "B": [measures]},
  "lyrics": [one syllable per sung soprano note, in order]}
 
+Each voice is a list of MEASURES, in order; each measure is a list of tokens. All four voices must have the same number of measures.
+If the piece starts with an anacrusis (pickup), the first measure contains only the pickup notes.
 Tokens: "<pitch>:<duration>" with duration in sixteenth notes (1=16th, 2=8th, 3=dotted 8th, 4=quarter, 6=dotted quarter, 8=half, 12=dotted half, 16=whole).
 Pitch = letter A-G, accidental "#" or "b" when the SOUNDING note is altered (apply the key signature and accidentals: in G major every F is F#), then octave (C4 = middle C). Rest: "r:<duration>". Add "~" at the end of a note tied to the next one.
 - Two voices on one staff (stems up = upper voice, stems down = lower voice): split them. Treble staff: S and A. Bass staff: T and B. If a note is shared by both voices, write it in both.
@@ -24,7 +25,8 @@ Pitch = letter A-G, accidental "#" or "b" when the SOUNDING note is altered (app
 - Repeats and D.S./D.C.: write the music once, as printed (do not unfold repeats).
 - If there are several verses, use only verse 1 for lyrics. A syllable followed by a hyphen keeps a final "-" (e.g. "Sei-"). Use null for a note that continues the previous syllable (melisma).
 - Only one melody line (no choir parts)? Put it in "S" and leave the others empty.
-- Be precise: check that each measure of each voice adds up to the time signature.`;
+- Read the printed tempo mark (e.g. a quarter note = 60 means 60). Use 80 only if there is none.
+- Be precise: in every full measure, the durations of each voice must add up exactly to the time signature (6/8 = 12 sixteenths, 4/4 = 16, 3/4 = 12, 2/4 = 8). Check every measure before answering.`;
 
 export async function discoverModels(key) {
   const r = await fetch(`${API}/models?pageSize=200`, { headers: { 'x-goog-api-key': key } });

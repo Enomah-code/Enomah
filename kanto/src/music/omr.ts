@@ -13,7 +13,8 @@ export interface OmrJson {
   tempo?: number;
   /** Durée (doubles croches) de la levée, 0 s'il n'y en a pas. */
   pickup?: number;
-  voices?: Partial<Record<VoiceId, string[]>>;
+  /** Par voix : une liste de mesures (chacune une liste de jetons), ou une liste plate de jetons. */
+  voices?: Partial<Record<VoiceId, (string | string[])[]>>;
   /** Une syllabe par note chantée du soprano ; « - » à la fin si le mot continue ; null = mélisme. */
   lyrics?: (string | null)[];
 }
@@ -41,28 +42,74 @@ export function omrToScore(j: OmrJson): { score: Score; warnings: string[] } {
   const mode = j.key?.mode === 'minor' ? 'minor' : 'major';
   const majorTonic = (((f * 7) % 12) + 12) % 12;
   const key: Key = { tonic: mode === 'major' ? majorTonic : (majorTonic + 9) % 12, mode };
-  // Levée : on la place en fin de première mesure pour garder les temps forts au bon endroit.
-  const pickup = Math.round(Number(j.pickup) || 0);
-  const lead = pickup > 0 && pickup < mi.measureTicks ? mi.measureTicks - pickup : 0;
-
   const voices: Partial<Record<VoiceId, Note[]>> = {};
   let bad = 0;
-  for (const v of ['S', 'A', 'T', 'B'] as VoiceId[]) {
-    const toks = j.voices?.[v];
-    if (!Array.isArray(toks) || !toks.length) continue;
-    const notes: Note[] = [];
-    let t = lead;
-    if (lead) notes.push({ pitch: null, start: 0, dur: lead });
-    for (const tok of toks.slice(0, 2000)) {
-      const p = parseToken(String(tok));
-      if (!p) {
-        bad++;
-        continue;
-      }
-      notes.push({ pitch: p.pitch, start: t, dur: p.dur, tieNext: p.tie && p.pitch != null ? true : undefined });
-      t += p.dur;
+  let fixed = 0;
+  const M = mi.measureTicks;
+  const raw = j.voices ?? {};
+  const measured = Object.values(raw).some((v) => Array.isArray(v) && v.some((x) => Array.isArray(x)));
+
+  if (measured) {
+    // Mesure par mesure : la première mesure courte est une levée ; les autres sont complétées ou coupées.
+    const lists: Partial<Record<VoiceId, string[][]>> = {};
+    for (const v of ['S', 'A', 'T', 'B'] as VoiceId[]) {
+      const ms = raw[v];
+      if (Array.isArray(ms) && ms.length) lists[v] = ms.map((m) => (Array.isArray(m) ? m.map(String) : [String(m)]));
     }
-    if (notes.some((n) => n.pitch != null)) voices[v] = notes;
+    const sums = (v: VoiceId, i: number) =>
+      (lists[v]?.[i] ?? []).reduce((s, tok) => s + (parseToken(tok)?.dur ?? 0), 0);
+    const present = Object.keys(lists) as VoiceId[];
+    const firstLen = Math.max(0, ...present.map((v) => sums(v, 0)));
+    const lead = firstLen > 0 && firstLen < M ? M - firstLen : 0;
+    for (const v of present) {
+      const notes: Note[] = [];
+      lists[v]!.forEach((measure, mi2) => {
+        const start = mi2 * M;
+        let t = mi2 === 0 ? lead : start;
+        const end = start + M;
+        for (const tok of measure) {
+          const p = parseToken(tok);
+          if (!p) {
+            bad++;
+            continue;
+          }
+          if (t >= end) {
+            fixed++;
+            break;
+          }
+          const dur = Math.min(p.dur, end - t);
+          if (dur < p.dur) fixed++;
+          notes.push({ pitch: p.pitch, start: t, dur, tieNext: p.tie && p.pitch != null && dur === p.dur ? true : undefined });
+          t += dur;
+        }
+        if (t < end) {
+          if (mi2 > 0) fixed++;
+          notes.push({ pitch: null, start: t, dur: end - t });
+        }
+      });
+      if (notes.some((n) => n.pitch != null)) voices[v] = notes;
+    }
+  } else {
+    // Liste plate (ancien format) : levée indiquée par « pickup ».
+    const pickup = Math.round(Number(j.pickup) || 0);
+    const lead = pickup > 0 && pickup < M ? M - pickup : 0;
+    for (const v of ['S', 'A', 'T', 'B'] as VoiceId[]) {
+      const toks = raw[v];
+      if (!Array.isArray(toks) || !toks.length) continue;
+      const notes: Note[] = [];
+      let t = lead;
+      if (lead) notes.push({ pitch: null, start: 0, dur: lead });
+      for (const tok of toks.slice(0, 2000)) {
+        const p = parseToken(String(tok));
+        if (!p) {
+          bad++;
+          continue;
+        }
+        notes.push({ pitch: p.pitch, start: t, dur: p.dur, tieNext: p.tie && p.pitch != null ? true : undefined });
+        t += p.dur;
+      }
+      if (notes.some((n) => n.pitch != null)) voices[v] = notes;
+    }
   }
   if (!voices.S) {
     // Une seule voix lue sous un autre nom : elle devient la mélodie.
@@ -72,6 +119,7 @@ export function omrToScore(j: OmrJson): { score: Score; warnings: string[] } {
     delete voices[first];
   }
   if (bad) warnings.push(`${bad} élément(s) illisible(s) ont été ignorés.`);
+  if (fixed) warnings.push(`${fixed} mesure(s) ne tombaient pas juste et ont été ajustées : vérifiez-les en priorité.`);
 
   // Toutes les voix ont le même nombre de mesures.
   const ends = Object.values(voices).map((n) => n!.reduce((m, x) => Math.max(m, x.start + x.dur), 0));

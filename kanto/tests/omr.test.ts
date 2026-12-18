@@ -25,3 +25,18 @@ describe('lecture de partition par l’IA', () => {
     expect(score.lyrics).toBe('Vers toi, Sei-');
   });
 });
+
+describe('format mesure par mesure', () => {
+  it('détecte la levée et ajuste les mesures fausses', () => {
+    const { score, warnings } = omrToScore({
+      key: { fifths: 1 }, time: { beats: 6, beatType: 8 }, tempo: 60,
+      voices: { S: [['D4:2'], ['G4:6', 'A4:4', 'G4:2'], ['B4:6', 'A4:4']], B: [['G2:2'], ['G2:12'], ['D3:12']] },
+    });
+    // Levée d'une croche : le ré tombe sur la dernière croche de la mesure 1.
+    expect(score.voices.S.find((n) => n.pitch === 62)!.start).toBe(10);
+    expect(score.voices.S.find((n) => n.pitch === 67)!.start).toBe(12);
+    // La 3e mesure du soprano ne faisait que 10 doubles croches : complétée par un silence.
+    expect(score.voices.S.filter((n) => n.start >= 24 && n.start < 36).reduce((s, n) => s + n.dur, 0)).toBe(12);
+    expect(warnings.join(' ')).toMatch(/ajustées/);
+  });
+});
