@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1100, height: 1000 } });
+  const p = await b.newPage(process.env.MOBILE ? { ...require('playwright').devices['iPhone 14'] } : { viewport: { width: 1100, height: 1000 } });
   p.on('pageerror', e => console.log('PAGEERROR ' + e.message));
   p.on('response', async r => { if (r.url().includes('/api/partition')) console.log('API', r.status(), (await r.text()).slice(0, 2500)); });
   await p.goto(process.env.URL);
