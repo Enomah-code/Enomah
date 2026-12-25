@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enock MAHOUGNAN · EMK Blue Diamond</title>
+<meta name="description" content="Entrepreneur digital à Cotonou : sites, automatisations, agents IA, applications en vibe coding, formations et production vidéo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<!--
+  Maquette v3. Techniques : scène WebGL de 14 000 particules (three.js) qui se transforment d'une forme 3D à l'autre au fil du défilement
+  et s'écartent sous le doigt ; traînée néon au glissement ; défilement fluide (Lenis) ; scènes épinglées (GSAP ScrollTrigger) ;
+  préchargement en rideau ; titres en cylindre 3D ; mots qui s'allument au défilement ; ouverture en iris ; cartes empilées ;
+  rail horizontal avec inclinaison selon la vitesse ; fil rouge SVG tracé au défilement ; bandeaux d'avis pilotés par la vitesse.
+  Palette NUANCES FINT-05, fond profond (fond et section inversés). 7 couleurs, aucun dégradé.
+-->
+<style>
+:root{--fond:#00385F;--section:#FFFFFF;--sur-section:#0C1924;--texte:#FFFFFF;--doux:#B9CCDD;--surface:#EDF6FF;--doux-clair:#52616E;--bouton:#E38940;--sur-bouton:#0C1924;--accent:#33E788;--trait:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:400 17px/1.6 'Sora',system-ui,sans-serif;background:var(--fond);color:var(--texte);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:.95}
+a{color:inherit;text-decoration:none}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px;position:relative}
+main,footer,header{position:relative;z-index:2}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
+/* Préchargement */
+#pre{position:fixed;inset:0;z-index:100;background:var(--fond);display:flex;flex-direction:column;justify-content:space-between;padding:28px 20px;clip-path:inset(0 0 0 0)}
+#pre .n{font:800 clamp(90px,22vw,260px)/.8 'Sora';letter-spacing:-.06em;align-self:flex-end}
+#pre .bar{height:2px;background:var(--trait);position:relative}#pre .bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+/* Curseur */
+.cur{position:fixed;top:0;left:0;pointer-events:none;z-index:90;display:none}
+.cur.dot{width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--accent)}
+.cur.ring{width:40px;height:40px;margin:-20px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:11px;font-weight:700;letter-spacing:.1em;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+.cur.ring.big{width:86px;height:86px;margin:-43px;background:var(--accent);border-color:var(--accent);color:var(--sur-bouton)}
+@media(pointer:fine){.cur.dot{display:block}.cur.ring{display:flex}}
+/* En-tête */
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:transform .5s cubic-bezier(.7,0,.2,1)}
+header.cache{transform:translateY(-100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.logo b{font:800 15px 'Sora';letter-spacing:.04em}.logo span{font:700 27px 'Caveat',cursive;color:var(--surface)}
+.menu{display:flex;gap:6px;padding:6px;border:1px solid var(--trait);border-radius:999px;background:rgba(0,56,95,.6);backdrop-filter:blur(10px)}
+.menu a{font-size:13px;padding:8px 14px;border-radius:999px;color:var(--doux);transition:background .3s,color .3s}.menu a:hover{background:rgba(255,255,255,.08);color:var(--texte)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--bouton);color:var(--sur-bouton);border:0;border-radius:999px;padding:16px 26px;font:700 15px 'Sora';cursor:pointer;position:relative;overflow:hidden}
+.btn span{position:relative;z-index:1;display:inline-block}
+.btn.ghost{background:transparent;color:var(--texte);border:1px solid rgba(255,255,255,.28)}
+.btn.sm{padding:11px 18px;font-size:13px}
+@media(max-width:900px){.menu{display:none}}
+/* Héros */
+.hero{height:100svh;min-height:620px;position:relative;overflow:hidden}
+.hero-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:9vh}
+.hero h1{font-size:clamp(54px,10.5vw,168px);letter-spacing:-.055em;perspective:900px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.05em}
+.ch{display:inline-block;transform-origin:50% 100% -0.4em;will-change:transform}
+.hero-bas{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:34px;flex-wrap:wrap}
+.hero-bas p{max-width:470px;color:var(--doux);font-weight:300;font-size:clamp(16px,1.4vw,19px)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.statut{position:absolute;top:110px;left:20px;display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--doux)}
+@media(min-width:1280px){.statut{left:calc(50% - 600px)}}
+.statut i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pouls 2s infinite}
+@keyframes pouls{0%{box-shadow:0 0 0 0 rgba(51,231,136,.6)}70%{box-shadow:0 0 0 12px rgba(51,231,136,0)}100%{box-shadow:0 0 0 0 rgba(51,231,136,0)}}
+/* Manifeste : les mots s'allument */
+.manif{height:100svh;display:flex;align-items:center}
+.manif #manifP{font:700 clamp(30px,4.6vw,68px)/1.08 'Sora';letter-spacing:-.035em;max-width:17ch}
+.manif .w{opacity:.14;display:inline-block;margin-right:.22em}
+/* Expertises épinglées */
+.exp{height:100svh;position:relative}
+.exp-g{height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.exp-g>div:last-child{position:relative}
+.exp-num{font:800 clamp(120px,16vw,240px)/.8 'Sora';letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);height:.8em;overflow:hidden;position:relative}
+.exp-num span{display:block}
+.exp-t{position:relative;height:1.1em;font:700 clamp(34px,4.4vw,64px)/1.1 'Sora';letter-spacing:-.04em;margin:22px 0 16px;overflow:hidden}
+.exp-t span,.exp-d span{position:absolute;left:0;top:0;width:100%}
+.exp-d{position:relative;min-height:84px;color:var(--doux);font-weight:300;max-width:470px}
+.pas{display:flex;gap:6px;margin-top:26px}.pas i{height:3px;flex:1;background:var(--trait);position:relative;overflow:hidden}.pas i b{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+@media(max-width:900px){.exp-g{grid-template-columns:1fr;align-content:end;padding-bottom:7svh}.exp-g>div:first-child{height:40svh}.exp-num{font-size:110px}}
+/* Offres : ouverture en iris, cartes empilées */
+.offres{background:var(--section);color:var(--sur-section);padding:140px 0 120px;clip-path:circle(0% at 50% 0%)}
+.offres .lbl{color:var(--sur-section)}
+.titre{font-size:clamp(42px,6.4vw,96px);max-width:15ch;margin:16px 0 22px}
+.titre .ln{display:block;overflow:hidden;padding-bottom:.06em}.titre .ln>span{display:inline-block}
+.sous{color:var(--doux);max-width:560px;font-weight:300}.offres .sous{color:var(--doux-clair)}
+.pile{margin-top:70px}
+.carte{position:sticky;top:110px;background:var(--surface);border-radius:30px;padding:clamp(26px,4vw,52px);min-height:440px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;margin-bottom:40px;transform-origin:50% 0;border:1px solid rgba(12,25,36,.06)}
+.carte:nth-child(2){top:134px}.carte:nth-child(3){top:158px}
+.carte .k{font-size:12px;font-weight:700;letter-spacing:.2em}
+.carte h3{font-size:clamp(34px,4vw,58px);margin:56px 0 16px}
+.carte p{color:var(--doux-clair)}
+.carte ul{list-style:none;align-self:end}.carte li{padding:14px 0;border-top:1px solid rgba(12,25,36,.12);display:flex;justify-content:space-between}
+.carte .btn{margin-top:28px;background:var(--fond);color:var(--texte)}
+@media(max-width:900px){.carte{grid-template-columns:1fr;min-height:0;top:90px}.carte:nth-child(2){top:104px}.carte:nth-child(3){top:118px}.carte h3{margin-top:34px}}
+/* Projets : rail horizontal */
+.proj{height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.rail{display:flex;gap:26px;padding:0 20px;margin-top:44px;width:max-content}
+.pc{width:min(82vw,470px);flex:none;border:1px solid var(--trait);border-radius:28px;padding:24px;background:rgba(0,56,95,.55);backdrop-filter:blur(8px);will-change:transform}
+.pc .h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--doux)}
+.etat{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--trait)}
+.etat.on{border-color:var(--accent);color:var(--accent)}
+.pc .v{height:clamp(170px,28vh,250px);margin:18px 0;border-radius:18px;background:var(--surface);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--doux-clair);font-size:13px}
+.pc .v canvas{position:absolute;inset:0;width:100%;height:100%}
+.pc h3{font-size:32px;margin-bottom:8px}.pc p{color:var(--doux);font-weight:300;font-size:15px}
+/* Parcours */
+.parc{padding:140px 0}
+.parc-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px}
+.colle{position:sticky;top:120px;align-self:start}
+.frise{position:relative;padding-left:64px}
+.frise svg{position:absolute;left:0;top:0;width:48px;height:100%;overflow:visible}
+.jal{padding-bottom:64px;position:relative}
+.jal .d{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--accent)}
+.jal h3{font-size:clamp(24px,2.6vw,34px);margin:10px 0}.jal p{color:var(--doux);font-weight:300}
+.chif{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+.chif div{border:1px solid var(--trait);border-radius:18px;padding:18px}.chif b{display:block;font:800 42px/1 'Sora';letter-spacing:-.05em;margin-bottom:8px}.chif span{font-size:13px;color:var(--doux)}
+@media(max-width:900px){.parc-g{grid-template-columns:1fr;gap:50px}.colle{position:relative;top:0}.frise{padding-left:52px}}
+/* Avis */
+.avis{padding:110px 0 70px;overflow:hidden}
+.rang{display:flex;gap:18px;width:max-content;margin-top:22px;will-change:transform}
+.av{width:min(80vw,400px);border:1px solid var(--trait);border-radius:22px;padding:24px;background:rgba(0,56,95,.7);backdrop-filter:blur(6px)}
+.av p{font-weight:300;margin-bottom:14px}.av span{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+/* Final */
+.fin{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh;text-align:center}
+.fin h2{font-size:clamp(56px,11vw,180px);letter-spacing:-.06em;margin:16px auto 34px}
+.fin .ctas{justify-content:center}
+footer{border-top:1px solid var(--trait);padding:30px 0;font-size:13px;color:var(--doux)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+html.calme .offres{clip-path:none}html.calme .manif .w{opacity:1}html.calme #pre{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="cur dot" aria-hidden="true"></div><div class="cur ring" aria-hidden="true"></div>
+
+<div id="pre" aria-hidden="true">
+  <a class="logo"><b>EMK</b><span>Blue Diamond</span></a>
+  <div><div class="n" id="preN">0</div><div class="bar"><i id="preB"></i></div></div>
+</div>
+
+<header id="hd"><div class="wrap nav">
+  <a class="logo" href="#top"><b>EMK</b><span>Blue Diamond</span></a>
+  <nav class="menu"><a href="#expertises">Expertises</a><a href="#offres">Offres</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#avis">Avis</a></nav>
+  <a class="btn sm mag" href="#contact"><span>Contact</span></a>
+</div></header>
+
+<main id="top">
+<section class="hero" data-shape="gem" data-x="1.75" data-mx="0" data-my="1.35" data-alpha="1">
+  <div class="statut"><i></i>Disponible pour de nouveaux projets · Cotonou, Bénin</div>
+  <div class="hero-in"><div class="wrap">
+    <p class="lbl scr">Enock MAHOUGNAN · Entrepreneur digital</p>
+    <h1 id="heroT"><span class="ln">Je construis</span><span class="ln">avec l'IA.</span></h1>
+    <div class="hero-bas">
+      <p>Sites, automatisations, agents IA, applications en vibe coding, formations et vidéos publicitaires. Pour les entrepreneurs et les créatifs d'Afrique francophone.</p>
+      <div class="ctas"><a class="btn mag" href="#contact"><span>Me confier un projet</span></a><a class="btn ghost mag" href="#projets"><span>Voir mon travail</span></a></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="manif" id="manif" data-shape="sphere" data-x="0" data-alpha=".5"><div class="wrap">
+  <p class="lbl scr" style="margin-bottom:26px">Ma mission</p>
+  <p id="manifP">Je construis des sites, des automatisations et des agents IA qui travaillent pour vous, même quand vous dormez. Pour que votre entreprise vende plus, avec moins d'efforts.</p>
+</div></section>
+
+<section class="exp" id="expertises"><div class="wrap exp-g">
+  <div aria-hidden="true"></div>
+  <div>
+    <p class="lbl">Ce que je sais faire · <span id="expC">01</span> / 06</p>
+    <div class="exp-num" id="expNum"><span>01</span></div>
+    <div class="exp-t" id="expT"></div>
+    <div class="exp-d" id="expD"></div>
+    <div class="pas" id="pas"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+</div></section>
+
+<section class="offres" id="offres"><div class="wrap">
+  <p class="lbl scr">Travailler avec moi</p>
+  <h2 class="titre rv">Trois façons d'avancer ensemble.</h2>
+  <p class="sous">Que vous vouliez apprendre, déléguer ou lancer un produit, je vous accompagne de l'idée à la mise en ligne.</p>
+  <div class="pile">
+    <article class="carte"><div><span class="k">01 · APPRENDRE</span><h3>Formation AI Business Building</h3><p>8 modules pour maîtriser l'IA : agents, automatisations, sites, applications et monétisation. Certificat de fin de formation.</p><a class="btn mag" href="#"><span>Découvrir la formation</span></a></div><ul><li>Leçons pas à pas<b>58</b></li><li>Modules<b>8</b></li><li>Communauté WhatsApp<b>Incluse</b></li><li>Paiement<b>Mobile Money</b></li></ul></article>
+    <article class="carte"><div><span class="k">02 · DÉLÉGUER</span><h3>Services sur mesure</h3><p>Je construis pour votre entreprise : site ou tunnel de vente, agent IA sur WhatsApp, automatisation de vos ventes et de votre administratif.</p><a class="btn mag" href="#contact"><span>Demander un devis</span></a></div><ul><li>Sites et pages de vente<b>Sur mesure</b></li><li>Agents IA WhatsApp<b>24 h / 24</b></li><li>Automatisations<b>Make, n8n</b></li><li>Vidéos publicitaires<b>Meta, TikTok</b></li></ul></article>
+    <article class="carte"><div><span class="k">03 · SE LANCER</span><h3>Guides et programmes</h3><p>Le Business des Services Digitaux, la méthode BRVM et le Défi 60 Jours Livensya. Des produits concrets pour démarrer.</p><a class="btn mag" href="#"><span>Voir la boutique</span></a></div><ul><li>Services digitaux<b>15</b></li><li>Scripts WhatsApp<b>50</b></li><li>Défi Livensya<b>60 jours</b></li><li>Accès<b>À vie</b></li></ul></article>
+  </div>
+</div></section>
+
+<section class="proj" id="projets" data-shape="galaxy" data-x="0" data-alpha=".55">
+  <div class="wrap"><p class="lbl scr">Portfolio</p><h2 class="titre rv" style="margin-bottom:0">En ligne, en cours, à venir.</h2></div>
+  <div class="rail" id="rail">
+    <article class="pc"><div class="h"><span class="etat">En cours · Fondateur</span><span>2026</span></div><div class="v" data-mini="grille">Aperçu MyFolioRow</div><h3>MyFolioRow</h3><p>La plateforme où les créatifs africains vendent leurs services en ligne et sont payés sans risque.</p></article>
+    <article class="pc"><div class="h"><span class="etat on">En ligne</span><span>330+ apprenants</span></div><div class="v" data-mini="flux">Capture de la formation</div><h3>AI Business Building</h3><p>Formation, tunnel avec quiz, suivi des achats et relances automatiques, construits de bout en bout.</p></article>
+    <article class="pc"><div class="h"><span class="etat on">En ligne</span><span>Santé</span></div><div class="v" data-mini="ondes">Capture Livensya</div><h3>Livensya</h3><p>Deuxième boutique, consacrée à la santé et au bien-être, avec le programme Défi 60 Jours.</p></article>
+    <article class="pc"><div class="h"><span class="etat on">En ligne</span><span>Vibe coding</span></div><div class="v" data-mini="notes">Capture Kanto</div><h3>Kanto</h3><p>Une application web de partitions de musique, construite avec l'IA.</p></article>
+    <article class="pc"><div class="h"><span class="etat on">En ligne</span><span>Projet</span></div><div class="v" data-mini="points">Capture Le Déclic</div><h3>Le Déclic</h3><p>Description à fournir par Enock.</p></article>
+    <article class="pc"><div class="h"><span class="etat">En préparation</span><span>2027</span></div><div class="v" data-mini="grille">Bientôt</div><h3>Maîtriser Claude</h3><p>Une nouvelle formation pour maîtriser Claude de zéro.</p></article>
+  </div>
+</section>
+
+<section class="parc" id="parcours" data-shape="helix" data-x="0" data-alpha=".35"><div class="wrap parc-g">
+  <div class="colle">
+    <p class="lbl scr">Parcours</p>
+    <h2 class="titre rv">De la vente au digital.</h2>
+    <p class="sous">Six ans de terrain, du téléphone aux produits digitaux. Chaque étape m'a appris à comprendre le client avant de construire pour lui.</p>
+    <div class="chif"><div><b data-c="330">0</b><span>apprenants formés</span></div><div><b data-c="2">0</b><span>boutiques en ligne</span></div><div><b data-c="6">0</b><span>années de vente et relation client</span></div><div><b data-c="58">0</b><span>leçons produites</span></div></div>
+  </div>
+  <div class="frise" id="frise">
+    <svg aria-hidden="true"><path id="filFond" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/><path id="fil" fill="none" stroke="#33E788" stroke-width="2.5" stroke-linecap="round"/><circle id="filPt" r="7" fill="#33E788"/></svg>
+    <div class="jal"><span class="d">2021 · 2024</span><h3>Commercial en network marketing</h3><p>Prospection par téléphone et sur les réseaux sociaux, formation des membres de l'équipe à l'argumentaire.</p></div>
+    <div class="jal"><span class="d">2024 · 2026</span><h3>Téléconseiller puis télévendeur, VIPP Interstis</h3><p>Appels pour une clientèle francophone internationale : suivi de dossiers, objections, ventes, CRM.</p></div>
+    <div class="jal"><span class="d">2025 · aujourd'hui</span><h3>Prestataire de services digitaux</h3><p>Graphisme, affiches, flyers, création et montage vidéo, dont un contrat récurrent avec une entreprise.</p></div>
+    <div class="jal"><span class="d">2025 · aujourd'hui</span><h3>Fondateur, EMK Blue Diamond</h3><p>Produits digitaux pour les francophones d'Afrique, d'Europe et du Canada : formations, guides, tunnels, publicité Meta et TikTok.</p></div>
+    <div class="jal" style="padding-bottom:0"><span class="d">2026 · en cours</span><h3>Fondateur, MyFolioRow</h3><p>Plateforme de services pour les industries créatives africaines, développée avec des agents d'IA.</p></div>
+  </div>
+</div></section>
+
+<section class="avis" id="avis" data-shape="atom" data-x="0" data-alpha=".4">
+  <div class="wrap"><p class="lbl scr">Ils en parlent</p><h2 class="titre rv">Des apprenants, des résultats.</h2></div>
+  <div class="rang" id="r1"></div><div class="rang" id="r2"></div>
+</section>
+
+<section class="fin" id="contact" data-shape="emk" data-x="0" data-y="1.15" data-my="1.3" data-alpha="1"><div class="wrap">
+  <p class="lbl scr">Contact</p>
+  <h2 class="rv">Parlons de votre projet.</h2>
+  <div class="ctas"><a class="btn mag" href="#"><span>Écrire sur WhatsApp</span></a><a class="btn ghost mag" href="#"><span>Envoyer un email</span></a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top"><b>EMK</b><span>Blue Diamond</span></a><span>© 2026 Enock MAHOUGNAN · EMK Blue Diamond · Cotonou, Bénin</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const calme=matchMedia('(prefers-reduced-motion: reduce)').matches, fin=matchMedia('(pointer:fine)').matches;
+const mob=()=>innerWidth<900;
+if(calme)document.documentElement.classList.add('calme');
+gsap.registerPlugin(ScrollTrigger);
+
+/* ================= Défilement fluide ================= */
+let lenis=null;
+if(!calme){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop();
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){e.preventDefault();lenis.scrollTo(id==='#top'?0:id,{duration:1.6})}}));
+  const hd=document.getElementById('hd');lenis.on('scroll',({direction,scroll})=>hd.classList.toggle('cache',direction>0&&scroll>200));}
+
+/* ================= Scène WebGL : particules qui changent de forme ================= */
+const N=mob()?7000:14000, R=Math.random, TAU=Math.PI*2;
+const lerp3=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+const jit=(p,s)=>[p[0]+(R()-.5)*s,p[1]+(R()-.5)*s,p[2]+(R()-.5)*s];
+const seg=(a,b,s=.025)=>jit(lerp3(a,b,R()),s);
+const tri=(a,b,c)=>{let u=R(),v=R();if(u+v>1){u=1-u;v=1-v}return[a[0]+(b[0]-a[0])*u+(c[0]-a[0])*v,a[1]+(b[1]-a[1])*u+(c[1]-a[1])*v,a[2]+(b[2]-a[2])*u+(c[2]-a[2])*v]};
+const rotX=(p,a)=>[p[0],p[1]*Math.cos(a)-p[2]*Math.sin(a),p[1]*Math.sin(a)+p[2]*Math.cos(a)];
+const rotZ=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a),p[2]];
+function build(gen){const a=new Float32Array(N*3);for(let i=0;i<N;i++){const p=gen(i);a[i*3]=p[0];a[i*3+1]=p[1];a[i*3+2]=p[2]}return a}
+const G={};
+G.gem=()=>{const T=[],Gd=[],C=[0,-1.45,0];for(let k=0;k<8;k++){const t=k/8*TAU+Math.PI/8,g=k/8*TAU;T.push([Math.cos(t)*.62,.62,Math.sin(t)*.62]);Gd.push([Math.cos(g)*1.3,.12,Math.sin(g)*1.3])}
+  const S=[];for(let k=0;k<8;k++){const n=(k+1)%8;S.push([T[k],T[n]],[Gd[k],Gd[n]],[T[k],Gd[k]],[T[k],Gd[n]],[Gd[k],C])}
+  return build(()=>{const r=R();if(r<.66){const s=S[R()*S.length|0];return seg(s[0],s[1])}if(r<.8){const a=R()*TAU,q=Math.sqrt(R())*.6;return[Math.cos(a)*q,.62,Math.sin(a)*q]}const k=R()*8|0,n=(k+1)%8;return R()<.5?tri(T[k],Gd[k],Gd[n]):tri(Gd[k],Gd[n],C)})};
+G.sphere=()=>build(i=>{if(R()<.2){const a=R()*TAU,q=2.1+R()*.25;return rotX([Math.cos(a)*q,(R()-.5)*.04,Math.sin(a)*q],.35)}const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.39996;return jit([Math.cos(t)*r*1.45,y*1.45,Math.sin(t)*r*1.45],.03)});
+G.browser=()=>{const W=[[-.4,.32,-.6],[0,0,0],[.4,-.32,.6]];return build(()=>{const w=W[R()<.25?0:R()<.4?2:1],hw=1.25,hh=.85,o=(x,y)=>[w[0]+x,w[1]+y,w[2]],r=R();
+  if(r<.45){const e=R()*4|0,t=R()*2-1;return jit(e==0?o(t*hw,hh):e==1?o(t*hw,-hh):e==2?o(-hw,t*hh):o(hw,t*hh),.02)}if(r<.55)return jit(o((R()*2-1)*hw,hh-.3),.015);
+  const b=[[-1.05,.3,.9,.25],[-1.05,-.1,1.4,.14],[-1.05,-.35,1.1,.14],[.25,.3,.8,.7]][R()*4|0];return o(b[0]+R()*b[2],b[1]-R()*b[3])})};
+G.knot=()=>build(()=>{const t=R()*TAU,r=Math.cos(3*t)+2.1;return jit([r*Math.cos(2*t)*.52,r*Math.sin(2*t)*.52,-Math.sin(3*t)*.52],.1)});
+G.atom=()=>build(()=>{if(R()<.22){const a=R()*TAU,b=Math.acos(2*R()-1),q=Math.cbrt(R())*.38;return[q*Math.sin(b)*Math.cos(a),q*Math.cos(b),q*Math.sin(b)*Math.sin(a)]}const k=R()*3|0,a=R()*TAU;return rotZ(rotX(jit([Math.cos(a)*1.75,0,Math.sin(a)*.62],.03),.25),k*TAU/3)});
+G.phone=()=>build(()=>{const r=R(),w=.62,h=1.25;if(r<.5){const e=R()*4|0,t=R()*2-1;return jit(e==0?[t*w,h,0]:e==1?[t*w,-h,0]:e==2?[-w,t*h,0]:[w,t*h,0],.02)}if(r<.55)return jit([(R()-.5)*.3,h-.12,0],.01);
+  const c=R()*3|0,l=R()*4|0;return[-.42+c*.3+R()*.2,.75-l*.38-R()*.2,(R()-.5)*.04]});
+G.wave=()=>build(()=>{const x=(R()*2-1)*1.8,z=(R()*2-1)*1.8;return rotX([x,.28*Math.sin(x*2.2)*Math.cos(z*1.8),z],.62)});
+G.play=()=>build(()=>{if(R()<.66){const a=R()*TAU,b=R()*TAU;return[(1.35+.09*Math.cos(b))*Math.cos(a),(1.35+.09*Math.cos(b))*Math.sin(a),.09*Math.sin(b)]}return tri([-.38,.55,0],[.62,0,0],[-.38,-.55,0])});
+G.galaxy=()=>build(()=>{const q=Math.pow(R(),.7)*2.6,arm=R()*3|0,a=q*2.1+arm*TAU/3+(R()-.5)*.5/(q+.3);return rotX([Math.cos(a)*q,(R()-.5)*.12*(2.7-q),Math.sin(a)*q],1.05)});
+G.helix=()=>build(()=>{const t=R(),y=-2.2+4.4*t,a=t*TAU*2.2;if(R()<.22){const s=Math.round(t*22)/22,ys=-2.2+4.4*s,as=s*TAU*2.2;return seg([Math.cos(as)*.8,ys,Math.sin(as)*.8],[Math.cos(as+Math.PI)*.8,ys,Math.sin(as+Math.PI)*.8],.02)}const o=R()<.5?0:Math.PI;return jit([Math.cos(a+o)*.8,y,Math.sin(a+o)*.8],.05)});
+G.emk=()=>{const c=document.createElement('canvas');c.width=700;c.height=230;const x=c.getContext('2d');x.font='800 200px Sora';x.textAlign='center';x.textBaseline='middle';x.fillText('EMK',350,122);
+  const d=x.getImageData(0,0,700,230).data,P=[];for(let y=0;y<230;y+=2)for(let i=0;i<700;i+=2)if(d[(y*700+i)*4+3]>128)P.push([(i-350)/150,-(y-115)/150,0]);return build(()=>jit(P[R()*P.length|0],.06))};
+
+const canvas=document.getElementById('gl');
+const ren=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,powerPreference:'high-performance'});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,50);cam.position.z=6.2;
+const geo=new THREE.BufferGeometry(),rnd=new Float32Array(N*3),sc=new Float32Array(N),col=new Float32Array(N*3);
+const C1=new THREE.Color('#33E788'),C2=new THREE.Color('#FFFFFF'),C3=new THREE.Color('#E38940');
+for(let i=0;i<N;i++){rnd[i*3]=R();rnd[i*3+1]=R();rnd[i*3+2]=R();sc[i]=R()<.06?2.6:.45+R()*1.1;const r=R(),c=r<.7?C1:r<.94?C2:C3;col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+const shapes={};const shape=n=>shapes[n]||(shapes[n]=G[n]());
+await document.fonts.ready;
+const A0=shape('gem'),start=new Float32Array(N*3);for(let i=0;i<N*3;i++)start[i]=(R()-.5)*14;
+geo.setAttribute('position',new THREE.BufferAttribute(A0.slice(),3));
+geo.setAttribute('aA',new THREE.BufferAttribute(start,3));geo.setAttribute('aB',new THREE.BufferAttribute(A0.slice(),3));
+geo.setAttribute('aR',new THREE.BufferAttribute(rnd,3));geo.setAttribute('aS',new THREE.BufferAttribute(sc,1));geo.setAttribute('aC',new THREE.BufferAttribute(col,3));
+const U={uMix:{value:0},uTime:{value:0},uSize:{value:mob()?30:26},uPix:{value:ren.getPixelRatio()},uPtr:{value:new THREE.Vector2(9,9)},uPF:{value:0},uAsp:{value:1},uAlpha:{value:1},uBurst:{value:1}};
+const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+vertexShader:`attribute vec3 aA;attribute vec3 aB;attribute vec3 aR;attribute float aS;attribute vec3 aC;
+uniform float uMix,uTime,uSize,uPix,uPF,uAsp,uBurst;uniform vec2 uPtr;varying vec3 vC;varying float vA;
+void main(){float m=clamp(uMix*1.45-aR.x*.45,0.,1.);m=m*m*(3.-2.*m);vec3 p=mix(aA,aB,m);
+float b=sin(m*3.14159)*uBurst;p+=(aR-.5)*2.4*b;
+p+=.022*vec3(sin(uTime*1.3+aR.y*40.),cos(uTime*1.1+aR.z*40.),sin(uTime*.9+aR.x*40.));
+vec4 mv=modelViewMatrix*vec4(p,1.);vec4 cl=projectionMatrix*mv;vec2 nd=cl.xy/cl.w;vec2 d=nd-uPtr;d.x*=uAsp;float l=length(d);
+float f=smoothstep(.34,0.,l)*uPF;vec2 dir=normalize(d+vec2(1e-4));dir.x/=uAsp;mv.xy+=dir*f*(-mv.z)*.11;mv.z+=f*.6;
+gl_Position=projectionMatrix*mv;gl_PointSize=uSize*aS*uPix*(1.+f*1.4)/(-mv.z);
+vC=mix(aC,vec3(1.),f*.55);vA=.55+.45*sin(uTime*2.2+aR.y*30.);}`,
+fragmentShader:`uniform float uAlpha;varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;float a=pow(1.-r*2.,1.7);gl_FragColor=vec4(vC,a*vA*uAlpha);}`});
+const pts=new THREE.Points(geo,mat);scene.add(pts);
+function taille(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();U.uAsp.value=w/h;pts.scale.setScalar(mob()?Math.min(1,w/h*1.12):1)}
+taille();addEventListener('resize',()=>{taille();ScrollTrigger.refresh()});
+
+let cur='gem';
+function morph(name,dur=1.7){if(name===cur)return;cur=name;const A=geo.attributes.aA.array,B=geo.attributes.aB.array,m0=U.uMix.value;
+  for(let i=0;i<N;i++){let m=Math.min(1,Math.max(0,m0*1.45-rnd[i*3]*.45));m=m*m*(3-2*m);for(let k=0;k<3;k++){const j=i*3+k;A[j]=A[j]+(B[j]-A[j])*m}}
+  B.set(shape(name));geo.attributes.aA.needsUpdate=true;geo.attributes.aB.needsUpdate=true;
+  gsap.killTweensOf(U.uMix);U.uMix.value=0;if(calme){U.uMix.value=1;return}gsap.to(U.uMix,{value:1,duration:dur,ease:'power2.inOut'})}
+function place(el){const m=mob(),x=+(m?el.dataset.mx||0:el.dataset.x||0),y=+(m?el.dataset.my||0:el.dataset.y||0),a=+(el.dataset.alpha||1);
+  gsap.to(pts.position,{x,y,duration:1.8,ease:'power3.inOut'});gsap.to(U.uAlpha,{value:a,duration:1.2})}
+const ptr={x:9,y:9,tx:9,ty:9,act:0};
+function px(x,y){ptr.tx=x/innerWidth*2-1;ptr.ty=-(y/innerHeight*2-1);ptr.act=1}
+addEventListener('pointermove',e=>px(e.clientX,e.clientY),{passive:true});
+addEventListener('touchmove',e=>px(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+addEventListener('touchstart',e=>px(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+addEventListener('touchend',()=>ptr.act=0);document.addEventListener('pointerleave',()=>ptr.act=0);
+const clock=new THREE.Clock();let spin=0;
+function frame(){const dt=Math.min(clock.getDelta(),.05);U.uTime.value+=dt;
+  ptr.x+=(ptr.tx-ptr.x)*.18;ptr.y+=(ptr.ty-ptr.y)*.18;U.uPtr.value.set(ptr.x,ptr.y);U.uPF.value+=((ptr.act?1:0)-U.uPF.value)*.08;
+  spin+=dt*(cur==='emk'?0:.16);const tilt=cur==='emk'?0:1;pts.rotation.y=(cur==='emk'?0:spin)+ptr.x*.35*tilt;pts.rotation.x=-ptr.y*.2*tilt+(cur==='gem'?.18:0);
+  ren.render(scene,cam);if(!calme)requestAnimationFrame(frame)}
+frame();
+if(calme){geo.attributes.aA.array.set(A0);geo.attributes.aA.needsUpdate=true;U.uMix.value=1;frame()}
+
+/* ================= Traînée néon au doigt et à la souris ================= */
+const tc=document.getElementById('trail'),tx=tc.getContext('2d');let trail=[],ripples=[];
+function tsize(){tc.width=innerWidth*Math.min(devicePixelRatio,2);tc.height=innerHeight*Math.min(devicePixelRatio,2);tx.setTransform(Math.min(devicePixelRatio,2),0,0,Math.min(devicePixelRatio,2),0,0)}tsize();addEventListener('resize',tsize);
+const addT=(x,y)=>trail.push({x,y,t:performance.now()});
+addEventListener('pointermove',e=>addT(e.clientX,e.clientY),{passive:true});
+addEventListener('touchmove',e=>addT(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+addEventListener('pointerdown',e=>ripples.push({x:e.clientX,y:e.clientY,t:performance.now()}),{passive:true});
+function drawT(){const now=performance.now();trail=trail.filter(p=>now-p.t<fin?260:420);ripples=ripples.filter(r=>now-r.t<700);tx.clearRect(0,0,innerWidth,innerHeight);
+  if(trail.length>1){tx.lineCap='round';tx.lineJoin='round';tx.shadowColor='#33E788';tx.shadowBlur=16;
+    for(let i=1;i<trail.length;i++){const a=trail[i-1],b=trail[i],k=1-(now-b.t)/(fin?260:420);tx.strokeStyle='rgba(51,231,136,'+k.toFixed(3)+')';tx.lineWidth=1+k*(fin?4:7);tx.beginPath();tx.moveTo(a.x,a.y);tx.lineTo(b.x,b.y);tx.stroke()}}
+  ripples.forEach(r=>{const k=(now-r.t)/700;tx.shadowBlur=12;tx.strokeStyle='rgba(51,231,136,'+(1-k)+')';tx.lineWidth=2;tx.beginPath();tx.arc(r.x,r.y,8+k*70,0,TAU);tx.stroke()});
+  requestAnimationFrame(drawT)}
+if(!calme)drawT();
+
+/* ================= Outils texte ================= */
+const splitChars=el=>{el.querySelectorAll('.ln').forEach(l=>{l.innerHTML=l.textContent.split('').map(c=>c===' '?' ':'<span class="ch">'+c+'</span>').join('')})};
+const splitLines=el=>{el.innerHTML=el.textContent.split(' ').map(w=>'<span class="ln" style="display:inline-block"><span>'+w+'</span></span>').join(' ')};
+const SIG='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#<>/';
+function scramble(el){const t=el.dataset.t||(el.dataset.t=el.textContent);let i=0;const id=setInterval(()=>{i+=.6;el.textContent=t.split('').map((c,j)=>j<i||c===' '?c:SIG[R()*SIG.length|0]).join('');if(i>=t.length){clearInterval(id);el.textContent=t}},24)}
+
+/* ================= Préchargement puis entrée du héros ================= */
+const heroT=document.getElementById('heroT');splitChars(heroT);
+function entree(){gsap.from('#heroT .ch',{yPercent:110,rotateX:-90,opacity:0,duration:1.3,ease:'expo.out',stagger:.035});
+  gsap.from('.hero-bas>*,.statut',{y:40,opacity:0,duration:1.2,ease:'expo.out',stagger:.12,delay:.4});scramble(document.querySelector('.hero .lbl'));
+  gsap.to(U.uMix,{value:1,duration:2.6,ease:'power3.out'});place(document.querySelector('.hero'));lenis&&lenis.start()}
+if(calme){entree()}else{const o={v:0};gsap.to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:()=>{document.getElementById('preN').textContent=Math.round(o.v);document.getElementById('preB').style.transform='scaleX('+o.v/100+')'},
+  onComplete:()=>{gsap.to('#pre',{clipPath:'inset(0 0 100% 0)',duration:1.1,ease:'expo.inOut',onComplete:()=>document.getElementById('pre').remove()});setTimeout(entree,350)}})}
+
+if(!calme){
+/* Sortie du héros : zoom en profondeur */
+gsap.to('.hero-in',{scale:.86,opacity:0,filter:'blur(6px)',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+/* Formes selon la section : créées plus bas */
+const formesST=()=>document.querySelectorAll('[data-shape]').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 55%',end:'bottom 45%',onToggle:s=>{if(s.isActive){morph(el.dataset.shape);place(el)}}}));
+/* Manifeste : mots allumés un par un, scène épinglée */
+const mp=document.getElementById('manifP');mp.innerHTML=mp.textContent.split(' ').map(w=>'<span class="w">'+w+'</span>').join('');
+gsap.to('#manifP .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#manif',start:'top top',end:'+=140%',scrub:true,pin:true}});
+/* Expertises : épinglées, 6 étapes */
+const EXP=[['browser','Sites web','Sites vitrines, pages de vente et tunnels qui convertissent, sur votre nom de domaine.'],['knot','Automatisations','Make, n8n et Apps Script : ventes, emails, relances et administratif qui tournent seuls.'],['atom','Agents IA','Assistants et agents commerciaux branchés sur WhatsApp, qui répondent et vendent jour et nuit.'],['phone','Vibe coding','Applications construites avec Claude, Claude Code et Lovable, de l\'idée à la mise en ligne.'],['wave','Formations','Formations pas à pas pour débutants : 58 leçons, vidéos, évaluations et communauté.'],['play','Vidéo et visuels','Création et montage de vidéos publicitaires, affiches, flyers et visuels de marque.']];
+const eT=document.getElementById('expT'),eD=document.getElementById('expD'),eN=document.getElementById('expNum'),eC=document.getElementById('expC'),bars=document.querySelectorAll('#pas b');let ek=-1;
+function setExp(k,dir){if(k===ek)return;const prev=ek;ek=k;const n=String(k+1).padStart(2,'0');eC.textContent=n;
+  [[eT,EXP[k][1]],[eD,EXP[k][2]],[eN,n]].forEach(([box,txt])=>{const old=box.querySelector('span'),s=document.createElement('span');s.textContent=txt;box.appendChild(s);
+    if(prev<0){if(old)old.remove();return}gsap.fromTo(s,{yPercent:100*dir,opacity:0},{yPercent:0,opacity:1,duration:.7,ease:'expo.out'});if(old)gsap.to(old,{yPercent:-100*dir,opacity:0,duration:.5,ease:'expo.out',onComplete:()=>old.remove()})});
+  morph(EXP[k][0],1.3)}
+setExp(0,1);ek=0;
+ScrollTrigger.create({trigger:'#expertises',start:'top top',end:'+=520%',pin:true,scrub:true,
+  onEnter:()=>{place({dataset:{x:-1.85,y:0,mx:0,my:1.25,alpha:1}});morph(EXP[ek][0],1.3)},onEnterBack:()=>{place({dataset:{x:-1.85,y:0,mx:0,my:1.25,alpha:1}});morph(EXP[ek][0],1.3)},
+  onUpdate:s=>{const p=Math.min(.9999,s.progress)*6,k=Math.floor(p);bars.forEach((b,i)=>b.style.transform='scaleX('+(i<k?1:i===k?p-k:0)+')');setExp(k,s.direction)}});
+/* Offres : ouverture en iris puis cartes empilées */
+gsap.to('.offres',{clipPath:'circle(150% at 50% 0%)',ease:'none',scrollTrigger:{trigger:'.offres',start:'top bottom',end:'top 15%',scrub:true}});
+const cartes=gsap.utils.toArray('.carte');cartes.forEach((c,i)=>{if(i<cartes.length-1)gsap.to(c,{scale:.92-.02*(cartes.length-i),opacity:.55,ease:'none',scrollTrigger:{trigger:cartes[i+1],start:'top bottom',end:'top 25%',scrub:true}})});
+/* Titres : lignes masquées */
+document.querySelectorAll('.rv').forEach(el=>{splitLines(el);gsap.from(el.querySelectorAll('.ln>span'),{yPercent:115,rotate:4,duration:1.1,ease:'expo.out',stagger:.06,scrollTrigger:{trigger:el,start:'top 85%'}})});
+document.querySelectorAll('.scr').forEach(el=>{if(!el.closest('.hero'))ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>scramble(el)})});
+/* Projets : rail horizontal, inclinaison selon la vitesse */
+const rail=document.getElementById('rail'),skew=gsap.quickTo('.pc','skewX',{duration:.4,ease:'power3'});
+gsap.to(rail,{x:()=>-(rail.scrollWidth-innerWidth+20),ease:'none',scrollTrigger:{trigger:'#projets',start:'top top',end:()=>'+='+(rail.scrollWidth-innerWidth)*1.1,pin:true,scrub:1,invalidateOnRefresh:true,onUpdate:s=>skew(gsap.utils.clamp(-8,8,s.getVelocity()/-300))}});
+/* Parcours : fil rouge tracé au défilement */
+const frise=document.getElementById('frise'),fil=document.getElementById('fil'),filF=document.getElementById('filFond'),filPt=document.getElementById('filPt');
+function chemin(){const h=frise.offsetHeight,n=Math.max(4,Math.round(h/170));let d='M24 0';for(let i=1;i<=n;i++){const y=h*i/n,y0=h*(i-1)/n,x=i%2?40:8;d+=` C${x} ${y0+(y-y0)*.35} ${x} ${y0+(y-y0)*.65} 24 ${y}`}fil.setAttribute('d',d);filF.setAttribute('d',d);const L=fil.getTotalLength();fil.style.strokeDasharray=L;fil.style.strokeDashoffset=L;return L}
+let L=chemin();addEventListener('resize',()=>{L=chemin()});
+ScrollTrigger.create({trigger:frise,start:'top 70%',end:'bottom 60%',scrub:true,onUpdate:s=>{fil.style.strokeDashoffset=L*(1-s.progress);const p=fil.getPointAtLength(L*s.progress);filPt.setAttribute('cx',p.x);filPt.setAttribute('cy',p.y)}});
+gsap.utils.toArray('.jal').forEach(j=>gsap.from(j,{x:40,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:j,start:'top 80%'}}));
+document.querySelectorAll('[data-c]').forEach(b=>ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>{const o={v:0},f=+b.dataset.c;gsap.to(o,{v:f,duration:1.8,ease:'expo.out',onUpdate:()=>b.textContent=Math.round(o.v)+(f>=100&&o.v>=f-.5?'+':'')})}}));
+formesST();
+ScrollTrigger.sort();ScrollTrigger.refresh();
+}
+
+/* ================= Avis : deux bandeaux pilotés par la vitesse ================= */
+const AV=[['« Grâce à la formation, j\'ai pu créer mon premier agent IA qui travaille pour moi et qui vend sur WhatsApp sans que je ne touche à rien. »','RICK L. · AI BUSINESS BUILDING'],['« J\'ai réussi à créer mon tout premier site internet. Pour moi qui n\'y connais rien en codage, c\'est un véritable exploit. »','ELIE L. · AI BUSINESS BUILDING'],['« Formation très sympa et bien expliquée. Si je devais vous noter, je donnerais 10/10. »','HAMADOU K. · AI BUSINESS BUILDING'],['« J\'apprécie votre méthode, les cours sont très explicites. »','NADÈGE P. · AI BUSINESS BUILDING'],['« Le guide est très pratique, très clair. Aujourd\'hui je n\'ai plus d\'inquiétude pour me lancer. »','RICK L. · MÉTHODE BRVM'],['« Guide très pratique et très intuitif, je le recommande. »','KRISTY A. · SERVICES DIGITAUX']];
+const card=a=>'<div class="av"><p>'+a[0]+'</p><span>'+a[1]+'</span></div>';
+const r1=document.getElementById('r1'),r2=document.getElementById('r2');r1.innerHTML=(AV.slice(0,3).map(card).join('')).repeat(4);r2.innerHTML=(AV.slice(3).map(card).join('')).repeat(4);
+if(!calme){let o1=0,o2=0,v=0,dir=1;lenis.on('scroll',e=>{v=e.velocity;if(e.direction)dir=e.direction});
+  gsap.ticker.add(()=>{const s=(.6+Math.min(Math.abs(v),40)*.35)*dir;o1-=s;o2+=s;const w1=r1.scrollWidth/4,w2=r2.scrollWidth/4;r1.style.transform='translateX('+(((o1%w1)-w1)%w1)+'px)';r2.style.transform='translateX('+(((o2%w2)-w2)%w2-w2)+'px)'})}
+
+/* ================= Curseur, boutons aimantés ================= */
+if(fin&&!calme){const d=document.querySelector('.cur.dot'),r=document.querySelector('.cur.ring');const dx=gsap.quickTo(d,'x',{duration:.1}),dy=gsap.quickTo(d,'y',{duration:.1}),rx=gsap.quickTo(r,'x',{duration:.45,ease:'power3'}),ry=gsap.quickTo(r,'y',{duration:.45,ease:'power3'});
+  addEventListener('pointermove',e=>{dx(e.clientX);dy(e.clientY);rx(e.clientX);ry(e.clientY)});
+  document.querySelectorAll('.pc').forEach(c=>{c.addEventListener('mouseenter',()=>{r.classList.add('big');r.textContent='VOIR'});c.addEventListener('mouseleave',()=>{r.classList.remove('big');r.textContent=''})});
+  document.querySelectorAll('.mag').forEach(b=>{const s=b.querySelector('span'),bx=gsap.quickTo(b,'x',{duration:.5,ease:'elastic.out(1,.4)'}),by=gsap.quickTo(b,'y',{duration:.5,ease:'elastic.out(1,.4)'}),sx=gsap.quickTo(s,'x',{duration:.5,ease:'elastic.out(1,.4)'}),sy=gsap.quickTo(s,'y',{duration:.5,ease:'elastic.out(1,.4)'});
+    b.addEventListener('mousemove',e=>{const q=b.getBoundingClientRect(),x=e.clientX-q.left-q.width/2,y=e.clientY-q.top-q.height/2;bx(x*.3);by(y*.4);sx(x*.12);sy(y*.15)});b.addEventListener('mouseleave',()=>{bx(0);by(0);sx(0);sy(0)})})}
+
+/* ================= Mini-animations des aperçus de projets ================= */
+document.querySelectorAll('.v[data-mini]').forEach(v=>{if(calme)return;const c=document.createElement('canvas');v.prepend(c);const g=c.getContext('2d'),type=v.dataset.mini;let t=0;
+  (function tour(){const w=c.width=v.clientWidth,h=c.height=v.clientHeight;t+=.02;g.fillStyle='#00385F';
+    if(type==='grille')for(let i=0;i<12;i++)for(let j=0;j<6;j++){g.globalAlpha=.12+(Math.sin(t*2+i*.6+j)+1)/2*.6;g.fillRect(12+i*(w-24)/12,12+j*(h-24)/6,(w-24)/12-6,(h-24)/6-6)}
+    if(type==='flux'){g.globalAlpha=.85;for(let k=0;k<5;k++){g.fillRect(((t*60+k*80)%(w+40))-20,h/2-2,40,4);g.beginPath();g.arc(w*(k+.5)/5,h/2,7,0,7);g.fill()}}
+    if(type==='ondes'){g.globalAlpha=.85;for(let x=0;x<w;x+=4)g.fillRect(x,h/2+Math.sin(x*.04+t*3)*h*.2*Math.sin(t+x*.005),3,3)}
+    if(type==='notes'){g.globalAlpha=.75;for(let l=0;l<5;l++)g.fillRect(16,h*.3+l*12,w-32,1);for(let n=0;n<8;n++){g.beginPath();g.arc(16+n*(w-32)/8+((t*30)%((w-32)/8)),h*.3+((n*7)%5)*12,5,0,7);g.fill()}}
+    if(type==='points')for(let q=0;q<40;q++){g.globalAlpha=.6;g.fillRect((Math.sin(q*12.9+t)*.5+.5)*w,(Math.cos(q*7.3+t*.8)*.5+.5)*h,4,4)}
+    g.globalAlpha=1;requestAnimationFrame(tour)})()});
+</script>
+</body>
+</html>
