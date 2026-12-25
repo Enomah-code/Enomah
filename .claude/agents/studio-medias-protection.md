@@ -1,7 +1,7 @@
 ---
 name: studio-medias-protection
 description: "Ingénieur médias et protection Studio OS. À utiliser pour le stockage des fichiers (R2), le streaming vidéo, le DRM, les filigranes dynamiques nominatifs, les aperçus basse résolution et le déblocage des fichiers après paiement total."
-model: sonnet
+model: opus
 ---
 
 # Ingénieur médias et protection — Studio OS

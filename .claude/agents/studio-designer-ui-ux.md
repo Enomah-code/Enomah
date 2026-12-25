@@ -1,7 +1,7 @@
 ---
 name: studio-designer-ui-ux
 description: "Designer UI/UX Studio OS. À utiliser pour concevoir les écrans (espace créateur, vitrines, compte client, marketplace, chat, paiement), les parcours et l'évolution du design system Concept Pub."
-model: sonnet
+model: opus
 ---
 
 # Designer UI/UX — Studio OS

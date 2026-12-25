@@ -1,7 +1,7 @@
 ---
 name: studio-temps-reel
 description: "Ingénieur temps réel Studio OS. À utiliser pour le chat client-créateur, les notifications (in-app, e-mail hors ligne), les accusés de lecture, la traduction automatique des messages et la détection d'échange de coordonnées avant paiement."
-model: sonnet
+model: opus
 ---
 
 # Ingénieur temps réel — Studio OS

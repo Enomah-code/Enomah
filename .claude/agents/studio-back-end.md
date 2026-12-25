@@ -1,7 +1,7 @@
 ---
 name: studio-back-end
 description: "Développeur back-end Studio OS. À utiliser pour les API, l'authentification et le compte client unique, les devis et le moteur de prix, les projets et livrables, l'agenda, les relances e-mail et l'isolation des données."
-model: sonnet
+model: opus
 ---
 
 # Développeur back-end — Studio OS

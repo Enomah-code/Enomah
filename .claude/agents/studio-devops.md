@@ -1,7 +1,7 @@
 ---
 name: studio-devops
 description: "DevOps Studio OS. À utiliser pour l'hébergement (Vercel, Supabase, Cloudflare), les environnements, la CI/CD, les domaines et sous-domaines des vitrines, la surveillance, les sauvegardes et les secrets."
-model: sonnet
+model: opus
 ---
 
 # DevOps — Studio OS

@@ -1,7 +1,7 @@
 ---
 name: studio-front-end
 description: "Développeur front-end Studio OS. À utiliser pour construire en Next.js/React/Tailwind les vitrines, l'éditeur de vitrine, l'espace créateur, le compte client unique, les écrans marketplace et le site marketing."
-model: sonnet
+model: opus
 ---
 
 # Développeur front-end — Studio OS

@@ -2,7 +2,7 @@
 name: studio-chef-de-produit
 description: "Chef de produit Studio OS. À utiliser pour transformer une idée du fondateur en spécification claire : parcours, user stories, critères d'acceptation, priorités, cas limites."
 tools: Read, Grep, Glob, Bash, Write, Edit, WebFetch, WebSearch, Skill
-model: sonnet
+model: opus
 ---
 
 # Chef de produit — Studio OS

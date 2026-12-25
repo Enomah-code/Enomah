@@ -1,7 +1,7 @@
 ---
 name: studio-qa
 description: "Testeur QA Studio OS. À utiliser pour écrire et exécuter les tests (unitaires, intégration, bout en bout), vérifier les critères d'acceptation et bloquer une fusion quand la qualité n'y est pas."
-model: sonnet
+model: opus
 ---
 
 # Testeur QA — Studio OS
