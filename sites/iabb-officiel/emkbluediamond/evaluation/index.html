@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- Sécurité : pas de Pixel Meta ni d'autre traceur sur cette page -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; form-action 'none'; base-uri 'self'">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+
+<title>Évaluation finale · EMK Blue Diamond</title>
+<meta name="description" content="Évaluation finale de la formation AI Business Building : 20 questions, 15/20 pour obtenir ton certificat.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --amber:#1B3070; --amber-dark:#13245A; --amber-soft:#E6EAF4; --amber-glow:#F3F5FA;
+    --sage:#059669; --sage-soft:#D1FAE5; --sage-deep:#065F46;
+    --ruby:#BE123C; --ruby-soft:#FFE4E6;
+    --ink:#0B1A3F; --ink-2:#334155; --muted:#64748B;
+    --border:#E2E8F0; --border-soft:#F1F5F9;
+    --cream:#F7F9FD; --cream-2:#EEF2FB; --card:#FFFFFF;
+    --navy:#0E1F4D; --gold:#C2A03A;
+    --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:100px;
+    --shadow-md:0 6px 20px -4px rgba(11,26,63,.08);
+    --shadow-lg:0 20px 50px -12px rgba(11,26,63,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Manrope',sans-serif;background:var(--cream);color:var(--ink);
+    line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;
+    min-height:100vh;display:flex;flex-direction:column;
+  }
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  a{color:inherit;text-decoration:none}
+  [hidden]{display:none !important}
+
+  nav.top{background:rgba(247,249,253,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,240,.5);padding:14px 16px}
+  .nav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:center}
+  .logo{display:inline-flex;align-items:baseline;gap:6px}
+  .logo-emk{font-weight:800;font-size:14px;letter-spacing:.02em}
+  .logo-diamond{font-family:'Caveat',cursive;font-weight:700;font-size:24px;color:var(--amber)}
+
+  main{flex:1;padding:40px 16px 80px}
+  .wrap{max-width:680px;margin:0 auto}
+  .center{text-align:center}
+
+  .badge-icon{width:80px;height:80px;margin:0 auto 24px;border-radius:50%;background:var(--amber-soft);display:flex;align-items:center;justify-content:center;font-size:38px}
+  .kicker{display:inline-block;padding:7px 16px;border-radius:var(--r-pill);background:var(--amber-soft);color:var(--amber-dark);font-size:12px;font-weight:800;letter-spacing:.06em;margin-bottom:18px;text-transform:uppercase}
+  h1{font-size:clamp(28px,5vw,42px);margin-bottom:14px}
+  h1 .hl{color:var(--amber)}
+  .lede{font-size:16px;color:var(--muted);max-width:500px;margin:0 auto 32px;line-height:1.55}
+
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow-md);margin-bottom:24px;text-align:left}
+  .card h2{font-size:20px;margin-bottom:12px}
+  label.f{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin:14px 0 8px}
+  label.f:first-of-type{margin-top:0}
+  .hint{font-size:12px;color:var(--muted);font-weight:500;margin-top:6px}
+  input.t{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:var(--r-md);font-size:16px;font-family:inherit;font-weight:600;color:var(--ink);background:var(--cream-2);transition:all .2s}
+  input.t:focus{outline:none;border-color:var(--amber);background:#fff}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+  .btn{width:100%;margin-top:18px;background:var(--amber);color:#fff;padding:15px;border:none;border-radius:var(--r-md);font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+  .btn:hover:not(:disabled){background:var(--amber-dark)}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .btn.ghost{background:#fff;color:var(--ink-2);border:1.5px solid var(--border)}
+  .btn.sage{background:var(--sage)}
+  .spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .essai{display:flex;align-items:center;gap:14px;background:var(--amber-glow);border:1.5px solid var(--amber-soft);border-radius:var(--r-md);padding:14px 16px;margin-bottom:16px}
+  .essai-num{flex-shrink:0;width:54px;height:54px;border-radius:50%;background:var(--amber);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+  .essai-num b{font-size:20px}
+  .essai-num small{font-size:10px;opacity:.9}
+  .essai p{font-size:15px;font-weight:700}
+  .essai p span{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+  ul.regles{list-style:none;margin:8px 0 0}
+  ul.regles li{position:relative;padding:8px 0 8px 28px;font-size:14px;color:var(--ink-2);border-bottom:1px dashed var(--border)}
+  ul.regles li:last-child{border-bottom:none}
+  ul.regles li::before{content:"✓";position:absolute;left:4px;top:8px;color:var(--sage);font-weight:800}
+  .alerte{background:var(--ruby-soft);border:1px solid #FCA5A5;border-radius:var(--r-md);padding:14px 16px;font-size:14px;color:#7F1D1D;font-weight:600;margin-top:14px}
+  .alerte b{color:#991B1B}
+
+  /* Barre d'examen */
+  .barre{position:sticky;top:0;z-index:10;background:rgba(247,249,253,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);margin:0 -16px 20px;padding:10px 16px}
+  .barre-in{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:800}
+  .barre .pill{padding:6px 12px;border-radius:var(--r-pill);background:var(--amber-soft);color:var(--amber-dark);white-space:nowrap}
+  .barre .temps{font-variant-numeric:tabular-nums}
+  .barre .temps.court{background:var(--ruby-soft);color:var(--ruby)}
+  .progress{height:4px;background:var(--border-soft);border-radius:4px;margin-top:8px;overflow:hidden;max-width:680px;margin-left:auto;margin-right:auto}
+  .progress i{display:block;height:100%;width:0;background:var(--amber);transition:width .25s}
+
+  .q{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;margin-bottom:14px;box-shadow:var(--shadow-md)}
+  .q.manque{border-color:#FCA5A5;box-shadow:0 0 0 3px var(--ruby-soft)}
+  .q-num{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-dark);font-weight:800;margin-bottom:6px}
+  .q-txt{font-size:16px;font-weight:700;margin-bottom:14px;overflow-wrap:anywhere}
+  .choix{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--r-md);margin-top:8px;cursor:pointer;font-size:15px;font-weight:500;background:var(--cream-2);transition:all .15s;overflow-wrap:anywhere}
+  .choix input{margin-top:4px;accent-color:var(--amber);flex-shrink:0;width:18px;height:18px}
+  .choix:hover{border-color:var(--amber)}
+  .choix.sel{border-color:var(--amber);background:#fff;font-weight:700}
+
+  /* Résultat */
+  .res{border-radius:var(--r-lg);padding:28px 22px;text-align:center;box-shadow:var(--shadow-lg)}
+  .res.ok{background:linear-gradient(180deg,#F1EADB 0%,#EBE2CE 100%);border:1px solid #D9BE7C}
+  .res.ko{background:var(--ruby-soft);border:1px solid #FCA5A5}
+  .res .seal{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;background:var(--sage)}
+  .res.ko .seal{background:#fff;color:var(--ruby)}
+  .res .score{font-family:'Fraunces',serif;font-size:48px;font-weight:600;color:var(--navy);line-height:1;margin:8px 0}
+  .res.ko .score{color:#991B1B}
+  .res h2{font-size:22px;margin-bottom:6px}
+  .res p{font-size:15px;color:var(--ink-2);max-width:460px;margin:8px auto 0}
+  .res .btn{max-width:420px;margin-left:auto;margin-right:auto;text-decoration:none}
+
+  .msg{border-radius:var(--r-md);padding:14px 16px;font-size:14px;font-weight:600;margin-top:14px}
+  .msg.err{background:var(--ruby-soft);border:1px solid #FCA5A5;color:#7F1D1D}
+  .msg.info{background:var(--amber-glow);border:1px solid var(--amber-soft);color:var(--amber-dark)}
+  .msg a{text-decoration:underline}
+
+  footer{background:var(--ink);color:rgba(255,255,255,.6);padding:32px 16px;text-align:center;font-size:13px}
+  footer .logo{margin-bottom:12px}
+  footer .logo-emk{color:#fff}
+  footer a{color:rgba(255,255,255,.6);margin:0 6px;display:inline-block}
+  footer a:hover{color:var(--amber)}
+
+  /* ── Couleurs officielles IABB (refonte du 19/11/2026) ── */
+  :root{--iabb-nuit:#09163A;--iabb-nuit-2:#132B5B;--iabb-or:#D4AF37;--iabb-or-fonce:#A8862A;--iabb-bleu:#506EE6}
+  .logo-diamond,.brand-amber{color:var(--iabb-or-fonce)}
+  footer.product-footer .logo-diamond,.bonus-section .logo-diamond,.price-section .logo-diamond{color:var(--iabb-or)}
+  .price-btn,.product-nav-cta{background:linear-gradient(135deg,#E6C766 0%,#D4AF37 55%,#B8922A 100%);color:#09163A;box-shadow:0 12px 30px -8px rgba(212,175,55,.55)}
+  .price-btn:hover,.product-nav-cta:hover{background:linear-gradient(135deg,#EDD27A 0%,#DDB940 55%,#C29A2E 100%);color:#09163A}
+  .bonus-section,.price-section{background:linear-gradient(180deg,var(--iabb-nuit) 0%,var(--iabb-nuit-2) 100%)}
+  footer.product-footer{background:var(--iabb-nuit)}
+  .unlock-banner{background:linear-gradient(100deg,#09163A 0%,#13245A 55%,#1B3070 100%)}
+  .price-unlock-tag,.bonus-flash{background:linear-gradient(100deg,#B8922A,#D4AF37);color:#09163A}
+  .bonus-emoji{background:linear-gradient(135deg,#1B3070,#09163A);box-shadow:inset 0 0 0 1px rgba(212,175,55,.45)}
+
+  /* Logo officiel : EMK noir, Blue Diamond bleu (28/11/2026) */
+  .logo-emk,.brand{color:#0B1A3F !important}
+  .logo-diamond,.brand-amber{color:#1B3070 !important}
+  footer.product-footer .logo-emk,footer .brand,.bonus-section .logo-emk,.price-section .logo-emk{color:#fff !important}
+  footer.product-footer .logo-diamond,.bonus-section .logo-diamond,.price-section .logo-diamond,footer .brand-amber{color:#8FA4F5 !important}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="nav-inner">
+    <a href="/" class="logo"><span class="logo-emk">EMK</span><span class="logo-diamond">Blue Diamond</span></a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <!-- ÉTAPE 1 : identification -->
+    <section id="etapeId">
+      <div class="center">
+        <div class="badge-icon">🎓</div>
+        <div class="kicker">Évaluation finale</div>
+        <h1>Valide ta <span class="hl">formation</span></h1>
+        <p class="lede">20 questions sur l'ensemble de la formation AI Business Building. Avec 15/20 ou plus, tu peux demander ton certificat.</p>
+      </div>
+      <form class="card" id="formId" novalidate>
+        <label class="f" for="prenom">Prénom</label>
+        <input class="t" id="prenom" autocomplete="given-name" maxlength="50" required>
+        <label class="f" for="nom">Nom</label>
+        <input class="t" id="nom" autocomplete="family-name" maxlength="50" required>
+        <label class="f" for="email">Email utilisé pour ton achat Chariow</label>
+        <input class="t" id="email" type="email" autocomplete="email" maxlength="100" required placeholder="celle de ton reçu Chariow">
+        <div class="hint">On vérifie que cet email a bien acheté la formation.</div>
+        <div id="blocCode" hidden>
+          <label class="f" for="codeEmail">Code reçu par email</label>
+          <input class="t" id="codeEmail" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="6 chiffres">
+          <div class="hint">On l'envoie à l'adresse de ton achat : personne ne peut passer l'évaluation à ta place.</div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" id="btnId" type="submit"><span>Vérifier mon accès</span></button>
+        <div id="msgId" class="msg" role="alert" hidden></div>
+      </form>
+    </section>
+
+    <!-- ÉTAPE 2 : règles et confirmation -->
+    <section id="etapeRegles" hidden>
+      <div class="card">
+        <div class="essai">
+          <div class="essai-num"><b id="rNum">1</b><small>sur <span id="rMax">3</span></small></div>
+          <p id="rTitre">Essai n° 1 sur 3<span id="rSous">Bonjour</span></p>
+        </div>
+        <h2>Avant de commencer</h2>
+        <ul class="regles">
+          <li><b id="rNbQ">20</b> questions tirées au hasard, une seule bonne réponse par question.</li>
+          <li>Il faut <b id="rSeuil">15/20</b> au minimum pour réussir.</li>
+          <li>Tu as <b id="rDuree">60 minutes</b>. Au-delà, l'essai est compté sans note.</li>
+          <li><b id="rMaxTxt">3 essais</b> au maximum, espacés d'au moins <b id="rDelai">24 heures</b>.</li>
+        </ul>
+        <div class="alerte" id="rAlerte"></div>
+        <button class="btn" id="btnDebut" type="button"><span id="btnDebutTxt">Commencer l'essai n° 1</span></button>
+        <button class="btn ghost" id="btnRetour" type="button">Retour</button>
+        <div id="msgRegles" class="msg" role="alert" hidden></div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 3 : examen -->
+    <section id="etapeExamen" hidden>
+      <div class="barre">
+        <div class="barre-in">
+          <span class="pill" id="bEssai">Essai n° 1 sur 3</span>
+          <span id="bRep">0/20 répondues</span>
+          <span class="pill temps" id="bTemps">60:00</span>
+        </div>
+        <div class="progress"><i id="bProg"></i></div>
+      </div>
+      <div id="questions"></div>
+      <div class="card">
+        <button class="btn" id="btnEnvoi" type="button"><span>Envoyer mes réponses</span></button>
+        <div class="hint" style="text-align:center">Un seul envoi possible pour cet essai.</div>
+        <div id="msgEnvoi" class="msg" role="alert" hidden></div>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 4 : résultat -->
+    <section id="etapeResultat" hidden>
+      <div id="resultat"></div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="logo"><span class="logo-emk">EMK</span> <span class="logo-diamond">Blue Diamond</span></div>
+  <p>© 2026 EMK Blue Diamond · Évaluation finale AI Business Building</p>
+  <p style="margin-top:12px">
+    <a href="/mentions-legales.html">Mentions légales</a> ·
+    <a href="/cgv.html">CGV</a> ·
+    <a href="/confidentialite.html">Confidentialité</a> ·
+    <a href="/contact.html">Contact</a>
+  </p>
+  <p style="margin-top:8px"><a href="/verifier.html">Vérifier un certificat</a></p>
+</footer>
+
+<script>
+  /* Même URL Apps Script que verifier.html et demande-certificat.html.
+     La correction se fait côté serveur : cette page ne reçoit jamais les bonnes réponses. */
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwURk44B53PNSlj850wxAcoSQGBsWQ73cxjQPuuOYqJi9B4N2PEFeI3Gwg96aZbq1ze/exec';
+  const CONTACT = 'contact@emkbluediamond.online';
+
+  const $ = id => document.getElementById(id);
+  const etapes = ['etapeId', 'etapeRegles', 'etapeExamen', 'etapeResultat'];
+  let ident = null, session = null, minuteur = null, envoiEnCours = false;
+  let reponses = {};
+
+  function montrer(id) {
+    etapes.forEach(e => { $(e).hidden = e !== id; });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function message(el, texte, type = 'err') {
+    el.className = 'msg ' + type;
+    el.textContent = texte;
+    el.hidden = !texte;
+  }
+  function chargement(btn, oui, texte) {
+    btn.disabled = oui;
+    btn.innerHTML = oui ? '<span class="spinner"></span> ' + texte : '<span></span>';
+    if (!oui) btn.querySelector('span').textContent = texte;
+  }
+  const dateFr = iso => new Date(iso).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const prix = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0F';   // espaces insécables
+
+  async function appeler(corps) {
+    const r = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // requête simple, pas de préflight
+      body: JSON.stringify(corps)
+    });
+    return JSON.parse(await r.text());
+  }
+
+  /* Mémoire locale des réponses (rechargement de la page) : simple confort, jamais indispensable */
+  const cle = () => 'eval_rep_' + (session ? session.jeton : '');
+  function sauver() { try { sessionStorage.setItem(cle(), JSON.stringify(reponses)); } catch (e) {} }
+  function relire() { try { return JSON.parse(sessionStorage.getItem(cle()) || '{}') || {}; } catch (e) { return {}; } }
+
+  /* Message d'un refus du serveur, avec un texte clair selon le cas */
+  function texteRefus(r) {
+    switch (r.code) {
+      case 'delai':
+        return 'Tu pourras passer l\'essai n° ' + r.essaiSuivant + ' sur ' + r.essaisMax + ' à partir du ' + dateFr(r.prochainEssaiApres) +
+               ' (24 heures au moins entre deux essais).';
+      default:
+        return r.message || 'Une erreur est survenue. Réessaie dans un instant.';
+    }
+  }
+
+  /* ─── Étape 1 ─── */
+  const pre = new URLSearchParams(location.search).get('email');
+  if (pre) $('email').value = pre;
+
+  $('formId').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const msg = $('msgId');
+    ident = { prenom: $('prenom').value.trim(), nom: $('nom').value.trim(), email: $('email').value.trim(), website: $('website').value,
+              codeEmail: $('codeEmail').value.replace(/\D/g, '') };
+    if (!ident.prenom || !ident.nom) return message(msg, 'Indique ton prénom et ton nom.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ident.email)) return message(msg, 'Indique une adresse email valide.');
+    message(msg, '');
+    chargement($('btnId'), true, 'Vérification…');
+    try {
+      const r = await appeler({ action: 'evaluation_statut', ...ident });
+      if (!r.ok) {
+        // Code par email (protection de l'acheteur) : on montre la case du code et on attend.
+        if (r.code === 'code_requis' || r.code === 'code_faux') {
+          $('blocCode').hidden = false;
+          if (r.code === 'code_faux') $('codeEmail').value = '';
+          $('codeEmail').focus();
+          return message(msg, r.message, r.code === 'code_requis' ? 'info' : 'err');
+        }
+        if (r.code === 'deja_reussi') return afficherDejaReussi(r);
+        if (r.code === 'essais_epuises') return afficherEssaisEpuises(r);
+        return message(msg, texteRefus(r), r.code === 'delai' ? 'info' : 'err');
+      }
+      afficherRegles(r);
+    } catch (e) {
+      message(msg, 'Impossible de joindre le serveur. Vérifie ta connexion et réessaie.');
+    } finally {
+      chargement($('btnId'), false, $('blocCode').hidden ? 'Vérifier mon accès' : 'Valider le code');
+    }
+  });
+
+  /* ─── Étape 2 ─── */
+  function afficherRegles(r) {
+    $('rNum').textContent = r.essai;
+    $('rMax').textContent = r.essaisMax;
+    $('rTitre').firstChild.textContent = 'Essai n° ' + r.essai + ' sur ' + r.essaisMax;
+    $('rSous').textContent = r.sessionEnCours ? 'Tu as un essai en cours : tu peux le reprendre.' : 'Bonjour ' + r.prenom + ', prends ton temps et lis bien chaque question.';
+    $('rNbQ').textContent = r.nbQuestions;
+    $('rSeuil').textContent = r.seuil + '/' + r.nbQuestions;
+    $('rDuree').textContent = r.dureeMinutes + ' minutes';
+    $('rMaxTxt').textContent = r.essaisMax + ' essais';
+    $('rDelai').textContent = r.delaiHeures + ' heures';
+    const reste = r.essaisMax - r.essai;
+    $('rAlerte').innerHTML = '';
+    const a = $('rAlerte');
+    a.append('Commencer compte comme un essai, même si tu fermes la page. ');
+    const b = document.createElement('b');
+    b.textContent = reste > 0
+      ? 'Après cet essai, il t\'en restera ' + reste + '.'
+      : 'C\'est ton dernier essai.';
+    a.append(b, r.paiementPossible
+      ? ' Après ' + r.essaisMax + ' échecs, tu ne pourras plus repasser l\'examen sauf en achetant un nouveau passage (' +
+        prix(r.prixNouveauPassage) + ', ' + r.essaisNouveauPassage + ' nouveaux essais).'
+      : ' Ce sont les essais de ton nouveau passage : après eux, plus aucun essai ne sera possible.');
+    $('btnDebutTxt').textContent = r.sessionEnCours ? 'Reprendre mon essai n° ' + r.essai : 'Commencer l\'essai n° ' + r.essai;
+    message($('msgRegles'), '');
+    montrer('etapeRegles');
+  }
+  $('btnRetour').addEventListener('click', () => montrer('etapeId'));
+
+  $('btnDebut').addEventListener('click', async () => {
+    const btn = $('btnDebut'), texte = $('btnDebutTxt').textContent;
+    btn.disabled = true;
+    try {
+      const r = await appeler({ action: 'evaluation_debut', ...ident });
+      if (!r.ok) {
+        if (r.code === 'deja_reussi') return afficherDejaReussi(r);
+        if (r.code === 'essais_epuises') return afficherEssaisEpuises(r);
+        return message($('msgRegles'), texteRefus(r), r.code === 'delai' ? 'info' : 'err');
+      }
+      demarrerExamen(r);
+    } catch (e) {
+      message($('msgRegles'), 'Impossible de joindre le serveur. Réessaie : si l\'essai a déjà démarré, tu le reprendras au même point.');
+    } finally {
+      btn.disabled = false;
+      $('btnDebutTxt').textContent = texte;
+    }
+  });
+
+  /* ─── Étape 3 ─── */
+  function demarrerExamen(r) {
+    session = r;
+    reponses = relire();
+    const zone = $('questions');
+    zone.innerHTML = '';
+    r.questions.forEach((q, k) => {
+      const bloc = document.createElement('div');
+      bloc.className = 'q';
+      bloc.id = 'q_' + q.id;
+      bloc.setAttribute('role', 'radiogroup');
+      bloc.setAttribute('aria-labelledby', 'qt_' + q.id);
+      const num = document.createElement('div');
+      num.className = 'q-num';
+      num.textContent = 'Question ' + (k + 1) + ' sur ' + r.questions.length;
+      const txt = document.createElement('div');
+      txt.className = 'q-txt';
+      txt.id = 'qt_' + q.id;
+      txt.textContent = q.question;
+      bloc.append(num, txt);
+      q.choix.forEach((c, i) => {
+        const lab = document.createElement('label');
+        lab.className = 'choix';
+        const inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = 'r_' + q.id;
+        inp.value = i;
+        if (reponses[q.id] === i) { inp.checked = true; lab.classList.add('sel'); }
+        inp.addEventListener('change', () => {
+          reponses[q.id] = i;
+          bloc.querySelectorAll('.choix').forEach(x => x.classList.remove('sel'));
+          lab.classList.add('sel');
+          bloc.classList.remove('manque');
+          sauver();
+          majBarre();
+        });
+        const s = document.createElement('span');
+        s.textContent = c;
+        lab.append(inp, s);
+        bloc.append(lab);
+      });
+      zone.append(bloc);
+    });
+    $('bEssai').textContent = 'Essai n° ' + r.essai + ' sur ' + r.essaisMax;
+    message($('msgEnvoi'), '');
+    majBarre();
+    const fin = Date.now() + r.secondesRestantes * 1000;
+    clearInterval(minuteur);
+    const tic = () => {
+      const s = Math.max(0, Math.round((fin - Date.now()) / 1000));
+      $('bTemps').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      $('bTemps').classList.toggle('court', s <= 300);
+      if (s === 0) { clearInterval(minuteur); envoyer(true); }
+    };
+    tic();
+    minuteur = setInterval(tic, 1000);
+    montrer('etapeExamen');
+  }
+  function majBarre() {
+    const n = Object.keys(reponses).filter(id => session.questions.some(q => q.id === id)).length;
+    const total = session.questions.length;
+    $('bRep').textContent = n + '/' + total + ' répondues';
+    $('bProg').style.width = (100 * n / total) + '%';
+  }
+
+  $('btnEnvoi').addEventListener('click', () => envoyer(false));
+
+  async function envoyer(auto) {
+    if (envoiEnCours || !session) return;
+    const manquantes = session.questions.filter(q => reponses[q.id] === undefined);
+    if (!auto && manquantes.length) {
+      manquantes.forEach(q => $('q_' + q.id).classList.add('manque'));
+      const ok = confirm(manquantes.length + ' question(s) sans réponse (comptées fausses). Envoyer quand même ?');
+      if (!ok) { $('q_' + manquantes[0].id).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    }
+    envoiEnCours = true;
+    chargement($('btnEnvoi'), true, 'Correction en cours…');
+    try {
+      const r = await appeler({ action: 'evaluation_envoi', jeton: session.jeton, reponses });
+      clearInterval(minuteur);
+      afficherResultat(r);
+      try { sessionStorage.removeItem(cle()); } catch (e) {}
+    } catch (e) {
+      envoiEnCours = false;
+      chargement($('btnEnvoi'), false, 'Envoyer mes réponses');
+      message($('msgEnvoi'), 'Envoi impossible (connexion ?). Tes réponses sont gardées : réessaie.');
+    }
+  }
+
+  /* ─── Étape 4 ─── */
+  function bouton(href, texte, classe) {
+    const a = document.createElement('a');
+    a.className = 'btn ' + (classe || '');
+    a.href = href;
+    a.textContent = texte;
+    return a;
+  }
+  function carte(ok, icone, titre, score, lignes, boutons) {
+    const d = document.createElement('div');
+    d.className = 'res ' + (ok ? 'ok' : 'ko');
+    const s = document.createElement('div'); s.className = 'seal'; s.textContent = icone;
+    const h = document.createElement('h2'); h.textContent = titre;
+    d.append(s, h);
+    if (score) { const sc = document.createElement('div'); sc.className = 'score'; sc.textContent = score; d.append(sc); }
+    lignes.forEach(t => { const p = document.createElement('p'); p.textContent = t; d.append(p); });
+    boutons.forEach(b => d.append(b));
+    $('resultat').innerHTML = '';
+    $('resultat').append(d);
+    montrer('etapeResultat');
+  }
+  function lienDemande(url) {
+    // Lien renvoyé par le serveur (email prérempli) ou, à défaut, la page de demande
+    return /^https:\/\/emkbluediamond\.online\//.test(url || '') ? url : '/demande-certificat.html?email=' + encodeURIComponent(ident.email);
+  }
+  function afficherDejaReussi(r) {
+    carte(true, '✓', 'Évaluation déjà réussie', '', ['Bravo, tu as déjà validé l\'évaluation finale. Tu peux demander ton certificat.'],
+      [bouton(lienDemande(r.demandeUrl), 'Demander mon certificat', 'sage')]);
+  }
+  function afficherResultat(r) {
+    if (!r.ok) {
+      if (r.code === 'deja_envoye') {
+        return carte(r.reussi, r.reussi ? '✓' : '!', 'Réponses déjà envoyées', r.score + '/' + (r.total || 20), ['Cet essai a déjà été corrigé.'],
+          r.reussi ? [bouton(lienDemande(), 'Demander mon certificat', 'sage')] : [bouton('/evaluation/', 'Retour à l\'accueil de l\'évaluation', 'ghost')]);
+      }
+      return carte(false, '!', r.code === 'session_expiree' ? 'Temps dépassé' : 'Envoi refusé', '', [texteRefus(r)],
+        [bouton('/evaluation/', 'Retour à l\'accueil de l\'évaluation', 'ghost')]);
+    }
+    const score = r.score + '/' + r.total;
+    if (r.reussi) {
+      return carte(true, '🎓', 'Félicitations ' + r.prenom + ' !', score,
+        ['Tu as réussi l\'évaluation finale de la formation AI Business Building (essai n° ' + r.essai + ' sur ' + r.essaisMax + ').',
+         'Tu peux maintenant demander ton certificat, avec le même email.'],
+        [bouton(lienDemande(r.demandeUrl), 'Demander mon certificat', 'sage')]);
+    }
+    const lignes = ['Il fallait ' + r.seuil + '/' + r.total + ' au minimum (essai n° ' + r.essai + ' sur ' + r.essaisMax + ').'];
+    if (r.essaisRestants > 0) {
+      lignes.push('Il te reste ' + r.essaisRestants + ' essai' + (r.essaisRestants > 1 ? 's' : '') + '. Prochain essai possible à partir du ' + dateFr(r.prochainEssaiApres) + '.');
+      lignes.push('Révise les modules de la formation avant de réessayer.');
+    } else {
+      return afficherEssaisEpuises(r, score, lignes[0]);
+    }
+    carte(false, '✗', 'Pas encore, ' + r.prenom, score, lignes, [bouton('mailto:' + CONTACT + '?subject=' + encodeURIComponent('Évaluation finale'), 'Contacter l\'équipe', 'ghost')]);
+  }
+
+  /* Essais épuisés : bouton de paiement du nouveau passage (même produit Chariow que le duplicata),
+     ou fin définitive après le nouveau passage. */
+  function afficherEssaisEpuises(r, score, ligneScore) {
+    const lignes = ligneScore ? [ligneScore] : [];
+    const contact = bouton('mailto:' + CONTACT + '?subject=' + encodeURIComponent('Évaluation finale'), 'Contacter l\'équipe', 'ghost');
+    const urlOk = /^https:\/\/emkbluediamond\.mychariow\.shop\//.test(r.paiementUrl || '');
+    if (r.paiementPossible && urlOk) {
+      lignes.push('Tu as utilisé tes ' + r.essaisMax + ' essais.');
+      lignes.push('Un nouveau passage de l\'évaluation coûte ' + prix(r.prixNouveauPassage) + ' et te donne ' + r.essaisNouveauPassage +
+        ' nouveaux essais (toujours 24 h au moins entre deux essais). Un seul nouveau passage est possible.');
+      lignes.push('Important : paie avec le même email, ' + ident.email + ', sinon ton paiement ne sera pas reconnu.');
+      lignes.push('Sur Chariow, le produit s\'appelle «\u00a0duplicata\u00a0» : c\'est normal, c\'est bien lui qui ouvre le nouveau passage. ' +
+        'Une fois le paiement fait, reviens sur cette page.');
+      const payer = bouton(r.paiementUrl, 'Payer le nouveau passage (' + prix(r.prixNouveauPassage) + ')', '');
+      payer.id = 'btnPaiement';
+      payer.rel = 'noopener';
+      return carte(false, '✗', 'Essais épuisés', score || '', lignes, [payer, contact]);
+    }
+    lignes.push('Tu as utilisé tous tes essais, y compris ceux du nouveau passage : tu ne peux plus repasser l\'évaluation.');
+    lignes.push('Pour toute question, écris-nous à ' + CONTACT + '.');
+    carte(false, '✗', 'Plus d\'essai possible', score || '', lignes, [contact]);
+  }
+</script>
+
+</body>
+</html>

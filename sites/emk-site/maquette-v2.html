@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enock MAHOUGNAN · EMK Blue Diamond</title>
+<meta name="description" content="Entrepreneur digital à Cotonou : sites, automatisations, agents IA, applications en vibe coding, formations et production vidéo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Sora:wght@300;400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Palette NUANCES FINT-05 « Bleu marine & Mandarine », version fond profond (fond et section inversés, règle NUANCES).
+   7 couleurs, aucun dégradé. */
+:root{--fond:#00385F;--section:#FFFFFF;--sur-section:#0C1924;--texte:#FFFFFF;--doux:#B9CCDD;--surface:#EDF6FF;--bouton:#E38940;--sur-bouton:#0C1924;--accent:#33E788;--sur-accent:#0C1924;--trait:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font:400 17px/1.6 'Sora',system-ui,sans-serif;background:var(--fond);color:var(--texte);overflow-x:hidden}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:.98}
+a{color:inherit}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:2}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#curseur{opacity:0;position:fixed;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:90;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:normal;display:none}
+#curseur.sur{width:64px;height:64px;background:rgba(51,231,136,.12)}
+@media(pointer:fine){#curseur{display:block}}
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--accent);z-index:80}
+/* En-tête */
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s}
+header.plein{background:rgba(0,56,95,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--trait)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:baseline;gap:7px;text-decoration:none;white-space:nowrap}
+.logo b{font:800 15px 'Sora';letter-spacing:.04em}
+.logo span{font:700 27px 'Caveat',cursive;color:var(--surface)}
+.menu{display:flex;gap:28px;font-size:14px}
+.menu a{text-decoration:none;color:var(--doux);transition:color .2s}.menu a:hover{color:var(--texte)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--bouton);color:var(--sur-bouton);border:0;border-radius:999px;padding:15px 26px;font:700 15px 'Sora';text-decoration:none;cursor:pointer;will-change:transform}
+.btn.ghost{background:transparent;color:var(--texte);border:1px solid var(--trait)}
+@media(max-width:860px){.menu{display:none}header .btn{display:none}}
+/* Héros */
+.hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 60px;position:relative}
+.hero h1{font-size:clamp(46px,8.6vw,124px);max-width:11ch}
+.hero h1 .scr{display:inline-block}
+.hero .lead{font-size:clamp(16px,1.5vw,20px);color:var(--doux);max-width:560px;margin:28px 0 36px;font-weight:300}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.statut{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--trait);border-radius:999px;padding:8px 14px;margin-bottom:28px;font-size:13px;color:var(--doux)}
+.statut i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(51,231,136,.6);animation:pouls 2s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 10px rgba(51,231,136,0)}100%{box-shadow:0 0 0 0 rgba(51,231,136,0)}}
+.indice{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--doux);display:flex;flex-direction:column;align-items:center;gap:10px}
+.indice span{width:1px;height:46px;background:var(--trait);position:relative;overflow:hidden}
+.indice span::after{content:"";position:absolute;left:0;top:-46px;width:1px;height:46px;background:var(--accent);animation:goutte 1.8s infinite}
+@keyframes goutte{to{top:46px}}
+/* Sections */
+section{position:relative;padding:130px 0}
+.titre{font-size:clamp(38px,5.6vw,78px);max-width:16ch;margin:14px 0 24px}
+.sous{color:var(--doux);max-width:600px;font-weight:300}
+.rev{opacity:0;transform:translateY(46px);transition:opacity 1s,transform 1s cubic-bezier(.16,1,.3,1)}
+.rev.vu{opacity:1;transform:none}
+.split .l{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+.split .l>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.split.vu .l>span{transform:none}
+/* Scène épinglée : expertises (le nuage de pixels change de forme) */
+.epingle{height:600vh;padding:0}
+.epingle .colle{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;width:100%}
+@media(max-width:860px){.exp-grid{grid-template-columns:1fr;align-content:end;padding-bottom:40px}.exp-vide{height:34svh}}
+.compteur{font:500 13px 'JetBrains Mono';color:var(--doux)}
+.compteur b{color:var(--accent)}
+.exp-liste{list-style:none;margin-top:26px}
+.exp-liste li{font:700 clamp(28px,3.6vw,52px)/1.08 'Sora';letter-spacing:-.03em;color:rgba(255,255,255,.18);transition:color .4s,transform .4s;transform-origin:left}
+.exp-liste li.actif{color:var(--texte);transform:translateX(10px)}
+.exp-desc{min-height:80px;margin-top:26px;color:var(--doux);max-width:480px;font-weight:300}
+.barres{display:flex;gap:6px;margin-top:22px}.barres i{height:3px;flex:1;background:var(--trait);position:relative;overflow:hidden}.barres i b{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+/* Bande défilante pilotée par le scroll */
+.bande{overflow:hidden;border-block:1px solid var(--trait);padding:26px 0;position:relative;z-index:2;background:var(--fond)}
+.bande .piste{display:flex;gap:56px;white-space:nowrap;font:700 clamp(30px,5vw,64px) 'Sora';letter-spacing:-.03em;will-change:transform}
+.bande .piste em{font-style:normal;-webkit-text-stroke:1px var(--texte);color:transparent}
+/* Offres */
+.offres{background:var(--section);color:var(--sur-section)}
+.offres .sous{color:#52616E}
+.offres .mono{color:#0C1924}
+.cartes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;perspective:1000px}
+@media(max-width:900px){.cartes{grid-template-columns:1fr}}
+.carte{background:var(--surface);border-radius:26px;padding:30px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d;transition:transform .2s;will-change:transform}
+.carte .n{font:500 12px 'JetBrains Mono';letter-spacing:.1em}
+.carte h3{font-size:30px;margin:60px 0 12px}
+.carte p{color:#52616E;font-size:15px;margin-bottom:22px}
+.carte ul{list-style:none;font-size:14px;margin-bottom:26px}.carte li{padding:7px 0;border-top:1px solid rgba(12,25,36,.1)}
+.carte .btn{align-self:flex-start;background:var(--fond);color:var(--texte)}
+/* Projets : rail horizontal */
+.hscroll{height:420vh;padding:0}
+.hscroll .colle{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.rail{display:flex;gap:24px;padding:0 20px;will-change:transform;margin-top:40px}
+.projet{flex:0 0 min(80vw,460px);border:1px solid var(--trait);border-radius:28px;padding:26px;min-height:440px;display:flex;flex-direction:column;background:rgba(0,56,95,.72);backdrop-filter:blur(6px)}
+.projet .haut{display:flex;justify-content:space-between;align-items:center}
+.etat{font:500 11px 'JetBrains Mono';letter-spacing:.1em;text-transform:uppercase;padding:6px 11px;border-radius:999px;border:1px solid var(--trait);color:var(--doux)}
+.etat.live{border-color:var(--accent);color:var(--accent)}
+.projet .vis{flex:1;margin:20px 0;border-radius:18px;background:var(--surface);color:var(--sur-section);display:grid;place-items:center;font-size:13px;overflow:hidden;position:relative;min-height:170px}
+.projet .vis canvas{position:absolute;inset:0;width:100%;height:100%}
+.projet h3{font-size:30px;margin-bottom:8px}
+.projet p{color:var(--doux);font-size:15px;font-weight:300}
+@media(max-width:760px){.hscroll{height:auto;padding:110px 0}.hscroll .colle{position:relative;height:auto}.rail{flex-direction:column;transform:none!important}.projet{flex:auto;min-height:0}}
+/* Parcours */
+.parcours{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+@media(max-width:900px){.parcours{grid-template-columns:1fr}}
+.colle-t{position:sticky;top:110px;align-self:start}
+.ligne-t{position:relative;padding-left:40px}
+.ligne-t .rail-v{position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--trait)}
+.ligne-t .rail-v i{position:absolute;inset:0;background:var(--accent);transform-origin:top;transform:scaleY(0)}
+.jalon{position:relative;padding-bottom:54px}
+.jalon::before{content:"";position:absolute;left:-37px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--fond);border:2px solid var(--accent)}
+.jalon .d{font:500 12px 'JetBrains Mono';color:var(--accent);letter-spacing:.08em}
+.jalon h3{font-size:clamp(22px,2.4vw,30px);margin:8px 0}
+.jalon p{color:var(--doux);font-weight:300}
+.chiffres{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+.chiffre{border:1px solid var(--trait);border-radius:18px;padding:18px}
+.chiffre b{display:block;font:700 40px 'Sora';letter-spacing:-.04em}
+.chiffre span{font-size:13px;color:var(--doux)}
+/* Avis */
+.avis{overflow:hidden;padding:20px 0}
+.avis .piste{display:flex;gap:18px;width:max-content;animation:defile 60s linear infinite}
+.avis:hover .piste{animation-play-state:paused}
+@keyframes defile{to{transform:translateX(-50%)}}
+.av{width:min(84vw,380px);border:1px solid var(--trait);border-radius:22px;padding:24px;background:rgba(0,56,95,.8)}
+.av p{font-size:16px;margin-bottom:16px;font-weight:300}
+.av span{font:500 12px 'JetBrains Mono';color:var(--accent);letter-spacing:.06em}
+/* Final */
+.final{min-height:90svh;display:flex;align-items:center;text-align:center}
+.final h2{font-size:clamp(46px,8vw,120px);margin:0 auto 30px;max-width:12ch}
+footer{position:relative;z-index:2;border-top:1px solid var(--trait);padding:34px 0;font-size:13px;color:var(--doux)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}.split .l>span{transform:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="curseur" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+
+<header id="entete"><div class="wrap nav">
+  <a class="logo" href="#"><b>EMK</b><span>Blue Diamond</span></a>
+  <nav class="menu"><a href="#expertises">Expertises</a><a href="#offres">Offres</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#avis">Avis</a></nav>
+  <a class="btn magnet" href="#contact">Travaillons ensemble</a>
+</div></header>
+
+<main>
+<section class="hero" data-forme="diamant"><div class="wrap">
+  <div class="statut"><i></i>Disponible pour de nouveaux projets · Cotonou, Bénin</div>
+  <p class="mono">Enock MAHOUGNAN · Entrepreneur digital</p>
+  <h1 style="margin-top:18px"><span class="scr" data-txt="Je construis">Je construis</span> <span class="scr" data-txt="avec l'IA.">avec l'IA.</span></h1>
+  <p class="lead">Sites, automatisations, agents IA, applications en vibe coding, formations et vidéos publicitaires. Pour les entrepreneurs et les créatifs d'Afrique francophone.</p>
+  <div class="ctas"><a class="btn magnet" href="#contact">Me confier un projet</a><a class="btn ghost magnet" href="#projets">Voir mon travail</a></div>
+</div><div class="indice">Faites défiler<span></span></div></section>
+
+<div class="bande"><div class="piste" id="bande"><span>Sites web</span><em>Automatisations</em><span>Agents IA</span><em>Vibe coding</em><span>Formations</span><em>Vidéo</em><span>Sites web</span><em>Automatisations</em><span>Agents IA</span><em>Vibe coding</em></div></div>
+
+<section class="epingle" id="expertises"><div class="colle"><div class="wrap exp-grid">
+  <div class="exp-vide" aria-hidden="true"></div>
+  <div>
+    <p class="compteur"><b id="expN">01</b> / 06 · Ce que je sais faire</p>
+    <ul class="exp-liste" id="expListe">
+      <li class="actif">Sites web</li><li>Automatisations</li><li>Agents IA</li><li>Vibe coding</li><li>Formations</li><li>Vidéo et visuels</li>
+    </ul>
+    <p class="exp-desc" id="expDesc"></p>
+    <div class="barres" id="barres"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+</div></div></section>
+
+<section class="offres" id="offres"><div class="wrap">
+  <p class="mono rev">Travailler avec moi</p>
+  <h2 class="titre split">Trois façons d'avancer ensemble.</h2>
+  <p class="sous rev">Que vous vouliez apprendre, déléguer ou lancer un produit, je vous accompagne de l'idée à la mise en ligne.</p>
+  <div class="cartes">
+    <article class="carte tilt rev"><div><span class="n">01 · APPRENDRE</span><h3>Formation AI Business Building</h3><p>8 modules pour maîtriser l'IA : agents, automatisations, sites, applications, monétisation. Certificat de fin de formation.</p><ul><li>58 leçons pas à pas</li><li>Communauté d'entraide WhatsApp</li><li>Paiement Mobile Money</li></ul></div><a class="btn" href="#">Découvrir la formation</a></article>
+    <article class="carte tilt rev"><div><span class="n">02 · DÉLÉGUER</span><h3>Services sur mesure</h3><p>Je construis pour votre entreprise : site ou tunnel de vente, agent IA sur WhatsApp, automatisation de vos ventes et de votre administratif.</p><ul><li>Sites et pages de vente</li><li>Agents IA et automatisations</li><li>Vidéos publicitaires et visuels</li></ul></div><a class="btn" href="#contact">Demander un devis</a></article>
+    <article class="carte tilt rev"><div><span class="n">03 · SE LANCER</span><h3>Guides et programmes</h3><p>Le Business des Services Digitaux (15 services et 50 scripts de vente WhatsApp), la méthode BRVM, le Défi 60 Jours Livensya.</p><ul><li>Produits téléchargeables</li><li>Programmes accompagnés</li><li>Accès à vie</li></ul></div><a class="btn" href="#">Voir la boutique</a></article>
+  </div>
+</div></section>
+
+<section class="hscroll" id="projets"><div class="colle">
+  <div class="wrap"><p class="mono">Portfolio</p><h2 class="titre split" style="margin-bottom:0">En ligne, en cours, à venir.</h2></div>
+  <div class="rail" id="rail">
+    <article class="projet"><div class="haut"><span class="etat">En cours · Fondateur</span><span class="mono">2026</span></div><div class="vis" data-mini="grille">Aperçu MyFolioRow</div><h3>MyFolioRow</h3><p>La plateforme qui permet aux créatifs africains de vendre leurs services en ligne et d'être payés sans risque.</p></article>
+    <article class="projet"><div class="haut"><span class="etat live">En ligne</span><span class="mono">330+ apprenants</span></div><div class="vis" data-mini="flux">Capture de la formation</div><h3>AI Business Building</h3><p>Formation, tunnel avec quiz, suivi des achats et relances automatiques, construits de bout en bout.</p></article>
+    <article class="projet"><div class="haut"><span class="etat live">En ligne</span><span class="mono">Santé</span></div><div class="vis" data-mini="ondes">Capture Livensya</div><h3>Livensya</h3><p>Deuxième boutique, consacrée à la santé et au bien-être, avec le programme Défi 60 Jours.</p></article>
+    <article class="projet"><div class="haut"><span class="etat live">En ligne</span><span class="mono">Vibe coding</span></div><div class="vis" data-mini="notes">Capture Kanto</div><h3>Kanto</h3><p>Une application web de partitions de musique, construite avec l'IA.</p></article>
+    <article class="projet"><div class="haut"><span class="etat live">En ligne</span><span class="mono">Projet</span></div><div class="vis" data-mini="points">Capture Le Déclic</div><h3>Le Déclic</h3><p>Description à fournir par Enock.</p></article>
+    <article class="projet"><div class="haut"><span class="etat">En préparation</span><span class="mono">2027</span></div><div class="vis" data-mini="grille">Bientôt</div><h3>Maîtriser Claude</h3><p>Une nouvelle formation pour maîtriser Claude de zéro.</p></article>
+  </div>
+</div></section>
+
+<section id="parcours"><div class="wrap parcours">
+  <div class="colle-t">
+    <p class="mono rev">Parcours</p>
+    <h2 class="titre split">De la vente au digital.</h2>
+    <p class="sous rev">Six ans de terrain, du téléphone aux produits digitaux. Chaque étape m'a appris à comprendre le client avant de construire pour lui.</p>
+    <div class="chiffres"><div class="chiffre rev"><b data-compte="330">0</b><span>apprenants formés</span></div><div class="chiffre rev"><b data-compte="2">0</b><span>boutiques en ligne</span></div><div class="chiffre rev"><b data-compte="6">0</b><span>années de vente et relation client</span></div><div class="chiffre rev"><b data-compte="58">0</b><span>leçons produites</span></div></div>
+  </div>
+  <div class="ligne-t" id="ligneT"><div class="rail-v"><i id="railV"></i></div>
+    <div class="jalon rev"><span class="d">2021 · 2024</span><h3>Commercial en network marketing</h3><p>Prospection par téléphone et sur les réseaux sociaux, formation des membres de l'équipe à l'argumentaire.</p></div>
+    <div class="jalon rev"><span class="d">2024 · 2026</span><h3>Téléconseiller puis télévendeur, VIPP Interstis</h3><p>Appels pour une clientèle francophone internationale : suivi de dossiers, objections, ventes, CRM.</p></div>
+    <div class="jalon rev"><span class="d">2025 · aujourd'hui</span><h3>Prestataire de services digitaux</h3><p>Graphisme, affiches, flyers, création et montage vidéo, dont un contrat récurrent avec une entreprise.</p></div>
+    <div class="jalon rev"><span class="d">2025 · aujourd'hui</span><h3>Fondateur, EMK Blue Diamond</h3><p>Produits digitaux pour les francophones d'Afrique, d'Europe et du Canada : formations, guides, tunnels, publicité Meta et TikTok.</p></div>
+    <div class="jalon rev"><span class="d">2026 · en cours</span><h3>Fondateur, MyFolioRow</h3><p>Plateforme de services pour les industries créatives africaines, développée avec des agents d'IA.</p></div>
+  </div>
+</div></section>
+
+<section id="avis" style="padding-top:40px"><div class="wrap"><p class="mono rev">Ils en parlent</p><h2 class="titre split">Des apprenants, des résultats.</h2></div>
+  <div class="avis"><div class="piste" id="avisPiste">
+    <div class="av"><p>« Grâce à la formation, j'ai pu créer mon premier agent IA qui travaille pour moi et qui vend sur WhatsApp sans que je ne touche à rien. »</p><span>RICK L. · AI BUSINESS BUILDING</span></div>
+    <div class="av"><p>« Je l'ai suivie de bout en bout et j'ai réussi à créer mon tout premier site internet. Pour moi qui n'y connais rien en codage, c'est un véritable exploit. »</p><span>ELIE L. · AI BUSINESS BUILDING</span></div>
+    <div class="av"><p>« Formation très sympa et bien expliquée. Si je devais vous noter, je donnerais 10/10. »</p><span>HAMADOU K. · AI BUSINESS BUILDING</span></div>
+    <div class="av"><p>« J'apprécie votre méthode, les cours sont très explicites et j'éprouve l'envie de découvrir davantage les différents modules. »</p><span>NADÈGE P. · AI BUSINESS BUILDING</span></div>
+    <div class="av"><p>« Le guide est très pratique, très clair. Aujourd'hui je n'ai plus d'inquiétude pour me lancer. »</p><span>RICK L. · MÉTHODE BRVM</span></div>
+    <div class="av"><p>« Guide très pratique et très intuitif, je le recommande. »</p><span>KRISTY A. · SERVICES DIGITAUX</span></div>
+  </div></div>
+</section>
+
+<section class="final" id="contact" data-forme="arobase"><div class="wrap">
+  <p class="mono rev">Contact</p>
+  <h2 class="split">Parlons de votre projet.</h2>
+  <div class="ctas rev" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn magnet" href="#">Écrire sur WhatsApp</a><a class="btn ghost magnet" href="#">Envoyer un email</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#"><b>EMK</b><span>Blue Diamond</span></a><span>© 2026 Enock MAHOUGNAN · EMK Blue Diamond · Cotonou, Bénin</span></div></footer>
+
+<script>
+(function(){
+var calme=matchMedia('(prefers-reduced-motion: reduce)').matches, fin=matchMedia('(pointer:fine)').matches;
+var VERT='#33E788', BLANC='#FFFFFF', ORANGE='#E38940';
+/* ---------- Champ de pixels : formes au défilement, réaction au doigt et à la souris ---------- */
+var cv=document.getElementById('scene'),cx=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,1.5),N=innerWidth<700?900:1700,P=[],cible='diamant',souris={x:-999,y:-999,actif:false};
+function taille(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);formes={};appliquer(cible)}
+var formes={},enCours='';
+function echantillon(dessin,nom){ // dessine une forme hors écran puis récupère des points
+  var o=document.createElement('canvas'),s=Math.min(W,H)*(W<700?.62:.56),ox,oy;o.width=W;o.height=H;var c=o.getContext('2d');c.fillStyle='#000';
+  var mob=W<860; ox=mob?W/2:(nom===enCours?W*.27:W*.74); oy=mob?H*.3:H/2; dessin(c,ox,oy,s);
+  var d=c.getImageData(0,0,W,H).data,pts=[],pas=mob?5:6;
+  for(var y=0;y<H;y+=pas)for(var x=0;x<W;x+=pas)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);
+  return pts}
+function texte(t,f){return function(c,x,y,s){c.font='800 '+(s*f)+'px Sora';c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y)}}
+var DESSINS={
+  diamant:function(c,x,y,s){var r=s*.5;c.beginPath();c.moveTo(x,y-r);c.lineTo(x+r*.8,y-r*.2);c.lineTo(x,y+r);c.lineTo(x-r*.8,y-r*.2);c.closePath();c.lineWidth=s*.035;c.strokeStyle='#000';c.stroke();c.beginPath();c.moveTo(x-r*.8,y-r*.2);c.lineTo(x+r*.8,y-r*.2);c.moveTo(x-r*.35,y-r*.2);c.lineTo(x,y+r);c.lineTo(x+r*.35,y-r*.2);c.moveTo(x-r*.35,y-r*.2);c.lineTo(x-r*.2,y-r*.6);c.moveTo(x+r*.35,y-r*.2);c.lineTo(x+r*.2,y-r*.6);c.stroke()},
+  code:texte('</>',.42),
+  flux:function(c,x,y,s){var n=[[-.4,-.25],[0,-.35],[.4,-.2],[-.3,.25],[.1,.15],[.4,.32]];c.lineWidth=s*.02;c.strokeStyle='#000';c.beginPath();[[0,1],[1,2],[0,3],[1,4],[3,4],[4,5],[2,5]].forEach(function(l){c.moveTo(x+n[l[0]][0]*s,y+n[l[0]][1]*s);c.lineTo(x+n[l[1]][0]*s,y+n[l[1]][1]*s)});c.stroke();n.forEach(function(p){c.beginPath();c.arc(x+p[0]*s,y+p[1]*s,s*.065,0,7);c.fill()})},
+  bulle:function(c,x,y,s){var w=s*.82,h=s*.56,r=s*.1;c.lineWidth=s*.04;c.strokeStyle='#000';c.beginPath();c.roundRect(x-w/2,y-h/2-s*.05,w,h,r);c.moveTo(x-w*.25,y+h/2-s*.05);c.lineTo(x-w*.32,y+h/2+s*.12);c.lineTo(x-w*.08,y+h/2-s*.05);c.stroke();c.font='800 '+(s*.22)+'px Sora';c.textAlign='center';c.textBaseline='middle';c.fillText('IA',x,y-s*.05)},
+  app:function(c,x,y,s){var w=s*.42,h=s*.8;c.lineWidth=s*.035;c.strokeStyle='#000';c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,s*.07);c.stroke();c.fillRect(x-w*.3,y-h*.3,w*.6,h*.12);c.fillRect(x-w*.3,y-h*.1,w*.26,w*.26);c.fillRect(x+w*.04,y-h*.1,w*.26,w*.26);c.beginPath();c.arc(x,y+h*.38,s*.025,0,7);c.fill()},
+  chapeau:function(c,x,y,s){c.beginPath();c.moveTo(x,y-s*.3);c.lineTo(x+s*.48,y-s*.08);c.lineTo(x,y+s*.14);c.lineTo(x-s*.48,y-s*.08);c.closePath();c.fill();c.fillRect(x-s*.25,y+s*.0,s*.5,s*.24);c.fillRect(x+s*.36,y-s*.06,s*.03,s*.34)},
+  play:function(c,x,y,s){c.lineWidth=s*.035;c.strokeStyle='#000';c.beginPath();c.arc(x,y,s*.42,0,7);c.stroke();c.beginPath();c.moveTo(x-s*.12,y-s*.2);c.lineTo(x+s*.22,y);c.lineTo(x-s*.12,y+s*.2);c.closePath();c.fill()},
+  arobase:texte('@',.7)
+};
+function appliquer(nom,exp){cible=nom;var cle=nom+(exp?'@':'');enCours=exp?nom:'';if(!formes[cle])formes[cle]=echantillon(DESSINS[nom],nom);var pts=formes[cle];for(var i=0;i<P.length;i++){var p=pts[i%pts.length];P[i].tx=p[0]+(Math.random()-.5)*2;P[i].ty=p[1]+(Math.random()-.5)*2;P[i].libre=i>=pts.length}}
+function init(){P=[];for(var i=0;i<N;i++){var r=Math.random();P.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:0,vy:0,tx:0,ty:0,t:Math.random()<.15?3:2,c:r<.68?VERT:(r<.94?BLANC:ORANGE),a:.35+Math.random()*.65,ph:Math.random()*6.3})}taille()}
+var temps=0;
+function boucle(){temps+=.016;cx.clearRect(0,0,W,H);
+  for(var i=0;i<P.length;i++){var p=P[i],tx=p.tx,ty=p.ty;
+    if(p.libre){tx+=Math.sin(temps*.6+p.ph)*40;ty+=Math.cos(temps*.5+p.ph)*40}
+    var dx=tx-p.x,dy=ty-p.y;p.vx+=dx*.012;p.vy+=dy*.012;
+    if(souris.actif){var mx=p.x-souris.x,my=p.y-souris.y,d2=mx*mx+my*my,R=fin?120:150;if(d2<R*R){var d=Math.sqrt(d2)||1,f=(R-d)/R*6;p.vx+=mx/d*f;p.vy+=my/d*f}}
+    p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
+    var scint=.75+Math.sin(temps*3+p.ph)*.25;cx.globalAlpha=p.a*scint*(p.libre?.3:1);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.t,p.t);if(!p.libre&&p.t>2){cx.globalAlpha*=.18;cx.fillRect(p.x-3,p.y-3,p.t+6,p.t+6)}}
+  cx.globalAlpha=1;requestAnimationFrame(boucle)}
+function pointeur(x,y){souris.x=x;souris.y=y;souris.actif=true}
+addEventListener('pointermove',function(e){pointeur(e.clientX,e.clientY)},{passive:true});
+addEventListener('touchmove',function(e){var t=e.touches[0];pointeur(t.clientX,t.clientY)},{passive:true});
+addEventListener('touchend',function(){souris.actif=false});
+document.addEventListener('pointerleave',function(){souris.actif=false});
+addEventListener('resize',function(){clearTimeout(window._r);window._r=setTimeout(taille,200)});
+document.fonts.ready.then(function(){init();if(!calme)boucle();else{for(var k=0;k<60;k++){} }});
+
+/* ---------- Texte « décodé » du titre ---------- */
+var sig='ABCDEFGHIJKLMNOPQRSTUVWXYZ<>/{}#*01';
+document.querySelectorAll('.scr').forEach(function(el,k){if(calme)return;var t=el.dataset.txt,i=0;el.textContent='';setTimeout(function pas(){i+=1/2.2;el.textContent=t.split('').map(function(ch,j){return j<i||ch===' '?ch:sig[Math.random()*sig.length|0]}).join('');if(i<t.length)setTimeout(pas,28)},300+k*350)});
+
+/* ---------- Révélations et titres découpés ---------- */
+document.querySelectorAll('.split').forEach(function(el){el.innerHTML=el.textContent.split(' ').map(function(m,i){return '<span class="l"><span style="transition-delay:'+(i*.06)+'s">'+m+'</span></span>'}).join(' ')});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target);var c=e.target.querySelector('[data-compte]');if(c)compte(c)}})},{threshold:.18});
+document.querySelectorAll('.rev,.split').forEach(function(el){io.observe(el)});
+function compte(el){var f=+el.dataset.compte,t0;function s(t){t0=t0||t;var k=Math.min((t-t0)/1500,1);el.textContent=Math.round(f*(1-Math.pow(1-k,3)))+(k===1&&f>=100?'+':'');if(k<1)requestAnimationFrame(s)}calme?el.textContent=f+(f>=100?'+':''):requestAnimationFrame(s)}
+
+/* ---------- Scène épinglée des expertises ---------- */
+var EXP=[['code','Sites vitrines, pages de vente et tunnels qui convertissent, sur votre nom de domaine.'],['flux','Make, n8n et Apps Script : ventes, emails, relances et administratif qui tournent seuls.'],['bulle','Assistants et agents commerciaux branchés sur WhatsApp, qui répondent et vendent jour et nuit.'],['app','Applications construites avec Claude, Claude Code et Lovable, de l\'idée à la mise en ligne.'],['chapeau','Formations pas à pas pour débutants : 58 leçons, vidéos, évaluations et communauté.'],['play','Création et montage de vidéos publicitaires, affiches, flyers et visuels de marque.']];
+var epi=document.getElementById('expertises'),lis=document.querySelectorAll('#expListe li'),barres=document.querySelectorAll('#barres b'),expN=document.getElementById('expN'),expDesc=document.getElementById('expDesc'),actif=-1;
+function majExp(){var r=epi.getBoundingClientRect(),tot=epi.offsetHeight-innerHeight,p=Math.min(.9999,Math.max(0,-r.top/tot)),k=Math.floor(p*6),loc=p*6-k;
+  barres.forEach(function(b,i){b.style.transform='scaleX('+(i<k?1:i===k?loc:0)+')'});
+  if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5){if(k!==actif){actif=k;lis.forEach(function(l,i){l.classList.toggle('actif',i===k)});expN.textContent='0'+(k+1);expDesc.textContent=EXP[k][1];appliquer(EXP[k][0],1)}return true}return false}
+
+/* ---------- Défilement : progression, bande, rail, frise, formes ---------- */
+var prog=document.getElementById('progress'),bande=document.getElementById('bande'),rail=document.getElementById('rail'),hs=document.getElementById('projets'),railV=document.getElementById('railV'),ligneT=document.getElementById('ligneT'),entete=document.getElementById('entete');
+var zones=[[document.querySelector('.hero'),'diamant'],[document.getElementById('offres'),'flux'],[hs,'app'],[document.getElementById('parcours'),'chapeau'],[document.getElementById('avis'),'bulle'],[document.getElementById('contact'),'arobase']];
+function maj(){var h=document.documentElement,k=scrollY/(h.scrollHeight-innerHeight);prog.style.transform='scaleX('+k+')';entete.classList.toggle('plein',scrollY>40);
+  bande.style.transform='translateX('+(-scrollY*.35%1000)+'px)';
+  if(innerWidth>760){var r=hs.getBoundingClientRect(),t=hs.offsetHeight-innerHeight,q=Math.min(1,Math.max(0,-r.top/t));rail.style.transform='translateX('+(-q*(rail.scrollWidth-innerWidth+40))+'px)'}
+  var c=ligneT.getBoundingClientRect();railV.style.transform='scaleY('+Math.min(1,Math.max(0,(innerHeight*.65-c.top)/c.height))+')';
+  if(!majExp()){actif=-1;for(var i=zones.length-1;i>=0;i--){var z=zones[i][0].getBoundingClientRect();if(z.top<innerHeight*.55){if((cible!==zones[i][1]||enCours)&&P.length)appliquer(zones[i][1]);break}}}}
+addEventListener('scroll',function(){requestAnimationFrame(maj)},{passive:true});setTimeout(maj,300);
+
+/* ---------- Curseur, boutons aimantés, cartes inclinées ---------- */
+if(fin&&!calme){var cur=document.getElementById('curseur');addEventListener('pointermove',function(e){cur.style.opacity=1;cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+  document.querySelectorAll('a,.btn').forEach(function(a){a.addEventListener('mouseenter',function(){cur.classList.add('sur')});a.addEventListener('mouseleave',function(){cur.classList.remove('sur')})});
+  document.querySelectorAll('.magnet').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-r.left-r.width/2)*.22+'px,'+(e.clientY-r.top-r.height/2)*.32+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})});
+  document.querySelectorAll('.tilt').forEach(function(t){t.addEventListener('mousemove',function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform='rotateY('+x*10+'deg) rotateX('+(-y*10)+'deg)'});t.addEventListener('mouseleave',function(){t.style.transform=''})})}
+
+/* ---------- Mini-animations des aperçus de projets (en attendant les vraies captures) ---------- */
+document.querySelectorAll('.vis[data-mini]').forEach(function(v){if(calme)return;var c=document.createElement('canvas');v.prepend(c);var g=c.getContext('2d'),type=v.dataset.mini,t=0;
+  function tour(){var w=c.width=v.clientWidth,h=c.height=v.clientHeight;g.clearRect(0,0,w,h);t+=.02;g.fillStyle='#00385F';
+    if(type==='grille')for(var i=0;i<12;i++)for(var j=0;j<6;j++){var a=(Math.sin(t*2+i*.6+j)+1)/2;g.globalAlpha=.15+a*.6;g.fillRect(12+i*(w-24)/12,12+j*(h-24)/6,(w-24)/12-6,(h-24)/6-6)}
+    if(type==='flux'){g.globalAlpha=.8;for(var k=0;k<5;k++){var x=((t*60+k*80)%(w+40))-20;g.fillRect(x,h/2-2,40,4);g.beginPath();g.arc(w*(k+.5)/5,h/2,7,0,7);g.fill()}}
+    if(type==='ondes'){g.globalAlpha=.8;for(var x=0;x<w;x+=4){var y=h/2+Math.sin(x*.04+t*3)*h*.18*Math.sin(t+x*.005);g.fillRect(x,y,3,3)}}
+    if(type==='notes'){g.globalAlpha=.75;for(var l=0;l<5;l++)g.fillRect(16,h*.3+l*12,w-32,1);for(var n=0;n<8;n++){var nx=16+n*(w-32)/8+((t*30)%((w-32)/8));g.beginPath();g.arc(nx,h*.3+((n*7)%5)*12,5,0,7);g.fill()}}
+    if(type==='points')for(var q=0;q<40;q++){g.globalAlpha=.6;g.fillRect((Math.sin(q*12.9+t)*.5+.5)*w,(Math.cos(q*7.3+t*.8)*.5+.5)*h,4,4)}
+    g.globalAlpha=1;requestAnimationFrame(tour)}tour()});
+})();
+</script>
+</body>
+</html>

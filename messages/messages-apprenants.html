@@ -1,0 +1,37 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Messages aux apprenants</title><style>body{margin:0;background:#F1F4FA;color:#0F172A;font:17px/1.5 system-ui,sans-serif}main{max-width:640px;margin:auto;padding:24px 16px 60px}h1,h2{color:#1B3070;line-height:1.2;margin:0 0 4px}section{background:#fff;border:1px solid #D5DDEE;border-radius:14px;padding:20px;margin-top:20px}section p{margin:0 0 14px;color:#475569}button{width:100%;min-height:52px;border:0;border-radius:12px;background:#1B3070;color:#fff;font:600 17px system-ui}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:18px 0 0}</style></head><body><main><h1>Messages aux apprenants</h1><section><h2>Calendrier de contenu</h2><p>À envoyer dans le groupe</p><button data-i="m0">Copier le message</button><pre id="m0">Bonjour à tous,
+
+Si Google vous demande une autorisation pour le calendrier de contenu, c&#x27;est que vous avez ouvert le fichier de secours, qui est en lecture seule. Inutile de demander l&#x27;accès.
+
+Utilisez plutôt ce lien :
+https://docs.google.com/spreadsheets/d/13Mj2-t9w-ZEsa8Gg5aFZxevgLBd3GnVcoFZVOUSm-Gs/copy
+
+1. Connectez-vous à votre compte Google.
+2. Cliquez sur « Créer une copie ».
+3. Travaillez dans votre copie : elle est à vous, vous pouvez tout modifier.
+
+Si le lien s&#x27;ouvre mal sur téléphone, ouvrez-le dans Chrome ou sur un ordinateur.</pre></section><section><h2>Leçon 5 : écrire ses tâches</h2><p>À envoyer à l'élève bloquée</p><button data-i="m1">Copier le message</button><pre id="m1">Bonjour,
+
+Pas d&#x27;inquiétude, c&#x27;est très simple. À cette étape, vous devez juste écrire la liste des tâches que vous faites chaque semaine. Choisissez ce qui vous arrange :
+
+📝 Le plus rapide : prenez une feuille de papier et un stylo. C&#x27;est parfait pour commencer.
+
+📱 Sur téléphone :
+1. Installez l&#x27;application gratuite « Google Docs ».
+2. Ouvrez-la et connectez-vous avec votre compte Gmail.
+3. Touchez le bouton +, puis « Nouveau document ».
+4. Écrivez votre liste : elle s&#x27;enregistre toute seule.
+
+💻 Sur ordinateur :
+1. Ouvrez Chrome et tapez docs.new dans la barre d&#x27;adresse, puis Entrée.
+2. Connectez-vous à votre compte Gmail si on vous le demande.
+3. Une page blanche s&#x27;ouvre : écrivez votre liste.
+
+Écrivez au moins 10 tâches. Par exemple :
+• Répondre aux clients sur WhatsApp
+• Créer des publications pour mes produits
+• Écrire les descriptions de mes produits
+• Préparer des devis ou des factures
+
+Gardez bien cette liste : à l&#x27;étape suivante, chaque tâche deviendra un prompt.
+
+Si vous bloquez encore, envoyez-moi une capture de votre écran.</pre></section></main><script>document.querySelectorAll("button").forEach(b=>b.onclick=async()=>{const e=document.getElementById(b.dataset.i);let ok=false;try{await navigator.clipboard.writeText(e.textContent);ok=true}catch(_){const s=getSelection(),r=document.createRange();r.selectNodeContents(e);s.removeAllRanges();s.addRange(r);ok=document.execCommand("copy")}b.textContent=ok?"Copié":"Texte sélectionné : choisis Copier";setTimeout(()=>b.textContent="Copier le message",2500)})</script></body></html>
